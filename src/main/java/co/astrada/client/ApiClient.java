@@ -1363,6 +1363,18 @@ public class ApiClient {
     }
 
     /**
+     * A refused login (wrong credentials or account, no access, or the login answering 429 or 5xx)
+     * carries the login's HTTP status, so it is not reported as code 0 like a network failure.
+     */
+    private static ApiException fromIOException(IOException e) {
+        if (e instanceof co.astrada.client.oauth.ClientCredentials.AuthenticationException) {
+            int status = ((co.astrada.client.oauth.ClientCredentials.AuthenticationException) e).getStatus();
+            return new ApiException(e.getMessage(), e, status, null, null);
+        }
+        return new ApiException(e);
+    }
+
+    /**
      * Execute HTTP call and deserialize the HTTP response body into the given return type.
      *
      * @param returnType The return type used to deserialize HTTP response body
@@ -1379,7 +1391,7 @@ public class ApiClient {
             T data = handleResponse(response, returnType);
             return new ApiResponse<T>(response.code(), response.headers().toMultimap(), data);
         } catch (IOException e) {
-            throw new ApiException(e);
+            throw fromIOException(e);
         }
     }
 
@@ -1408,7 +1420,8 @@ public class ApiClient {
         call.enqueue(new Callback() {
             @Override
             public void onFailure(Call call, IOException e) {
-                callback.onFailure(new ApiException(e), 0, null);
+                ApiException failure = fromIOException(e);
+                callback.onFailure(failure, failure.getCode(), null);
             }
 
             @Override

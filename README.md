@@ -88,8 +88,9 @@ public class FirstCall {
 
 ## Log in
 
-Create API credentials in the sandbox first (see [Authentication](https://docs.astrada.co/docs/authentication)):
-an account id, a client id and a client secret. Sandbox and production have separate credentials.
+You need an account id, a client id and a client secret. Sandbox credentials are shown when you sign up at
+[astrada.co/sandbox](https://astrada.co/sandbox); Astrada gives you production credentials during onboarding (see
+[Authentication](https://docs.astrada.co/docs/authentication)). Sandbox and production have separate credentials.
 
 ```java
 import co.astrada.client.ApiClient;
@@ -313,10 +314,11 @@ network:
   used. Astrada does not receive that merchant's time zone, so it is not an exact moment: `getOffset()`,
   `toInstant()` and `toOffsetDateTime()` are empty. Show `getLocalDateTime()` as the merchant's local time, or
   use `atOffset(offset)` if you know the merchant's offset.
-- Some messages carry an end-of-day value rather than the moment they happened: Visa clearings (`FINL_ADVC`,
-  `FINL_REQU`) the settlement date at `23:59:59Z`, Visa reversals (`AUTH_ADVC` with a negative amount)
-  `23:59:59Z` on the day Astrada received them, Amex clearings the business date at `23:59:59Z`. Use the
-  transaction's `getTransactionOccurrenceDate()` for the purchase date.
+- Some messages carry an end-of-day value rather than the moment they happened: Visa clearings (`FINL_ADVC`) the
+  settlement date at `23:59:59Z`, Visa refunds `23:59:59Z` on the day Astrada received them, Mastercard
+  clearings the settlement date at `23:59:59` with no offset, Amex clearings the business date at `23:59:59Z`.
+  Visa reversals keep the time they happened. Use the transaction's `getTransactionOccurrenceDate()` for the
+  purchase date.
 - For other networks (such as `OPEN_BANKING`) the definition does not say which zone applies: a value with an
   offset is exact, one without is a wall time of unknown zone.
 
@@ -596,6 +598,10 @@ reads as `UNKNOWN_DEFAULT_OPEN_API` (never null, never an exception); for a sing
 `getAdditionalProperty("<field>")` returns the value as sent, and `toJson()` writes it back until
 you set a known value. In a list of enum values an unknown one reads as `UNKNOWN_DEFAULT_OPEN_API`
 and its text is not kept.
+
+`toJson()` writes a null back where the API sent one for a field the definition marks nullable (for
+example `CardSubscription.bankAccountId`), so a model read and written again keeps `null` apart from
+absent. A model you build in code writes no nulls for the fields you leave unset.
 
 ## API endpoints
 

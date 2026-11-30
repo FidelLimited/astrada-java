@@ -36,7 +36,7 @@ public final class Astrada {
 
     /** Settings for {@link Astrada#builder()}. */
     public static final class Builder {
-        private Environment environment = Environment.PRODUCTION;
+        private Environment environment;
         private String baseUrl;
         private boolean baseUrlIsSandbox;
         private String accountId;
@@ -51,7 +51,10 @@ public final class Astrada {
 
         private Builder() {}
 
-        /** {@link Environment#SANDBOX} or {@link Environment#PRODUCTION} (the default). */
+        /**
+         * {@link Environment#SANDBOX} or {@link Environment#PRODUCTION}. Required unless {@link #baseUrl}
+         * or {@link #sandboxBaseUrl} names the host: the builder does not pick an environment for you.
+         */
         public Builder environment(Environment environment) {
             this.environment = Objects.requireNonNull(environment, "environment");
             return this;
@@ -147,6 +150,14 @@ public final class Astrada {
          * interceptor, so the client secret is never logged.
          */
         public ApiClient build() {
+            if (environment == null && baseUrl == null) {
+                // 2.0.0 picked the production host when nothing was set; the builder no longer guesses.
+                throw new IllegalStateException(
+                        "Set environment(Environment.SANDBOX) or environment(Environment.PRODUCTION) before build()");
+            }
+            // With only a base URL the host is the caller's; the client counts as production, so
+            // sandbox-only calls stay refused (see sandboxBaseUrl for a sandbox stand-in).
+            Environment environment = this.environment != null ? this.environment : Environment.PRODUCTION;
             String base = baseUrl != null ? baseUrl : environment.getBaseUrl();
             ApiClient client = new ApiClient();
             client.setEnvironment(environment);
