@@ -2,7 +2,12 @@
 
 ## 3.0.3 (2026-12-01)
 
-- fix: read real webhook shapes; non-JSON body is a payload error
+- `transactionmessage.created` webhooks are read again. They arrive without `_links`, and 3.0.2 refused every one.
+- Strict mode reads real transaction messages without `_links`.
+- Webhook type checks follow what Astrada sends: bank transaction events no longer need `bankAccountId`, and a created match is recognised by `matches`.
+- A signed webhook body that isn't JSON throws `WebhookPayloadException` with `isNotJson()`. An `otherwise` listener still receives it, as in 3.0.2.
+- An empty date-time reads as null. `strict(true)` refuses one on a required field, and names the field.
+- README: "Upgrading from 2.x" moved to the end, and long sections split into lists and tables.
 
 ## 3.0.2 (2026-12-01)
 
