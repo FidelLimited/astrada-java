@@ -193,6 +193,8 @@ public class NetworkBulkEnrollmentBinInfo {
     return this.additionalProperties.get(key);
   }
 
+  private transient java.util.Set<String> nullsRead;
+
 
   @Override
   public boolean equals(Object o) {
@@ -252,12 +254,25 @@ public class NetworkBulkEnrollmentBinInfo {
   }
 
   /**
+   * True for a HAL link sent as a bare path ("/x/1") instead of { "href": "/x/1" }, on a model
+   * with an href field. GET /transaction-messages/{id} sent its self link that way until 2026-11.
+   * To be removed: see TODO(SHIP-7763) in openapi-generator/templates/libraries/okhttp-gson/pojo.mustache.
+   */
+  private static boolean isBareLink(JsonElement jsonElement) {
+    return jsonElement != null && jsonElement.isJsonPrimitive() && jsonElement.getAsJsonPrimitive().isString()
+        && openapiFields.contains("href");
+  }
+
+  /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
    * @throws IOException if the JSON Element is invalid with respect to NetworkBulkEnrollmentBinInfo
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      if (isBareLink(jsonElement)) {
+        return; // read() turns it into { "href": ... }
+      }
       if (jsonElement == null) {
         if (!NetworkBulkEnrollmentBinInfo.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in NetworkBulkEnrollmentBinInfo is not found in the empty JSON string", NetworkBulkEnrollmentBinInfo.openapiRequiredFields.toString()));
@@ -281,6 +296,17 @@ public class NetworkBulkEnrollmentBinInfo {
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
     private static final java.util.Set<String> KEPT_NULLS = java.util.Collections.unmodifiableSet(
         new java.util.HashSet<String>(java.util.Arrays.asList(new String[] {  })));
+    private static final java.util.Set<String> NULLABLE_FIELDS = java.util.Collections.unmodifiableSet(
+        new java.util.HashSet<String>(java.util.Arrays.asList(new String[] { "issuerName", "issuerCountry", "type", "fundingType",  })));
+
+    private static void rememberNulls(NetworkBulkEnrollmentBinInfo instance, JsonObject jsonObj) {
+      for (String key : NULLABLE_FIELDS) {
+        if (jsonObj.has(key) && jsonObj.get(key).isJsonNull()) {
+          if (instance.nullsRead == null) instance.nullsRead = new java.util.HashSet<String>();
+          instance.nullsRead.add(key);
+        }
+      }
+    }
 
     @SuppressWarnings("unchecked")
     @Override
@@ -304,6 +330,13 @@ public class NetworkBulkEnrollmentBinInfo {
              for (String key : KEPT_NULLS) {
                if (!obj.has(key)) {
                  obj.add(key, com.google.gson.JsonNull.INSTANCE);
+               }
+             }
+             if (value.nullsRead != null) {
+               for (String key : value.nullsRead) {
+                 if (!obj.has(key)) {
+                   obj.add(key, com.google.gson.JsonNull.INSTANCE);
+                 }
                }
              }
              obj.remove("additionalProperties");
@@ -340,10 +373,16 @@ public class NetworkBulkEnrollmentBinInfo {
            @Override
            public NetworkBulkEnrollmentBinInfo read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
+             if (isBareLink(jsonElement)) {
+               JsonObject link = new JsonObject();
+               link.add("href", jsonElement);
+               jsonElement = link;
+             }
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
              NetworkBulkEnrollmentBinInfo instance = thisAdapter.fromJsonTree(jsonObj);
+             rememberNulls(instance, jsonObj);
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
                  if (entry.getValue().isJsonPrimitive()) { // primitive type

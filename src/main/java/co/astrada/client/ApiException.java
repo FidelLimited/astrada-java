@@ -161,7 +161,8 @@ public class ApiException extends RuntimeException {
      * {@code RATE_LIMITED}); branch on this, not on the text. Null otherwise.
      */
     public String getErrorCode() {
-        return stringField("code");
+        String code = stringField("code");
+        return code != null ? code : stringField("errorCode"); // enrollment refusals send errorCode
     }
 
     private String stringField(String name) {

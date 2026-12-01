@@ -15,7 +15,10 @@ import co.astrada.client.model.SubaccountList;
 import co.astrada.client.pagination.Pages;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
@@ -253,7 +256,49 @@ class AstradaClientTest {
         ApiException e = assertThrows(ApiException.class, () -> new SubaccountsApi(defaults).listSubaccounts(null, 1));
 
         assertTrue(e.getMessage().contains("Invalid client"), e.getMessage());
+        assertEquals(401, e.getCode(), "the login's status, not 0");
         assertEquals(1, server.getRequestCount(), "one token request, no retries");
+    }
+
+    @Test
+    void aRefusedLoginGivesTheAsyncCallbackItsStatus() throws Exception {
+        ApiClient defaults = Astrada.builder().baseUrl(server.url("/").toString())
+                .credentials("acct-1", "client-1", "wrong").build();
+        server.enqueue(json(401, "{\"error\":\"unauthorized_client\",\"error_description\":\"Invalid client\"}"));
+        CompletableFuture<Integer> status = new CompletableFuture<>();
+        CompletableFuture<ApiException> failure = new CompletableFuture<>();
+
+        new SubaccountsApi(defaults).listSubaccountsAsync(null, 1, new ApiCallback<SubaccountList>() {
+            @Override
+            public void onFailure(ApiException e, int statusCode, Map<String, List<String>> responseHeaders) {
+                failure.complete(e);
+                status.complete(statusCode);
+            }
+
+            @Override
+            public void onSuccess(SubaccountList result, int statusCode, Map<String, List<String>> responseHeaders) {
+                status.completeExceptionally(new AssertionError("the login was refused, yet the call succeeded"));
+            }
+
+            @Override
+            public void onUploadProgress(long bytesWritten, long contentLength, boolean done) {}
+
+            @Override
+            public void onDownloadProgress(long bytesRead, long contentLength, boolean done) {}
+        });
+
+        assertEquals(401, status.get(10, TimeUnit.SECONDS), "the login's status, not 0");
+        assertEquals(401, failure.get(10, TimeUnit.SECONDS).getCode());
+        assertEquals(1, server.getRequestCount(), "one token request, no retries");
+    }
+
+    @Test
+    void theBuilderDoesNotPickAnEnvironment() {
+        IllegalStateException e = assertThrows(IllegalStateException.class,
+                () -> Astrada.builder().credentials("a", "b", "c").build());
+        assertTrue(e.getMessage().contains("environment"), e.getMessage());
+        assertEquals("https://api.astrada.co",
+                Astrada.builder().environment(Environment.PRODUCTION).credentials("a", "b", "c").build().getBasePath());
     }
 
     @Test
