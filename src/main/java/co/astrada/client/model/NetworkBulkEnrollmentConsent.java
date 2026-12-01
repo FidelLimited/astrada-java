@@ -234,6 +234,7 @@ public class NetworkBulkEnrollmentConsent {
           throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
+      co.astrada.client.Strictness.refuseEmptyDateTime(jsonElement, "acceptedAt");
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (jsonObj.has("acceptedAt")) {
       }

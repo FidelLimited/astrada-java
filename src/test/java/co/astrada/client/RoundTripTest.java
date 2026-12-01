@@ -23,6 +23,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
@@ -82,26 +83,55 @@ class RoundTripTest {
     }
 
     // E7: the recorded subaccount lists DNK for Visa bulk enrollment. 2.0.1 read it as
-    // unknown_default_open_api and lost it; DNK is in the list now, and a code this SDK does not
-    // know yet (XKX here) reads as UNKNOWN, keeps its text and is written back in its place.
+    // unknown_default_open_api and lost it. DNK, and a code this SDK does not know yet (XKX here),
+    // must both come back in their place after a read and a write. The check goes through the JSON
+    // only, so it holds whether the spec types countries as an enum or as plain strings.
     @Test
     void aVisaBulkCountryIsNeverLost() throws Exception {
         JsonObject wire = body("GET_subaccounts_id.200.json");
-        JsonArray wireCountries = wire.getAsJsonObject("configurations").getAsJsonObject("VISA")
-                .getAsJsonObject("bulk-enrollment").getAsJsonArray("countries");
+        JsonArray wireCountries = visaBulkCountries(wire);
+        assertTrue(wireCountries.contains(new JsonPrimitive("DNK")));
         Subaccount recorded = JSON.getGson().fromJson(wire.toString(), Subaccount.class);
-        assertTrue(recorded.getConfigurations().getVISA().getBulkEnrollment().getCountriesRawValues().contains("DNK"));
-        assertTrue(recorded.toJson().contains("\"DNK\""));
+        assertEquals(wireCountries, visaBulkCountries(JsonParser.parseString(recorded.toJson()).getAsJsonObject()));
 
         wireCountries.add("XKX");
         Subaccount subaccount = JSON.getGson().fromJson(wire.toString(), Subaccount.class);
-        SubaccountConfigurationVISABulkEnrollment bulk = subaccount.getConfigurations().getVISA().getBulkEnrollment();
-        assertTrue(bulk.getCountries().contains(SubaccountConfigurationVISABulkEnrollment.CountriesEnum.UNKNOWN));
-        assertEquals(wireCountries.size(), bulk.getCountriesRawValues().size());
-        assertEquals("XKX", bulk.getCountriesRawValues().get(wireCountries.size() - 1));
-        JsonArray written = JsonParser.parseString(subaccount.toJson()).getAsJsonObject().getAsJsonObject("configurations")
-                .getAsJsonObject("VISA").getAsJsonObject("bulk-enrollment").getAsJsonArray("countries");
+        assertEquals(wireCountries.size(),
+                subaccount.getConfigurations().getVISA().getBulkEnrollment().getCountries().size());
+        JsonArray written = visaBulkCountries(JsonParser.parseString(subaccount.toJson()).getAsJsonObject());
         assertEquals(wireCountries, written);
+        assertTrue(written.contains(new JsonPrimitive("DNK")));
+        assertEquals(new JsonPrimitive("XKX"), written.get(written.size() - 1));
+        assertEquals(wireCountries, visaBulkCountries(JSON.getGson().toJsonTree(subaccount).getAsJsonObject()));
+    }
+
+    // C10 for a list of enum values, run end to end: blockedCardTypes stays an enum list under every
+    // spec, so it carries the check the countries test used to make. A card type this SDK does not
+    // know (PREPAID_GIFT here) reads as UNKNOWN, keeps its text in the raw values and is written back
+    // in its place; a known one (CONSUMER) reads as itself.
+    @Test
+    void anUnknownValueInAnEnumListReadsAsUnknownAndIsWrittenBack() throws Exception {
+        JsonObject wire = body("GET_subaccounts_id.200.json");
+        JsonArray wireTypes = new JsonArray();
+        wireTypes.add("CONSUMER");
+        wireTypes.add("PREPAID_GIFT");
+        wire.getAsJsonObject("configurations").getAsJsonObject("VISA").getAsJsonObject("bulk-enrollment")
+                .add("blockedCardTypes", wireTypes);
+        SubaccountConfigurationVISABulkEnrollment bulk = JSON.getGson().fromJson(wire.toString(), Subaccount.class)
+                .getConfigurations().getVISA().getBulkEnrollment();
+        assertEquals(List.of(SubaccountConfigurationVISABulkEnrollment.BlockedCardTypesEnum.CONSUMER,
+                SubaccountConfigurationVISABulkEnrollment.BlockedCardTypesEnum.UNKNOWN),
+                new ArrayList<>(bulk.getBlockedCardTypes()));
+        assertEquals(List.of("CONSUMER", "PREPAID_GIFT"), bulk.getBlockedCardTypesRawValues());
+        Subaccount subaccount = JSON.getGson().fromJson(wire.toString(), Subaccount.class);
+        JsonArray written = JsonParser.parseString(subaccount.toJson()).getAsJsonObject().getAsJsonObject("configurations")
+                .getAsJsonObject("VISA").getAsJsonObject("bulk-enrollment").getAsJsonArray("blockedCardTypes");
+        assertEquals(wireTypes, written);
+    }
+
+    private static JsonArray visaBulkCountries(JsonObject subaccount) {
+        return subaccount.getAsJsonObject("configurations").getAsJsonObject("VISA")
+                .getAsJsonObject("bulk-enrollment").getAsJsonArray("countries");
     }
 
     // C10: an unknown single enum value keeps its text too, and a known one reads as itself.

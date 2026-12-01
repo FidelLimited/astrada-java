@@ -1114,6 +1114,9 @@ public class TransactionMessage {
           throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
+      co.astrada.client.Strictness.refuseEmptyDateTime(jsonElement, "createdDateTime");
+      co.astrada.client.Strictness.refuseEmptyDateTime(jsonElement, "dateTime");
+      co.astrada.client.Strictness.refuseEmptyDateTime(jsonElement, "transmissionDateTime");
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (jsonObj.has("_links")) {
       // validate the required field `_links`

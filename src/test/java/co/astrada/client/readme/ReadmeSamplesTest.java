@@ -203,6 +203,16 @@ public class ReadmeSamplesTest {
                 assertTrue(other.getMessage().contains("header type transaction.created, body type transaction.updated"),
                         other.getMessage());
 
+                // Signed but not JSON: kept and answered 200 (a retry cannot fix it); 500 when not kept.
+                String notJson = "<html>not json</html>";
+                Map<String, String> notJsonHeaders = signed("transaction.created", notJson);
+                int keptBefore = kept.size();
+                assertEquals(200, handle.invoke(endpoint, notJson, notJsonHeaders));
+                assertEquals(keptBefore + 1, kept.size());
+                assertEquals(notJson, kept.get(keptBefore).get(0));
+                assertTrue(kept.get(keptBefore).get(3).contains("not JSON"), kept.get(keptBefore).get(3));
+                assertEquals(500, handle.invoke(notSetUp, notJson, signed("transaction.created", notJson)));
+                kept.remove(keptBefore);
                 // Signed but unreadable: not kept by the sample's own store, so 500 (deliver again); kept by a
                 // real store, still 500 until it has failed MAX_UNREADABLE_DELIVERIES times.
                 transaction.getAsJsonObject("_embedded").getAsJsonObject("cardSubscription").add("cardId", new JsonObject());

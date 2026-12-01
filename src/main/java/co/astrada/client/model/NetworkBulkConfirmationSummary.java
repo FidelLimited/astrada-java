@@ -515,6 +515,7 @@ public class NetworkBulkConfirmationSummary {
           throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
+      co.astrada.client.Strictness.refuseEmptyDateTime(jsonElement, "createdAt");
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (jsonObj.has("alreadyOpen")) {
       }

@@ -438,6 +438,8 @@ public class BankTransactionSettlement {
           throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
+      co.astrada.client.Strictness.refuseEmptyDateTime(jsonElement, "emittedAt");
+      co.astrada.client.Strictness.refuseEmptyDateTime(jsonElement, "supersededAt");
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (jsonObj.has("state")) {
       if (!jsonObj.get("state").isJsonPrimitive()) {
