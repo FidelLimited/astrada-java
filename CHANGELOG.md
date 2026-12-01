@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.4 (2026-12-01)
+
+- fix: carry 3.0.3 into 3.0.4; a malformed stored id is a payload error
+- fix: read real webhook shapes; non-JSON body is a payload error
+
 ## 3.0.2 (2026-12-01)
 
 First public 3.x release (earlier 3.x versions were not published).

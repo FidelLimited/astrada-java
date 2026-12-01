@@ -757,6 +757,8 @@ public class BankSubscription {
           throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
+      co.astrada.client.Strictness.refuseEmptyDateTime(jsonElement, "createdAt");
+      co.astrada.client.Strictness.refuseEmptyDateTime(jsonElement, "updatedAt");
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (jsonObj.has("id")) {
       if (!jsonObj.get("id").isJsonPrimitive()) {

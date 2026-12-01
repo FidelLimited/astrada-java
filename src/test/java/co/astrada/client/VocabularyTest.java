@@ -125,6 +125,6 @@ class VocabularyTest {
         status.getField(u.get("constant").getAsString());
         type("co.astrada.client.model.Transaction").getMethod(u.get("rawValue").getAsString().replace("<Field>", "Status"));
         type("co.astrada.client.model.SubaccountConfigurationVISABulkEnrollment")
-                .getMethod(u.get("rawValues").getAsString().replace("<Field>", "Countries"));
+                .getMethod(u.get("rawValues").getAsString().replace("<Field>", "BlockedCardTypes"));
     }
 }

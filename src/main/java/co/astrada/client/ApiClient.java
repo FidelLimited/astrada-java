@@ -1585,6 +1585,8 @@ public class ApiClient extends AstradaResources {
         // UUID). It is part of the request, so every retry and the resend after a 401 carry it. A
         // caller's own id, in any letter case and from the call's headers or a default header, is
         // kept: the check reads the headers already on the request, where names match in any case.
+        // reqBuilder.build() only makes a throwaway Request to read those headers (Request.Builder has
+        // no header getter); it changes nothing on the builder, and the request sent is built below.
         if (reqBuilder.build().header(co.astrada.client.http.CorrelationId.HEADER) == null) {
             reqBuilder.header(co.astrada.client.http.CorrelationId.HEADER, co.astrada.client.http.CorrelationId.next());
         }

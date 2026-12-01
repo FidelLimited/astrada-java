@@ -19,30 +19,60 @@ import java.util.function.Predicate;
  * @param <T> the class of the event's body
  */
 public final class EventType<T> {
+    // Each rule asks only for what the producer always sets. The producers are service-banking
+    // (apps/banking-api/src/common/services/webhook.service.ts, "banking" below),
+    // service-transactions-platform, service-card-subscription, service-network-bulk-feed and
+    // service-enrichments. The file:line notes were read on 2026-12-01 at the commits named, and line
+    // numbers drift: they point to where to look, not to current lines.
+    // A key whose value is null counts as present, except where the producer never sends null
+    // (transactionmessage.created's id and messageType). The same rules in all three SDKs.
+
+    // service-transactions-platform a7cb172a src/domain/entities/transaction-message-webhook.ts:4-51:
+    // id (25) and messageType (35) are never null; cardId (20) is always a key, null for card-less
+    // bank-sourced messages. No _links in the payload (and none in real deliveries).
     public static final EventType<TransactionMessage> TRANSACTION_MESSAGE_CREATED =
-            new EventType<>("transactionmessage.created", TransactionMessage.class, selfPath(".*/transaction-messages/[^/]+/?"));
+            new EventType<>("transactionmessage.created", TransactionMessage.class, transactionMessage());
+    // service-transactions-platform a7cb172a src/data-mappers/transaction.ts:95: self /transactions/{id}.
     public static final EventType<Transaction> TRANSACTION_CREATED = new EventType<>("transaction.created", Transaction.class, selfPath(".*/transactions/[^/]+/?"));
     public static final EventType<Transaction> TRANSACTION_UPDATED = new EventType<>("transaction.updated", Transaction.class, selfPath(".*/transactions/[^/]+/?"));
+    // service-card-subscription ee75f297 src/core/models/cards-subscription-service/
+    // card-subscription-resource.mts:27,67,80: self /card-subscriptions/{id}.
     public static final EventType<CardSubscription> CARD_SUBSCRIPTION_CREATED =
             new EventType<>("cardsubscription.created", CardSubscription.class, selfPath(".*/card-subscriptions/[^/]+/?"));
     public static final EventType<CardSubscription> CARD_SUBSCRIPTION_UPDATED =
             new EventType<>("cardsubscription.updated", CardSubscription.class, selfPath(".*/card-subscriptions/[^/]+/?"));
+    // service-card-subscription ee75f297 src/core/models/cards-service/card-resource.mts:54:
+    // self /cards/{cardId}/cardholder.
     public static final EventType<Cardholder> CARDHOLDER_UPDATED = new EventType<>("cardholder.updated", Cardholder.class, selfPath(".*/cards/[^/]+/cardholder/?"));
+    // banking emitBankLinkCompleted, payload at 527-532: bankLinkId and bankAccounts always.
     public static final EventType<JsonObject> BANK_LINK_COMPLETED = new EventType<>("banklink.completed", JsonObject.class, has("bankLinkId", "bankAccounts"));
+    // banking emitBankAccountStateChanged, payload at 601-606: bankAccountId, state, previousState.
     public static final EventType<JsonObject> BANK_ACCOUNT_STATE_CHANGED =
             new EventType<>("bankaccount.state_changed", JsonObject.class, has("bankAccountId", "state", "previousState"));
+    // banking emitBankTransactionCreated, payload at 189-217: id and amount always; bankAccountId
+    // (191-192) is dropped when neither source has it, so it is not required. deletedAt never.
     public static final EventType<JsonObject> BANK_TRANSACTION_CREATED =
             new EventType<>("banktransaction.created", JsonObject.class,
-                    has("id", "bankAccountId", "amount").and(b -> !b.has("deletedAt") || b.get("deletedAt").isJsonNull()));
+                    has("id", "amount").and(b -> !b.has("deletedAt") || b.get("deletedAt").isJsonNull()));
+    // banking emitBankTransactionDeleted, payload at 278-284: id and deletedAt (282) always;
+    // bankAccountId (280-281) can be left out, so it is not required.
     public static final EventType<JsonObject> BANK_TRANSACTION_DELETED =
             new EventType<>("banktransaction.deleted", JsonObject.class, has("id", "deletedAt"));
+    // banking emitTransactionMatchCreated, payload at 424-450: matchId (427) and matches (440) always,
+    // and matches is never on a deletion. A created match has "reasons", never "reason": key
+    // presence, so a null top-level reason also refuses (driver decision, 2026-12-01).
     public static final EventType<JsonObject> TRANSACTION_MATCH_CREATED =
             new EventType<>("transaction.match.created", JsonObject.class,
                     has("matchId", "matches").and(b -> !b.has("reason")));
+    // banking emitTransactionMatchDeleted, payload at 347-352: matchId, bankTransactionId and reason
+    // (a required argument: bank_transaction_retired or rematch_superseded) always.
     public static final EventType<JsonObject> TRANSACTION_MATCH_DELETED =
-            new EventType<>("transaction.match.deleted", JsonObject.class, has("matchId", "bankTransactionId"));
+            new EventType<>("transaction.match.deleted", JsonObject.class, has("matchId", "bankTransactionId", "reason"));
+    // service-network-bulk-feed 8f40e66 src/services/network-bulk-feed-webhook-emission-service.ts:
+    // _links.self /network-bulk-feeds/{id} (41-45) and newState (50) always.
     public static final EventType<JsonObject> NETWORK_BULK_FEED_STATE_CHANGED =
             new EventType<>("networkbulkfeed.statechanged", JsonObject.class, b -> selfPath(".*/network-bulk-feeds/[^/]+/?").test(b) && b.has("newState"));
+    // service-enrichments 428a3e3 src/services/enrich-transaction-message-service.ts:262: merchant always.
     public static final EventType<JsonObject> ENRICHMENT_MERCHANT_CREATED =
             new EventType<>("enrichment.merchant.created", JsonObject.class, has("merchant"));
 
@@ -71,6 +101,24 @@ public final class EventType<T> {
             }
             return true;
         };
+    }
+
+    /**
+     * transactionmessage.created: a body with {@code id} and {@code messageType} set (not null) and a
+     * {@code cardId} key (its value may be null), the same rule in all three SDKs. Real
+     * deliveries carry no {@code _links} (seen in the sandbox, 2026-12-01), so the self link cannot be
+     * required; when one is there it must still name a transaction message. No other event's body has
+     * {@code messageType}.
+     */
+    private static Predicate<JsonObject> transactionMessage() {
+        Predicate<JsonObject> self = selfPath(".*/transaction-messages/[^/]+/?");
+        return has("cardId").and(b -> present(b, "id") && present(b, "messageType"))
+                .and(b -> selfHref(b) == null || self.test(b));
+    }
+
+    /** {@code body} has {@code key} with a value other than null. */
+    private static boolean present(JsonObject body, String key) {
+        return body.has(key) && !body.get(key).isJsonNull();
     }
 
     private static String selfHref(JsonObject body) {
@@ -111,8 +159,9 @@ public final class EventType<T> {
      * makes a body fail, with two exceptions that keep a deleted delivery from passing as its
      * created sibling even when it still carries the created fields: banktransaction.created refuses
      * a body with a non-null {@code deletedAt}, and transaction.match.created refuses a body with a
-     * top-level {@code reason} (a created match has {@code reasons}). A type newer than this SDK fits
-     * any body. Used only when the body has
+     * top-level {@code reason} (a created match has {@code reasons}). These two rules must change if
+     * the API adds {@code deletedAt} or {@code reason} to created bodies; EventTypeSiblingsTest fails
+     * if a documented created sample gains either. A type newer than this SDK fits any body. Used only when the body has
      * no {@code eventType} of its own (see {@link WebhookVerifier#verifyAndParse}). The {@code webhook-event-type} header is not
      * signed, so {@link WebhookVerifier#verifyAndParse} refuses a body that does not fit the type
      * the header names. A {@code .created} and an {@code .updated} of one resource have the same

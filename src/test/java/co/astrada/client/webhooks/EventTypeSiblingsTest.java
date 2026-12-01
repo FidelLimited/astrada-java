@@ -1,9 +1,13 @@
 package co.astrada.client.webhooks;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.google.gson.JsonElement;
+import com.google.gson.JsonNull;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
@@ -35,6 +39,9 @@ class EventTypeSiblingsTest {
                 continue;
             }
             JsonElement body = JsonParser.parseString(sample.json);
+            // Every documented body fits its own type: if a created sample gains deletedAt or a
+            // top-level reason, the deleted-sibling rules in EventType must change, and this fails.
+            assertTrue(EventType.of(sample.event).fits(body.getAsJsonObject()), sample.event + " sample");
             for (EventType<?> type : EventType.values()) {
                 if (type.getName().equals(sample.event)) {
                     continue;
@@ -76,11 +83,11 @@ class EventTypeSiblingsTest {
             throw new AssertionError("must not dispatch " + event.getType());
         });
         // A banktransaction.deleted body with amount (and the rest of a created body) still on it.
-        com.google.gson.JsonObject bankDeleted = JsonParser.parseString(sampleOf("banktransaction.created")).getAsJsonObject();
+        JsonObject bankDeleted = JsonParser.parseString(sampleOf("banktransaction.created")).getAsJsonObject();
         bankDeleted.addProperty("deletedAt", "2026-11-30T10:00:00.000Z");
         bankDeleted.addProperty("reason", "removed_by_bank");
         // A transaction.match.deleted body that still carries matches.
-        com.google.gson.JsonObject matchDeleted = JsonParser.parseString(sampleOf("transaction.match.created")).getAsJsonObject();
+        JsonObject matchDeleted = JsonParser.parseString(sampleOf("transaction.match.created")).getAsJsonObject();
         matchDeleted.addProperty("bankTransactionId", "bt_1");
         matchDeleted.addProperty("reason", "unmatched_by_user");
         String[][] cases = {
@@ -93,15 +100,55 @@ class EventTypeSiblingsTest {
             assertThrows(WebhookVerifier.WebhookEventTypeMismatchException.class, () -> handler.handle(c[0], headers), c[1]);
         }
         // Each still fits its deleted type, and a null deletedAt does not stop a created body.
-        assertEquals(true, EventType.of("banktransaction.deleted").fits(bankDeleted));
-        assertEquals(true, EventType.of("transaction.match.deleted").fits(matchDeleted));
-        com.google.gson.JsonObject created = JsonParser.parseString(sampleOf("banktransaction.created")).getAsJsonObject();
-        created.add("deletedAt", com.google.gson.JsonNull.INSTANCE);
-        assertEquals(true, EventType.of("banktransaction.created").fits(created));
+        assertTrue(EventType.of("banktransaction.deleted").fits(bankDeleted));
+        assertTrue(EventType.of("transaction.match.deleted").fits(matchDeleted));
+        JsonObject created = JsonParser.parseString(sampleOf("banktransaction.created")).getAsJsonObject();
+        created.add("deletedAt", JsonNull.INSTANCE);
+        assertTrue(EventType.of("banktransaction.created").fits(created));
     }
 
     private static String sampleOf(String event) throws Exception {
         return WebhookHandlerTest.samples().stream().filter(s -> event.equals(s.event) && s.whole)
                 .findFirst().orElseThrow().json;
+    }
+
+    @Test
+    void aMatchDeletedBodyNeedsMatchIdBankTransactionIdAndReason() throws Exception {
+        EventType<?> deleted = EventType.of("transaction.match.deleted");
+        JsonObject sample = JsonParser.parseString(sampleOf("transaction.match.deleted")).getAsJsonObject();
+        assertTrue(deleted.fits(sample), "the documented sample");
+        for (String field : Arrays.asList("matchId", "bankTransactionId", "reason")) {
+            JsonObject missing = sample.deepCopy();
+            missing.remove(field);
+            assertFalse(deleted.fits(missing), "without " + field);
+        }
+    }
+
+    @Test
+    void bankTransactionBodiesWithoutBankAccountIdStillFit() throws Exception {
+        // service-banking leaves bankAccountId out of both bank transaction events when neither of its
+        // sources has one (webhook.service.ts:191-192 and 280-281); neither rule may require it.
+        JsonObject created = JsonParser.parseString(sampleOf("banktransaction.created")).getAsJsonObject();
+        created.remove("bankAccountId");
+        assertTrue(EventType.of("banktransaction.created").fits(created));
+        assertFalse(EventType.of("banktransaction.deleted").fits(created));
+        JsonObject deleted = JsonParser.parseString(sampleOf("banktransaction.deleted")).getAsJsonObject();
+        deleted.remove("bankAccountId");
+        assertTrue(EventType.of("banktransaction.deleted").fits(deleted));
+        assertFalse(EventType.of("banktransaction.created").fits(deleted));
+        // Through handle too.
+        String text = created.toString();
+        Map<String, String> headers = WebhookTestSigner.sign(SECRET, text);
+        headers.put("webhook-event-type", "banktransaction.created");
+        assertTrue(new WebhookHandler(SECRET).on(EventType.BANK_TRANSACTION_CREATED, (json, e) -> { })
+                .handle(text, headers));
+    }
+
+    @Test
+    void aNullValueCountsAsPresentForTheBankAndMatchRules() throws Exception {
+        // Key presence, the same in all three SDKs: bankaccount.state_changed with previousState null fits.
+        JsonObject state = JsonParser.parseString(sampleOf("bankaccount.state_changed")).getAsJsonObject();
+        state.add("previousState", JsonNull.INSTANCE);
+        assertTrue(EventType.of("bankaccount.state_changed").fits(state));
     }
 }

@@ -143,6 +143,10 @@ public final class TransactionDateTime {
                 return null;
             }
             String raw = in.nextString();
+            if (raw.isEmpty()) {
+                // The Mastercard clearing mapper can send "" when no date exists: no value, not an error.
+                return null;
+            }
             try {
                 return parse(raw);
             } catch (IllegalArgumentException e) {

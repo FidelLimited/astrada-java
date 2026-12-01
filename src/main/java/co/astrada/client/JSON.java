@@ -473,6 +473,9 @@ public class JSON {
                     return null;
                 default:
                     String date = in.nextString();
+                    if (date.isEmpty()) {
+                        return null; // Astrada: an empty date-time reads as null (scripts/typed-dates.mjs)
+                    }
                     if (date.endsWith("+0000")) {
                         date = date.substring(0, date.length()-5) + "Z";
                     }

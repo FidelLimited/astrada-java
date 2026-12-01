@@ -106,10 +106,10 @@ class ForIOExceptionTest {
                 try {
                     server.takeRequest(5, TimeUnit.SECONDS); // the login
                     server.takeRequest(5, TimeUnit.SECONDS); // the call that got the 503
-                    // Wait for the retry wait itself: the caller is in RetryInterceptor's Thread.sleep
-                    // (TIMED_WAITING) only then; reading the 503 keeps it RUNNABLE. No fixed delay.
+                    // Wait for the retry wait itself: the caller is TIMED_WAITING with
+                    // RetryInterceptor.sleep on its stack. No fixed delay, and no other wait counts.
                     long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
-                    while (caller.getState() != Thread.State.TIMED_WAITING) {
+                    while (!inRetrySleep(caller)) {
                         if (System.nanoTime() > deadline) {
                             return; // the call then fails the test by not being interrupted
                         }
@@ -136,6 +136,20 @@ class ForIOExceptionTest {
             assertTrue(System.nanoTime() - started < TimeUnit.SECONDS.toNanos(20), "the retry wait was not cut short");
             assertEquals(2, server.getRequestCount(), "no retry after the interrupt");
         }
+    }
+
+    /** Whether {@code thread} is waiting inside {@code RetryInterceptor.sleep}. */
+    private static boolean inRetrySleep(Thread thread) {
+        if (thread.getState() != Thread.State.TIMED_WAITING) {
+            return false;
+        }
+        for (StackTraceElement frame : thread.getStackTrace()) {
+            if (frame.getClassName().equals(co.astrada.client.http.RetryInterceptor.class.getName())
+                    && frame.getMethodName().equals("sleep")) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Test

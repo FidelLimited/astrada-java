@@ -907,6 +907,9 @@ public class EnrollmentLinkCreateResult {
           throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
+      co.astrada.client.Strictness.refuseEmptyDateTime(jsonElement, "expiresAt");
+      co.astrada.client.Strictness.refuseEmptyDateTime(jsonElement, "createdAt");
+      co.astrada.client.Strictness.refuseEmptyDateTime(jsonElement, "updatedAt");
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (jsonObj.has("_links")) {
       // validate the required field `_links`

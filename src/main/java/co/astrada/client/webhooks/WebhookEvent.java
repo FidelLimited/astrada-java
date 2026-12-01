@@ -158,8 +158,15 @@ public final class WebhookEvent {
      *     again; answer 2xx once it is stored and has failed a few times. After updating the SDK,
      *     read the stored copy with {@link #parseStored}. Answer 400 only for a bad signature or timestamp.
      */
+    @SuppressWarnings("unchecked")
     public <T> T getData(Class<T> type) {
         JsonObject json = getData();
+        if (type == TransactionMessage.class && isType(TRANSACTION_MESSAGE_CREATED)
+                && co.astrada.client.Strictness.isStrict() && !json.has("_links")) {
+            // The same reading as getData(EventType.TRANSACTION_MESSAGE_CREATED), so a strict read of
+            // a real delivery (no _links) works through every getter.
+            return (T) transactionMessageWithoutLinks();
+        }
         try {
             return JSON.getGson().fromJson(json, type);
         } catch (RuntimeException e) {
@@ -177,14 +184,34 @@ public final class WebhookEvent {
      */
     public static final class WebhookPayloadException extends RuntimeException {
         private final String fieldPath;
+        private final boolean notJson;
 
         WebhookPayloadException(String message, Throwable cause) {
             this(message, cause, null);
         }
 
         WebhookPayloadException(String message, Throwable cause, String fieldPath) {
+            this(message, cause, fieldPath, false);
+        }
+
+        private WebhookPayloadException(String message, Throwable cause, String fieldPath, boolean notJson) {
             super(message, cause);
             this.fieldPath = fieldPath;
+            this.notJson = notJson;
+        }
+
+        /** For a signed body that is not JSON at all. */
+        static WebhookPayloadException notJson(Throwable cause) {
+            return new WebhookPayloadException("The signed webhook body is not JSON", cause, null, true);
+        }
+
+        /**
+         * Whether the signed body is not JSON at all (strict JSON, one value, nothing after it). Such a
+         * delivery came from Astrada and a retry cannot fix it: keep it and answer 2xx. Otherwise the
+         * body is JSON this SDK cannot read for its type.
+         */
+        public boolean isNotJson() {
+            return notJson;
         }
 
         /**
@@ -223,7 +250,35 @@ public final class WebhookEvent {
         if (eventType.getDataType() == JsonObject.class) {
             return (T) getData();
         }
+        if (eventType == EventType.TRANSACTION_MESSAGE_CREATED && co.astrada.client.Strictness.isStrict()
+                && !getData().has("_links")) {
+            return (T) transactionMessageWithoutLinks();
+        }
         return getData(eventType.getDataType());
+    }
+
+    /**
+     * A transactionmessage.created body has no {@code _links} (real deliveries, sandbox 2026-12-01),
+     * though the API resource requires them. In strict mode every other field is still checked: a copy
+     * with a stand-in link is read strictly, then the body as sent is read without the stand-in, so the
+     * result keeps {@code getLinks()} null and writes no link that was not sent.
+     */
+    private TransactionMessage transactionMessageWithoutLinks() {
+        try {
+            // The stand-in link reads nothing from the body, so a malformed id (null, an object, an
+            // array) is reported by the model's own check below as a payload error naming "id".
+            JsonObject check = getData().deepCopy();
+            JsonObject self = new JsonObject();
+            self.addProperty("href", "/transaction-messages/stand-in");
+            JsonObject links = new JsonObject();
+            links.add("self", self);
+            check.add("_links", links);
+            JSON.getGson().fromJson(check, TransactionMessage.class);
+        } catch (RuntimeException e) {
+            throw new WebhookPayloadException("The webhook body (" + this.type + ") does not fit "
+                    + "TransactionMessage: " + e.getMessage(), e, fieldPath(e));
+        }
+        return co.astrada.client.Strictness.read(false, () -> getData(TransactionMessage.class));
     }
 
     /** The transaction, for {@code transaction.created} and {@code transaction.updated}; else null. */
@@ -257,7 +312,7 @@ public final class WebhookEvent {
 
     /** The transaction message, for {@code transactionmessage.created}; else null. */
     public TransactionMessage getTransactionMessage() {
-        return isType(TRANSACTION_MESSAGE_CREATED) ? getData(TransactionMessage.class) : null;
+        return isType(TRANSACTION_MESSAGE_CREATED) ? getData(EventType.TRANSACTION_MESSAGE_CREATED) : null;
     }
 
     /** The card subscription, for {@code cardsubscription.created} and {@code .updated}; else null. */
