@@ -1,5 +1,8 @@
 # BinLookupApi
 
+> Deprecated since 3.0: call these through the client's namespaces instead (for example
+> `client.subaccounts().list(ListSubaccountsRequest.builder().limit(10).build())`); see the README.
+
 All URIs are relative to *https://api.astrada.co*
 
 | Method | HTTP request | Description |
@@ -27,6 +30,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -40,7 +44,7 @@ public class Example {
       BinLookup result = api.lookupBin(bin);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("lookupBin failed: " + e.getMessage());
     }
@@ -73,7 +77,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **200** | Successful operation |  -  |
 | **400** | The &#x60;bin&#x60; is not 6 to 11 digits (too short, too long, or not digits only).  |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **404** | The requested resource was not found on the server |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
 

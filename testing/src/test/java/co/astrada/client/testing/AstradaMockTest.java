@@ -85,7 +85,7 @@ class AstradaMockTest {
 
         ApiException e = assertThrows(ApiException.class,
                 () -> new SubaccountsApi(client).getSubaccount(UUID.randomUUID()));
-        assertEquals(404, e.getCode());
+        assertEquals(404, e.getStatus());
         assertEquals("Subaccount not found", e.getDetail());
         assertFalse(new SubaccountsApi(client).listSubaccounts(null, 10).getEmbedded().getSubaccounts().isEmpty());
     }

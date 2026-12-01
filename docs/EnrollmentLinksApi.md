@@ -1,5 +1,8 @@
 # EnrollmentLinksApi
 
+> Deprecated since 3.0: call these through the client's namespaces instead (for example
+> `client.subaccounts().list(ListSubaccountsRequest.builder().limit(10).build())`); see the README.
+
 All URIs are relative to *https://api.astrada.co*
 
 | Method | HTTP request | Description |
@@ -31,6 +34,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -44,7 +48,7 @@ public class Example {
       EnrollmentLinkCreateResult result = api.createEnrollmentLink(enrollmentLinkCreateParams);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("createEnrollmentLink failed: " + e.getMessage());
     }
@@ -103,6 +107,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -116,7 +121,7 @@ public class Example {
       TeamLink result = api.createTeamLink(subaccountId);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("createTeamLink failed: " + e.getMessage());
     }
@@ -175,6 +180,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -188,7 +194,7 @@ public class Example {
       EnrollmentLinkDetail result = api.getEnrollmentLink(linkId);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("getEnrollmentLink failed: " + e.getMessage());
     }
@@ -245,6 +251,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -261,7 +268,7 @@ public class Example {
       EnrollmentLinkList result = api.listEnrollmentLinks(subaccountId, state, limit, cursor);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("listEnrollmentLinks failed: " + e.getMessage());
     }
@@ -320,6 +327,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -333,7 +341,7 @@ public class Example {
       EnrollmentLink result = api.revokeEnrollmentLink(linkId);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("revokeEnrollmentLink failed: " + e.getMessage());
     }

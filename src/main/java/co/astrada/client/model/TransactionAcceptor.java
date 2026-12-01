@@ -281,22 +281,30 @@ public class TransactionAcceptor {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : TransactionAcceptor.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("city")) {
       if ((jsonObj.get("city") != null && !jsonObj.get("city").isJsonNull()) && !jsonObj.get("city").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `city` to be a primitive type in the JSON string but got `%s`", jsonObj.get("city").toString()));
+        throw new co.astrada.client.FieldPathException("city", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("city").toString()));
       }
+      }
+      if (jsonObj.has("country")) {
       if ((jsonObj.get("country") != null && !jsonObj.get("country").isJsonNull()) && !jsonObj.get("country").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `country` to be a primitive type in the JSON string but got `%s`", jsonObj.get("country").toString()));
+        throw new co.astrada.client.FieldPathException("country", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("country").toString()));
       }
+      }
+      if (jsonObj.has("mcc")) {
       if ((jsonObj.get("mcc") != null && !jsonObj.get("mcc").isJsonNull()) && !jsonObj.get("mcc").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mcc` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mcc").toString()));
+        throw new co.astrada.client.FieldPathException("mcc", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("mcc").toString()));
       }
+      }
+      if (jsonObj.has("state")) {
       if ((jsonObj.get("state") != null && !jsonObj.get("state").isJsonNull()) && !jsonObj.get("state").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `state` to be a primitive type in the JSON string but got `%s`", jsonObj.get("state").toString()));
+        throw new co.astrada.client.FieldPathException("state", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("state").toString()));
+      }
       }
   }
 

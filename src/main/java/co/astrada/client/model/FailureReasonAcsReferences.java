@@ -253,14 +253,20 @@ public class FailureReasonAcsReferences {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("acsTransactionId")) {
       if ((jsonObj.get("acsTransactionId") != null && !jsonObj.get("acsTransactionId").isJsonNull()) && !jsonObj.get("acsTransactionId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `acsTransactionId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("acsTransactionId").toString()));
+        throw new co.astrada.client.FieldPathException("acsTransactionId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("acsTransactionId").toString()));
       }
+      }
+      if (jsonObj.has("acsReferenceNumber")) {
       if ((jsonObj.get("acsReferenceNumber") != null && !jsonObj.get("acsReferenceNumber").isJsonNull()) && !jsonObj.get("acsReferenceNumber").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `acsReferenceNumber` to be a primitive type in the JSON string but got `%s`", jsonObj.get("acsReferenceNumber").toString()));
+        throw new co.astrada.client.FieldPathException("acsReferenceNumber", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("acsReferenceNumber").toString()));
       }
+      }
+      if (jsonObj.has("dsTransactionId")) {
       if ((jsonObj.get("dsTransactionId") != null && !jsonObj.get("dsTransactionId").isJsonNull()) && !jsonObj.get("dsTransactionId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `dsTransactionId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("dsTransactionId").toString()));
+        throw new co.astrada.client.FieldPathException("dsTransactionId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("dsTransactionId").toString()));
+      }
       }
   }
 

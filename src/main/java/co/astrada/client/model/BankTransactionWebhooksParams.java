@@ -56,7 +56,7 @@ public class BankTransactionWebhooksParams {
   public static final String SERIALIZED_NAME_IDS = "ids";
   @SerializedName(SERIALIZED_NAME_IDS)
   @javax.annotation.Nonnull
-  private List<UUID> ids = new ArrayList<>();
+  private List<UUID> ids;
 
   /**
    * Gets or Sets webhooks
@@ -68,6 +68,12 @@ public class BankTransactionWebhooksParams {
     TRANSACTION_MATCH_CREATED("transaction.match.created"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final WebhooksEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -115,7 +121,7 @@ public class BankTransactionWebhooksParams {
   public static final String SERIALIZED_NAME_WEBHOOKS = "webhooks";
   @SerializedName(SERIALIZED_NAME_WEBHOOKS)
   @javax.annotation.Nullable
-  private List<WebhooksEnum> webhooks = new ArrayList<>();
+  private List<WebhooksEnum> webhooks;
 
   public static final String SERIALIZED_NAME_FORCE_REMATCH = "forceRematch";
   @SerializedName(SERIALIZED_NAME_FORCE_REMATCH)
@@ -183,6 +189,16 @@ public class BankTransactionWebhooksParams {
     this.webhooks = webhooks;
   }
 
+
+  /**
+   * {@code webhooks} as the API sent it, every value as text in the order sent, also values this
+   * SDK does not know (those read {@code UNKNOWN} in {@link #getWebhooks()}). Null when absent or null.
+   */
+  @SuppressWarnings("unchecked")
+  public List<String> getWebhooksRawValues() {
+    return co.astrada.client.EnumValues.raw(this.webhooks, WebhooksEnum.UNKNOWN_DEFAULT_OPEN_API,
+        additionalProperties == null ? null : additionalProperties.get("webhooks"), v -> v.getValue());
+  }
 
   public BankTransactionWebhooksParams forceRematch(@javax.annotation.Nullable Boolean forceRematch) {
     this.forceRematch = forceRematch;
@@ -354,20 +370,28 @@ public class BankTransactionWebhooksParams {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BankTransactionWebhooksParams.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("ids")) {
       // ensure the required json array is present
       if (jsonObj.get("ids") == null) {
-        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+        throw new IllegalArgumentException("The required field `ids` is missing (expected an array)");
       } else if (!jsonObj.get("ids").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ids` to be an array in the JSON string but got `%s`", jsonObj.get("ids").toString()));
+        throw new co.astrada.client.FieldPathException("ids", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("ids").toString()));
       }
+      }
+      if (jsonObj.has("webhooks")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("webhooks") != null && !jsonObj.get("webhooks").isJsonNull() && !jsonObj.get("webhooks").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `webhooks` to be an array in the JSON string but got `%s`", jsonObj.get("webhooks").toString()));
+        throw new co.astrada.client.FieldPathException("webhooks", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("webhooks").toString()));
+      }
+      }
+      if (jsonObj.has("forceRematch")) {
+      }
+      if (jsonObj.has("dispatchUnmatched")) {
       }
   }
 
@@ -421,6 +445,7 @@ public class BankTransactionWebhooksParams {
              // serialize additional properties
              if (value.getAdditionalProperties() != null) {
                Set<String> knownEnumFields = new HashSet<String>();
+               if (value.getWebhooks() == null || !value.getWebhooks().contains(WebhooksEnum.UNKNOWN_DEFAULT_OPEN_API)) knownEnumFields.add("webhooks");
                for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
                  if (knownEnumFields.contains(entry.getKey()))
                    continue;
@@ -478,6 +503,9 @@ public class BankTransactionWebhooksParams {
                      instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
                  }
                }
+             }
+             if (instance.getWebhooks() != null && instance.getWebhooks().contains(WebhooksEnum.UNKNOWN_DEFAULT_OPEN_API) && jsonObj.get("webhooks").isJsonArray()) {
+               instance.putAdditionalProperty("webhooks", co.astrada.client.EnumValues.texts(jsonObj.get("webhooks").getAsJsonArray()));
              }
              return instance;
            }

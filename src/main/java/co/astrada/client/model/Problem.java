@@ -60,6 +60,11 @@ public class Problem {
   @javax.annotation.Nullable
   private String instance;
 
+  public static final String SERIALIZED_NAME_STATUS = "status";
+  @SerializedName(SERIALIZED_NAME_STATUS)
+  @javax.annotation.Nullable
+  private Integer status;
+
   public static final String SERIALIZED_NAME_DETAIL = "detail";
   @SerializedName(SERIALIZED_NAME_DETAIL)
   @javax.annotation.Nonnull
@@ -108,6 +113,25 @@ public class Problem {
 
   public void setInstance(@javax.annotation.Nullable String instance) {
     this.instance = instance;
+  }
+
+
+  public Problem status(@javax.annotation.Nullable Integer status) {
+    this.status = status;
+    return this;
+  }
+
+  /**
+   * The HTTP status code of the response, repeated in the body.
+   * @return status
+   */
+  @javax.annotation.Nullable
+  public Integer getStatus() {
+    return status;
+  }
+
+  public void setStatus(@javax.annotation.Nullable Integer status) {
+    this.status = status;
   }
 
 
@@ -207,6 +231,7 @@ public class Problem {
     Problem problem = (Problem) o;
     return Objects.equals(this.type, problem.type) &&
         Objects.equals(this.instance, problem.instance) &&
+        Objects.equals(this.status, problem.status) &&
         Objects.equals(this.detail, problem.detail) &&
         Objects.equals(this.title, problem.title)&&
         Objects.equals(this.additionalProperties, problem.additionalProperties);
@@ -214,7 +239,7 @@ public class Problem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, instance, detail, title, additionalProperties);
+    return Objects.hash(type, instance, status, detail, title, additionalProperties);
   }
 
   @Override
@@ -223,6 +248,7 @@ public class Problem {
     sb.append("class Problem {\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    instance: ").append(toIndentedString(instance)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -247,7 +273,7 @@ public class Problem {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("type", "instance", "detail", "title"));
+    openapiFields = new HashSet<String>(Arrays.asList("type", "instance", "status", "detail", "title"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("detail", "title"));
@@ -281,22 +307,32 @@ public class Problem {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : Problem.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("type")) {
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+        throw new co.astrada.client.FieldPathException("type", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("type").toString()));
       }
+      }
+      if (jsonObj.has("instance")) {
       if ((jsonObj.get("instance") != null && !jsonObj.get("instance").isJsonNull()) && !jsonObj.get("instance").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `instance` to be a primitive type in the JSON string but got `%s`", jsonObj.get("instance").toString()));
+        throw new co.astrada.client.FieldPathException("instance", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("instance").toString()));
       }
+      }
+      if (jsonObj.has("status")) {
+      }
+      if (jsonObj.has("detail")) {
       if (!jsonObj.get("detail").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `detail` to be a primitive type in the JSON string but got `%s`", jsonObj.get("detail").toString()));
+        throw new co.astrada.client.FieldPathException("detail", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("detail").toString()));
       }
+      }
+      if (jsonObj.has("title")) {
       if (!jsonObj.get("title").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `title` to be a primitive type in the JSON string but got `%s`", jsonObj.get("title").toString()));
+        throw new co.astrada.client.FieldPathException("title", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("title").toString()));
+      }
       }
   }
 

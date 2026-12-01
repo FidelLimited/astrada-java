@@ -36,7 +36,7 @@
       "cardholderBillingAmount": 1.18,
       "cardholderBillingCurrency": "GBP",
       "createdDateTime": "2024-04-26T01:41:22.544Z",
-      "dateTime": "2024-04-24T13:39:45Z",
+      "dateTime": "2024-04-25T23:59:59",
       "discountAmount": null,
       "id": "80b08eeb-c4cc-4e5c-8d0b-15bc2e04b4dc",
       "messageType": "FINL_ADVC",

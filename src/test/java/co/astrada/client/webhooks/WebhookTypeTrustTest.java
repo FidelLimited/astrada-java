@@ -1,0 +1,55 @@
+package co.astrada.client.webhooks;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import co.astrada.client.model.CardSubscription;
+import co.astrada.client.model.Cardholder;
+import co.astrada.client.model.Transaction;
+import co.astrada.client.model.TransactionMessage;
+import com.google.gson.JsonParser;
+import java.lang.reflect.Field;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+import org.junit.jupiter.api.Test;
+
+/**
+ * WebhookVerifier lets a top-level {@code eventType} in the signed body win over the unsigned
+ * header. That is safe only while no resource sent as a webhook body has an {@code eventType} field
+ * of its own (it would then be the resource's value, not the delivery's type). This fails when a
+ * model of a webhook body gains one, or when a body sample on the public Event types page
+ * (src/test/resources/docs/event-types.md, api-spec's copy) has a top-level eventType, so the rule
+ * is looked at again first. The page covers every event type, the ones read as JsonObject (bank
+ * linking, match, bulk feed and enrichment) included, which have no model or schema to check.
+ */
+class WebhookTypeTrustTest {
+    @Test
+    void noWebhookBodyModelHasItsOwnEventTypeField() throws Exception {
+        for (Class<?> model : Arrays.asList(Transaction.class, TransactionMessage.class, CardSubscription.class,
+                Cardholder.class)) {
+            for (Field f : model.getDeclaredFields()) {
+                if (f.getName().startsWith("SERIALIZED_NAME_") && f.getType() == String.class) {
+                    f.setAccessible(true);
+                    assertFalse("eventType".equals(f.get(null)), model.getSimpleName() + " has an eventType field");
+                }
+            }
+        }
+    }
+
+    @Test
+    void noEventTypesPageSampleHasATopLevelEventType() throws Exception {
+        List<WebhookHandlerTest.Sample> samples = WebhookHandlerTest.samples().stream()
+                .filter(sample -> sample.event != null).collect(Collectors.toList());
+        // Every event type this SDK knows has a body sample on the page, so none goes unchecked.
+        for (EventType<?> type : EventType.values()) {
+            assertTrue(samples.stream().anyMatch(sample -> type.getName().equals(sample.event)),
+                    type.getName() + " has no body sample on the Event types page");
+        }
+        for (WebhookHandlerTest.Sample sample : samples) {
+            com.google.gson.JsonElement body = JsonParser.parseString(sample.json);
+            assertFalse(body.isJsonObject() && body.getAsJsonObject().has("eventType"),
+                    sample.event + ": a body sample has a top-level eventType; revisit WebhookVerifier.eventType");
+        }
+    }
+}

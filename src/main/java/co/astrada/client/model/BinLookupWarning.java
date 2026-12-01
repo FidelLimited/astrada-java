@@ -59,6 +59,12 @@ public class BinLookupWarning {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final CodeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     CodeEnum(String value) {
@@ -133,6 +139,21 @@ public class BinLookupWarning {
     this.code = code;
   }
 
+
+  /**
+   * {@code code} as the API sent it, also a value this SDK does not know (then
+   * {@link #getCode()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getCodeRawValue() {
+    if (this.code == null) {
+      return null;
+    }
+    if (this.code == CodeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("code") instanceof String) {
+      return (String) additionalProperties.get("code");
+    }
+    return String.valueOf(this.code.getValue());
+  }
 
   public BinLookupWarning message(@javax.annotation.Nonnull String message) {
     this.message = message;
@@ -281,18 +302,22 @@ public class BinLookupWarning {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BinLookupWarning.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("code")) {
       if (!jsonObj.get("code").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("code").toString()));
+        throw new co.astrada.client.FieldPathException("code", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("code").toString()));
       }
       // validate the required field `code`
-      CodeEnum.validateJsonElement(jsonObj.get("code"));
+      co.astrada.client.FieldPathException.at("code", () -> CodeEnum.validateJsonElement(jsonObj.get("code")));
+      }
+      if (jsonObj.has("message")) {
       if (!jsonObj.get("message").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
+        throw new co.astrada.client.FieldPathException("message", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("message").toString()));
+      }
       }
   }
 

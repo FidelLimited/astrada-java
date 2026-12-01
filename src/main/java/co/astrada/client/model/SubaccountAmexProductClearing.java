@@ -201,6 +201,8 @@ public class SubaccountAmexProductClearing {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("enabled")) {
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

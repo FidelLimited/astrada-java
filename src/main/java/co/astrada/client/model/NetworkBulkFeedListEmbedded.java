@@ -56,7 +56,7 @@ public class NetworkBulkFeedListEmbedded {
   public static final String SERIALIZED_NAME_NETWORK_BULK_FEEDS = "networkBulkFeeds";
   @SerializedName(SERIALIZED_NAME_NETWORK_BULK_FEEDS)
   @javax.annotation.Nonnull
-  private List<NetworkBulkFeeds> networkBulkFeeds = new ArrayList<>();
+  private List<NetworkBulkFeeds> networkBulkFeeds;
 
   public NetworkBulkFeedListEmbedded() {
   }
@@ -214,20 +214,23 @@ public class NetworkBulkFeedListEmbedded {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : NetworkBulkFeedListEmbedded.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("networkBulkFeeds")) {
       if (jsonObj.get("networkBulkFeeds") != null) {
         if (!jsonObj.get("networkBulkFeeds").isJsonArray()) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `networkBulkFeeds` to be an array in the JSON string but got `%s`", jsonObj.get("networkBulkFeeds").toString()));
+          throw new co.astrada.client.FieldPathException("networkBulkFeeds", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("networkBulkFeeds").toString()));
         }
         JsonArray jsonArraynetworkBulkFeeds = jsonObj.getAsJsonArray("networkBulkFeeds");
         // validate the required field `networkBulkFeeds` (array)
         for (int i = 0; i < jsonArraynetworkBulkFeeds.size(); i++) {
-          NetworkBulkFeeds.validateJsonElement(jsonArraynetworkBulkFeeds.get(i));
+          final int atnetworkBulkFeeds = i;
+          co.astrada.client.FieldPathException.at("networkBulkFeeds[" + atnetworkBulkFeeds + "]", () -> NetworkBulkFeeds.validateJsonElement(jsonArraynetworkBulkFeeds.get(atnetworkBulkFeeds)));
         }
+      }
       }
   }
 

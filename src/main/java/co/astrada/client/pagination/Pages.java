@@ -9,7 +9,8 @@ import java.util.Objects;
 import java.util.function.Function;
 
 /**
- * Walks every page of a list call. Hand-written; not generated.
+ * Walks every page of a list call of the 2.x API classes. Hand-written; not generated. In 3.0 use
+ * the client's {@code listAll(request)} instead ({@code client.subaccounts().listAll(...)}).
  *
  * <pre>{@code
  * SubaccountsApi subaccounts = new SubaccountsApi(client);

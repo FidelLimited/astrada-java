@@ -202,9 +202,11 @@ public class CardEmbedded {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("cardholder")) {
       // validate the optional field `cardholder`
       if (jsonObj.get("cardholder") != null && !jsonObj.get("cardholder").isJsonNull()) {
-        Cardholder.validateJsonElement(jsonObj.get("cardholder"));
+        co.astrada.client.FieldPathException.at("cardholder", () -> Cardholder.validateJsonElement(jsonObj.get("cardholder")));
+      }
       }
   }
 

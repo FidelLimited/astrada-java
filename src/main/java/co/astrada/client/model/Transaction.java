@@ -23,6 +23,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -86,12 +87,12 @@ public class Transaction {
   public static final String SERIALIZED_NAME_CARDHOLDER_BILLING_HOLD_AMOUNT = "cardholderBillingHoldAmount";
   @SerializedName(SERIALIZED_NAME_CARDHOLDER_BILLING_HOLD_AMOUNT)
   @javax.annotation.Nonnull
-  private Double cardholderBillingHoldAmount;
+  private BigDecimal cardholderBillingHoldAmount;
 
   public static final String SERIALIZED_NAME_CARDHOLDER_BILLING_SETTLED_AMOUNT = "cardholderBillingSettledAmount";
   @SerializedName(SERIALIZED_NAME_CARDHOLDER_BILLING_SETTLED_AMOUNT)
   @javax.annotation.Nonnull
-  private Double cardholderBillingSettledAmount;
+  private BigDecimal cardholderBillingSettledAmount;
 
   public static final String SERIALIZED_NAME_CONTROL_ACCOUNT_NUMBER = "controlAccountNumber";
   @SerializedName(SERIALIZED_NAME_CONTROL_ACCOUNT_NUMBER)
@@ -126,7 +127,7 @@ public class Transaction {
   public static final String SERIALIZED_NAME_SUPERSEDED_MESSAGE_IDS = "supersededMessageIds";
   @SerializedName(SERIALIZED_NAME_SUPERSEDED_MESSAGE_IDS)
   @javax.annotation.Nullable
-  private List<UUID> supersededMessageIds = new ArrayList<>();
+  private List<UUID> supersededMessageIds;
 
   /**
    * A semantic understanding of the state of the transaction within the transaction lifecycle. &#x60;VOIDED&#x60; is not final: a clearing can still arrive after a full reversal, and the transaction then moves to &#x60;SETTLED&#x60; at the cleared amount. [Learn More](https://docs.astrada.co/docs/transaction)
@@ -142,6 +143,12 @@ public class Transaction {
     SETTLED("SETTLED"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final StatusEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -199,7 +206,7 @@ public class Transaction {
   public static final String SERIALIZED_NAME_TRANSACTION_HOLD_AMOUNT = "transactionHoldAmount";
   @SerializedName(SERIALIZED_NAME_TRANSACTION_HOLD_AMOUNT)
   @javax.annotation.Nonnull
-  private Double transactionHoldAmount;
+  private BigDecimal transactionHoldAmount;
 
   public static final String SERIALIZED_NAME_TRANSACTION_OCCURRENCE_DATE = "transactionOccurrenceDate";
   @SerializedName(SERIALIZED_NAME_TRANSACTION_OCCURRENCE_DATE)
@@ -209,7 +216,88 @@ public class Transaction {
   public static final String SERIALIZED_NAME_TRANSACTION_SETTLED_AMOUNT = "transactionSettledAmount";
   @SerializedName(SERIALIZED_NAME_TRANSACTION_SETTLED_AMOUNT)
   @javax.annotation.Nonnull
-  private Double transactionSettledAmount;
+  private BigDecimal transactionSettledAmount;
+
+  /**
+   * The &#x60;transactionType&#x60; of the transaction&#39;s first message (see the transaction message). Absent when that message had none.
+   */
+  @JsonAdapter(TransactionTypeEnum.Adapter.class)
+  public enum TransactionTypeEnum {
+    DEBIT_01("DEBIT_01"),
+    
+    DEBIT_02("DEBIT_02"),
+    
+    DEBIT_19("DEBIT_19"),
+    
+    CREDIT_01("CREDIT_01"),
+    
+    CREDIT_02("CREDIT_02"),
+    
+    CREDIT_08("CREDIT_08"),
+    
+    INQUIRY_01("INQUIRY_01"),
+    
+    TRANSFER_01("TRANSFER_01"),
+    
+    ADMIN_01("ADMIN_01"),
+    
+    ADMIN_02("ADMIN_02"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final TransactionTypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
+    private String value;
+
+    TransactionTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static TransactionTypeEnum fromValue(String value) {
+      for (TransactionTypeEnum b : TransactionTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<TransactionTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final TransactionTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public TransactionTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return TransactionTypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TransactionTypeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_TRANSACTION_TYPE = "transactionType";
+  @SerializedName(SERIALIZED_NAME_TRANSACTION_TYPE)
+  @javax.annotation.Nullable
+  private TransactionTypeEnum transactionType;
 
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -319,40 +407,40 @@ public class Transaction {
   }
 
 
-  public Transaction cardholderBillingHoldAmount(@javax.annotation.Nonnull Double cardholderBillingHoldAmount) {
+  public Transaction cardholderBillingHoldAmount(@javax.annotation.Nonnull BigDecimal cardholderBillingHoldAmount) {
     this.cardholderBillingHoldAmount = cardholderBillingHoldAmount;
     return this;
   }
 
   /**
-   * This amount models the hold on the cardholder account, in the card&#39;s issued currency, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it.
+   * This amount models the hold on the cardholder account, in the card&#39;s issued currency, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it. A decimal amount in the currency&#39;s main unit (for example &#x60;45.00&#x60; USD), not cents.
    * @return cardholderBillingHoldAmount
    */
   @javax.annotation.Nonnull
-  public Double getCardholderBillingHoldAmount() {
+  public BigDecimal getCardholderBillingHoldAmount() {
     return cardholderBillingHoldAmount;
   }
 
-  public void setCardholderBillingHoldAmount(@javax.annotation.Nonnull Double cardholderBillingHoldAmount) {
+  public void setCardholderBillingHoldAmount(@javax.annotation.Nonnull BigDecimal cardholderBillingHoldAmount) {
     this.cardholderBillingHoldAmount = cardholderBillingHoldAmount;
   }
 
 
-  public Transaction cardholderBillingSettledAmount(@javax.annotation.Nonnull Double cardholderBillingSettledAmount) {
+  public Transaction cardholderBillingSettledAmount(@javax.annotation.Nonnull BigDecimal cardholderBillingSettledAmount) {
     this.cardholderBillingSettledAmount = cardholderBillingSettledAmount;
     return this;
   }
 
   /**
-   * The settled amount models the bottom line impact to the customer&#39;s bank statement in the card&#39;s issued currency. This amount will change as financial messages are added to the Transaction.
+   * The settled amount models the bottom line impact to the customer&#39;s bank statement in the card&#39;s issued currency. This amount will change as financial messages are added to the Transaction. A decimal amount in the currency&#39;s main unit (for example &#x60;45.00&#x60; USD), not cents.
    * @return cardholderBillingSettledAmount
    */
   @javax.annotation.Nonnull
-  public Double getCardholderBillingSettledAmount() {
+  public BigDecimal getCardholderBillingSettledAmount() {
     return cardholderBillingSettledAmount;
   }
 
-  public void setCardholderBillingSettledAmount(@javax.annotation.Nonnull Double cardholderBillingSettledAmount) {
+  public void setCardholderBillingSettledAmount(@javax.annotation.Nonnull BigDecimal cardholderBillingSettledAmount) {
     this.cardholderBillingSettledAmount = cardholderBillingSettledAmount;
   }
 
@@ -382,7 +470,7 @@ public class Transaction {
   }
 
   /**
-   * Cleansed merchant name.
+   * The merchant name as the transaction&#39;s messages carry it, unchanged (the first non-empty acceptor name among them). For a bank-only movement it is the bank&#39;s merchant name, or the bank&#39;s description when there is none.
    * @return descriptor
    */
   @javax.annotation.Nullable
@@ -420,7 +508,7 @@ public class Transaction {
   }
 
   /**
-   * The card network that processed this payment.
+   * The card network that processed this payment, in upper case (unlike &#x60;network&#x60; on a card), one of &#x60;VISA&#x60;, &#x60;MASTERCARD&#x60;, &#x60;AMEX&#x60; or &#x60;OPEN_BANKING&#x60; for a transaction built from a bank posting whose card network isn&#39;t known.
    * @return network
    */
   @javax.annotation.Nonnull
@@ -517,6 +605,21 @@ public class Transaction {
   }
 
 
+  /**
+   * {@code status} as the API sent it, also a value this SDK does not know (then
+   * {@link #getStatus()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getStatusRawValue() {
+    if (this.status == null) {
+      return null;
+    }
+    if (this.status == StatusEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("status") instanceof String) {
+      return (String) additionalProperties.get("status");
+    }
+    return String.valueOf(this.status.getValue());
+  }
+
   public Transaction transactionCurrency(@javax.annotation.Nonnull String transactionCurrency) {
     this.transactionCurrency = transactionCurrency;
     return this;
@@ -536,21 +639,21 @@ public class Transaction {
   }
 
 
-  public Transaction transactionHoldAmount(@javax.annotation.Nonnull Double transactionHoldAmount) {
+  public Transaction transactionHoldAmount(@javax.annotation.Nonnull BigDecimal transactionHoldAmount) {
     this.transactionHoldAmount = transactionHoldAmount;
     return this;
   }
 
   /**
-   * This amount models the hold on the cardholder account, in the currency the transaction was conducted in, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it.
+   * This amount models the hold on the cardholder account, in the currency the transaction was conducted in, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it. A decimal amount in the currency&#39;s main unit (for example &#x60;45.00&#x60; USD), not cents.
    * @return transactionHoldAmount
    */
   @javax.annotation.Nonnull
-  public Double getTransactionHoldAmount() {
+  public BigDecimal getTransactionHoldAmount() {
     return transactionHoldAmount;
   }
 
-  public void setTransactionHoldAmount(@javax.annotation.Nonnull Double transactionHoldAmount) {
+  public void setTransactionHoldAmount(@javax.annotation.Nonnull BigDecimal transactionHoldAmount) {
     this.transactionHoldAmount = transactionHoldAmount;
   }
 
@@ -561,7 +664,7 @@ public class Transaction {
   }
 
   /**
-   * The UTC date when the transaction took place, following ISO 8601 format (YYYY-MM-DD). This is a date-only field with no time component.
+   * The date of the transaction as the card network reports it, following ISO 8601 format (YYYY-MM-DD), with no time or time zone. For Mastercard this is the network&#39;s settlement date, which can be a day after the purchase.
    * @return transactionOccurrenceDate
    */
   @javax.annotation.Nullable
@@ -574,24 +677,58 @@ public class Transaction {
   }
 
 
-  public Transaction transactionSettledAmount(@javax.annotation.Nonnull Double transactionSettledAmount) {
+  public Transaction transactionSettledAmount(@javax.annotation.Nonnull BigDecimal transactionSettledAmount) {
     this.transactionSettledAmount = transactionSettledAmount;
     return this;
   }
 
   /**
-   * The settled amount models the bottom line impact to the customer&#39;s bank statement in the currency the transaction was conducted in. This amount will change as financial messages are added to the Transaction.
+   * The settled amount models the bottom line impact to the customer&#39;s bank statement in the currency the transaction was conducted in. This amount will change as financial messages are added to the Transaction. A decimal amount in the currency&#39;s main unit (for example &#x60;45.00&#x60; USD), not cents.
    * @return transactionSettledAmount
    */
   @javax.annotation.Nonnull
-  public Double getTransactionSettledAmount() {
+  public BigDecimal getTransactionSettledAmount() {
     return transactionSettledAmount;
   }
 
-  public void setTransactionSettledAmount(@javax.annotation.Nonnull Double transactionSettledAmount) {
+  public void setTransactionSettledAmount(@javax.annotation.Nonnull BigDecimal transactionSettledAmount) {
     this.transactionSettledAmount = transactionSettledAmount;
   }
 
+
+  public Transaction transactionType(@javax.annotation.Nullable TransactionTypeEnum transactionType) {
+    this.transactionType = transactionType;
+    return this;
+  }
+
+  /**
+   * The &#x60;transactionType&#x60; of the transaction&#39;s first message (see the transaction message). Absent when that message had none.
+   * @return transactionType
+   */
+  @javax.annotation.Nullable
+  public TransactionTypeEnum getTransactionType() {
+    return transactionType;
+  }
+
+  public void setTransactionType(@javax.annotation.Nullable TransactionTypeEnum transactionType) {
+    this.transactionType = transactionType;
+  }
+
+
+  /**
+   * {@code transactionType} as the API sent it, also a value this SDK does not know (then
+   * {@link #getTransactionType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getTransactionTypeRawValue() {
+    if (this.transactionType == null) {
+      return null;
+    }
+    if (this.transactionType == TransactionTypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("transactionType") instanceof String) {
+      return (String) additionalProperties.get("transactionType");
+    }
+    return String.valueOf(this.transactionType.getValue());
+  }
 
   public Transaction createdAt(@javax.annotation.Nonnull OffsetDateTime createdAt) {
     this.createdAt = createdAt;
@@ -706,6 +843,7 @@ public class Transaction {
         Objects.equals(this.transactionHoldAmount, transaction.transactionHoldAmount) &&
         Objects.equals(this.transactionOccurrenceDate, transaction.transactionOccurrenceDate) &&
         Objects.equals(this.transactionSettledAmount, transaction.transactionSettledAmount) &&
+        Objects.equals(this.transactionType, transaction.transactionType) &&
         Objects.equals(this.createdAt, transaction.createdAt) &&
         Objects.equals(this.updatedAt, transaction.updatedAt)&&
         Objects.equals(this.additionalProperties, transaction.additionalProperties);
@@ -713,7 +851,7 @@ public class Transaction {
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, embedded, acceptor, cardId, cardholderBillingCurrency, cardholderBillingHoldAmount, cardholderBillingSettledAmount, controlAccountNumber, descriptor, id, network, networkBulkFeedId, subaccountId, supersededMessageIds, status, transactionCurrency, transactionHoldAmount, transactionOccurrenceDate, transactionSettledAmount, createdAt, updatedAt, additionalProperties);
+    return Objects.hash(links, embedded, acceptor, cardId, cardholderBillingCurrency, cardholderBillingHoldAmount, cardholderBillingSettledAmount, controlAccountNumber, descriptor, id, network, networkBulkFeedId, subaccountId, supersededMessageIds, status, transactionCurrency, transactionHoldAmount, transactionOccurrenceDate, transactionSettledAmount, transactionType, createdAt, updatedAt, additionalProperties);
   }
 
   @Override
@@ -739,6 +877,7 @@ public class Transaction {
     sb.append("    transactionHoldAmount: ").append(toIndentedString(transactionHoldAmount)).append("\n");
     sb.append("    transactionOccurrenceDate: ").append(toIndentedString(transactionOccurrenceDate)).append("\n");
     sb.append("    transactionSettledAmount: ").append(toIndentedString(transactionSettledAmount)).append("\n");
+    sb.append("    transactionType: ").append(toIndentedString(transactionType)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -763,7 +902,7 @@ public class Transaction {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("_links", "_embedded", "acceptor", "cardId", "cardholderBillingCurrency", "cardholderBillingHoldAmount", "cardholderBillingSettledAmount", "controlAccountNumber", "descriptor", "id", "network", "networkBulkFeedId", "subaccountId", "supersededMessageIds", "status", "transactionCurrency", "transactionHoldAmount", "transactionOccurrenceDate", "transactionSettledAmount", "createdAt", "updatedAt"));
+    openapiFields = new HashSet<String>(Arrays.asList("_links", "_embedded", "acceptor", "cardId", "cardholderBillingCurrency", "cardholderBillingHoldAmount", "cardholderBillingSettledAmount", "controlAccountNumber", "descriptor", "id", "network", "networkBulkFeedId", "subaccountId", "supersededMessageIds", "status", "transactionCurrency", "transactionHoldAmount", "transactionOccurrenceDate", "transactionSettledAmount", "transactionType", "createdAt", "updatedAt"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("_links", "acceptor", "cardId", "cardholderBillingCurrency", "cardholderBillingHoldAmount", "cardholderBillingSettledAmount", "descriptor", "id", "network", "subaccountId", "status", "transactionCurrency", "transactionHoldAmount", "transactionOccurrenceDate", "transactionSettledAmount", "createdAt", "updatedAt"));
@@ -797,54 +936,105 @@ public class Transaction {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : Transaction.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("_links")) {
       // validate the required field `_links`
-      TransactionLinks.validateJsonElement(jsonObj.get("_links"));
+      co.astrada.client.FieldPathException.at("_links", () -> TransactionLinks.validateJsonElement(jsonObj.get("_links")));
+      }
+      if (jsonObj.has("_embedded")) {
       // validate the optional field `_embedded`
       if (jsonObj.get("_embedded") != null && !jsonObj.get("_embedded").isJsonNull()) {
-        TransactionEmbedded.validateJsonElement(jsonObj.get("_embedded"));
+        co.astrada.client.FieldPathException.at("_embedded", () -> TransactionEmbedded.validateJsonElement(jsonObj.get("_embedded")));
       }
+      }
+      if (jsonObj.has("acceptor")) {
       // validate the required field `acceptor`
-      TransactionAcceptor.validateJsonElement(jsonObj.get("acceptor"));
+      co.astrada.client.FieldPathException.at("acceptor", () -> TransactionAcceptor.validateJsonElement(jsonObj.get("acceptor")));
+      }
+      if (jsonObj.has("cardId")) {
       if ((jsonObj.get("cardId") != null && !jsonObj.get("cardId").isJsonNull()) && !jsonObj.get("cardId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardId").toString()));
+        throw new co.astrada.client.FieldPathException("cardId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cardId").toString()));
       }
+      }
+      if (jsonObj.has("cardholderBillingCurrency")) {
       if (!jsonObj.get("cardholderBillingCurrency").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardholderBillingCurrency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardholderBillingCurrency").toString()));
+        throw new co.astrada.client.FieldPathException("cardholderBillingCurrency", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cardholderBillingCurrency").toString()));
       }
+      }
+      if (jsonObj.has("cardholderBillingHoldAmount")) {
+      }
+      if (jsonObj.has("cardholderBillingSettledAmount")) {
+      }
+      if (jsonObj.has("controlAccountNumber")) {
       if ((jsonObj.get("controlAccountNumber") != null && !jsonObj.get("controlAccountNumber").isJsonNull()) && !jsonObj.get("controlAccountNumber").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `controlAccountNumber` to be a primitive type in the JSON string but got `%s`", jsonObj.get("controlAccountNumber").toString()));
+        throw new co.astrada.client.FieldPathException("controlAccountNumber", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("controlAccountNumber").toString()));
       }
+      }
+      if (jsonObj.has("descriptor")) {
       if ((jsonObj.get("descriptor") != null && !jsonObj.get("descriptor").isJsonNull()) && !jsonObj.get("descriptor").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `descriptor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("descriptor").toString()));
+        throw new co.astrada.client.FieldPathException("descriptor", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("descriptor").toString()));
       }
+      }
+      if (jsonObj.has("id")) {
       if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+        throw new co.astrada.client.FieldPathException("id", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("id").toString()));
       }
+      }
+      if (jsonObj.has("network")) {
       if (!jsonObj.get("network").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `network` to be a primitive type in the JSON string but got `%s`", jsonObj.get("network").toString()));
+        throw new co.astrada.client.FieldPathException("network", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("network").toString()));
       }
+      }
+      if (jsonObj.has("networkBulkFeedId")) {
       if ((jsonObj.get("networkBulkFeedId") != null && !jsonObj.get("networkBulkFeedId").isJsonNull()) && !jsonObj.get("networkBulkFeedId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `networkBulkFeedId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("networkBulkFeedId").toString()));
+        throw new co.astrada.client.FieldPathException("networkBulkFeedId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("networkBulkFeedId").toString()));
       }
+      }
+      if (jsonObj.has("subaccountId")) {
       if (!jsonObj.get("subaccountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subaccountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subaccountId").toString()));
+        throw new co.astrada.client.FieldPathException("subaccountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("subaccountId").toString()));
       }
+      }
+      if (jsonObj.has("supersededMessageIds")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("supersededMessageIds") != null && !jsonObj.get("supersededMessageIds").isJsonNull() && !jsonObj.get("supersededMessageIds").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `supersededMessageIds` to be an array in the JSON string but got `%s`", jsonObj.get("supersededMessageIds").toString()));
+        throw new co.astrada.client.FieldPathException("supersededMessageIds", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("supersededMessageIds").toString()));
       }
+      }
+      if (jsonObj.has("status")) {
       if (!jsonObj.get("status").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
+        throw new co.astrada.client.FieldPathException("status", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("status").toString()));
       }
       // validate the required field `status`
-      StatusEnum.validateJsonElement(jsonObj.get("status"));
+      co.astrada.client.FieldPathException.at("status", () -> StatusEnum.validateJsonElement(jsonObj.get("status")));
+      }
+      if (jsonObj.has("transactionCurrency")) {
       if (!jsonObj.get("transactionCurrency").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `transactionCurrency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("transactionCurrency").toString()));
+        throw new co.astrada.client.FieldPathException("transactionCurrency", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("transactionCurrency").toString()));
+      }
+      }
+      if (jsonObj.has("transactionHoldAmount")) {
+      }
+      if (jsonObj.has("transactionOccurrenceDate")) {
+      }
+      if (jsonObj.has("transactionSettledAmount")) {
+      }
+      if (jsonObj.has("transactionType")) {
+      if ((jsonObj.get("transactionType") != null && !jsonObj.get("transactionType").isJsonNull()) && !jsonObj.get("transactionType").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("transactionType", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("transactionType").toString()));
+      }
+      // validate the optional field `transactionType`
+      if (jsonObj.get("transactionType") != null && !jsonObj.get("transactionType").isJsonNull()) {
+        co.astrada.client.FieldPathException.at("transactionType", () -> TransactionTypeEnum.validateJsonElement(jsonObj.get("transactionType")));
+      }
+      }
+      if (jsonObj.has("createdAt")) {
+      }
+      if (jsonObj.has("updatedAt")) {
       }
   }
 
@@ -899,6 +1089,7 @@ public class Transaction {
              if (value.getAdditionalProperties() != null) {
                Set<String> knownEnumFields = new HashSet<String>();
                if (value.getStatus() != StatusEnum.UNKNOWN_DEFAULT_OPEN_API) knownEnumFields.add("status");
+               if (value.getTransactionType() != TransactionTypeEnum.UNKNOWN_DEFAULT_OPEN_API) knownEnumFields.add("transactionType");
                for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
                  if (knownEnumFields.contains(entry.getKey()))
                    continue;
@@ -959,6 +1150,9 @@ public class Transaction {
              }
              if (instance.getStatus() == StatusEnum.UNKNOWN_DEFAULT_OPEN_API && jsonObj.get("status").isJsonPrimitive()) {
                instance.putAdditionalProperty("status", jsonObj.get("status").getAsString());
+             }
+             if (instance.getTransactionType() == TransactionTypeEnum.UNKNOWN_DEFAULT_OPEN_API && jsonObj.get("transactionType").isJsonPrimitive()) {
+               instance.putAdditionalProperty("transactionType", jsonObj.get("transactionType").getAsString());
              }
              return instance;
            }

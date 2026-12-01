@@ -19,7 +19,13 @@ import java.util.function.Supplier;
 
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
 public class Configuration {
-  public static final String VERSION = "0.0.0-SNAPSHOT";
+  /**
+   * This SDK's version, the same as {@link Version#SDK_VERSION} (Astrada template: read from the
+   * build, so the published jar reports its own version). It is read from the jar's
+   * {@code version.properties} when the class loads, so it is not a compile-time constant: code
+   * that used it in a {@code switch} or an annotation must read it as a plain value.
+   */
+  public static final String VERSION = Version.SDK_VERSION;
 
   private static final AtomicReference<ApiClient> defaultApiClient = new AtomicReference<>();
   private static volatile Supplier<ApiClient> apiClientFactory = ApiClient::new;

@@ -49,7 +49,7 @@ class ScopeRequiredTest {
         ScopeRequiredException e = assertThrows(ScopeRequiredException.class,
                 () -> new BankLinksApi(client).syncBankLink("bl-1", null));
 
-        assertEquals(403, e.getCode());
+        assertEquals(403, e.getStatus());
         assertEquals("syncBankLink", e.getOperationId());
         assertEquals("banking:admin", e.getRequiredScope());
         assertEquals("Missing scope", e.getDetail());
@@ -69,7 +69,7 @@ class ScopeRequiredTest {
                 () -> new BankSubscriptionsApi(client).getBankSubscription(java.util.UUID.randomUUID()));
 
         assertFalse(e instanceof ScopeRequiredException);
-        assertEquals(404, e.getCode());
+        assertEquals(404, e.getStatus());
     }
 
     @Test

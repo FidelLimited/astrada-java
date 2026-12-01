@@ -68,6 +68,12 @@ public class SimulateTransactionMessageRequest {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final TypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     TypeEnum(String value) {
@@ -148,13 +154,28 @@ public class SimulateTransactionMessageRequest {
   }
 
 
+  /**
+   * {@code type} as the API sent it, also a value this SDK does not know (then
+   * {@link #getType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getTypeRawValue() {
+    if (this.type == null) {
+      return null;
+    }
+    if (this.type == TypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("type") instanceof String) {
+      return (String) additionalProperties.get("type");
+    }
+    return String.valueOf(this.type.getValue());
+  }
+
   public SimulateTransactionMessageRequest amount(@javax.annotation.Nullable Integer amount) {
     this.amount = amount;
     return this;
   }
 
   /**
-   * Amount in minor units of the transaction&#39;s currency. See &#x60;type&#x60; for which types require it and what it defaults to otherwise. 
+   * Amount in minor units of the transaction&#39;s currency, by its ISO 4217 exponent (&#x60;4500&#x60; for 45.00 USD, &#x60;450&#x60; for 450 JPY). See &#x60;type&#x60; for which types require it and what it defaults to otherwise. Amounts you read back are decimals in the main unit. 
    * minimum: 1
    * @return amount
    */
@@ -174,7 +195,7 @@ public class SimulateTransactionMessageRequest {
   }
 
   /**
-   * Timestamp of the message, ISO 8601 with a timezone offset. Must not be in the future. Defaults to one second after the transaction&#39;s latest message, or to the time of the request if that is later; when the latest message is already ahead of the clock (an end-of-day message, see below), the time of the request. Set an earlier value to backdate a message (for example an authorization that joins a settlement-first transaction).  As in production, Visa settlements and reversals and Amex settlements are published with an end-of-day &#x60;dateTime&#x60;: the UTC date of this value at &#x60;23:59:59Z&#x60;. 
+   * Timestamp of the message, ISO 8601 with a timezone offset. Must not be in the future. Defaults to one second after the transaction&#39;s latest message, or to the time of the request if that is later; when the latest message is already ahead of the clock (an end-of-day message, see below), the time of the request. Set an earlier value to backdate a message (for example an authorization that joins a settlement-first transaction).  As in production, Visa settlements and refunds and Amex settlements are published with an end-of-day &#x60;dateTime&#x60;: the UTC date of this value at &#x60;23:59:59Z&#x60;. Mastercard settlements and refunds carry the date of this value at &#x60;23:59:59&#x60;, with no &#x60;Z&#x60;. Every other message keeps this value&#39;s time. 
    * @return dateTime
    */
   @javax.annotation.Nullable
@@ -317,16 +338,22 @@ public class SimulateTransactionMessageRequest {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : SimulateTransactionMessageRequest.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("type")) {
       if (!jsonObj.get("type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+        throw new co.astrada.client.FieldPathException("type", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("type").toString()));
       }
       // validate the required field `type`
-      TypeEnum.validateJsonElement(jsonObj.get("type"));
+      co.astrada.client.FieldPathException.at("type", () -> TypeEnum.validateJsonElement(jsonObj.get("type")));
+      }
+      if (jsonObj.has("amount")) {
+      }
+      if (jsonObj.has("dateTime")) {
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

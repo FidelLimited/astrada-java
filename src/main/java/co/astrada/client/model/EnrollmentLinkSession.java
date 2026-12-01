@@ -71,6 +71,12 @@ public class EnrollmentLinkSession {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final StateEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     StateEnum(String value) {
@@ -179,6 +185,21 @@ public class EnrollmentLinkSession {
     this.state = state;
   }
 
+
+  /**
+   * {@code state} as the API sent it, also a value this SDK does not know (then
+   * {@link #getState()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getStateRawValue() {
+    if (this.state == null) {
+      return null;
+    }
+    if (this.state == StateEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("state") instanceof String) {
+      return (String) additionalProperties.get("state");
+    }
+    return String.valueOf(this.state.getValue());
+  }
 
   public EnrollmentLinkSession startedAt(@javax.annotation.Nonnull OffsetDateTime startedAt) {
     this.startedAt = startedAt;
@@ -392,22 +413,34 @@ public class EnrollmentLinkSession {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : EnrollmentLinkSession.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("id")) {
       if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+        throw new co.astrada.client.FieldPathException("id", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("id").toString()));
       }
+      }
+      if (jsonObj.has("state")) {
       if (!jsonObj.get("state").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `state` to be a primitive type in the JSON string but got `%s`", jsonObj.get("state").toString()));
+        throw new co.astrada.client.FieldPathException("state", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("state").toString()));
       }
       // validate the required field `state`
-      StateEnum.validateJsonElement(jsonObj.get("state"));
+      co.astrada.client.FieldPathException.at("state", () -> StateEnum.validateJsonElement(jsonObj.get("state")));
+      }
+      if (jsonObj.has("startedAt")) {
+      }
+      if (jsonObj.has("expiresAt")) {
+      }
+      if (jsonObj.has("completedAt")) {
+      }
+      if (jsonObj.has("outcome")) {
       // validate the optional field `outcome`
       if (jsonObj.get("outcome") != null && !jsonObj.get("outcome").isJsonNull()) {
-        EnrollmentLinkSessionOutcome.validateJsonElement(jsonObj.get("outcome"));
+        co.astrada.client.FieldPathException.at("outcome", () -> EnrollmentLinkSessionOutcome.validateJsonElement(jsonObj.get("outcome")));
+      }
       }
   }
 

@@ -75,6 +75,12 @@ public class EnrollmentMethodsResultBinInfo {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final TypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     TypeEnum(String value) {
@@ -135,6 +141,12 @@ public class EnrollmentMethodsResultBinInfo {
     PREPAID("PREPAID"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final FundingTypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -208,6 +220,7 @@ public class EnrollmentMethodsResultBinInfo {
     UNKNOWN("UNKNOWN"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
 
     private String value;
 
@@ -317,6 +330,21 @@ public class EnrollmentMethodsResultBinInfo {
   }
 
 
+  /**
+   * {@code type} as the API sent it, also a value this SDK does not know (then
+   * {@link #getType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getTypeRawValue() {
+    if (this.type == null) {
+      return null;
+    }
+    if (this.type == TypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("type") instanceof String) {
+      return (String) additionalProperties.get("type");
+    }
+    return String.valueOf(this.type.getValue());
+  }
+
   public EnrollmentMethodsResultBinInfo fundingType(@javax.annotation.Nullable FundingTypeEnum fundingType) {
     this.fundingType = fundingType;
     return this;
@@ -336,6 +364,21 @@ public class EnrollmentMethodsResultBinInfo {
   }
 
 
+  /**
+   * {@code fundingType} as the API sent it, also a value this SDK does not know (then
+   * {@link #getFundingType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getFundingTypeRawValue() {
+    if (this.fundingType == null) {
+      return null;
+    }
+    if (this.fundingType == FundingTypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("fundingType") instanceof String) {
+      return (String) additionalProperties.get("fundingType");
+    }
+    return String.valueOf(this.fundingType.getValue());
+  }
+
   public EnrollmentMethodsResultBinInfo cardCategory(@javax.annotation.Nullable CardCategoryEnum cardCategory) {
     this.cardCategory = cardCategory;
     return this;
@@ -354,6 +397,21 @@ public class EnrollmentMethodsResultBinInfo {
     this.cardCategory = cardCategory;
   }
 
+
+  /**
+   * {@code cardCategory} as the API sent it, also a value this SDK does not know (then
+   * {@link #getCardCategory()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getCardCategoryRawValue() {
+    if (this.cardCategory == null) {
+      return null;
+    }
+    if (this.cardCategory == CardCategoryEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("cardCategory") instanceof String) {
+      return (String) additionalProperties.get("cardCategory");
+    }
+    return String.valueOf(this.cardCategory.getValue());
+  }
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -489,37 +547,47 @@ public class EnrollmentMethodsResultBinInfo {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : EnrollmentMethodsResultBinInfo.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("issuerName")) {
       if (!jsonObj.get("issuerName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `issuerName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("issuerName").toString()));
+        throw new co.astrada.client.FieldPathException("issuerName", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("issuerName").toString()));
       }
+      }
+      if (jsonObj.has("issuerCountry")) {
       if ((jsonObj.get("issuerCountry") != null && !jsonObj.get("issuerCountry").isJsonNull()) && !jsonObj.get("issuerCountry").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `issuerCountry` to be a primitive type in the JSON string but got `%s`", jsonObj.get("issuerCountry").toString()));
+        throw new co.astrada.client.FieldPathException("issuerCountry", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("issuerCountry").toString()));
       }
+      }
+      if (jsonObj.has("type")) {
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+        throw new co.astrada.client.FieldPathException("type", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("type").toString()));
       }
       // validate the optional field `type`
       if (jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) {
-        TypeEnum.validateJsonElement(jsonObj.get("type"));
+        co.astrada.client.FieldPathException.at("type", () -> TypeEnum.validateJsonElement(jsonObj.get("type")));
       }
+      }
+      if (jsonObj.has("fundingType")) {
       if ((jsonObj.get("fundingType") != null && !jsonObj.get("fundingType").isJsonNull()) && !jsonObj.get("fundingType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `fundingType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("fundingType").toString()));
+        throw new co.astrada.client.FieldPathException("fundingType", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("fundingType").toString()));
       }
       // validate the optional field `fundingType`
       if (jsonObj.get("fundingType") != null && !jsonObj.get("fundingType").isJsonNull()) {
-        FundingTypeEnum.validateJsonElement(jsonObj.get("fundingType"));
+        co.astrada.client.FieldPathException.at("fundingType", () -> FundingTypeEnum.validateJsonElement(jsonObj.get("fundingType")));
       }
+      }
+      if (jsonObj.has("cardCategory")) {
       if ((jsonObj.get("cardCategory") != null && !jsonObj.get("cardCategory").isJsonNull()) && !jsonObj.get("cardCategory").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardCategory` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardCategory").toString()));
+        throw new co.astrada.client.FieldPathException("cardCategory", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cardCategory").toString()));
       }
       // validate the optional field `cardCategory`
       if (jsonObj.get("cardCategory") != null && !jsonObj.get("cardCategory").isJsonNull()) {
-        CardCategoryEnum.validateJsonElement(jsonObj.get("cardCategory"));
+        co.astrada.client.FieldPathException.at("cardCategory", () -> CardCategoryEnum.validateJsonElement(jsonObj.get("cardCategory")));
+      }
       }
   }
 

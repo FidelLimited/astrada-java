@@ -69,6 +69,12 @@ public class SimulateTransactionRequest {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final TypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     TypeEnum(String value) {
@@ -139,6 +145,12 @@ public class SimulateTransactionRequest {
     AMEX("AMEX"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final NetworkEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -239,13 +251,28 @@ public class SimulateTransactionRequest {
   }
 
 
+  /**
+   * {@code type} as the API sent it, also a value this SDK does not know (then
+   * {@link #getType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getTypeRawValue() {
+    if (this.type == null) {
+      return null;
+    }
+    if (this.type == TypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("type") instanceof String) {
+      return (String) additionalProperties.get("type");
+    }
+    return String.valueOf(this.type.getValue());
+  }
+
   public SimulateTransactionRequest amount(@javax.annotation.Nullable Integer amount) {
     this.amount = amount;
     return this;
   }
 
   /**
-   * Transaction amount in minor units of &#x60;currency&#x60; (for example &#x60;4500&#x60; for 45.00 USD). Defaults to &#x60;4500&#x60;. 
+   * Transaction amount in minor units of &#x60;currency&#x60;, by its ISO 4217 exponent (for example &#x60;4500&#x60; for 45.00 USD, &#x60;450&#x60; for 450 JPY). Defaults to &#x60;4500&#x60;. Amounts you read back are decimals in the main unit (&#x60;4500&#x60; USD reads back as &#x60;45.00&#x60;). 
    * minimum: 1
    * @return amount
    */
@@ -296,6 +323,21 @@ public class SimulateTransactionRequest {
     this.network = network;
   }
 
+
+  /**
+   * {@code network} as the API sent it, also a value this SDK does not know (then
+   * {@link #getNetwork()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getNetworkRawValue() {
+    if (this.network == null) {
+      return null;
+    }
+    if (this.network == NetworkEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("network") instanceof String) {
+      return (String) additionalProperties.get("network");
+    }
+    return String.valueOf(this.network.getValue());
+  }
 
   public SimulateTransactionRequest merchant(@javax.annotation.Nullable SimulateTransactionRequestMerchant merchant) {
     this.merchant = merchant;
@@ -473,32 +515,46 @@ public class SimulateTransactionRequest {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : SimulateTransactionRequest.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("cardId")) {
       if (!jsonObj.get("cardId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardId").toString()));
+        throw new co.astrada.client.FieldPathException("cardId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cardId").toString()));
       }
+      }
+      if (jsonObj.has("type")) {
       if (!jsonObj.get("type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+        throw new co.astrada.client.FieldPathException("type", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("type").toString()));
       }
       // validate the required field `type`
-      TypeEnum.validateJsonElement(jsonObj.get("type"));
-      if ((jsonObj.get("currency") != null && !jsonObj.get("currency").isJsonNull()) && !jsonObj.get("currency").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `currency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currency").toString()));
+      co.astrada.client.FieldPathException.at("type", () -> TypeEnum.validateJsonElement(jsonObj.get("type")));
       }
+      if (jsonObj.has("amount")) {
+      }
+      if (jsonObj.has("currency")) {
+      if ((jsonObj.get("currency") != null && !jsonObj.get("currency").isJsonNull()) && !jsonObj.get("currency").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("currency", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("currency").toString()));
+      }
+      }
+      if (jsonObj.has("network")) {
       if ((jsonObj.get("network") != null && !jsonObj.get("network").isJsonNull()) && !jsonObj.get("network").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `network` to be a primitive type in the JSON string but got `%s`", jsonObj.get("network").toString()));
+        throw new co.astrada.client.FieldPathException("network", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("network").toString()));
       }
       // validate the optional field `network`
       if (jsonObj.get("network") != null && !jsonObj.get("network").isJsonNull()) {
-        NetworkEnum.validateJsonElement(jsonObj.get("network"));
+        co.astrada.client.FieldPathException.at("network", () -> NetworkEnum.validateJsonElement(jsonObj.get("network")));
       }
+      }
+      if (jsonObj.has("merchant")) {
       // validate the optional field `merchant`
       if (jsonObj.get("merchant") != null && !jsonObj.get("merchant").isJsonNull()) {
-        SimulateTransactionRequestMerchant.validateJsonElement(jsonObj.get("merchant"));
+        co.astrada.client.FieldPathException.at("merchant", () -> SimulateTransactionRequestMerchant.validateJsonElement(jsonObj.get("merchant")));
+      }
+      }
+      if (jsonObj.has("dateTime")) {
       }
   }
 

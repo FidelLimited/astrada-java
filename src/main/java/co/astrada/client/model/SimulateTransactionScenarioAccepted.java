@@ -56,7 +56,7 @@ public class SimulateTransactionScenarioAccepted {
   public static final String SERIALIZED_NAME_TRANSACTIONS = "transactions";
   @SerializedName(SERIALIZED_NAME_TRANSACTIONS)
   @javax.annotation.Nonnull
-  private List<SimulateTransactionScenarioTransaction> transactions = new ArrayList<>();
+  private List<SimulateTransactionScenarioTransaction> transactions;
 
   public SimulateTransactionScenarioAccepted() {
   }
@@ -214,20 +214,23 @@ public class SimulateTransactionScenarioAccepted {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : SimulateTransactionScenarioAccepted.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("transactions")) {
       if (jsonObj.get("transactions") != null) {
         if (!jsonObj.get("transactions").isJsonArray()) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `transactions` to be an array in the JSON string but got `%s`", jsonObj.get("transactions").toString()));
+          throw new co.astrada.client.FieldPathException("transactions", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("transactions").toString()));
         }
         JsonArray jsonArraytransactions = jsonObj.getAsJsonArray("transactions");
         // validate the required field `transactions` (array)
         for (int i = 0; i < jsonArraytransactions.size(); i++) {
-          SimulateTransactionScenarioTransaction.validateJsonElement(jsonArraytransactions.get(i));
+          final int attransactions = i;
+          co.astrada.client.FieldPathException.at("transactions[" + attransactions + "]", () -> SimulateTransactionScenarioTransaction.validateJsonElement(jsonArraytransactions.get(attransactions)));
         }
+      }
       }
   }
 

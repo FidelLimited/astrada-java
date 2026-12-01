@@ -82,6 +82,12 @@ public class NetworkBulkFeeds {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final NetworkEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     NetworkEnum(String value) {
@@ -150,6 +156,12 @@ public class NetworkBulkFeeds {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final StateEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     StateEnum(String value) {
@@ -213,6 +225,12 @@ public class NetworkBulkFeeds {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final TypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     TypeEnum(String value) {
@@ -274,6 +292,12 @@ public class NetworkBulkFeeds {
     TOKENIZED("tokenized"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final PanFormatEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -427,6 +451,21 @@ public class NetworkBulkFeeds {
   }
 
 
+  /**
+   * {@code network} as the API sent it, also a value this SDK does not know (then
+   * {@link #getNetwork()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getNetworkRawValue() {
+    if (this.network == null) {
+      return null;
+    }
+    if (this.network == NetworkEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("network") instanceof String) {
+      return (String) additionalProperties.get("network");
+    }
+    return String.valueOf(this.network.getValue());
+  }
+
   public NetworkBulkFeeds networkReference(@javax.annotation.Nonnull String networkReference) {
     this.networkReference = networkReference;
     return this;
@@ -465,6 +504,21 @@ public class NetworkBulkFeeds {
   }
 
 
+  /**
+   * {@code state} as the API sent it, also a value this SDK does not know (then
+   * {@link #getState()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getStateRawValue() {
+    if (this.state == null) {
+      return null;
+    }
+    if (this.state == StateEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("state") instanceof String) {
+      return (String) additionalProperties.get("state");
+    }
+    return String.valueOf(this.state.getValue());
+  }
+
   public NetworkBulkFeeds type(@javax.annotation.Nullable TypeEnum type) {
     this.type = type;
     return this;
@@ -484,6 +538,21 @@ public class NetworkBulkFeeds {
   }
 
 
+  /**
+   * {@code type} as the API sent it, also a value this SDK does not know (then
+   * {@link #getType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getTypeRawValue() {
+    if (this.type == null) {
+      return null;
+    }
+    if (this.type == TypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("type") instanceof String) {
+      return (String) additionalProperties.get("type");
+    }
+    return String.valueOf(this.type.getValue());
+  }
+
   public NetworkBulkFeeds panFormat(@javax.annotation.Nonnull PanFormatEnum panFormat) {
     this.panFormat = panFormat;
     return this;
@@ -502,6 +571,21 @@ public class NetworkBulkFeeds {
     this.panFormat = panFormat;
   }
 
+
+  /**
+   * {@code panFormat} as the API sent it, also a value this SDK does not know (then
+   * {@link #getPanFormat()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getPanFormatRawValue() {
+    if (this.panFormat == null) {
+      return null;
+    }
+    if (this.panFormat == PanFormatEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("panFormat") instanceof String) {
+      return (String) additionalProperties.get("panFormat");
+    }
+    return String.valueOf(this.panFormat.getValue());
+  }
 
   public NetworkBulkFeeds errorReason(@javax.annotation.Nullable String errorReason) {
     this.errorReason = errorReason;
@@ -750,46 +834,72 @@ public class NetworkBulkFeeds {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : NetworkBulkFeeds.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("_links")) {
       // validate the required field `_links`
-      SelfLinks.validateJsonElement(jsonObj.get("_links"));
+      co.astrada.client.FieldPathException.at("_links", () -> SelfLinks.validateJsonElement(jsonObj.get("_links")));
+      }
+      if (jsonObj.has("id")) {
       if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+        throw new co.astrada.client.FieldPathException("id", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("id").toString()));
       }
+      }
+      if (jsonObj.has("subaccountId")) {
       if (!jsonObj.get("subaccountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subaccountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subaccountId").toString()));
+        throw new co.astrada.client.FieldPathException("subaccountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("subaccountId").toString()));
       }
+      }
+      if (jsonObj.has("network")) {
       if (!jsonObj.get("network").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `network` to be a primitive type in the JSON string but got `%s`", jsonObj.get("network").toString()));
+        throw new co.astrada.client.FieldPathException("network", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("network").toString()));
       }
       // validate the required field `network`
-      NetworkEnum.validateJsonElement(jsonObj.get("network"));
-      if (!jsonObj.get("networkReference").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `networkReference` to be a primitive type in the JSON string but got `%s`", jsonObj.get("networkReference").toString()));
+      co.astrada.client.FieldPathException.at("network", () -> NetworkEnum.validateJsonElement(jsonObj.get("network")));
       }
+      if (jsonObj.has("networkReference")) {
+      if (!jsonObj.get("networkReference").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("networkReference", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("networkReference").toString()));
+      }
+      }
+      if (jsonObj.has("state")) {
       if (!jsonObj.get("state").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `state` to be a primitive type in the JSON string but got `%s`", jsonObj.get("state").toString()));
+        throw new co.astrada.client.FieldPathException("state", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("state").toString()));
       }
       // validate the required field `state`
-      StateEnum.validateJsonElement(jsonObj.get("state"));
+      co.astrada.client.FieldPathException.at("state", () -> StateEnum.validateJsonElement(jsonObj.get("state")));
+      }
+      if (jsonObj.has("type")) {
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+        throw new co.astrada.client.FieldPathException("type", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("type").toString()));
       }
       if (jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) {
       // validate the required field `type`
-      TypeEnum.validateJsonElement(jsonObj.get("type"));
+      co.astrada.client.FieldPathException.at("type", () -> TypeEnum.validateJsonElement(jsonObj.get("type")));
       }
+      }
+      if (jsonObj.has("panFormat")) {
       if (!jsonObj.get("panFormat").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `panFormat` to be a primitive type in the JSON string but got `%s`", jsonObj.get("panFormat").toString()));
+        throw new co.astrada.client.FieldPathException("panFormat", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("panFormat").toString()));
       }
       // validate the required field `panFormat`
-      PanFormatEnum.validateJsonElement(jsonObj.get("panFormat"));
+      co.astrada.client.FieldPathException.at("panFormat", () -> PanFormatEnum.validateJsonElement(jsonObj.get("panFormat")));
+      }
+      if (jsonObj.has("errorReason")) {
       if ((jsonObj.get("errorReason") != null && !jsonObj.get("errorReason").isJsonNull()) && !jsonObj.get("errorReason").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `errorReason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("errorReason").toString()));
+        throw new co.astrada.client.FieldPathException("errorReason", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("errorReason").toString()));
+      }
+      }
+      if (jsonObj.has("expectedCardCount")) {
+      }
+      if (jsonObj.has("transactionStartDate")) {
+      }
+      if (jsonObj.has("createdAt")) {
+      }
+      if (jsonObj.has("updatedAt")) {
       }
   }
 

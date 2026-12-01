@@ -50,6 +50,11 @@ import co.astrada.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
 public class ValidationProblemItem {
+  public static final String SERIALIZED_NAME_INSTANCE = "instance";
+  @SerializedName(SERIALIZED_NAME_INSTANCE)
+  @javax.annotation.Nullable
+  private String instance;
+
   public static final String SERIALIZED_NAME_TITLE = "title";
   @SerializedName(SERIALIZED_NAME_TITLE)
   @javax.annotation.Nonnull
@@ -62,6 +67,25 @@ public class ValidationProblemItem {
 
   public ValidationProblemItem() {
   }
+
+  public ValidationProblemItem instance(@javax.annotation.Nullable String instance) {
+    this.instance = instance;
+    return this;
+  }
+
+  /**
+   * The field the problem is about, as &#x60;/&#x60; and the field&#39;s name, such as &#x60;/url&#x60;. For a field inside an object only the last name is given. Absent when the problem is about the whole request.
+   * @return instance
+   */
+  @javax.annotation.Nullable
+  public String getInstance() {
+    return instance;
+  }
+
+  public void setInstance(@javax.annotation.Nullable String instance) {
+    this.instance = instance;
+  }
+
 
   public ValidationProblemItem title(@javax.annotation.Nonnull String title) {
     this.title = title;
@@ -157,20 +181,22 @@ public class ValidationProblemItem {
       return false;
     }
     ValidationProblemItem validationProblemItem = (ValidationProblemItem) o;
-    return Objects.equals(this.title, validationProblemItem.title) &&
+    return Objects.equals(this.instance, validationProblemItem.instance) &&
+        Objects.equals(this.title, validationProblemItem.title) &&
         Objects.equals(this.detail, validationProblemItem.detail)&&
         Objects.equals(this.additionalProperties, validationProblemItem.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(title, detail, additionalProperties);
+    return Objects.hash(instance, title, detail, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ValidationProblemItem {\n");
+    sb.append("    instance: ").append(toIndentedString(instance)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -195,7 +221,7 @@ public class ValidationProblemItem {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("title", "detail"));
+    openapiFields = new HashSet<String>(Arrays.asList("instance", "title", "detail"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("title", "detail"));
@@ -229,16 +255,25 @@ public class ValidationProblemItem {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : ValidationProblemItem.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (!jsonObj.get("title").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `title` to be a primitive type in the JSON string but got `%s`", jsonObj.get("title").toString()));
+      if (jsonObj.has("instance")) {
+      if ((jsonObj.get("instance") != null && !jsonObj.get("instance").isJsonNull()) && !jsonObj.get("instance").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("instance", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("instance").toString()));
       }
+      }
+      if (jsonObj.has("title")) {
+      if (!jsonObj.get("title").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("title", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("title").toString()));
+      }
+      }
+      if (jsonObj.has("detail")) {
       if (!jsonObj.get("detail").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `detail` to be a primitive type in the JSON string but got `%s`", jsonObj.get("detail").toString()));
+        throw new co.astrada.client.FieldPathException("detail", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("detail").toString()));
+      }
       }
   }
 

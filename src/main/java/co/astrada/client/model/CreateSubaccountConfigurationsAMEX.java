@@ -257,18 +257,24 @@ public class CreateSubaccountConfigurationsAMEX {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : CreateSubaccountConfigurationsAMEX.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("countries")) {
+      }
+      if (jsonObj.has("single-enrollment")) {
       // validate the optional field `single-enrollment`
       if (jsonObj.get("single-enrollment") != null && !jsonObj.get("single-enrollment").isJsonNull()) {
-        CreateSubaccountConfigurationsAMEXSingleEnrollment.validateJsonElement(jsonObj.get("single-enrollment"));
+        co.astrada.client.FieldPathException.at("single-enrollment", () -> CreateSubaccountConfigurationsAMEXSingleEnrollment.validateJsonElement(jsonObj.get("single-enrollment")));
       }
+      }
+      if (jsonObj.has("bulk-enrollment")) {
       // validate the optional field `bulk-enrollment`
       if (jsonObj.get("bulk-enrollment") != null && !jsonObj.get("bulk-enrollment").isJsonNull()) {
-        CreateSubaccountConfigurationsAMEXBulkEnrollment.validateJsonElement(jsonObj.get("bulk-enrollment"));
+        co.astrada.client.FieldPathException.at("bulk-enrollment", () -> CreateSubaccountConfigurationsAMEXBulkEnrollment.validateJsonElement(jsonObj.get("bulk-enrollment")));
+      }
       }
   }
 

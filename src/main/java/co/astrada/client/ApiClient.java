@@ -59,7 +59,7 @@ import co.astrada.client.auth.ApiKeyAuth;
 /**
  * <p>ApiClient class.</p>
  */
-public class ApiClient {
+public class ApiClient extends AstradaResources {
 
     protected String basePath = "https://api.astrada.co";
     protected List<ServerConfiguration> servers = new ArrayList<ServerConfiguration>(Arrays.asList(
@@ -145,7 +145,7 @@ public class ApiClient {
         json = new JSON();
 
         // Set default User-Agent.
-        setUserAgent("astrada-java");
+        setUserAgent(Version.USER_AGENT);
 
         authentications = new HashMap<String, Authentication>();
     }
@@ -312,6 +312,23 @@ public class ApiClient {
         return markedSandboxBaseUrl;
     }
 
+
+    private boolean strict;
+
+    /**
+     * Strict reading: a response missing a field the definition requires throws (an
+     * {@link ApiException} whose cause is a {@link FieldPathException} naming the field) instead of
+     * reading that field as null. Off by default. {@code Astrada.builder().strict(true)} sets it.
+     */
+    public ApiClient setStrict(boolean strict) {
+        this.strict = strict;
+        return this;
+    }
+
+    /** Whether responses are read strictly (see {@link #setStrict}). */
+    public boolean isStrict() {
+        return strict;
+    }
 
     /**
      * The sandbox-only calls: transaction scenarios, transaction messages and bulk feed files
@@ -1367,11 +1384,7 @@ public class ApiClient {
      * carries the login's HTTP status, so it is not reported as code 0 like a network failure.
      */
     private static ApiException fromIOException(IOException e) {
-        if (e instanceof co.astrada.client.oauth.ClientCredentials.AuthenticationException) {
-            int status = ((co.astrada.client.oauth.ClientCredentials.AuthenticationException) e).getStatus();
-            return new ApiException(e.getMessage(), e, status, null, null);
-        }
-        return new ApiException(e);
+        return ApiException.forIOException(e);
     }
 
     /**
@@ -1386,12 +1399,18 @@ public class ApiClient {
      * @throws co.astrada.client.ApiException If fail to execute the call
      */
     public <T> ApiResponse<T> execute(Call call, Type returnType) throws ApiException {
+        // Astrada: every exception carries the call's x-correlation-id (and, from the response,
+        // x-amzn-requestid) for support.
+        String correlationId = call.request().header(co.astrada.client.http.CorrelationId.HEADER);
         try {
             Response response = call.execute();
             T data = handleResponse(response, returnType);
             return new ApiResponse<T>(response.code(), response.headers().toMultimap(), data);
         } catch (IOException e) {
-            throw fromIOException(e);
+            throw fromIOException(e).withCorrelationId(correlationId);
+        } catch (AstradaException e) {
+            e.withCorrelationId(correlationId);
+            throw e;
         }
     }
 
@@ -1421,7 +1440,8 @@ public class ApiClient {
             @Override
             public void onFailure(Call call, IOException e) {
                 ApiException failure = fromIOException(e);
-                callback.onFailure(failure, failure.getCode(), null);
+                failure.withCorrelationId(call.request().header(co.astrada.client.http.CorrelationId.HEADER));
+                callback.onFailure(failure, failure.getStatus(), null);
             }
 
             @Override
@@ -1430,6 +1450,7 @@ public class ApiClient {
                 try {
                     result = (T) handleResponse(response, returnType);
                 } catch (ApiException e) {
+                    e.withCorrelationId(call.request().header(co.astrada.client.http.CorrelationId.HEADER));
                     callback.onFailure(e, response.code(), response.headers().toMultimap());
                     return;
                 } catch (Exception e) {
@@ -1465,7 +1486,12 @@ public class ApiClient {
                 }
                 return null;
             } else {
-                return deserialize(response, returnType);
+                // Astrada: lenient unless the client is strict (Strictness).
+                try {
+                    return Strictness.with(strict, () -> deserialize(response, returnType));
+                } catch (IOException e) {
+                    throw new ApiException(e);
+                }
             }
         } else {
             String respBody = null;
@@ -1476,7 +1502,7 @@ public class ApiClient {
                     throw new ApiException(response.message(), e, response.code(), response.headers().toMultimap());
                 }
             }
-            throw new ApiException(response.message(), response.code(), response.headers().toMultimap(), respBody);
+            throw ApiException.forStatus(response.message(), null, response.code(), response.headers().toMultimap(), respBody);
         }
     }
 
@@ -1555,6 +1581,19 @@ public class ApiClient {
 
         final Request.Builder reqBuilder = new Request.Builder().url(buildUrl(baseUrl, path, updatedQueryParams, collectionQueryParams));
         processHeaderParams(headerParams, reqBuilder);
+        // Astrada: one x-correlation-id per call (the caller's, see CorrelationId.with, or a new
+        // UUID). It is part of the request, so every retry and the resend after a 401 carry it. A
+        // caller's own id, in any letter case and from the call's headers or a default header, is
+        // kept: the check reads the headers already on the request, where names match in any case.
+        if (reqBuilder.build().header(co.astrada.client.http.CorrelationId.HEADER) == null) {
+            reqBuilder.header(co.astrada.client.http.CorrelationId.HEADER, co.astrada.client.http.CorrelationId.next());
+        }
+        // Astrada: a keyed create of an operation that declares Idempotency-Key is marked, and only
+        // such a request is retried under its key (RetryInterceptor).
+        co.astrada.client.http.Idempotency.Declared declared = co.astrada.client.http.Idempotency.tagForRequestBeingBuilt();
+        if (declared != null && headerParams != null && headerParams.containsKey(co.astrada.client.http.RetryInterceptor.IDEMPOTENCY_KEY)) {
+            reqBuilder.tag(co.astrada.client.http.Idempotency.Declared.class, declared);
+        }
         processCookieParams(cookieParams, reqBuilder);
 
         // Associate callback with request (if not null) so interceptor can

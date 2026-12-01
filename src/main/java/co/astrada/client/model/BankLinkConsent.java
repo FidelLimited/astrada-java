@@ -48,7 +48,7 @@ import java.util.Set;
 import co.astrada.client.JSON;
 
 /**
- * The bank-link consent record. The Unified Enrollment SDK sets it on channel &#x60;sdk-unified&#x60;, naming the Astrada consent text of the bank-connect screen the person saw. Integrators do not send it. Astrada relays it to each card subscription the bank link creates, where it is recorded and never refused. A consent without &#x60;textVersionId&#x60; is accepted but not kept. 
+ * The bank-link consent record. The Unified Enrollment SDK sets it on channel &#x60;sdk-unified&#x60;, naming the Astrada consent text of the bank-connect screen the person saw. Integrators do not send it. Astrada relays it to each card subscription the bank link creates, where it is recorded and never refused. A consent without &#x60;textVersionId&#x60; is accepted but not kept. A consent that does not pass these checks is dropped, never refused; the request still succeeds. 
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
 public class BankLinkConsent {
@@ -60,6 +60,12 @@ public class BankLinkConsent {
     SDK_UNIFIED("sdk-unified"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final ChannelEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -119,6 +125,16 @@ public class BankLinkConsent {
   @javax.annotation.Nullable
   private String textHash;
 
+  public static final String SERIALIZED_NAME_CUSTOMER_TERMS_VERSION_ID = "customerTermsVersionId";
+  @SerializedName(SERIALIZED_NAME_CUSTOMER_TERMS_VERSION_ID)
+  @javax.annotation.Nullable
+  private String customerTermsVersionId;
+
+  public static final String SERIALIZED_NAME_CUSTOMER_TERMS_HASH = "customerTermsHash";
+  @SerializedName(SERIALIZED_NAME_CUSTOMER_TERMS_HASH)
+  @javax.annotation.Nullable
+  private String customerTermsHash;
+
   public static final String SERIALIZED_NAME_SDK_VERSION = "sdkVersion";
   @SerializedName(SERIALIZED_NAME_SDK_VERSION)
   @javax.annotation.Nullable
@@ -127,7 +143,7 @@ public class BankLinkConsent {
   public static final String SERIALIZED_NAME_VARIABLES = "variables";
   @SerializedName(SERIALIZED_NAME_VARIABLES)
   @javax.annotation.Nullable
-  private Map<String, String> variables = new HashMap<>();
+  private Map<String, String> variables;
 
   public BankLinkConsent() {
   }
@@ -150,6 +166,21 @@ public class BankLinkConsent {
     this.channel = channel;
   }
 
+
+  /**
+   * {@code channel} as the API sent it, also a value this SDK does not know (then
+   * {@link #getChannel()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getChannelRawValue() {
+    if (this.channel == null) {
+      return null;
+    }
+    if (this.channel == ChannelEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("channel") instanceof String) {
+      return (String) additionalProperties.get("channel");
+    }
+    return String.valueOf(this.channel.getValue());
+  }
 
   public BankLinkConsent textVersionId(@javax.annotation.Nullable String textVersionId) {
     this.textVersionId = textVersionId;
@@ -186,6 +217,44 @@ public class BankLinkConsent {
 
   public void setTextHash(@javax.annotation.Nullable String textHash) {
     this.textHash = textHash;
+  }
+
+
+  public BankLinkConsent customerTermsVersionId(@javax.annotation.Nullable String customerTermsVersionId) {
+    this.customerTermsVersionId = customerTermsVersionId;
+    return this;
+  }
+
+  /**
+   * The id of the Astrada terms text the SDK showed.
+   * @return customerTermsVersionId
+   */
+  @javax.annotation.Nullable
+  public String getCustomerTermsVersionId() {
+    return customerTermsVersionId;
+  }
+
+  public void setCustomerTermsVersionId(@javax.annotation.Nullable String customerTermsVersionId) {
+    this.customerTermsVersionId = customerTermsVersionId;
+  }
+
+
+  public BankLinkConsent customerTermsHash(@javax.annotation.Nullable String customerTermsHash) {
+    this.customerTermsHash = customerTermsHash;
+    return this;
+  }
+
+  /**
+   * &#x60;sha256:&#x60; and the lowercase hex SHA-256 of the terms text named by &#x60;customerTermsVersionId&#x60;.
+   * @return customerTermsHash
+   */
+  @javax.annotation.Nullable
+  public String getCustomerTermsHash() {
+    return customerTermsHash;
+  }
+
+  public void setCustomerTermsHash(@javax.annotation.Nullable String customerTermsHash) {
+    this.customerTermsHash = customerTermsHash;
   }
 
 
@@ -294,6 +363,8 @@ public class BankLinkConsent {
     return Objects.equals(this.channel, bankLinkConsent.channel) &&
         Objects.equals(this.textVersionId, bankLinkConsent.textVersionId) &&
         Objects.equals(this.textHash, bankLinkConsent.textHash) &&
+        Objects.equals(this.customerTermsVersionId, bankLinkConsent.customerTermsVersionId) &&
+        Objects.equals(this.customerTermsHash, bankLinkConsent.customerTermsHash) &&
         Objects.equals(this.sdkVersion, bankLinkConsent.sdkVersion) &&
         Objects.equals(this.variables, bankLinkConsent.variables)&&
         Objects.equals(this.additionalProperties, bankLinkConsent.additionalProperties);
@@ -301,7 +372,7 @@ public class BankLinkConsent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(channel, textVersionId, textHash, sdkVersion, variables, additionalProperties);
+    return Objects.hash(channel, textVersionId, textHash, customerTermsVersionId, customerTermsHash, sdkVersion, variables, additionalProperties);
   }
 
   @Override
@@ -311,6 +382,8 @@ public class BankLinkConsent {
     sb.append("    channel: ").append(toIndentedString(channel)).append("\n");
     sb.append("    textVersionId: ").append(toIndentedString(textVersionId)).append("\n");
     sb.append("    textHash: ").append(toIndentedString(textHash)).append("\n");
+    sb.append("    customerTermsVersionId: ").append(toIndentedString(customerTermsVersionId)).append("\n");
+    sb.append("    customerTermsHash: ").append(toIndentedString(customerTermsHash)).append("\n");
     sb.append("    sdkVersion: ").append(toIndentedString(sdkVersion)).append("\n");
     sb.append("    variables: ").append(toIndentedString(variables)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -335,7 +408,7 @@ public class BankLinkConsent {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("channel", "textVersionId", "textHash", "sdkVersion", "variables"));
+    openapiFields = new HashSet<String>(Arrays.asList("channel", "textVersionId", "textHash", "customerTermsVersionId", "customerTermsHash", "sdkVersion", "variables"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("channel"));
@@ -369,24 +442,44 @@ public class BankLinkConsent {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BankLinkConsent.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("channel")) {
       if (!jsonObj.get("channel").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `channel` to be a primitive type in the JSON string but got `%s`", jsonObj.get("channel").toString()));
+        throw new co.astrada.client.FieldPathException("channel", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("channel").toString()));
       }
       // validate the required field `channel`
-      ChannelEnum.validateJsonElement(jsonObj.get("channel"));
+      co.astrada.client.FieldPathException.at("channel", () -> ChannelEnum.validateJsonElement(jsonObj.get("channel")));
+      }
+      if (jsonObj.has("textVersionId")) {
       if ((jsonObj.get("textVersionId") != null && !jsonObj.get("textVersionId").isJsonNull()) && !jsonObj.get("textVersionId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `textVersionId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("textVersionId").toString()));
+        throw new co.astrada.client.FieldPathException("textVersionId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("textVersionId").toString()));
       }
+      }
+      if (jsonObj.has("textHash")) {
       if ((jsonObj.get("textHash") != null && !jsonObj.get("textHash").isJsonNull()) && !jsonObj.get("textHash").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `textHash` to be a primitive type in the JSON string but got `%s`", jsonObj.get("textHash").toString()));
+        throw new co.astrada.client.FieldPathException("textHash", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("textHash").toString()));
       }
+      }
+      if (jsonObj.has("customerTermsVersionId")) {
+      if ((jsonObj.get("customerTermsVersionId") != null && !jsonObj.get("customerTermsVersionId").isJsonNull()) && !jsonObj.get("customerTermsVersionId").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("customerTermsVersionId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("customerTermsVersionId").toString()));
+      }
+      }
+      if (jsonObj.has("customerTermsHash")) {
+      if ((jsonObj.get("customerTermsHash") != null && !jsonObj.get("customerTermsHash").isJsonNull()) && !jsonObj.get("customerTermsHash").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("customerTermsHash", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("customerTermsHash").toString()));
+      }
+      }
+      if (jsonObj.has("sdkVersion")) {
       if ((jsonObj.get("sdkVersion") != null && !jsonObj.get("sdkVersion").isJsonNull()) && !jsonObj.get("sdkVersion").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sdkVersion` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sdkVersion").toString()));
+        throw new co.astrada.client.FieldPathException("sdkVersion", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("sdkVersion").toString()));
+      }
+      }
+      if (jsonObj.has("variables")) {
       }
   }
 

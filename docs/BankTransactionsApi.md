@@ -1,5 +1,8 @@
 # BankTransactionsApi
 
+> Deprecated since 3.0: call these through the client's namespaces instead (for example
+> `client.subaccounts().list(ListSubaccountsRequest.builder().limit(10).build())`); see the README.
+
 All URIs are relative to *https://api.astrada.co*
 
 | Method | HTTP request | Description |
@@ -29,6 +32,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -43,7 +47,7 @@ public class Example {
       BankTransaction result = api.getBankTransaction(subaccountId, transactionId);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("getBankTransaction failed: " + e.getMessage());
     }
@@ -75,6 +79,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful operation |  -  |
+| **400** | The request was refused. &#x60;message&#x60;, and &#x60;code&#x60; where present, say why. |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
 | **403** | The token does not hold the &#x60;banking:read&#x60; scope this route needs. |  -  |
 | **404** | The resource was not found for this account. |  -  |
@@ -100,6 +105,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -124,7 +130,7 @@ public class Example {
       BankTransactionList result = api.listBankTransactions(subaccountId, bankAccountId, cardId, startDate, endDate, minAmount, maxAmount, transactionType, matched, source, limit, cursor);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("listBankTransactions failed: " + e.getMessage());
     }
@@ -193,6 +199,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -207,7 +214,7 @@ public class Example {
       BankTransactionWebhooksResult result = api.triggerBankTransactionWebhooks(subaccountId, bankTransactionWebhooksParams);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("triggerBankTransactionWebhooks failed: " + e.getMessage());
     }

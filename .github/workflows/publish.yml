@@ -3,7 +3,19 @@ name: Publish to Maven Central
 # Each release reaches main as one commit that sets the version in pom.xml. When main has a version
 # with no v<version> tag yet, this builds, tests, signs and publishes it to Maven Central through
 # the Central Portal (the maven-central environment holds the portal token and the signing key),
-# then tags the commit and makes the GitHub release from the CHANGELOG.md entry.
+# checks what users get from Central (smoke), then tags the commit and makes the GitHub release from
+# the CHANGELOG.md entry. Only the release job can write to the repository; the publish job, which
+# holds the Central token and the signing key, can only read it.
+#
+# Re-running: the tag is made last, so a version with no tag yet is not proof that nothing reached
+# Central. The publish job asks Central for each artifact right before its upload (the check job's
+# answer is only a hint, since "Re-run failed jobs" reuses the check job's old outputs) and uploads
+# only what Central does not serve, so a re-run (of the failed jobs, of the whole workflow, or the
+# next push to main) never uploads an artifact twice once Central serves it. Central serves a new version some
+# minutes after it accepts it: if publish succeeded and smoke failed only because Central was slow,
+# re-run the failed jobs (smoke, then release); do not start the whole workflow again until
+# https://repo1.maven.org/maven2/co/astrada/astrada-java/ lists the version, or the upload is
+# attempted again and Central refuses it as a duplicate.
 on:
   push:
     branches:
@@ -22,6 +34,8 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
       publish: ${{ steps.version.outputs.publish }}
+      main_on_central: ${{ steps.version.outputs.main_on_central }}
+      testing_on_central: ${{ steps.version.outputs.testing_on_central }}
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -45,6 +59,21 @@ jobs:
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
+          # Whether Central already serves each artifact (a run that published and then failed in
+          # smoke or release leaves no tag): the publish job then uploads only what is missing.
+          for artifact in astrada-java astrada-java-testing; do
+            if curl -sfI "https://repo1.maven.org/maven2/co/astrada/${artifact}/${version}/${artifact}-${version}.pom" > /dev/null; then
+              served=true
+            else
+              served=false
+            fi
+            echo "${artifact} ${version} on Central: ${served}"
+            case "$artifact" in
+              astrada-java) key=main ;;
+              astrada-java-testing) key=testing ;;
+            esac
+            echo "${key}_on_central=${served}" >> "$GITHUB_OUTPUT"
+          done
 
   # Build and tests run here, with no publishing secrets: no environment, no Central token, no
   # signing key, so no test or build plugin can read them. The publish job then deploys with the
@@ -78,7 +107,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: maven-central
     permissions:
-      contents: write
+      contents: read
     env:
       VERSION: ${{ needs.check.outputs.version }}
 
@@ -104,24 +133,89 @@ jobs:
           CENTRAL_TOKEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
           CENTRAL_TOKEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
           MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+          MAIN_ON_CENTRAL: ${{ needs.check.outputs.main_on_central }}
+          TESTING_ON_CENTRAL: ${{ needs.check.outputs.testing_on_central }}
         run: |
-          # Central refuses a version twice, so a re-run after a partial publish skips what is
-          # already there (the testing artifact resolves astrada-java from Central then).
+          # Central refuses a version twice. The check job's answer is a hint only: "Re-run failed jobs"
+          # reuses its old outputs, so Central is asked again here right before each upload (curl
+          # needs no secret). The testing artifact resolves astrada-java from Central then.
           on_central() {
             curl -sfI "https://repo1.maven.org/maven2/co/astrada/$1/${VERSION}/$1-${VERSION}.pom" > /dev/null
           }
-          if on_central astrada-java; then
+          if [[ "$MAIN_ON_CENTRAL" == true ]] || on_central astrada-java; then
             echo "astrada-java ${VERSION} is already on Central"
             mvn -B --no-transfer-progress install -DskipTests
           else
             mvn -B --no-transfer-progress -P release deploy -DskipTests
           fi
           # The WireMock stubs artifact, same version.
-          if on_central astrada-java-testing; then
+          if [[ "$TESTING_ON_CENTRAL" == true ]] || on_central astrada-java-testing; then
             echo "astrada-java-testing ${VERSION} is already on Central"
           else
             mvn -B --no-transfer-progress -P release -f testing/pom.xml deploy -DskipTests
           fi
+
+  # E2: what users get. In a new, empty Maven project, resolve the version just published from
+  # Maven Central, check the jar reports that version, and read a recorded real API response
+  # (tools/smoke.sh). Fails the run when Central does not serve the version within 30 minutes.
+  smoke:
+    needs: [check, publish]
+    if: needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install from Maven Central and read a recorded response
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: bash tools/smoke.sh "$VERSION"
+
+  # The tag and the GitHub release, once Central serves a working version. The jars attached to the
+  # release are downloaded from Central with their signatures, so they are exactly what users install
+  # (also after a re-run whose publish job uploaded nothing).
+  release:
+    needs: [check, publish, smoke]
+    if: needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Download the published jars and signatures from Central
+        run: |
+          mkdir -p "$RUNNER_TEMP/assets"
+          for artifact in astrada-java astrada-java-testing; do
+            for suffix in "" -sources -javadoc; do
+              for ext in jar jar.asc; do
+                file="${artifact}-${VERSION}${suffix}.${ext}"
+                url="https://repo1.maven.org/maven2/co/astrada/${artifact}/${VERSION}/${file}"
+                if ! curl -sfL --retry 3 -o "$RUNNER_TEMP/assets/${file}" "$url"; then
+                  # Central serves the version (smoke passed), so a missing file is a delay or a
+                  # missing artifact: re-run the failed jobs once it is listed.
+                  echo "Could not download ${file} from Central: ${url}" >&2
+                  exit 1
+                fi
+              done
+            done
+          done
+          ls -l "$RUNNER_TEMP/assets"
 
       - name: Tag and make the GitHub release
         env:
@@ -133,4 +227,4 @@ jobs:
             found { print }
           ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
           gh release create "v${VERSION}" --target "$GITHUB_SHA" --title "v${VERSION}" \
-            --notes-file "$RUNNER_TEMP/notes.md" target/*.jar testing/target/*.jar
+            --notes-file "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP"/assets/*

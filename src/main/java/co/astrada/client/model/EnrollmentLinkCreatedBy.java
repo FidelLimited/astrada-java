@@ -63,6 +63,12 @@ public class EnrollmentLinkCreatedBy {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final ViaEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     ViaEnum(String value) {
@@ -137,6 +143,21 @@ public class EnrollmentLinkCreatedBy {
     this.via = via;
   }
 
+
+  /**
+   * {@code via} as the API sent it, also a value this SDK does not know (then
+   * {@link #getVia()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getViaRawValue() {
+    if (this.via == null) {
+      return null;
+    }
+    if (this.via == ViaEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("via") instanceof String) {
+      return (String) additionalProperties.get("via");
+    }
+    return String.valueOf(this.via.getValue());
+  }
 
   public EnrollmentLinkCreatedBy clientId(@javax.annotation.Nullable String clientId) {
     this.clientId = clientId;
@@ -285,18 +306,22 @@ public class EnrollmentLinkCreatedBy {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : EnrollmentLinkCreatedBy.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("via")) {
       if (!jsonObj.get("via").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `via` to be a primitive type in the JSON string but got `%s`", jsonObj.get("via").toString()));
+        throw new co.astrada.client.FieldPathException("via", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("via").toString()));
       }
       // validate the required field `via`
-      ViaEnum.validateJsonElement(jsonObj.get("via"));
+      co.astrada.client.FieldPathException.at("via", () -> ViaEnum.validateJsonElement(jsonObj.get("via")));
+      }
+      if (jsonObj.has("clientId")) {
       if ((jsonObj.get("clientId") != null && !jsonObj.get("clientId").isJsonNull()) && !jsonObj.get("clientId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `clientId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("clientId").toString()));
+        throw new co.astrada.client.FieldPathException("clientId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("clientId").toString()));
+      }
       }
   }
 

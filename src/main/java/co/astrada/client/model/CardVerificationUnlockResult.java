@@ -88,7 +88,7 @@ public class CardVerificationUnlockResult {
   }
 
   /**
-   * Whether an active lock actually existed and was cleared. &#x60;false&#x60; when the card had no active lock (the idempotent no-op case). 
+   * &#x60;true&#x60; when the card had failed attempts on record (locked or not) and they were cleared. &#x60;false&#x60; when there was nothing to clear (the idempotent no-op case). 
    * @return cleared
    */
   @javax.annotation.Nonnull
@@ -229,11 +229,15 @@ public class CardVerificationUnlockResult {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : CardVerificationUnlockResult.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("unlocked")) {
+      }
+      if (jsonObj.has("cleared")) {
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

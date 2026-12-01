@@ -30,3 +30,10 @@ jobs:
         run: mvn -B --no-transfer-progress install
       - name: Build and test the testing artifact
         run: mvn -B --no-transfer-progress -f testing/pom.xml verify
+      # The post-publish check (publish.yml's smoke job) against the jar just built, so a broken
+      # script fails here and not after a version is on Maven Central.
+      - name: Run the post-publish smoke check against the local build
+        if: matrix.java == 21
+        run: |
+          version="$(mvn -B -q --no-transfer-progress help:evaluate -Dexpression=project.version -DforceStdout)"
+          SMOKE_LOCAL=1 bash tools/smoke.sh "$version"
