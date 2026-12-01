@@ -1,5 +1,8 @@
 # BankAccountsApi
 
+> Deprecated since 3.0: call these through the client's namespaces instead (for example
+> `client.subaccounts().list(ListSubaccountsRequest.builder().limit(10).build())`); see the README.
+
 All URIs are relative to *https://api.astrada.co*
 
 | Method | HTTP request | Description |
@@ -37,6 +40,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -51,7 +55,7 @@ public class Example {
       BankAccountBackfillResult result = api.backfillBankAccount(bankAccountId, bankAccountBackfillParams);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("backfillBankAccount failed: " + e.getMessage());
     }
@@ -112,6 +116,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -124,7 +129,7 @@ public class Example {
     try {
       api.deleteBankAccount(bankAccountId);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("deleteBankAccount failed: " + e.getMessage());
     }
@@ -181,6 +186,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -194,7 +200,7 @@ public class Example {
       BankAccount result = api.getBankAccount(bankAccountId);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("getBankAccount failed: " + e.getMessage());
     }
@@ -250,6 +256,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -263,7 +270,7 @@ public class Example {
       BankAccountLinkCardsResult result = api.linkEnrolledCards(bankAccountLinkCardsParams);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("linkEnrolledCards failed: " + e.getMessage());
     }
@@ -319,6 +326,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -336,7 +344,7 @@ public class Example {
       BankAccountList result = api.listBankAccounts(subaccountId, state, cardId, limit, cursor);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("listBankAccounts failed: " + e.getMessage());
     }
@@ -382,7 +390,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 
 Refresh bank account
 
-Creates a new hosted link URL for the user to re-authenticate an account in &#x60;auth_required&#x60;. Any other state answers &#x60;400&#x60;. To ask the bank for new transactions, use &#x60;POST /bank-accounts/{bankAccountId}/transactions/refresh&#x60;. 
+Creates a new hosted link URL for the user to re-authenticate an account in &#x60;auth_required&#x60;. Any other state answers &#x60;400&#x60;. To ask the bank for new transactions, use &#x60;POST /bank-accounts/{bankAccountId}/transactions/refresh&#x60;.  When the bank data provider is temporarily unavailable it answers &#x60;503&#x60;; try again later. 
 
 ### Example
 ```java
@@ -396,6 +404,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -409,7 +418,7 @@ public class Example {
       BankAccountRefreshResult result = api.refreshBankAccount(bankAccountId);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("refreshBankAccount failed: " + e.getMessage());
     }
@@ -445,6 +454,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **403** | The token does not hold the &#x60;banking:write&#x60; scope this route needs. |  -  |
 | **404** | The resource was not found for this account. |  -  |
 | **500** | The service failed while handling the request. |  -  |
+| **503** | The bank data provider is temporarily unavailable. Try again later. The message can change, so do not parse it.  |  -  |
 
 <a id="refreshBankAccountTransactions"></a>
 # **refreshBankAccountTransactions** (needs banking:admin)
@@ -468,6 +478,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -481,7 +492,7 @@ public class Example {
       BankAccountTransactionsRefreshResult result = api.refreshBankAccountTransactions(bankAccountId);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("refreshBankAccountTransactions failed: " + e.getMessage());
     }
@@ -541,6 +552,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -554,7 +566,7 @@ public class Example {
       BankAccountMaintenanceResult result = api.runBankAccountMaintenance(bankAccountMaintenanceParams);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("runBankAccountMaintenance failed: " + e.getMessage());
     }
@@ -596,7 +608,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 
 Update bank account
 
-Updates a bank account. Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account&#39;s mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.  Each card in &#x60;cardIds&#x60; must belong to the same subaccount as the bank account. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a &#x60;409 Conflict&#x60; error.  A card that cannot take a bank-account link is also rejected with &#x60;409 Conflict&#x60; before any change is applied: one whose only enrollment is a bulk feed, or whose subscriptions are all in a dead, non-attachable state. The &#x60;message&#x60; names the card and says whether it is bulk-enrolled or has no live subscription. This body, like the \&quot;already linked\&quot; &#x60;409&#x60;, has no &#x60;code&#x60;. If the cards directory cannot be consulted, this screen is skipped (fail-open) rather than blocking the update.  &#x60;cardIds&#x60; is a full replacement. Send &#x60;cardIds: []&#x60; to clear explicit links (the scheduled mask sweep can re-link a matching card on its next run).  Cards Astrada created for the individual cardholders of a pooled American Express billing account are managed by the platform: a &#x60;cardIds&#x60; list without them does not remove them (they leave when the card is deactivated or the account is disconnected or deleted). An enrolled card that was linked for one such cardholder can be removed here, and stays removed: it is not linked again automatically.  Optionally include a &#x60;backfill&#x60; object with &#x60;startDate&#x60; and/or &#x60;endDate&#x60; to trigger a backfill of historical bank transactions for the specified date range. An automatically detected link re-matches the account&#39;s already-synced unmatched transactions around the new card&#39;s activity on its own; IMPORTING bank history from before the link (pulling older transactions from the provider) still happens only through this endpoint&#39;s &#x60;backfill&#x60;.  The current card set is always readable at &#x60;GET /bank-accounts/{bankAccountId}&#x60; (&#x60;cardIds&#x60;), and &#x60;GET /bank-accounts?cardId&#x3D;&#x60; finds the account a card is linked to. 
+Updates a bank account. Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account&#39;s mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.  Every card must be enrolled in the bank account&#39;s subaccount: a card being added from another subaccount answers &#x60;422&#x60; (&#x60;SUBACCOUNT_MISMATCH&#x60;) and nothing is saved. Cards already linked are not checked again. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a &#x60;409 Conflict&#x60; error.  A card that cannot take a bank-account link is also rejected with &#x60;409 Conflict&#x60; before any change is applied: one whose only enrollment is a bulk feed, or whose subscriptions are all in a dead, non-attachable state. The &#x60;message&#x60; names the card and says whether it is bulk-enrolled or has no live subscription. This body, like the \&quot;already linked\&quot; &#x60;409&#x60;, has no &#x60;code&#x60;. If the cards directory cannot be reached, a request that adds cards answers &#x60;503&#x60; (&#x60;CARDS_DIRECTORY_UNAVAILABLE&#x60;) and nothing is saved; a request that only removes cards goes through.  &#x60;cardIds&#x60; is a full replacement. Send &#x60;cardIds: []&#x60; to clear explicit links (the scheduled mask sweep can re-link a matching card on its next run).  Cards Astrada created for the individual cardholders of a pooled American Express billing account are managed by the platform: a &#x60;cardIds&#x60; list without them does not remove them (they leave when the card is deactivated or the account is disconnected or deleted). An enrolled card that was linked for one such cardholder can be removed here, and stays removed: it is not linked again automatically.  Optionally include a &#x60;backfill&#x60; object with &#x60;startDate&#x60; and/or &#x60;endDate&#x60; to trigger a backfill of historical bank transactions for the specified date range. An automatically detected link re-matches the account&#39;s already-synced unmatched transactions around the new card&#39;s activity on its own; IMPORTING bank history from before the link (pulling older transactions from the provider) still happens only through this endpoint&#39;s &#x60;backfill&#x60;.  The current card set is always readable at &#x60;GET /bank-accounts/{bankAccountId}&#x60; (&#x60;cardIds&#x60;), and &#x60;GET /bank-accounts?cardId&#x3D;&#x60; finds the account a card is linked to. 
 
 ### Example
 ```java
@@ -610,6 +622,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -624,7 +637,7 @@ public class Example {
       BankAccountUpdateResult result = api.updateBankAccount(bankAccountId, bankAccountUpdateParams);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("updateBankAccount failed: " + e.getMessage());
     }
@@ -661,5 +674,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **403** | The token does not hold the &#x60;banking:write&#x60; scope this route needs. |  -  |
 | **404** | The resource was not found for this account. |  -  |
 | **409** | The resource is not in a state that allows this request. |  -  |
+| **422** | A card being added is not enrolled in the bank account&#39;s subaccount. Nothing is saved. |  -  |
 | **500** | The service failed while handling the request. |  -  |
+| **503** | The API could not check which subaccount the cards being added are enrolled in. Nothing is saved; retry the request shortly. |  -  |
 

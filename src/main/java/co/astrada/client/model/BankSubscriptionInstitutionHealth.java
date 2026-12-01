@@ -83,6 +83,12 @@ public class BankSubscriptionInstitutionHealth {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final RefreshIntervalEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     RefreshIntervalEnum(String value) {
@@ -137,7 +143,7 @@ public class BankSubscriptionInstitutionHealth {
   public static final String SERIALIZED_NAME_INCIDENTS = "incidents";
   @SerializedName(SERIALIZED_NAME_INCIDENTS)
   @javax.annotation.Nullable
-  private List<BankInstitutionIncident> incidents = new ArrayList<>();
+  private List<BankInstitutionIncident> incidents;
 
   public static final String SERIALIZED_NAME_OBSERVED_AT = "observedAt";
   @SerializedName(SERIALIZED_NAME_OBSERVED_AT)
@@ -222,6 +228,21 @@ public class BankSubscriptionInstitutionHealth {
     this.refreshInterval = refreshInterval;
   }
 
+
+  /**
+   * {@code refreshInterval} as the API sent it, also a value this SDK does not know (then
+   * {@link #getRefreshInterval()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getRefreshIntervalRawValue() {
+    if (this.refreshInterval == null) {
+      return null;
+    }
+    if (this.refreshInterval == RefreshIntervalEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("refreshInterval") instanceof String) {
+      return (String) additionalProperties.get("refreshInterval");
+    }
+    return String.valueOf(this.refreshInterval.getValue());
+  }
 
   public BankSubscriptionInstitutionHealth incidents(@javax.annotation.Nullable List<BankInstitutionIncident> incidents) {
     this.incidents = incidents;
@@ -403,26 +424,39 @@ public class BankSubscriptionInstitutionHealth {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("success")) {
+      }
+      if (jsonObj.has("errorInstitution")) {
+      }
+      if (jsonObj.has("errorProvider")) {
+      }
+      if (jsonObj.has("refreshInterval")) {
       if ((jsonObj.get("refreshInterval") != null && !jsonObj.get("refreshInterval").isJsonNull()) && !jsonObj.get("refreshInterval").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `refreshInterval` to be a primitive type in the JSON string but got `%s`", jsonObj.get("refreshInterval").toString()));
+        throw new co.astrada.client.FieldPathException("refreshInterval", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("refreshInterval").toString()));
       }
       // validate the optional field `refreshInterval`
       if (jsonObj.get("refreshInterval") != null && !jsonObj.get("refreshInterval").isJsonNull()) {
-        RefreshIntervalEnum.validateJsonElement(jsonObj.get("refreshInterval"));
+        co.astrada.client.FieldPathException.at("refreshInterval", () -> RefreshIntervalEnum.validateJsonElement(jsonObj.get("refreshInterval")));
       }
+      }
+      if (jsonObj.has("incidents")) {
       if (jsonObj.get("incidents") != null && !jsonObj.get("incidents").isJsonNull()) {
         JsonArray jsonArrayincidents = jsonObj.getAsJsonArray("incidents");
         if (jsonArrayincidents != null) {
           // ensure the json data is an array
           if (!jsonObj.get("incidents").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `incidents` to be an array in the JSON string but got `%s`", jsonObj.get("incidents").toString()));
+            throw new co.astrada.client.FieldPathException("incidents", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("incidents").toString()));
           }
 
           // validate the optional field `incidents` (array)
           for (int i = 0; i < jsonArrayincidents.size(); i++) {
-            BankInstitutionIncident.validateJsonElement(jsonArrayincidents.get(i));
+            final int atincidents = i;
+            co.astrada.client.FieldPathException.at("incidents[" + atincidents + "]", () -> BankInstitutionIncident.validateJsonElement(jsonArrayincidents.get(atincidents)));
           };
         }
+      }
+      }
+      if (jsonObj.has("observedAt")) {
       }
   }
 

@@ -56,7 +56,7 @@ public class WebhookListEmbedded {
   public static final String SERIALIZED_NAME_ITEMS = "items";
   @SerializedName(SERIALIZED_NAME_ITEMS)
   @javax.annotation.Nullable
-  private List<Webhook> items = new ArrayList<>();
+  private List<Webhook> items;
 
   public WebhookListEmbedded() {
   }
@@ -212,19 +212,22 @@ public class WebhookListEmbedded {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("items")) {
       if (jsonObj.get("items") != null && !jsonObj.get("items").isJsonNull()) {
         JsonArray jsonArrayitems = jsonObj.getAsJsonArray("items");
         if (jsonArrayitems != null) {
           // ensure the json data is an array
           if (!jsonObj.get("items").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `items` to be an array in the JSON string but got `%s`", jsonObj.get("items").toString()));
+            throw new co.astrada.client.FieldPathException("items", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("items").toString()));
           }
 
           // validate the optional field `items` (array)
           for (int i = 0; i < jsonArrayitems.size(); i++) {
-            Webhook.validateJsonElement(jsonArrayitems.get(i));
+            final int atitems = i;
+            co.astrada.client.FieldPathException.at("items[" + atitems + "]", () -> Webhook.validateJsonElement(jsonArrayitems.get(atitems)));
           };
         }
+      }
       }
   }
 

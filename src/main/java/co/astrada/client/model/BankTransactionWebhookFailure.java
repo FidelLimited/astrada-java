@@ -227,11 +227,15 @@ public class BankTransactionWebhookFailure {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("id")) {
       if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+        throw new co.astrada.client.FieldPathException("id", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("id").toString()));
       }
+      }
+      if (jsonObj.has("error")) {
       if ((jsonObj.get("error") != null && !jsonObj.get("error").isJsonNull()) && !jsonObj.get("error").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `error` to be a primitive type in the JSON string but got `%s`", jsonObj.get("error").toString()));
+        throw new co.astrada.client.FieldPathException("error", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("error").toString()));
+      }
       }
   }
 

@@ -229,13 +229,17 @@ public class CursorPagination {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : CursorPagination.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("cursor")) {
       if ((jsonObj.get("cursor") != null && !jsonObj.get("cursor").isJsonNull()) && !jsonObj.get("cursor").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cursor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cursor").toString()));
+        throw new co.astrada.client.FieldPathException("cursor", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cursor").toString()));
+      }
+      }
+      if (jsonObj.has("hasMore")) {
       }
   }
 

@@ -56,7 +56,7 @@ public class TransactionLinks {
   public static final String SERIALIZED_NAME_MESSAGES = "messages";
   @SerializedName(SERIALIZED_NAME_MESSAGES)
   @javax.annotation.Nonnull
-  private List<Link> messages = new ArrayList<>();
+  private List<Link> messages;
 
   public static final String SERIALIZED_NAME_CARD = "card";
   @SerializedName(SERIALIZED_NAME_CARD)
@@ -292,32 +292,41 @@ public class TransactionLinks {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : TransactionLinks.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("messages")) {
       if (jsonObj.get("messages") != null) {
         if (!jsonObj.get("messages").isJsonArray()) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `messages` to be an array in the JSON string but got `%s`", jsonObj.get("messages").toString()));
+          throw new co.astrada.client.FieldPathException("messages", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("messages").toString()));
         }
         JsonArray jsonArraymessages = jsonObj.getAsJsonArray("messages");
         // validate the required field `messages` (array)
         for (int i = 0; i < jsonArraymessages.size(); i++) {
-          Link.validateJsonElement(jsonArraymessages.get(i));
+          final int atmessages = i;
+          co.astrada.client.FieldPathException.at("messages[" + atmessages + "]", () -> Link.validateJsonElement(jsonArraymessages.get(atmessages)));
         }
       }
+      }
+      if (jsonObj.has("card")) {
       // validate the optional field `card`
       if (jsonObj.get("card") != null && !jsonObj.get("card").isJsonNull()) {
-        Link.validateJsonElement(jsonObj.get("card"));
+        co.astrada.client.FieldPathException.at("card", () -> Link.validateJsonElement(jsonObj.get("card")));
       }
+      }
+      if (jsonObj.has("self")) {
       // validate the optional field `self`
       if (jsonObj.get("self") != null && !jsonObj.get("self").isJsonNull()) {
-        Link.validateJsonElement(jsonObj.get("self"));
+        co.astrada.client.FieldPathException.at("self", () -> Link.validateJsonElement(jsonObj.get("self")));
       }
+      }
+      if (jsonObj.has("subaccount")) {
       // validate the optional field `subaccount`
       if (jsonObj.get("subaccount") != null && !jsonObj.get("subaccount").isJsonNull()) {
-        Link.validateJsonElement(jsonObj.get("subaccount"));
+        co.astrada.client.FieldPathException.at("subaccount", () -> Link.validateJsonElement(jsonObj.get("subaccount")));
+      }
       }
   }
 

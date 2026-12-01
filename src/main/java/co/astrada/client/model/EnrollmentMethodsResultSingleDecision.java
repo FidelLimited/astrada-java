@@ -74,6 +74,12 @@ public class EnrollmentMethodsResultSingleDecision {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final ReasonEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     ReasonEnum(String value) {
@@ -162,6 +168,21 @@ public class EnrollmentMethodsResultSingleDecision {
     this.reason = reason;
   }
 
+
+  /**
+   * {@code reason} as the API sent it, also a value this SDK does not know (then
+   * {@link #getReason()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getReasonRawValue() {
+    if (this.reason == null) {
+      return null;
+    }
+    if (this.reason == ReasonEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("reason") instanceof String) {
+      return (String) additionalProperties.get("reason");
+    }
+    return String.valueOf(this.reason.getValue());
+  }
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -291,17 +312,21 @@ public class EnrollmentMethodsResultSingleDecision {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : EnrollmentMethodsResultSingleDecision.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("allowed")) {
+      }
+      if (jsonObj.has("reason")) {
       if ((jsonObj.get("reason") != null && !jsonObj.get("reason").isJsonNull()) && !jsonObj.get("reason").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reason").toString()));
+        throw new co.astrada.client.FieldPathException("reason", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("reason").toString()));
       }
       // validate the optional field `reason`
       if (jsonObj.get("reason") != null && !jsonObj.get("reason").isJsonNull()) {
-        ReasonEnum.validateJsonElement(jsonObj.get("reason"));
+        co.astrada.client.FieldPathException.at("reason", () -> ReasonEnum.validateJsonElement(jsonObj.get("reason")));
+      }
       }
   }
 

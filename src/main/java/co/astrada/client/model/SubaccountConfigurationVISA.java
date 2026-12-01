@@ -137,6 +137,12 @@ public class SubaccountConfigurationVISA {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final CountriesEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     CountriesEnum(String value) {
@@ -183,7 +189,7 @@ public class SubaccountConfigurationVISA {
   public static final String SERIALIZED_NAME_COUNTRIES = "countries";
   @SerializedName(SERIALIZED_NAME_COUNTRIES)
   @javax.annotation.Nonnull
-  private Set<CountriesEnum> countries = new LinkedHashSet<>();
+  private Set<CountriesEnum> countries;
 
   public static final String SERIALIZED_NAME_SINGLE_ENROLLMENT = "single-enrollment";
   @SerializedName(SERIALIZED_NAME_SINGLE_ENROLLMENT)
@@ -224,6 +230,16 @@ public class SubaccountConfigurationVISA {
     this.countries = countries;
   }
 
+
+  /**
+   * {@code countries} as the API sent it, every value as text in the order sent, also values this
+   * SDK does not know (those read {@code UNKNOWN} in {@link #getCountries()}). Null when absent or null.
+   */
+  @SuppressWarnings("unchecked")
+  public List<String> getCountriesRawValues() {
+    return co.astrada.client.EnumValues.raw(this.countries, CountriesEnum.UNKNOWN_DEFAULT_OPEN_API,
+        additionalProperties == null ? null : additionalProperties.get("countries"), v -> v.getValue());
+  }
 
   public SubaccountConfigurationVISA singleEnrollment(@javax.annotation.Nonnull SubaccountConfigurationVISASingleEnrollment singleEnrollment) {
     this.singleEnrollment = singleEnrollment;
@@ -393,21 +409,27 @@ public class SubaccountConfigurationVISA {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : SubaccountConfigurationVISA.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("countries")) {
       // ensure the required json array is present
       if (jsonObj.get("countries") == null) {
-        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+        throw new IllegalArgumentException("The required field `countries` is missing (expected an array)");
       } else if (!jsonObj.get("countries").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `countries` to be an array in the JSON string but got `%s`", jsonObj.get("countries").toString()));
+        throw new co.astrada.client.FieldPathException("countries", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("countries").toString()));
       }
+      }
+      if (jsonObj.has("single-enrollment")) {
       // validate the required field `single-enrollment`
-      SubaccountConfigurationVISASingleEnrollment.validateJsonElement(jsonObj.get("single-enrollment"));
+      co.astrada.client.FieldPathException.at("single-enrollment", () -> SubaccountConfigurationVISASingleEnrollment.validateJsonElement(jsonObj.get("single-enrollment")));
+      }
+      if (jsonObj.has("bulk-enrollment")) {
       // validate the required field `bulk-enrollment`
-      SubaccountConfigurationVISABulkEnrollment.validateJsonElement(jsonObj.get("bulk-enrollment"));
+      co.astrada.client.FieldPathException.at("bulk-enrollment", () -> SubaccountConfigurationVISABulkEnrollment.validateJsonElement(jsonObj.get("bulk-enrollment")));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
@@ -460,6 +482,7 @@ public class SubaccountConfigurationVISA {
              // serialize additional properties
              if (value.getAdditionalProperties() != null) {
                Set<String> knownEnumFields = new HashSet<String>();
+               if (value.getCountries() == null || !value.getCountries().contains(CountriesEnum.UNKNOWN_DEFAULT_OPEN_API)) knownEnumFields.add("countries");
                for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
                  if (knownEnumFields.contains(entry.getKey()))
                    continue;
@@ -517,6 +540,9 @@ public class SubaccountConfigurationVISA {
                      instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
                  }
                }
+             }
+             if (instance.getCountries() != null && instance.getCountries().contains(CountriesEnum.UNKNOWN_DEFAULT_OPEN_API) && jsonObj.get("countries").isJsonArray()) {
+               instance.putAdditionalProperty("countries", co.astrada.client.EnumValues.texts(jsonObj.get("countries").getAsJsonArray()));
              }
              return instance;
            }

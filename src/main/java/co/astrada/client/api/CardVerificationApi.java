@@ -41,6 +41,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * The generated CardVerificationApi methods, with every parameter by position.
+ *
+ * @deprecated since 3.0: use the client's namespaces ({@code client.subaccounts().list(request)} and
+ *     so on, see {@link co.astrada.client.AstradaResources}), which take request builders instead of
+ *     positional nulls. Kept in 3.x for code written against 2.x.
+ */
+@Deprecated
 public class CardVerificationApi {
     private ApiClient localVarApiClient;
     private int localHostIndex;
@@ -91,7 +99,7 @@ public class CardVerificationApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -166,7 +174,7 @@ public class CardVerificationApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -189,7 +197,7 @@ public class CardVerificationApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -214,7 +222,7 @@ public class CardVerificationApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -238,8 +246,9 @@ public class CardVerificationApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -319,8 +328,9 @@ public class CardVerificationApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -341,8 +351,9 @@ public class CardVerificationApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -365,8 +376,9 @@ public class CardVerificationApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -390,7 +402,7 @@ public class CardVerificationApi {
         <tr><td> 200 </td><td> The card&#39;s attempt lockout was cleared, or the card had no active lock (idempotent).  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -447,13 +459,15 @@ public class CardVerificationApi {
             throw new ApiException("Missing the required parameter 'cardVerificationUnlockParams' when calling unlockCardVerificationAttempts(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("UnlockCardVerificationAttempts", cardVerificationUnlockParams, null);
         return unlockCardVerificationAttemptsCall(cardVerificationUnlockParams, _callback);
 
     }
 
     /**
      * Unlock a card&#39;s verification attempt lockout
-     * Clear the cross-network verification **attempt lockout** for a card, identified by its &#x60;cardId&#x60;. This re-enables verification attempts for the card after it has been throttled by too many recent hard failures; the account-scoped, cross-network throttle that protects the non-HIGHEST tiers (Visa/Stripe, Mastercard/TNS). Idempotent: unlocking a card that has no active lock succeeds and clears nothing. The HIGHEST per-fingerprint lockout is **not** affected by this endpoint. 
+     * Clear the cross-network verification **attempt lockout** for a card, identified by its &#x60;cardId&#x60;. This re-enables verification attempts for the card after it has been throttled by too many recent hard failures; the account-scoped, cross-network throttle that protects the non-HIGHEST tiers. Idempotent: unlocking a card that has no active lock succeeds and clears nothing. The HIGHEST per-fingerprint lockout is **not** affected by this endpoint. 
      * @param cardVerificationUnlockParams  (required)
      * @return CardVerificationUnlockResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -464,7 +478,7 @@ public class CardVerificationApi {
         <tr><td> 200 </td><td> The card&#39;s attempt lockout was cleared, or the card had no active lock (idempotent).  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -475,7 +489,7 @@ public class CardVerificationApi {
 
     /**
      * Unlock a card&#39;s verification attempt lockout
-     * Clear the cross-network verification **attempt lockout** for a card, identified by its &#x60;cardId&#x60;. This re-enables verification attempts for the card after it has been throttled by too many recent hard failures; the account-scoped, cross-network throttle that protects the non-HIGHEST tiers (Visa/Stripe, Mastercard/TNS). Idempotent: unlocking a card that has no active lock succeeds and clears nothing. The HIGHEST per-fingerprint lockout is **not** affected by this endpoint. 
+     * Clear the cross-network verification **attempt lockout** for a card, identified by its &#x60;cardId&#x60;. This re-enables verification attempts for the card after it has been throttled by too many recent hard failures; the account-scoped, cross-network throttle that protects the non-HIGHEST tiers. Idempotent: unlocking a card that has no active lock succeeds and clears nothing. The HIGHEST per-fingerprint lockout is **not** affected by this endpoint. 
      * @param cardVerificationUnlockParams  (required)
      * @return ApiResponse&lt;CardVerificationUnlockResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -486,7 +500,7 @@ public class CardVerificationApi {
         <tr><td> 200 </td><td> The card&#39;s attempt lockout was cleared, or the card had no active lock (idempotent).  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -498,7 +512,7 @@ public class CardVerificationApi {
 
     /**
      * Unlock a card&#39;s verification attempt lockout (asynchronously)
-     * Clear the cross-network verification **attempt lockout** for a card, identified by its &#x60;cardId&#x60;. This re-enables verification attempts for the card after it has been throttled by too many recent hard failures; the account-scoped, cross-network throttle that protects the non-HIGHEST tiers (Visa/Stripe, Mastercard/TNS). Idempotent: unlocking a card that has no active lock succeeds and clears nothing. The HIGHEST per-fingerprint lockout is **not** affected by this endpoint. 
+     * Clear the cross-network verification **attempt lockout** for a card, identified by its &#x60;cardId&#x60;. This re-enables verification attempts for the card after it has been throttled by too many recent hard failures; the account-scoped, cross-network throttle that protects the non-HIGHEST tiers. Idempotent: unlocking a card that has no active lock succeeds and clears nothing. The HIGHEST per-fingerprint lockout is **not** affected by this endpoint. 
      * @param cardVerificationUnlockParams  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -510,7 +524,7 @@ public class CardVerificationApi {
         <tr><td> 200 </td><td> The card&#39;s attempt lockout was cleared, or the card had no active lock (idempotent).  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */

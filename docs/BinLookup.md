@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**bin** | **String** | The 6-digit Bank Identification Number (BIN) the answer was found under. It is always the first 6 digits of the &#x60;bin&#x60; you sent, even when you sent more; the rest of your input is never echoed back.  |  |
-|**network** | **String** | The card network (e.g., VISA, MASTERCARD, AMERICAN_EXPRESS). American Express is &#x60;AMERICAN_EXPRESS&#x60; here; other endpoints spell it &#x60;AMEX&#x60;. |  |
+|**network** | **String** | The card network (e.g., VISA, MASTERCARD, AMERICAN_EXPRESS). American Express is &#x60;AMERICAN_EXPRESS&#x60; here; transactions spell it &#x60;AMEX&#x60; and cards &#x60;amex&#x60;. |  |
 |**type** | [**TypeEnum**](#TypeEnum) | The card type (e.g., COMMERCIAL, CORPORATE, CONSUMER, SMALL_BUSINESS ) |  [optional] |
 |**fundingType** | [**FundingTypeEnum**](#FundingTypeEnum) | The card funding type (e.g., prepaid, debit, credit) |  |
 |**cardCategory** | [**CardCategoryEnum**](#CardCategoryEnum) | The card&#39;s commercial classification, carried through from the BIN reference dataset. More specific than &#x60;type&#x60;: it separates &#x60;FLEET&#x60;, &#x60;PURCHASING&#x60; and &#x60;GIFT&#x60; cards that &#x60;type&#x60; reports as &#x60;COMMERCIAL&#x60; or &#x60;CORPORATE&#x60;, and it is populated for many BINs where &#x60;type&#x60; is absent. &#x60;UNKNOWN&#x60; means the reference data does not classify the BIN; treat it as \&quot;not determined\&quot;, not as \&quot;consumer\&quot;.  |  [optional] |

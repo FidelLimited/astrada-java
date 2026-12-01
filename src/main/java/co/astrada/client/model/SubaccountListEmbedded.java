@@ -56,7 +56,7 @@ public class SubaccountListEmbedded {
   public static final String SERIALIZED_NAME_SUBACCOUNTS = "subaccounts";
   @SerializedName(SERIALIZED_NAME_SUBACCOUNTS)
   @javax.annotation.Nonnull
-  private List<Subaccount> subaccounts = new ArrayList<>();
+  private List<Subaccount> subaccounts;
 
   public SubaccountListEmbedded() {
   }
@@ -214,20 +214,23 @@ public class SubaccountListEmbedded {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : SubaccountListEmbedded.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("subaccounts")) {
       if (jsonObj.get("subaccounts") != null) {
         if (!jsonObj.get("subaccounts").isJsonArray()) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subaccounts` to be an array in the JSON string but got `%s`", jsonObj.get("subaccounts").toString()));
+          throw new co.astrada.client.FieldPathException("subaccounts", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("subaccounts").toString()));
         }
         JsonArray jsonArraysubaccounts = jsonObj.getAsJsonArray("subaccounts");
         // validate the required field `subaccounts` (array)
         for (int i = 0; i < jsonArraysubaccounts.size(); i++) {
-          Subaccount.validateJsonElement(jsonArraysubaccounts.get(i));
+          final int atsubaccounts = i;
+          co.astrada.client.FieldPathException.at("subaccounts[" + atsubaccounts + "]", () -> Subaccount.validateJsonElement(jsonArraysubaccounts.get(atsubaccounts)));
         }
+      }
       }
   }
 

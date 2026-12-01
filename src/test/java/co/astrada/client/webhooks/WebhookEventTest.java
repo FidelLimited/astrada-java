@@ -102,7 +102,8 @@ class WebhookEventTest {
 
     @Test
     void oneUnreadableMessageKeepsTheOthersAndAnUnreadableBodyIsAPayloadError() throws Exception {
-        String body = "{\"_embedded\":{\"messages\":[{\"id\":\"not-a-uuid\",\"dateTime\":\"yesterday\"},"
+        String body = "{\"_links\":{\"self\":{\"href\":\"/transactions/t-1\"}},"
+                + "\"_embedded\":{\"messages\":[{\"id\":\"not-a-uuid\",\"dateTime\":\"yesterday\"},"
                 + "{\"id\":\"2d3e4f5a-6b7c-4d8e-9f0a-1b2c3d4e5f6a\",\"dateTime\":\"2024-04-24T13:39:45Z\"}]}}";
         WebhookEvent event = new WebhookVerifier(SECRET).verifyAndParse(body, signed(WebhookEvent.TRANSACTION_CREATED, body));
         java.util.List<TransactionWebhookMessage> messages = event.getTransactionMessages();
@@ -111,8 +112,11 @@ class WebhookEventTest {
         assertEquals(false, messages.get(0).getDateTime().isParsed());
         assertEquals("2d3e4f5a-6b7c-4d8e-9f0a-1b2c3d4e5f6a", messages.get(1).getId().toString());
         assertEquals(true, messages.get(1).getDateTime().hasOffset());
-        // The body is not a Transaction (no required fields): a payload error, not a verification one.
-        assertThrows(WebhookEvent.WebhookPayloadException.class, event::getTransaction);
+        // The body lacks every required Transaction field. By default (lenient) the event is kept and
+        // those fields read as null; read strictly it is a payload error, not a verification one.
+        assertNull(event.getTransaction().getId());
+        assertThrows(WebhookEvent.WebhookPayloadException.class,
+                () -> co.astrada.client.Strictness.with(true, event::getTransaction));
     }
 
     @Test
@@ -122,7 +126,8 @@ class WebhookEventTest {
             assertThrows(WebhookEvent.WebhookPayloadException.class, event::getTransaction);
             assertThrows(WebhookEvent.WebhookPayloadException.class, event::getTransactionMessages);
         }
-        String body = "{\"_embedded\":{\"messages\":[{\"id\":{},\"dateTime\":{},\"network\":[1]}]}}";
+        String body = "{\"_links\":{\"self\":{\"href\":\"/transactions/t-1\"}},"
+                + "\"_embedded\":{\"messages\":[{\"id\":{},\"dateTime\":{},\"network\":[1]}]}}";
         TransactionWebhookMessage message = new WebhookVerifier(SECRET).verifyAndParse(body,
                 signed(WebhookEvent.TRANSACTION_UPDATED, body)).getTransactionMessages().get(0);
         assertNull(message.getId());

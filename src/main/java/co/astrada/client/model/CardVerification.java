@@ -75,13 +75,25 @@ public class CardVerification {
   private UUID cardId;
 
   /**
-   * Verification Step Type
+   * How the card was verified. &#x60;3DS&#x60;: the cardholder went through 3-D Secure. The other values mean no 3-D Secure was done: the issuer or our provider did not ask for it, or your risk tier let the card through (&#x60;AUTOMATIC_BYPASS&#x60;), Astrada staff verified it (&#x60;MANUAL_BYPASS&#x60;), or it is a published test card (&#x60;TEST_CARD_BYPASS&#x60;). 
    */
   @JsonAdapter(TypeEnum.Adapter.class)
   public enum TypeEnum {
     THREE_DS("3DS"),
     
+    AUTOMATIC_BYPASS("AUTOMATIC_BYPASS"),
+    
+    MANUAL_BYPASS("MANUAL_BYPASS"),
+    
+    TEST_CARD_BYPASS("TEST_CARD_BYPASS"),
+    
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final TypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -148,6 +160,12 @@ public class CardVerification {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final CurrentStepIdEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     CurrentStepIdEnum(String value) {
@@ -211,6 +229,12 @@ public class CardVerification {
     IN_PROGRESS("in-progress"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final StateEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -280,6 +304,12 @@ public class CardVerification {
     FRICTIONLESS("frictionless"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final AuthenticationFlowEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -432,7 +462,7 @@ public class CardVerification {
   }
 
   /**
-   * Verification Step Type
+   * How the card was verified. &#x60;3DS&#x60;: the cardholder went through 3-D Secure. The other values mean no 3-D Secure was done: the issuer or our provider did not ask for it, or your risk tier let the card through (&#x60;AUTOMATIC_BYPASS&#x60;), Astrada staff verified it (&#x60;MANUAL_BYPASS&#x60;), or it is a published test card (&#x60;TEST_CARD_BYPASS&#x60;). 
    * @return type
    */
   @javax.annotation.Nonnull
@@ -444,6 +474,21 @@ public class CardVerification {
     this.type = type;
   }
 
+
+  /**
+   * {@code type} as the API sent it, also a value this SDK does not know (then
+   * {@link #getType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getTypeRawValue() {
+    if (this.type == null) {
+      return null;
+    }
+    if (this.type == TypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("type") instanceof String) {
+      return (String) additionalProperties.get("type");
+    }
+    return String.valueOf(this.type.getValue());
+  }
 
   public CardVerification currentStepId(@javax.annotation.Nullable CurrentStepIdEnum currentStepId) {
     this.currentStepId = currentStepId;
@@ -464,6 +509,21 @@ public class CardVerification {
   }
 
 
+  /**
+   * {@code currentStepId} as the API sent it, also a value this SDK does not know (then
+   * {@link #getCurrentStepId()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getCurrentStepIdRawValue() {
+    if (this.currentStepId == null) {
+      return null;
+    }
+    if (this.currentStepId == CurrentStepIdEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("currentStepId") instanceof String) {
+      return (String) additionalProperties.get("currentStepId");
+    }
+    return String.valueOf(this.currentStepId.getValue());
+  }
+
   public CardVerification state(@javax.annotation.Nonnull StateEnum state) {
     this.state = state;
     return this;
@@ -482,6 +542,21 @@ public class CardVerification {
     this.state = state;
   }
 
+
+  /**
+   * {@code state} as the API sent it, also a value this SDK does not know (then
+   * {@link #getState()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getStateRawValue() {
+    if (this.state == null) {
+      return null;
+    }
+    if (this.state == StateEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("state") instanceof String) {
+      return (String) additionalProperties.get("state");
+    }
+    return String.valueOf(this.state.getValue());
+  }
 
   public CardVerification clientSecret(@javax.annotation.Nullable String clientSecret) {
     this.clientSecret = clientSecret;
@@ -539,6 +614,21 @@ public class CardVerification {
     this.authenticationFlow = authenticationFlow;
   }
 
+
+  /**
+   * {@code authenticationFlow} as the API sent it, also a value this SDK does not know (then
+   * {@link #getAuthenticationFlow()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getAuthenticationFlowRawValue() {
+    if (this.authenticationFlow == null) {
+      return null;
+    }
+    if (this.authenticationFlow == AuthenticationFlowEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("authenticationFlow") instanceof String) {
+      return (String) additionalProperties.get("authenticationFlow");
+    }
+    return String.valueOf(this.authenticationFlow.getValue());
+  }
 
   public CardVerification failureReason(@javax.annotation.Nullable FailureReason failureReason) {
     this.failureReason = failureReason;
@@ -747,55 +837,81 @@ public class CardVerification {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : CardVerification.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("_links")) {
       // validate the required field `_links`
-      CardVerificationLinks.validateJsonElement(jsonObj.get("_links"));
+      co.astrada.client.FieldPathException.at("_links", () -> CardVerificationLinks.validateJsonElement(jsonObj.get("_links")));
+      }
+      if (jsonObj.has("id")) {
       if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+        throw new co.astrada.client.FieldPathException("id", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("id").toString()));
       }
+      }
+      if (jsonObj.has("subaccountId")) {
       if (!jsonObj.get("subaccountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subaccountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subaccountId").toString()));
+        throw new co.astrada.client.FieldPathException("subaccountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("subaccountId").toString()));
       }
+      }
+      if (jsonObj.has("cardId")) {
       if (!jsonObj.get("cardId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardId").toString()));
+        throw new co.astrada.client.FieldPathException("cardId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cardId").toString()));
       }
+      }
+      if (jsonObj.has("type")) {
       if (!jsonObj.get("type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+        throw new co.astrada.client.FieldPathException("type", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("type").toString()));
       }
       // validate the required field `type`
-      TypeEnum.validateJsonElement(jsonObj.get("type"));
+      co.astrada.client.FieldPathException.at("type", () -> TypeEnum.validateJsonElement(jsonObj.get("type")));
+      }
+      if (jsonObj.has("currentStepId")) {
       if ((jsonObj.get("currentStepId") != null && !jsonObj.get("currentStepId").isJsonNull()) && !jsonObj.get("currentStepId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `currentStepId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currentStepId").toString()));
+        throw new co.astrada.client.FieldPathException("currentStepId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("currentStepId").toString()));
       }
       // validate the optional field `currentStepId`
       if (jsonObj.get("currentStepId") != null && !jsonObj.get("currentStepId").isJsonNull()) {
-        CurrentStepIdEnum.validateJsonElement(jsonObj.get("currentStepId"));
+        co.astrada.client.FieldPathException.at("currentStepId", () -> CurrentStepIdEnum.validateJsonElement(jsonObj.get("currentStepId")));
       }
+      }
+      if (jsonObj.has("state")) {
       if (!jsonObj.get("state").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `state` to be a primitive type in the JSON string but got `%s`", jsonObj.get("state").toString()));
+        throw new co.astrada.client.FieldPathException("state", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("state").toString()));
       }
       // validate the required field `state`
-      StateEnum.validateJsonElement(jsonObj.get("state"));
+      co.astrada.client.FieldPathException.at("state", () -> StateEnum.validateJsonElement(jsonObj.get("state")));
+      }
+      if (jsonObj.has("clientSecret")) {
       if ((jsonObj.get("clientSecret") != null && !jsonObj.get("clientSecret").isJsonNull()) && !jsonObj.get("clientSecret").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `clientSecret` to be a primitive type in the JSON string but got `%s`", jsonObj.get("clientSecret").toString()));
+        throw new co.astrada.client.FieldPathException("clientSecret", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("clientSecret").toString()));
       }
+      }
+      if (jsonObj.has("stripePublishableKey")) {
       if ((jsonObj.get("stripePublishableKey") != null && !jsonObj.get("stripePublishableKey").isJsonNull()) && !jsonObj.get("stripePublishableKey").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `stripePublishableKey` to be a primitive type in the JSON string but got `%s`", jsonObj.get("stripePublishableKey").toString()));
+        throw new co.astrada.client.FieldPathException("stripePublishableKey", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("stripePublishableKey").toString()));
       }
+      }
+      if (jsonObj.has("authenticationFlow")) {
       if ((jsonObj.get("authenticationFlow") != null && !jsonObj.get("authenticationFlow").isJsonNull()) && !jsonObj.get("authenticationFlow").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `authenticationFlow` to be a primitive type in the JSON string but got `%s`", jsonObj.get("authenticationFlow").toString()));
+        throw new co.astrada.client.FieldPathException("authenticationFlow", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("authenticationFlow").toString()));
       }
       // validate the optional field `authenticationFlow`
       if (jsonObj.get("authenticationFlow") != null && !jsonObj.get("authenticationFlow").isJsonNull()) {
-        AuthenticationFlowEnum.validateJsonElement(jsonObj.get("authenticationFlow"));
+        co.astrada.client.FieldPathException.at("authenticationFlow", () -> AuthenticationFlowEnum.validateJsonElement(jsonObj.get("authenticationFlow")));
       }
+      }
+      if (jsonObj.has("failureReason")) {
       // validate the optional field `failureReason`
       if (jsonObj.get("failureReason") != null && !jsonObj.get("failureReason").isJsonNull()) {
-        FailureReason.validateJsonElement(jsonObj.get("failureReason"));
+        co.astrada.client.FieldPathException.at("failureReason", () -> FailureReason.validateJsonElement(jsonObj.get("failureReason")));
+      }
+      }
+      if (jsonObj.has("createdAt")) {
+      }
+      if (jsonObj.has("updatedAt")) {
       }
   }
 

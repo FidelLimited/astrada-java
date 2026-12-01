@@ -145,7 +145,7 @@ public class NetworkBulkFeedCreateParams extends AbstractOpenApiSchema {
                     // deserialize NetworkBulkFeedCreateAmex
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        NetworkBulkFeedCreateAmex.validateJsonElement(jsonElement);
+                        co.astrada.client.Strictness.strictly(() -> NetworkBulkFeedCreateAmex.validateJsonElement(jsonElement));
                         actualAdapter = adapterNetworkBulkFeedCreateAmex;
                         match++;
                         log.log(Level.FINER, "Input data matches schema 'NetworkBulkFeedCreateAmex'");
@@ -157,7 +157,7 @@ public class NetworkBulkFeedCreateParams extends AbstractOpenApiSchema {
                     // deserialize NetworkBulkFeedCreateMastercard
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        NetworkBulkFeedCreateMastercard.validateJsonElement(jsonElement);
+                        co.astrada.client.Strictness.strictly(() -> NetworkBulkFeedCreateMastercard.validateJsonElement(jsonElement));
                         actualAdapter = adapterNetworkBulkFeedCreateMastercard;
                         match++;
                         log.log(Level.FINER, "Input data matches schema 'NetworkBulkFeedCreateMastercard'");
@@ -169,7 +169,7 @@ public class NetworkBulkFeedCreateParams extends AbstractOpenApiSchema {
                     // deserialize NetworkBulkFeedCreateVisa
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        NetworkBulkFeedCreateVisa.validateJsonElement(jsonElement);
+                        co.astrada.client.Strictness.strictly(() -> NetworkBulkFeedCreateVisa.validateJsonElement(jsonElement));
                         actualAdapter = adapterNetworkBulkFeedCreateVisa;
                         match++;
                         log.log(Level.FINER, "Input data matches schema 'NetworkBulkFeedCreateVisa'");
@@ -298,7 +298,7 @@ public class NetworkBulkFeedCreateParams extends AbstractOpenApiSchema {
         ArrayList<String> errorMessages = new ArrayList<>();
         // validate the json string with NetworkBulkFeedCreateAmex
         try {
-            NetworkBulkFeedCreateAmex.validateJsonElement(jsonElement);
+            co.astrada.client.Strictness.strictly(() -> NetworkBulkFeedCreateAmex.validateJsonElement(jsonElement));
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NetworkBulkFeedCreateAmex failed with `%s`.", e.getMessage()));
@@ -306,7 +306,7 @@ public class NetworkBulkFeedCreateParams extends AbstractOpenApiSchema {
         }
         // validate the json string with NetworkBulkFeedCreateMastercard
         try {
-            NetworkBulkFeedCreateMastercard.validateJsonElement(jsonElement);
+            co.astrada.client.Strictness.strictly(() -> NetworkBulkFeedCreateMastercard.validateJsonElement(jsonElement));
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NetworkBulkFeedCreateMastercard failed with `%s`.", e.getMessage()));
@@ -314,7 +314,7 @@ public class NetworkBulkFeedCreateParams extends AbstractOpenApiSchema {
         }
         // validate the json string with NetworkBulkFeedCreateVisa
         try {
-            NetworkBulkFeedCreateVisa.validateJsonElement(jsonElement);
+            co.astrada.client.Strictness.strictly(() -> NetworkBulkFeedCreateVisa.validateJsonElement(jsonElement));
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NetworkBulkFeedCreateVisa failed with `%s`.", e.getMessage()));

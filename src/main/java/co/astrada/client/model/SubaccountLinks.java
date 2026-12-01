@@ -230,16 +230,20 @@ public class SubaccountLinks {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : SubaccountLinks.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("self")) {
       // validate the required field `self`
-      Link.validateJsonElement(jsonObj.get("self"));
+      co.astrada.client.FieldPathException.at("self", () -> Link.validateJsonElement(jsonObj.get("self")));
+      }
+      if (jsonObj.has("team-link")) {
       // validate the optional field `team-link`
       if (jsonObj.get("team-link") != null && !jsonObj.get("team-link").isJsonNull()) {
-        Link.validateJsonElement(jsonObj.get("team-link"));
+        co.astrada.client.FieldPathException.at("team-link", () -> Link.validateJsonElement(jsonObj.get("team-link")));
+      }
       }
   }
 

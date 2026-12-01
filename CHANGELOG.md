@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.0 (2026-12-01)
+
+- feat!: Java SDK 3.0, one client with request builders
+- fix: accept a pattern-described local dateTime from the spec
+
 ## 2.0.1 (2026-11-30)
 
 **Breaking:** `Astrada.builder().build()` now throws `IllegalStateException` unless you call `environment(...)` or

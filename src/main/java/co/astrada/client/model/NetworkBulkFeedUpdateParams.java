@@ -230,6 +230,10 @@ public class NetworkBulkFeedUpdateParams {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("transactionStartDate")) {
+      }
+      if (jsonObj.has("expectedCardCount")) {
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

@@ -279,17 +279,25 @@ public class NetworkBulkEnrollmentBinInfo {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("issuerName")) {
       if ((jsonObj.get("issuerName") != null && !jsonObj.get("issuerName").isJsonNull()) && !jsonObj.get("issuerName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `issuerName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("issuerName").toString()));
+        throw new co.astrada.client.FieldPathException("issuerName", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("issuerName").toString()));
       }
+      }
+      if (jsonObj.has("issuerCountry")) {
       if ((jsonObj.get("issuerCountry") != null && !jsonObj.get("issuerCountry").isJsonNull()) && !jsonObj.get("issuerCountry").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `issuerCountry` to be a primitive type in the JSON string but got `%s`", jsonObj.get("issuerCountry").toString()));
+        throw new co.astrada.client.FieldPathException("issuerCountry", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("issuerCountry").toString()));
       }
+      }
+      if (jsonObj.has("type")) {
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+        throw new co.astrada.client.FieldPathException("type", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("type").toString()));
       }
+      }
+      if (jsonObj.has("fundingType")) {
       if ((jsonObj.get("fundingType") != null && !jsonObj.get("fundingType").isJsonNull()) && !jsonObj.get("fundingType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `fundingType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("fundingType").toString()));
+        throw new co.astrada.client.FieldPathException("fundingType", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("fundingType").toString()));
+      }
       }
   }
 

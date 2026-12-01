@@ -201,8 +201,10 @@ public class BankLinkSyncResult {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("message")) {
       if ((jsonObj.get("message") != null && !jsonObj.get("message").isJsonNull()) && !jsonObj.get("message").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
+        throw new co.astrada.client.FieldPathException("message", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("message").toString()));
+      }
       }
   }
 

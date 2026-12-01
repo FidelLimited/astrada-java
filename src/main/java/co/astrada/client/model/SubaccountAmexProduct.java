@@ -229,13 +229,17 @@ public class SubaccountAmexProduct {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("clearing")) {
       // validate the optional field `clearing`
       if (jsonObj.get("clearing") != null && !jsonObj.get("clearing").isJsonNull()) {
-        SubaccountAmexProductClearing.validateJsonElement(jsonObj.get("clearing"));
+        co.astrada.client.FieldPathException.at("clearing", () -> SubaccountAmexProductClearing.validateJsonElement(jsonObj.get("clearing")));
       }
+      }
+      if (jsonObj.has("realTimeAuth")) {
       // validate the optional field `realTimeAuth`
       if (jsonObj.get("realTimeAuth") != null && !jsonObj.get("realTimeAuth").isJsonNull()) {
-        SubaccountAmexProductRealTimeAuth.validateJsonElement(jsonObj.get("realTimeAuth"));
+        co.astrada.client.FieldPathException.at("realTimeAuth", () -> SubaccountAmexProductRealTimeAuth.validateJsonElement(jsonObj.get("realTimeAuth")));
+      }
       }
   }
 

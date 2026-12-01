@@ -69,6 +69,11 @@ public class Card {
   @javax.annotation.Nonnull
   private UUID id;
 
+  public static final String SERIALIZED_NAME_ACCOUNT_ID = "accountId";
+  @SerializedName(SERIALIZED_NAME_ACCOUNT_ID)
+  @javax.annotation.Nullable
+  private UUID accountId;
+
   public static final String SERIALIZED_NAME_SUBACCOUNT_ID = "subaccountId";
   @SerializedName(SERIALIZED_NAME_SUBACCOUNT_ID)
   @javax.annotation.Nonnull
@@ -95,7 +100,7 @@ public class Card {
   private String last4digits;
 
   /**
-   * The card network that processes payments for this card. &#x60;amex&#x60; and &#x60;null&#x60; occur only on bank-derived cards: Amex-institution connections mint &#x60;amex&#x60;; other institutions cannot reveal the network from bank data, so it stays &#x60;null&#x60; until the card is PAN-enrolled (upgrade-in-place). 
+   * The card network that processes payments for this card. &#x60;null&#x60; occurs only on bank-derived cards whose institution cannot reveal the network from bank data, until the card is PAN-enrolled (upgrade-in-place). 
    */
   @JsonAdapter(NetworkEnum.Adapter.class)
   public enum NetworkEnum {
@@ -106,6 +111,12 @@ public class Card {
     AMEX("amex"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final NetworkEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -184,6 +195,12 @@ public class Card {
     SGP("SGP"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final CountryEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -303,6 +320,25 @@ public class Card {
   }
 
 
+  public Card accountId(@javax.annotation.Nullable UUID accountId) {
+    this.accountId = accountId;
+    return this;
+  }
+
+  /**
+   * The unique identifier of the account related to this entity.
+   * @return accountId
+   */
+  @javax.annotation.Nullable
+  public UUID getAccountId() {
+    return accountId;
+  }
+
+  public void setAccountId(@javax.annotation.Nullable UUID accountId) {
+    this.accountId = accountId;
+  }
+
+
   public Card subaccountId(@javax.annotation.Nonnull UUID subaccountId) {
     this.subaccountId = subaccountId;
     return this;
@@ -328,7 +364,7 @@ public class Card {
   }
 
   /**
-   * The month that the card will expire in MM format.
+   * The month the card expires, 1 to 12. A card from a bank sign-in shows 12/2099 until the card is entered by number. When the issuer sends no expiry, Astrada sets a date 24 months after it first received the card.
    * minimum: 1
    * maximum: 12
    * @return expiryMonth
@@ -349,7 +385,7 @@ public class Card {
   }
 
   /**
-   * The year that the card will expire in YYYY format.
+   * The year the card expires, in YYYY format. See &#x60;expiryMonth&#x60; for the values that stand in for a missing expiry.
    * @return expiryYear
    */
   @javax.annotation.Nonnull
@@ -406,7 +442,7 @@ public class Card {
   }
 
   /**
-   * The card network that processes payments for this card. &#x60;amex&#x60; and &#x60;null&#x60; occur only on bank-derived cards: Amex-institution connections mint &#x60;amex&#x60;; other institutions cannot reveal the network from bank data, so it stays &#x60;null&#x60; until the card is PAN-enrolled (upgrade-in-place). 
+   * The card network that processes payments for this card. &#x60;null&#x60; occurs only on bank-derived cards whose institution cannot reveal the network from bank data, until the card is PAN-enrolled (upgrade-in-place). 
    * @return network
    */
   @javax.annotation.Nullable
@@ -418,6 +454,21 @@ public class Card {
     this.network = network;
   }
 
+
+  /**
+   * {@code network} as the API sent it, also a value this SDK does not know (then
+   * {@link #getNetwork()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getNetworkRawValue() {
+    if (this.network == null) {
+      return null;
+    }
+    if (this.network == NetworkEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("network") instanceof String) {
+      return (String) additionalProperties.get("network");
+    }
+    return String.valueOf(this.network.getValue());
+  }
 
   public Card country(@javax.annotation.Nonnull CountryEnum country) {
     this.country = country;
@@ -437,6 +488,21 @@ public class Card {
     this.country = country;
   }
 
+
+  /**
+   * {@code country} as the API sent it, also a value this SDK does not know (then
+   * {@link #getCountry()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getCountryRawValue() {
+    if (this.country == null) {
+      return null;
+    }
+    if (this.country == CountryEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("country") instanceof String) {
+      return (String) additionalProperties.get("country");
+    }
+    return String.valueOf(this.country.getValue());
+  }
 
   public Card createdAt(@javax.annotation.Nonnull OffsetDateTime createdAt) {
     this.createdAt = createdAt;
@@ -535,6 +601,7 @@ public class Card {
     return Objects.equals(this.links, card.links) &&
         Objects.equals(this.embedded, card.embedded) &&
         Objects.equals(this.id, card.id) &&
+        Objects.equals(this.accountId, card.accountId) &&
         Objects.equals(this.subaccountId, card.subaccountId) &&
         Objects.equals(this.expiryMonth, card.expiryMonth) &&
         Objects.equals(this.expiryYear, card.expiryYear) &&
@@ -549,7 +616,7 @@ public class Card {
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, embedded, id, subaccountId, expiryMonth, expiryYear, first6digits, last4digits, network, country, createdAt, updatedAt, additionalProperties);
+    return Objects.hash(links, embedded, id, accountId, subaccountId, expiryMonth, expiryYear, first6digits, last4digits, network, country, createdAt, updatedAt, additionalProperties);
   }
 
   @Override
@@ -559,6 +626,7 @@ public class Card {
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("    embedded: ").append(toIndentedString(embedded)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
     sb.append("    subaccountId: ").append(toIndentedString(subaccountId)).append("\n");
     sb.append("    expiryMonth: ").append(toIndentedString(expiryMonth)).append("\n");
     sb.append("    expiryYear: ").append(toIndentedString(expiryYear)).append("\n");
@@ -590,7 +658,7 @@ public class Card {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("_links", "_embedded", "id", "subaccountId", "expiryMonth", "expiryYear", "first6digits", "last4digits", "network", "country", "createdAt", "updatedAt"));
+    openapiFields = new HashSet<String>(Arrays.asList("_links", "_embedded", "id", "accountId", "subaccountId", "expiryMonth", "expiryYear", "first6digits", "last4digits", "network", "country", "createdAt", "updatedAt"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("_links", "id", "subaccountId", "expiryMonth", "expiryYear", "last4digits", "country", "createdAt", "updatedAt"));
@@ -624,41 +692,70 @@ public class Card {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : Card.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("_links")) {
       // validate the required field `_links`
-      CardLinks.validateJsonElement(jsonObj.get("_links"));
+      co.astrada.client.FieldPathException.at("_links", () -> CardLinks.validateJsonElement(jsonObj.get("_links")));
+      }
+      if (jsonObj.has("_embedded")) {
       // validate the optional field `_embedded`
       if (jsonObj.get("_embedded") != null && !jsonObj.get("_embedded").isJsonNull()) {
-        CardEmbedded.validateJsonElement(jsonObj.get("_embedded"));
+        co.astrada.client.FieldPathException.at("_embedded", () -> CardEmbedded.validateJsonElement(jsonObj.get("_embedded")));
       }
+      }
+      if (jsonObj.has("id")) {
       if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+        throw new co.astrada.client.FieldPathException("id", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("id").toString()));
       }
+      }
+      if (jsonObj.has("accountId")) {
+      if ((jsonObj.get("accountId") != null && !jsonObj.get("accountId").isJsonNull()) && !jsonObj.get("accountId").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("accountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("accountId").toString()));
+      }
+      }
+      if (jsonObj.has("subaccountId")) {
       if (!jsonObj.get("subaccountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subaccountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subaccountId").toString()));
+        throw new co.astrada.client.FieldPathException("subaccountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("subaccountId").toString()));
       }
+      }
+      if (jsonObj.has("expiryMonth")) {
+      }
+      if (jsonObj.has("expiryYear")) {
+      }
+      if (jsonObj.has("first6digits")) {
       if ((jsonObj.get("first6digits") != null && !jsonObj.get("first6digits").isJsonNull()) && !jsonObj.get("first6digits").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `first6digits` to be a primitive type in the JSON string but got `%s`", jsonObj.get("first6digits").toString()));
+        throw new co.astrada.client.FieldPathException("first6digits", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("first6digits").toString()));
       }
+      }
+      if (jsonObj.has("last4digits")) {
       if (!jsonObj.get("last4digits").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `last4digits` to be a primitive type in the JSON string but got `%s`", jsonObj.get("last4digits").toString()));
+        throw new co.astrada.client.FieldPathException("last4digits", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("last4digits").toString()));
       }
+      }
+      if (jsonObj.has("network")) {
       if ((jsonObj.get("network") != null && !jsonObj.get("network").isJsonNull()) && !jsonObj.get("network").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `network` to be a primitive type in the JSON string but got `%s`", jsonObj.get("network").toString()));
+        throw new co.astrada.client.FieldPathException("network", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("network").toString()));
       }
       // validate the optional field `network`
       if (jsonObj.get("network") != null && !jsonObj.get("network").isJsonNull()) {
-        NetworkEnum.validateJsonElement(jsonObj.get("network"));
+        co.astrada.client.FieldPathException.at("network", () -> NetworkEnum.validateJsonElement(jsonObj.get("network")));
       }
+      }
+      if (jsonObj.has("country")) {
       if (!jsonObj.get("country").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `country` to be a primitive type in the JSON string but got `%s`", jsonObj.get("country").toString()));
+        throw new co.astrada.client.FieldPathException("country", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("country").toString()));
       }
       // validate the required field `country`
-      CountryEnum.validateJsonElement(jsonObj.get("country"));
+      co.astrada.client.FieldPathException.at("country", () -> CountryEnum.validateJsonElement(jsonObj.get("country")));
+      }
+      if (jsonObj.has("createdAt")) {
+      }
+      if (jsonObj.has("updatedAt")) {
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

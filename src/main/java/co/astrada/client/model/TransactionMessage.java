@@ -71,6 +71,11 @@ public class TransactionMessage {
   @javax.annotation.Nonnull
   private TransactionMessageAcceptor acceptor;
 
+  public static final String SERIALIZED_NAME_ACCOUNT_ID = "accountId";
+  @SerializedName(SERIALIZED_NAME_ACCOUNT_ID)
+  @javax.annotation.Nullable
+  private UUID accountId;
+
   public static final String SERIALIZED_NAME_APPROVAL_CODE = "approvalCode";
   @SerializedName(SERIALIZED_NAME_APPROVAL_CODE)
   @javax.annotation.Nullable
@@ -138,6 +143,12 @@ public class TransactionMessage {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final MessageTypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     MessageTypeEnum(String value) {
@@ -187,7 +198,7 @@ public class TransactionMessage {
   private MessageTypeEnum messageType;
 
   /**
-   * The rail that processed this payment. &#x60;OPEN_BANKING&#x60; marks a bank-sourced message with no card-network involvement (the concrete provider is in &#x60;bankData.provider&#x60;).
+   * The rail that processed this payment. &#x60;OPEN_BANKING&#x60; marks a message built from a bank posting whose card network isn&#39;t known (the concrete provider is in &#x60;bankData.provider&#x60;). Not every bank-built message carries it; see [Bank-only transactions](https://docs.astrada.co/docs/bank-linking-webhooks-and-events#bank-only-transactions).
    */
   @JsonAdapter(NetworkEnum.Adapter.class)
   public enum NetworkEnum {
@@ -200,6 +211,12 @@ public class TransactionMessage {
     OPEN_BANKING("OPEN_BANKING"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final NetworkEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -264,6 +281,12 @@ public class TransactionMessage {
     DECLINED("DECLINED"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final ResultEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -354,6 +377,12 @@ public class TransactionMessage {
     ADMIN_02("ADMIN_02"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final TransactionTypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -471,13 +500,32 @@ public class TransactionMessage {
   }
 
 
+  public TransactionMessage accountId(@javax.annotation.Nullable UUID accountId) {
+    this.accountId = accountId;
+    return this;
+  }
+
+  /**
+   * The unique identifier of the account related to this entity.
+   * @return accountId
+   */
+  @javax.annotation.Nullable
+  public UUID getAccountId() {
+    return accountId;
+  }
+
+  public void setAccountId(@javax.annotation.Nullable UUID accountId) {
+    this.accountId = accountId;
+  }
+
+
   public TransactionMessage approvalCode(@javax.annotation.Nullable String approvalCode) {
     this.approvalCode = approvalCode;
     return this;
   }
 
   /**
-   * Unique code that authorizes a transaction message, sent by the card issuer/issuer-processor when approving a transaction. Always absent on bank-only messages; no card authorization occurred (its absence, together with the &#x60;bank_&#x60;-prefixed transactionReference, is the marker of a bank-only message).
+   * Unique code that authorizes a transaction message, sent by the card issuer/issuer-processor when approving a transaction. &#x60;UNKNOWN&#x60; when the network sent no usable code. Always absent on bank-only messages; no card authorization occurred (its absence, together with the &#x60;bank_&#x60;-prefixed transactionReference, is the marker of a bank-only message).
    * @return approvalCode
    */
   @javax.annotation.Nullable
@@ -572,7 +620,7 @@ public class TransactionMessage {
   }
 
   /**
-   * The type of card used in the transaction. The only available value is &#39;virtual&#39; and the field is nullable.
+   * The type of card used in the transaction. The only value is &#x60;virtual&#x60;; &#x60;null&#x60; otherwise.
    * @return cardType
    */
   @javax.annotation.Nullable
@@ -591,7 +639,7 @@ public class TransactionMessage {
   }
 
   /**
-   * The amount in the currency of the country of issuance. The transactionAmount and cardholderBillingAmount values may differ in case of international transactions.
+   * The amount in the currency of the country of issuance. The transactionAmount and cardholderBillingAmount values may differ in case of international transactions. A decimal amount in the currency&#39;s main unit (for example &#x60;45.00&#x60; USD), not cents.
    * @return cardholderBillingAmount
    */
   @javax.annotation.Nonnull
@@ -648,7 +696,7 @@ public class TransactionMessage {
   }
 
   /**
-   * The timestamp of the transaction message (e.g. authorization, movement of funds, etc) following ISO 8601 format. The timezone depends on the card network: - **Visa/Amex**: UTC (suffixed with &#x60;Z&#x60;) - **Mastercard**: Local time zone of the merchant/acquirer (no &#x60;Z&#x60; suffix, timezone offset not included)  The presence or absence of the &#x60;Z&#x60; suffix indicates whether the value is UTC or local time.  Some messages carry an end-of-day value rather than the moment they happened: - **Visa clearings** (&#x60;FINL_ADVC&#x60;, &#x60;FINL_REQU&#x60;): the settlement date at &#x60;23:59:59Z&#x60;. - **Visa reversals** (&#x60;AUTH_ADVC&#x60; with a negative &#x60;transactionAmount&#x60;): &#x60;23:59:59Z&#x60; on the UTC day Astrada received the reversal. - **Amex clearings**: the business date at &#x60;23:59:59Z&#x60;.  For the date of the purchase itself, use the transaction&#39;s &#x60;transactionOccurrenceDate&#x60;. 
+   * The timestamp of the transaction message (e.g. authorization, movement of funds, etc) following ISO 8601 format. The timezone depends on the card network: - **Visa/Amex**: UTC (suffixed with &#x60;Z&#x60;) - **Mastercard**: Local time zone of the merchant/acquirer (no &#x60;Z&#x60; suffix, timezone offset not included)  The presence or absence of the &#x60;Z&#x60; suffix indicates whether the value is UTC or local time.  Some messages carry an end-of-day value rather than the moment they happened: - **Mastercard clearings** (&#x60;FINL_ADVC&#x60;): the settlement date at &#x60;23:59:59&#x60; (no &#x60;Z&#x60;). - **Visa clearings** (&#x60;FINL_ADVC&#x60;): the settlement date at &#x60;23:59:59Z&#x60;. - **Visa refunds** (&#x60;FINL_ADVC&#x60; with a negative &#x60;transactionAmount&#x60;): &#x60;23:59:59Z&#x60; on the UTC day Astrada received them. - **Amex clearings**: the business date at &#x60;23:59:59Z&#x60;.  Visa reversals (&#x60;AUTH_ADVC&#x60; with a negative &#x60;transactionAmount&#x60;) and Visa &#x60;FINL_REQU&#x60; messages carry the time they happened.  For the date of the purchase itself, use the transaction&#39;s &#x60;transactionOccurrenceDate&#x60;. 
    * @return dateTime
    */
   @javax.annotation.Nonnull
@@ -680,13 +728,28 @@ public class TransactionMessage {
   }
 
 
+  /**
+   * {@code messageType} as the API sent it, also a value this SDK does not know (then
+   * {@link #getMessageType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getMessageTypeRawValue() {
+    if (this.messageType == null) {
+      return null;
+    }
+    if (this.messageType == MessageTypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("messageType") instanceof String) {
+      return (String) additionalProperties.get("messageType");
+    }
+    return String.valueOf(this.messageType.getValue());
+  }
+
   public TransactionMessage network(@javax.annotation.Nonnull NetworkEnum network) {
     this.network = network;
     return this;
   }
 
   /**
-   * The rail that processed this payment. &#x60;OPEN_BANKING&#x60; marks a bank-sourced message with no card-network involvement (the concrete provider is in &#x60;bankData.provider&#x60;).
+   * The rail that processed this payment. &#x60;OPEN_BANKING&#x60; marks a message built from a bank posting whose card network isn&#39;t known (the concrete provider is in &#x60;bankData.provider&#x60;). Not every bank-built message carries it; see [Bank-only transactions](https://docs.astrada.co/docs/bank-linking-webhooks-and-events#bank-only-transactions).
    * @return network
    */
   @javax.annotation.Nonnull
@@ -698,6 +761,21 @@ public class TransactionMessage {
     this.network = network;
   }
 
+
+  /**
+   * {@code network} as the API sent it, also a value this SDK does not know (then
+   * {@link #getNetwork()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getNetworkRawValue() {
+    if (this.network == null) {
+      return null;
+    }
+    if (this.network == NetworkEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("network") instanceof String) {
+      return (String) additionalProperties.get("network");
+    }
+    return String.valueOf(this.network.getValue());
+  }
 
   public TransactionMessage subaccountId(@javax.annotation.Nonnull UUID subaccountId) {
     this.subaccountId = subaccountId;
@@ -737,13 +815,28 @@ public class TransactionMessage {
   }
 
 
+  /**
+   * {@code result} as the API sent it, also a value this SDK does not know (then
+   * {@link #getResult()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getResultRawValue() {
+    if (this.result == null) {
+      return null;
+    }
+    if (this.result == ResultEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("result") instanceof String) {
+      return (String) additionalProperties.get("result");
+    }
+    return String.valueOf(this.result.getValue());
+  }
+
   public TransactionMessage transactionAmount(@javax.annotation.Nonnull BigDecimal transactionAmount) {
     this.transactionAmount = transactionAmount;
     return this;
   }
 
   /**
-   * The amount of the transaction message in the currency it was charged in. In the case of international transactions, the transactionAmount and cardholderBillingAmount may differ due to being in different currencies.
+   * The amount of the transaction message in the currency it was charged in. In the case of international transactions, the transactionAmount and cardholderBillingAmount may differ due to being in different currencies. A decimal amount in the currency&#39;s main unit (for example &#x60;45.00&#x60; USD), not cents.
    * @return transactionAmount
    */
   @javax.annotation.Nonnull
@@ -812,6 +905,21 @@ public class TransactionMessage {
     this.transactionType = transactionType;
   }
 
+
+  /**
+   * {@code transactionType} as the API sent it, also a value this SDK does not know (then
+   * {@link #getTransactionType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getTransactionTypeRawValue() {
+    if (this.transactionType == null) {
+      return null;
+    }
+    if (this.transactionType == TransactionTypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("transactionType") instanceof String) {
+      return (String) additionalProperties.get("transactionType");
+    }
+    return String.valueOf(this.transactionType.getValue());
+  }
 
   public TransactionMessage transmissionDateTime(@javax.annotation.Nullable OffsetDateTime transmissionDateTime) {
     this.transmissionDateTime = transmissionDateTime;
@@ -891,6 +999,7 @@ public class TransactionMessage {
     return Objects.equals(this.links, transactionMessage.links) &&
         Objects.equals(this.id, transactionMessage.id) &&
         Objects.equals(this.acceptor, transactionMessage.acceptor) &&
+        Objects.equals(this.accountId, transactionMessage.accountId) &&
         Objects.equals(this.approvalCode, transactionMessage.approvalCode) &&
         Objects.equals(this.traceId, transactionMessage.traceId) &&
         Objects.equals(this.discountAmount, transactionMessage.discountAmount) &&
@@ -915,7 +1024,7 @@ public class TransactionMessage {
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, acceptor, approvalCode, traceId, discountAmount, bankData, cardId, cardType, cardholderBillingAmount, cardholderBillingCurrency, createdDateTime, dateTime, messageType, network, subaccountId, result, transactionAmount, transactionCurrency, transactionReference, transactionType, transmissionDateTime, additionalProperties);
+    return Objects.hash(links, id, acceptor, accountId, approvalCode, traceId, discountAmount, bankData, cardId, cardType, cardholderBillingAmount, cardholderBillingCurrency, createdDateTime, dateTime, messageType, network, subaccountId, result, transactionAmount, transactionCurrency, transactionReference, transactionType, transmissionDateTime, additionalProperties);
   }
 
   @Override
@@ -925,6 +1034,7 @@ public class TransactionMessage {
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    acceptor: ").append(toIndentedString(acceptor)).append("\n");
+    sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
     sb.append("    approvalCode: ").append(toIndentedString(approvalCode)).append("\n");
     sb.append("    traceId: ").append(toIndentedString(traceId)).append("\n");
     sb.append("    discountAmount: ").append(toIndentedString(discountAmount)).append("\n");
@@ -966,7 +1076,7 @@ public class TransactionMessage {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("_links", "id", "acceptor", "approvalCode", "traceId", "discountAmount", "bankData", "cardId", "cardType", "cardholderBillingAmount", "cardholderBillingCurrency", "createdDateTime", "dateTime", "messageType", "network", "subaccountId", "result", "transactionAmount", "transactionCurrency", "transactionReference", "transactionType", "transmissionDateTime"));
+    openapiFields = new HashSet<String>(Arrays.asList("_links", "id", "acceptor", "accountId", "approvalCode", "traceId", "discountAmount", "bankData", "cardId", "cardType", "cardholderBillingAmount", "cardholderBillingCurrency", "createdDateTime", "dateTime", "messageType", "network", "subaccountId", "result", "transactionAmount", "transactionCurrency", "transactionReference", "transactionType", "transmissionDateTime"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("_links", "id", "acceptor", "cardId", "cardholderBillingAmount", "cardholderBillingCurrency", "createdDateTime", "dateTime", "messageType", "network", "subaccountId", "result", "transactionAmount", "transactionCurrency", "transactionReference", "transactionType", "transmissionDateTime"));
@@ -1000,70 +1110,119 @@ public class TransactionMessage {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : TransactionMessage.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("_links")) {
       // validate the required field `_links`
-      TransactionMessageLinks.validateJsonElement(jsonObj.get("_links"));
+      co.astrada.client.FieldPathException.at("_links", () -> TransactionMessageLinks.validateJsonElement(jsonObj.get("_links")));
+      }
+      if (jsonObj.has("id")) {
       if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+        throw new co.astrada.client.FieldPathException("id", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("id").toString()));
       }
+      }
+      if (jsonObj.has("acceptor")) {
       // validate the required field `acceptor`
-      TransactionMessageAcceptor.validateJsonElement(jsonObj.get("acceptor"));
+      co.astrada.client.FieldPathException.at("acceptor", () -> TransactionMessageAcceptor.validateJsonElement(jsonObj.get("acceptor")));
+      }
+      if (jsonObj.has("accountId")) {
+      if ((jsonObj.get("accountId") != null && !jsonObj.get("accountId").isJsonNull()) && !jsonObj.get("accountId").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("accountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("accountId").toString()));
+      }
+      }
+      if (jsonObj.has("approvalCode")) {
       if ((jsonObj.get("approvalCode") != null && !jsonObj.get("approvalCode").isJsonNull()) && !jsonObj.get("approvalCode").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `approvalCode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("approvalCode").toString()));
+        throw new co.astrada.client.FieldPathException("approvalCode", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("approvalCode").toString()));
       }
+      }
+      if (jsonObj.has("traceId")) {
       if ((jsonObj.get("traceId") != null && !jsonObj.get("traceId").isJsonNull()) && !jsonObj.get("traceId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `traceId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("traceId").toString()));
+        throw new co.astrada.client.FieldPathException("traceId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("traceId").toString()));
       }
+      }
+      if (jsonObj.has("discountAmount")) {
+      }
+      if (jsonObj.has("bankData")) {
       // validate the optional field `bankData`
       if (jsonObj.get("bankData") != null && !jsonObj.get("bankData").isJsonNull()) {
-        TransactionMessageBankData.validateJsonElement(jsonObj.get("bankData"));
+        co.astrada.client.FieldPathException.at("bankData", () -> TransactionMessageBankData.validateJsonElement(jsonObj.get("bankData")));
       }
+      }
+      if (jsonObj.has("cardId")) {
       if ((jsonObj.get("cardId") != null && !jsonObj.get("cardId").isJsonNull()) && !jsonObj.get("cardId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardId").toString()));
+        throw new co.astrada.client.FieldPathException("cardId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cardId").toString()));
       }
+      }
+      if (jsonObj.has("cardType")) {
       if ((jsonObj.get("cardType") != null && !jsonObj.get("cardType").isJsonNull()) && !jsonObj.get("cardType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardType").toString()));
+        throw new co.astrada.client.FieldPathException("cardType", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cardType").toString()));
       }
+      }
+      if (jsonObj.has("cardholderBillingAmount")) {
+      }
+      if (jsonObj.has("cardholderBillingCurrency")) {
       if (!jsonObj.get("cardholderBillingCurrency").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardholderBillingCurrency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardholderBillingCurrency").toString()));
+        throw new co.astrada.client.FieldPathException("cardholderBillingCurrency", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cardholderBillingCurrency").toString()));
       }
+      }
+      if (jsonObj.has("createdDateTime")) {
+      }
+      if (jsonObj.has("dateTime")) {
       if (!jsonObj.get("dateTime").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `dateTime` to be a primitive type in the JSON string but got `%s`", jsonObj.get("dateTime").toString()));
+        throw new co.astrada.client.FieldPathException("dateTime", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("dateTime").toString()));
       }
+      }
+      if (jsonObj.has("messageType")) {
       if (!jsonObj.get("messageType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `messageType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("messageType").toString()));
+        throw new co.astrada.client.FieldPathException("messageType", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("messageType").toString()));
       }
       // validate the required field `messageType`
-      MessageTypeEnum.validateJsonElement(jsonObj.get("messageType"));
+      co.astrada.client.FieldPathException.at("messageType", () -> MessageTypeEnum.validateJsonElement(jsonObj.get("messageType")));
+      }
+      if (jsonObj.has("network")) {
       if (!jsonObj.get("network").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `network` to be a primitive type in the JSON string but got `%s`", jsonObj.get("network").toString()));
+        throw new co.astrada.client.FieldPathException("network", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("network").toString()));
       }
       // validate the required field `network`
-      NetworkEnum.validateJsonElement(jsonObj.get("network"));
-      if (!jsonObj.get("subaccountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subaccountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subaccountId").toString()));
+      co.astrada.client.FieldPathException.at("network", () -> NetworkEnum.validateJsonElement(jsonObj.get("network")));
       }
+      if (jsonObj.has("subaccountId")) {
+      if (!jsonObj.get("subaccountId").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("subaccountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("subaccountId").toString()));
+      }
+      }
+      if (jsonObj.has("result")) {
       if (!jsonObj.get("result").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `result` to be a primitive type in the JSON string but got `%s`", jsonObj.get("result").toString()));
+        throw new co.astrada.client.FieldPathException("result", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("result").toString()));
       }
       // validate the required field `result`
-      ResultEnum.validateJsonElement(jsonObj.get("result"));
+      co.astrada.client.FieldPathException.at("result", () -> ResultEnum.validateJsonElement(jsonObj.get("result")));
+      }
+      if (jsonObj.has("transactionAmount")) {
+      }
+      if (jsonObj.has("transactionCurrency")) {
       if (!jsonObj.get("transactionCurrency").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `transactionCurrency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("transactionCurrency").toString()));
+        throw new co.astrada.client.FieldPathException("transactionCurrency", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("transactionCurrency").toString()));
       }
+      }
+      if (jsonObj.has("transactionReference")) {
       if (!jsonObj.get("transactionReference").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `transactionReference` to be a primitive type in the JSON string but got `%s`", jsonObj.get("transactionReference").toString()));
+        throw new co.astrada.client.FieldPathException("transactionReference", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("transactionReference").toString()));
       }
+      }
+      if (jsonObj.has("transactionType")) {
       if ((jsonObj.get("transactionType") != null && !jsonObj.get("transactionType").isJsonNull()) && !jsonObj.get("transactionType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `transactionType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("transactionType").toString()));
+        throw new co.astrada.client.FieldPathException("transactionType", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("transactionType").toString()));
       }
       if (jsonObj.get("transactionType") != null && !jsonObj.get("transactionType").isJsonNull()) {
       // validate the required field `transactionType`
-      TransactionTypeEnum.validateJsonElement(jsonObj.get("transactionType"));
+      co.astrada.client.FieldPathException.at("transactionType", () -> TransactionTypeEnum.validateJsonElement(jsonObj.get("transactionType")));
+      }
+      }
+      if (jsonObj.has("transmissionDateTime")) {
       }
   }
 
@@ -1071,7 +1230,7 @@ public class TransactionMessage {
     private static final java.util.Set<String> KEPT_NULLS = java.util.Collections.unmodifiableSet(
         new java.util.HashSet<String>(java.util.Arrays.asList(new String[] { "cardId", "transactionType", "transmissionDateTime",  })));
     private static final java.util.Set<String> NULLABLE_FIELDS = java.util.Collections.unmodifiableSet(
-        new java.util.HashSet<String>(java.util.Arrays.asList(new String[] { "approvalCode", "traceId", "discountAmount", "bankData", "cardId", "transactionType", "transmissionDateTime",  })));
+        new java.util.HashSet<String>(java.util.Arrays.asList(new String[] { "approvalCode", "traceId", "discountAmount", "bankData", "cardId", "cardType", "transactionType", "transmissionDateTime",  })));
 
     private static void rememberNulls(TransactionMessage instance, JsonObject jsonObj) {
       for (String key : NULLABLE_FIELDS) {

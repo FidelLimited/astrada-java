@@ -253,14 +253,20 @@ public class CardholderUpdateParamsCorporate {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("id")) {
       if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+        throw new co.astrada.client.FieldPathException("id", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("id").toString()));
       }
+      }
+      if (jsonObj.has("employeeId")) {
       if ((jsonObj.get("employeeId") != null && !jsonObj.get("employeeId").isJsonNull()) && !jsonObj.get("employeeId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `employeeId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("employeeId").toString()));
+        throw new co.astrada.client.FieldPathException("employeeId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("employeeId").toString()));
       }
+      }
+      if (jsonObj.has("alternativeEmployeeId")) {
       if ((jsonObj.get("alternativeEmployeeId") != null && !jsonObj.get("alternativeEmployeeId").isJsonNull()) && !jsonObj.get("alternativeEmployeeId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `alternativeEmployeeId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("alternativeEmployeeId").toString()));
+        throw new co.astrada.client.FieldPathException("alternativeEmployeeId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("alternativeEmployeeId").toString()));
+      }
       }
   }
 

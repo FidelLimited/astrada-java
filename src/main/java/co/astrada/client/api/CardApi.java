@@ -33,6 +33,7 @@ import co.astrada.client.model.Cardholder;
 import co.astrada.client.model.CardholderUpdateParams;
 import co.astrada.client.model.Problem;
 import java.util.UUID;
+import co.astrada.client.model.UnprocessableEntity;
 import co.astrada.client.model.ValidationProblem;
 
 import java.lang.reflect.Type;
@@ -41,6 +42,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * The generated CardApi methods, with every parameter by position.
+ *
+ * @deprecated since 3.0: use the client's namespaces ({@code client.subaccounts().list(request)} and
+ *     so on, see {@link co.astrada.client.AstradaResources}), which take request builders instead of
+ *     positional nulls. Kept in 3.x for code written against 2.x.
+ */
+@Deprecated
 public class CardApi {
     private ApiClient localVarApiClient;
     private int localHostIndex;
@@ -92,7 +101,7 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -172,7 +181,7 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -196,7 +205,7 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -222,7 +231,7 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -247,7 +256,7 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -322,7 +331,7 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -345,7 +354,7 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -370,7 +379,7 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -390,7 +399,7 @@ public class CardApi {
      * @param subaccountId  (optional)
      * @param networkBulkFeedId  (optional)
      * @param expand Embed the card&#39;s related &#x60;cardholder&#x60; resource under &#x60;_embedded&#x60; so one call returns the card together with its cardholder instead of a follow-up &#x60;GET /cards/{cardId}/cardholder&#x60;.  - &#x60;cardholder&#x60; embeds the cardholder exactly as &#x60;GET /cards/{cardId}/cardholder&#x60; serves it and   requires the &#x60;cardholder:read&#x60; scope.  A request asking to expand a resource its credentials cannot read is refused with &#x60;403&#x60; (&#x60;Missing scope &#39;cardholder:read&#39;&#x60;). When the card has no cardholder, the &#x60;cardholder&#x60; key is absent from &#x60;_embedded&#x60;; &#x60;_links&#x60; are unchanged.  Send &#x60;expand&#x3D;cardholder&#x60;. A repeated &#x60;expand&#x60; key, an empty value or an unknown value is refused with &#x60;400&#x60;.  (optional)
-     * @param limit Maximum number of items to return (optional, default to 25)
+     * @param limit Maximum number of items to return (optional, default to 50)
      * @param offset The offset to use for pagination. Identifies the position of the first item returned in the collection (optional, default to 0)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -402,7 +411,7 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -498,7 +507,7 @@ public class CardApi {
      * @param subaccountId  (optional)
      * @param networkBulkFeedId  (optional)
      * @param expand Embed the card&#39;s related &#x60;cardholder&#x60; resource under &#x60;_embedded&#x60; so one call returns the card together with its cardholder instead of a follow-up &#x60;GET /cards/{cardId}/cardholder&#x60;.  - &#x60;cardholder&#x60; embeds the cardholder exactly as &#x60;GET /cards/{cardId}/cardholder&#x60; serves it and   requires the &#x60;cardholder:read&#x60; scope.  A request asking to expand a resource its credentials cannot read is refused with &#x60;403&#x60; (&#x60;Missing scope &#39;cardholder:read&#39;&#x60;). When the card has no cardholder, the &#x60;cardholder&#x60; key is absent from &#x60;_embedded&#x60;; &#x60;_links&#x60; are unchanged.  Send &#x60;expand&#x3D;cardholder&#x60;. A repeated &#x60;expand&#x60; key, an empty value or an unknown value is refused with &#x60;400&#x60;.  (optional)
-     * @param limit Maximum number of items to return (optional, default to 25)
+     * @param limit Maximum number of items to return (optional, default to 50)
      * @param offset The offset to use for pagination. Identifies the position of the first item returned in the collection (optional, default to 0)
      * @return CardList
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -509,7 +518,7 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -527,7 +536,7 @@ public class CardApi {
      * @param subaccountId  (optional)
      * @param networkBulkFeedId  (optional)
      * @param expand Embed the card&#39;s related &#x60;cardholder&#x60; resource under &#x60;_embedded&#x60; so one call returns the card together with its cardholder instead of a follow-up &#x60;GET /cards/{cardId}/cardholder&#x60;.  - &#x60;cardholder&#x60; embeds the cardholder exactly as &#x60;GET /cards/{cardId}/cardholder&#x60; serves it and   requires the &#x60;cardholder:read&#x60; scope.  A request asking to expand a resource its credentials cannot read is refused with &#x60;403&#x60; (&#x60;Missing scope &#39;cardholder:read&#39;&#x60;). When the card has no cardholder, the &#x60;cardholder&#x60; key is absent from &#x60;_embedded&#x60;; &#x60;_links&#x60; are unchanged.  Send &#x60;expand&#x3D;cardholder&#x60;. A repeated &#x60;expand&#x60; key, an empty value or an unknown value is refused with &#x60;400&#x60;.  (optional)
-     * @param limit Maximum number of items to return (optional, default to 25)
+     * @param limit Maximum number of items to return (optional, default to 50)
      * @param offset The offset to use for pagination. Identifies the position of the first item returned in the collection (optional, default to 0)
      * @return ApiResponse&lt;CardList&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -538,7 +547,7 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -557,7 +566,7 @@ public class CardApi {
      * @param subaccountId  (optional)
      * @param networkBulkFeedId  (optional)
      * @param expand Embed the card&#39;s related &#x60;cardholder&#x60; resource under &#x60;_embedded&#x60; so one call returns the card together with its cardholder instead of a follow-up &#x60;GET /cards/{cardId}/cardholder&#x60;.  - &#x60;cardholder&#x60; embeds the cardholder exactly as &#x60;GET /cards/{cardId}/cardholder&#x60; serves it and   requires the &#x60;cardholder:read&#x60; scope.  A request asking to expand a resource its credentials cannot read is refused with &#x60;403&#x60; (&#x60;Missing scope &#39;cardholder:read&#39;&#x60;). When the card has no cardholder, the &#x60;cardholder&#x60; key is absent from &#x60;_embedded&#x60;; &#x60;_links&#x60; are unchanged.  Send &#x60;expand&#x3D;cardholder&#x60;. A repeated &#x60;expand&#x60; key, an empty value or an unknown value is refused with &#x60;400&#x60;.  (optional)
-     * @param limit Maximum number of items to return (optional, default to 25)
+     * @param limit Maximum number of items to return (optional, default to 50)
      * @param offset The offset to use for pagination. Identifies the position of the first item returned in the collection (optional, default to 0)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -569,7 +578,7 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -594,8 +603,9 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> The card was enrolled through a Network Bulk Feed, which supplies its cardholder data, so it cannot be updated here. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -658,13 +668,15 @@ public class CardApi {
             throw new ApiException("Missing the required parameter 'cardholderUpdateParams' when calling updateCardholder(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("UpdateCardholder", cardholderUpdateParams, null);
         return updateCardholderCall(cardId, cardholderUpdateParams, _callback);
 
     }
 
     /**
      * Update cardholder information
-     * Updates cardholder information for a specific card. Use this endpoint to simulate cardholder data that would typically be received through a Network Bulk Feed. This is useful for testing your integration against bulk-enrolled cards without waiting for actual network feed data.  **Note:** This endpoint requires the &#x60;cardholder:write&#x60; scope and must be directly enabled by Astrada. 
+     * Updates cardholder information for a specific card. Use this endpoint on a single-enrolled card to simulate the cardholder data that would typically be received through a Network Bulk Feed. This is useful for testing how your integration handles bulk-enrolled cards when you have no bulk program to test with.  A card that was itself enrolled through a Network Bulk Feed gets its cardholder data from the feed, and this endpoint answers &#x60;422&#x60; for it.  **Note:** This endpoint requires the &#x60;cardholder:write&#x60; scope and must be directly enabled by Astrada. 
      * @param cardId  (required)
      * @param cardholderUpdateParams  (required)
      * @return Cardholder
@@ -676,8 +688,9 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> The card was enrolled through a Network Bulk Feed, which supplies its cardholder data, so it cannot be updated here. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -688,7 +701,7 @@ public class CardApi {
 
     /**
      * Update cardholder information
-     * Updates cardholder information for a specific card. Use this endpoint to simulate cardholder data that would typically be received through a Network Bulk Feed. This is useful for testing your integration against bulk-enrolled cards without waiting for actual network feed data.  **Note:** This endpoint requires the &#x60;cardholder:write&#x60; scope and must be directly enabled by Astrada. 
+     * Updates cardholder information for a specific card. Use this endpoint on a single-enrolled card to simulate the cardholder data that would typically be received through a Network Bulk Feed. This is useful for testing how your integration handles bulk-enrolled cards when you have no bulk program to test with.  A card that was itself enrolled through a Network Bulk Feed gets its cardholder data from the feed, and this endpoint answers &#x60;422&#x60; for it.  **Note:** This endpoint requires the &#x60;cardholder:write&#x60; scope and must be directly enabled by Astrada. 
      * @param cardId  (required)
      * @param cardholderUpdateParams  (required)
      * @return ApiResponse&lt;Cardholder&gt;
@@ -700,8 +713,9 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> The card was enrolled through a Network Bulk Feed, which supplies its cardholder data, so it cannot be updated here. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -713,7 +727,7 @@ public class CardApi {
 
     /**
      * Update cardholder information (asynchronously)
-     * Updates cardholder information for a specific card. Use this endpoint to simulate cardholder data that would typically be received through a Network Bulk Feed. This is useful for testing your integration against bulk-enrolled cards without waiting for actual network feed data.  **Note:** This endpoint requires the &#x60;cardholder:write&#x60; scope and must be directly enabled by Astrada. 
+     * Updates cardholder information for a specific card. Use this endpoint on a single-enrolled card to simulate the cardholder data that would typically be received through a Network Bulk Feed. This is useful for testing how your integration handles bulk-enrolled cards when you have no bulk program to test with.  A card that was itself enrolled through a Network Bulk Feed gets its cardholder data from the feed, and this endpoint answers &#x60;422&#x60; for it.  **Note:** This endpoint requires the &#x60;cardholder:write&#x60; scope and must be directly enabled by Astrada. 
      * @param cardId  (required)
      * @param cardholderUpdateParams  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -726,8 +740,9 @@ public class CardApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> The card was enrolled through a Network Bulk Feed, which supplies its cardholder data, so it cannot be updated here. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */

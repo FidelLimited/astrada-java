@@ -254,6 +254,12 @@ public class BankAccountBackfillParams {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("startDate")) {
+      }
+      if (jsonObj.has("endDate")) {
+      }
+      if (jsonObj.has("loadHistoric")) {
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

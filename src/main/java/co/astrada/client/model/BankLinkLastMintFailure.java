@@ -67,6 +67,12 @@ public class BankLinkLastMintFailure {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final KindEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     KindEnum(String value) {
@@ -160,6 +166,21 @@ public class BankLinkLastMintFailure {
     this.kind = kind;
   }
 
+
+  /**
+   * {@code kind} as the API sent it, also a value this SDK does not know (then
+   * {@link #getKind()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getKindRawValue() {
+    if (this.kind == null) {
+      return null;
+    }
+    if (this.kind == KindEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("kind") instanceof String) {
+      return (String) additionalProperties.get("kind");
+    }
+    return String.valueOf(this.kind.getValue());
+  }
 
   public BankLinkLastMintFailure failedAccountCount(@javax.annotation.Nullable Integer failedAccountCount) {
     this.failedAccountCount = failedAccountCount;
@@ -308,12 +329,18 @@ public class BankLinkLastMintFailure {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("at")) {
+      }
+      if (jsonObj.has("kind")) {
       if ((jsonObj.get("kind") != null && !jsonObj.get("kind").isJsonNull()) && !jsonObj.get("kind").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `kind` to be a primitive type in the JSON string but got `%s`", jsonObj.get("kind").toString()));
+        throw new co.astrada.client.FieldPathException("kind", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("kind").toString()));
       }
       // validate the optional field `kind`
       if (jsonObj.get("kind") != null && !jsonObj.get("kind").isJsonNull()) {
-        KindEnum.validateJsonElement(jsonObj.get("kind"));
+        co.astrada.client.FieldPathException.at("kind", () -> KindEnum.validateJsonElement(jsonObj.get("kind")));
+      }
+      }
+      if (jsonObj.has("failedAccountCount")) {
       }
   }
 
