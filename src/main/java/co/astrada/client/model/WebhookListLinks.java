@@ -228,13 +228,17 @@ public class WebhookListLinks implements co.astrada.client.pagination.NextLink {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("self")) {
       // validate the optional field `self`
       if (jsonObj.get("self") != null && !jsonObj.get("self").isJsonNull()) {
-        Link.validateJsonElement(jsonObj.get("self"));
+        co.astrada.client.FieldPathException.at("self", () -> Link.validateJsonElement(jsonObj.get("self")));
       }
+      }
+      if (jsonObj.has("next")) {
       // validate the optional field `next`
       if (jsonObj.get("next") != null && !jsonObj.get("next").isJsonNull()) {
-        Link.validateJsonElement(jsonObj.get("next"));
+        co.astrada.client.FieldPathException.at("next", () -> Link.validateJsonElement(jsonObj.get("next")));
+      }
       }
   }
 

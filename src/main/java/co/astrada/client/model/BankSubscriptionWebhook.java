@@ -68,6 +68,12 @@ public class BankSubscriptionWebhook {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final StatusEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     StatusEnum(String value) {
@@ -156,6 +162,21 @@ public class BankSubscriptionWebhook {
     this.status = status;
   }
 
+
+  /**
+   * {@code status} as the API sent it, also a value this SDK does not know (then
+   * {@link #getStatus()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getStatusRawValue() {
+    if (this.status == null) {
+      return null;
+    }
+    if (this.status == StatusEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("status") instanceof String) {
+      return (String) additionalProperties.get("status");
+    }
+    return String.valueOf(this.status.getValue());
+  }
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -285,19 +306,23 @@ public class BankSubscriptionWebhook {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BankSubscriptionWebhook.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("url")) {
       if ((jsonObj.get("url") != null && !jsonObj.get("url").isJsonNull()) && !jsonObj.get("url").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("url").toString()));
+        throw new co.astrada.client.FieldPathException("url", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("url").toString()));
       }
+      }
+      if (jsonObj.has("status")) {
       if (!jsonObj.get("status").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
+        throw new co.astrada.client.FieldPathException("status", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("status").toString()));
       }
       // validate the required field `status`
-      StatusEnum.validateJsonElement(jsonObj.get("status"));
+      co.astrada.client.FieldPathException.at("status", () -> StatusEnum.validateJsonElement(jsonObj.get("status")));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

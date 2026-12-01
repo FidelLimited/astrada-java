@@ -39,6 +39,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * The generated BankSubscriptionsApi methods, with every parameter by position.
+ *
+ * @deprecated since 3.0: use the client's namespaces ({@code client.subaccounts().list(request)} and
+ *     so on, see {@link co.astrada.client.AstradaResources}), which take request builders instead of
+ *     positional nulls. Kept in 3.x for code written against 2.x.
+ */
+@Deprecated
 public class BankSubscriptionsApi {
     private ApiClient localVarApiClient;
     private int localHostIndex;

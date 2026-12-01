@@ -53,7 +53,7 @@ class SandboxGuardTest {
     private void assertRefusedWithoutARequest(Executable call) {
         SandboxOnlyException e = assertThrows(SandboxOnlyException.class, call);
         assertTrue(e instanceof ApiException);
-        assertEquals(0, e.getCode());
+        assertEquals(0, e.getStatus());
         assertEquals(0, server.getRequestCount(), "no request, not even the login");
     }
 
@@ -213,7 +213,7 @@ class SandboxGuardTest {
         UUID id = UUID.randomUUID();
         client.sandbox().deleteSubaccount(id);
         ApiException failed = assertThrows(ApiException.class, () -> client.sandbox().deleteSubaccount(id));
-        assertEquals(502, failed.getCode());
+        assertEquals(502, failed.getStatus());
 
         server.takeRequest(); // the login
         assertEquals("DELETE", server.takeRequest().getMethod());
@@ -255,7 +255,7 @@ class SandboxGuardTest {
         assertEquals(3, server.getRequestCount(), "the dropped delete was not sent again");
         assertTrue(dropped instanceof ApiException, String.valueOf(dropped));
         ApiException unavailable = assertThrows(ApiException.class, () -> client.sandbox().deleteSubaccount(id));
-        assertEquals(503, unavailable.getCode());
+        assertEquals(503, unavailable.getStatus());
         assertEquals(4, server.getRequestCount(), "the 503 was not sent again");
     }
 
@@ -282,7 +282,7 @@ class SandboxGuardTest {
         ApiClient client = Astrada.builder().sandboxBaseUrl(mockUrl()).credentials("a", "b", "c").build();
 
         ApiException e = assertThrows(ApiException.class, () -> client.sandbox().deleteSubaccount(UUID.randomUUID()));
-        assertEquals(503, e.getCode());
+        assertEquals(503, e.getStatus());
         assertEquals(4, server.getRequestCount(), "the 503 was not sent again");
     }
 

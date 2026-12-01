@@ -7,7 +7,7 @@ import java.util.Map;
  * 403 on an operation that needs a scope ({@link #getRequiredScope()}), for example
  * {@code banking:admin}. The likely cause is that this API client does not have the scope, but as
  * with any 403 the resource may also not be this account's. Hand-written; the generated API methods whose Javadoc
- * starts with "Needs banking:admin" throw it. It is an {@link ApiException}, with the
+ * starts with "Needs banking:admin" throw it. It is a {@link ForbiddenException}, with the
  * 403's status, headers and body.
  *
  * <pre>{@code
@@ -18,7 +18,7 @@ import java.util.Map;
  * }
  * }</pre>
  */
-public class ScopeRequiredException extends ApiException {
+public class ScopeRequiredException extends ForbiddenException {
     private static final long serialVersionUID = 1L;
 
     private final String operationId;
@@ -30,7 +30,8 @@ public class ScopeRequiredException extends ApiException {
      * @param cause the 403 the API answered with
      */
     public ScopeRequiredException(String operationId, String requiredScope, ApiException cause) {
-        super(cause.getMessage(), cause, cause.getCode(), cause.getResponseHeaders(), cause.getResponseBody());
+        super(cause.baseMessage(), cause, cause.getStatus(), cause.getResponseHeaders(), cause.getRaw());
+        withCorrelationId(cause.getCorrelationId());
         this.operationId = operationId;
         this.requiredScope = requiredScope;
     }
@@ -47,15 +48,15 @@ public class ScopeRequiredException extends ApiException {
 
     @Override
     public String getMessage() {
-        return "(403) " + (operationId == null ? "This operation" : operationId) + " needs the `" + requiredScope
+        return withIds("(403) " + (operationId == null ? "This operation" : operationId) + " needs the `" + requiredScope
                 + "` scope. The likely cause is that your API client does not have it; if so, ask Astrada to "
                 + "enable it. A 403 can also mean the resource is not this account's. ("
-                + super.getMessage() + ")";
+                + baseMessage() + ")");
     }
 
     /** {@code e} as a ScopeRequiredException when it is a 403, else {@code e} itself. */
     public static ApiException from(ApiException e, String operationId, String requiredScope) {
-        if (e instanceof ScopeRequiredException || e.getCode() != 403) {
+        if (e instanceof ScopeRequiredException || e.getStatus() != 403) {
             return e;
         }
         return new ScopeRequiredException(operationId, requiredScope, e);

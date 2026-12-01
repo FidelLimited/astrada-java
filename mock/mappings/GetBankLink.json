@@ -25,6 +25,7 @@
       "accountId": "8f3a1b2c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
       "subaccountId": "1fcb895e-9217-4a6f-9d10-5a7dcef86c11",
       "state": "completed",
+      "provider": "plaid",
       "hostedLink": null,
       "linkExpiresAt": null,
       "completedAt": "2025-10-03T10:55:42.000Z",

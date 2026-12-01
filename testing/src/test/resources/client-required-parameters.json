@@ -1,0 +1,1430 @@
+[
+  {
+    "namespace": "subaccounts",
+    "method": "list",
+    "operationId": "ListSubaccounts",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "ListSubaccountsRequest",
+    "required": [],
+    "body": null
+  },
+  {
+    "namespace": "subaccounts",
+    "method": "get",
+    "operationId": "GetSubaccount",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "subaccountId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "subaccounts",
+    "method": "create",
+    "operationId": "CreateSubaccount",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "SubaccountCreateParams"
+      }
+    ],
+    "body": {
+      "type": "SubaccountCreateParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "SubaccountCreateParams": [
+          "name",
+          "configurations"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "subaccounts",
+    "method": "update",
+    "operationId": "UpdateSubaccount",
+    "httpMethod": "PATCH",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "subaccountId",
+        "in": "path",
+        "type": "UUID"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "type": "SubaccountUpdateParams"
+      }
+    ],
+    "body": {
+      "type": "SubaccountUpdateParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "SubaccountUpdateParams": []
+      }
+    }
+  },
+  {
+    "namespace": "cards",
+    "method": "list",
+    "operationId": "ListCards",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "ListCardsRequest",
+    "required": [],
+    "body": null
+  },
+  {
+    "namespace": "cards",
+    "method": "get",
+    "operationId": "GetCard",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "GetCardRequest",
+    "required": [
+      {
+        "name": "cardId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "cards",
+    "method": "getCardholder",
+    "operationId": "GetCardholder",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "cardId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "cards",
+    "method": "updateCardholder",
+    "operationId": "UpdateCardholder",
+    "httpMethod": "PATCH",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "cardId",
+        "in": "path",
+        "type": "UUID"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "type": "CardholderUpdateParams"
+      }
+    ],
+    "body": {
+      "type": "CardholderUpdateParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "CardholderUpdateParams": [
+          "subaccountId"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "cardSubscriptions",
+    "method": "list",
+    "operationId": "ListCardSubscriptions",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "ListCardSubscriptionsRequest",
+    "required": [],
+    "body": null
+  },
+  {
+    "namespace": "cardSubscriptions",
+    "method": "get",
+    "operationId": "GetCardSubscription",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "GetCardSubscriptionRequest",
+    "required": [
+      {
+        "name": "subscriptionId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "cardSubscriptions",
+    "method": "update",
+    "operationId": "UpdateCardSubscription",
+    "httpMethod": "PATCH",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "subscriptionId",
+        "in": "path",
+        "type": "UUID"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "type": "CardSubscriptionUpdateParams"
+      }
+    ],
+    "body": {
+      "type": "CardSubscriptionUpdateParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "CardSubscriptionUpdateParams": [
+          "state"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "cardVerifications",
+    "method": "list",
+    "operationId": "ListCardVerifications",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "ListCardVerificationsRequest",
+    "required": [
+      {
+        "name": "cardId",
+        "in": "query",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "cardVerifications",
+    "method": "get",
+    "operationId": "GetCardVerification",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "verificationId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "cardVerifications",
+    "method": "unlock",
+    "operationId": "UnlockCardVerificationAttempts",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "CardVerificationUnlockParams"
+      }
+    ],
+    "body": {
+      "type": "CardVerificationUnlockParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "CardVerificationUnlockParams": [
+          "cardId"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "enrollmentLinks",
+    "method": "list",
+    "operationId": "ListEnrollmentLinks",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "ListEnrollmentLinksRequest",
+    "required": [
+      {
+        "name": "subaccountId",
+        "in": "query",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "enrollmentLinks",
+    "method": "get",
+    "operationId": "GetEnrollmentLink",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "linkId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "enrollmentLinks",
+    "method": "create",
+    "operationId": "CreateEnrollmentLink",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "EnrollmentLinkCreateParams"
+      }
+    ],
+    "body": {
+      "type": "EnrollmentLinkCreateParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "EnrollmentLinkCreateParams": [
+          "subaccountId",
+          "kind"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "enrollmentLinks",
+    "method": "revoke",
+    "operationId": "RevokeEnrollmentLink",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "linkId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "enrollmentLinks",
+    "method": "createTeamLink",
+    "operationId": "CreateTeamLink",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "subaccountId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "enrollmentMethods",
+    "method": "get",
+    "operationId": "GetEnrollmentMethods",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "EnrollmentMethodsParams"
+      }
+    ],
+    "body": {
+      "type": "EnrollmentMethodsParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "EnrollmentMethodsParams": [
+          "bin"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "binLookup",
+    "method": "lookup",
+    "operationId": "LookupBin",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "bin",
+        "in": "query",
+        "type": "String"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "networkBulkEnrollments",
+    "method": "create",
+    "operationId": "CreateNetworkBulkEnrollment",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "NetworkBulkEnrollmentCreateParams"
+      }
+    ],
+    "body": {
+      "type": "NetworkBulkEnrollmentCreateParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "NetworkBulkEnrollmentCreateParams": [
+          "subaccountId",
+          "network",
+          "bin",
+          "company",
+          "cardAdmin",
+          "outreach",
+          "consent"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "networkBulkEnrollments",
+    "method": "get",
+    "operationId": "GetNetworkBulkEnrollment",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "networkBulkEnrollmentId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "networkBulkEnrollments",
+    "method": "getOpen",
+    "operationId": "GetOpenNetworkBulkEnrollment",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "GetOpenNetworkBulkEnrollmentRequest",
+    "required": [
+      {
+        "name": "subaccountId",
+        "in": "query",
+        "type": "UUID"
+      },
+      {
+        "name": "network",
+        "in": "query",
+        "type": "String"
+      },
+      {
+        "name": "bin",
+        "in": "query",
+        "type": "String"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "networkBulkEnrollments",
+    "method": "createConfirmation",
+    "operationId": "CreateNetworkBulkConfirmation",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "NetworkBulkConfirmationCreateParams"
+      }
+    ],
+    "body": {
+      "type": "NetworkBulkConfirmationCreateParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "NetworkBulkConfirmationCreateParams": [
+          "requestId",
+          "subaccountId",
+          "network",
+          "bin",
+          "company",
+          "cardAdmin"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "networkBulkFeeds",
+    "method": "list",
+    "operationId": "ListNetworkBulkFeeds",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "ListNetworkBulkFeedsRequest",
+    "required": [],
+    "body": null
+  },
+  {
+    "namespace": "networkBulkFeeds",
+    "method": "get",
+    "operationId": "GetNetworkBulkFeed",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "networkBulkFeedId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "networkBulkFeeds",
+    "method": "create",
+    "operationId": "CreateNetworkBulkFeed",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "NetworkBulkFeedCreateParams"
+      }
+    ],
+    "body": {
+      "type": "NetworkBulkFeedCreateParams",
+      "required": true,
+      "discriminator": "network",
+      "shapes": {
+        "NetworkBulkFeedCreateAmex": [
+          "networkReference",
+          "subaccountId",
+          "network"
+        ],
+        "NetworkBulkFeedCreateMastercard": [
+          "networkReference",
+          "subaccountId",
+          "network"
+        ],
+        "NetworkBulkFeedCreateVisa": [
+          "networkReference",
+          "subaccountId",
+          "network"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "networkBulkFeeds",
+    "method": "update",
+    "operationId": "UpdateNetworkBulkFeed",
+    "httpMethod": "PATCH",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "networkBulkFeedId",
+        "in": "path",
+        "type": "UUID"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "type": "NetworkBulkFeedUpdateParams"
+      }
+    ],
+    "body": {
+      "type": "NetworkBulkFeedUpdateParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "NetworkBulkFeedUpdateParams": []
+      }
+    }
+  },
+  {
+    "namespace": "transactions",
+    "method": "list",
+    "operationId": "ListTransactions",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "ListTransactionsRequest",
+    "required": [],
+    "body": null
+  },
+  {
+    "namespace": "transactions",
+    "method": "get",
+    "operationId": "GetTransaction",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "GetTransactionRequest",
+    "required": [
+      {
+        "name": "transactionId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "transactionMessages",
+    "method": "get",
+    "operationId": "GetTransactionMessage",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "transactionMessageId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "transactionMessages",
+    "method": "getRaw",
+    "operationId": "GetRawTransactionMessage",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "transactionMessageId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "transactionMatches",
+    "method": "list",
+    "operationId": "ListTransactionMatches",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "ListTransactionMatchesRequest",
+    "required": [
+      {
+        "name": "subaccountId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "transactionMatches",
+    "method": "get",
+    "operationId": "GetTransactionMatch",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "subaccountId",
+        "in": "path",
+        "type": "UUID"
+      },
+      {
+        "name": "transactionMatchId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "webhooks",
+    "method": "list",
+    "operationId": "ListWebhooks",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "ListWebhooksRequest",
+    "required": [],
+    "body": null
+  },
+  {
+    "namespace": "webhooks",
+    "method": "get",
+    "operationId": "GetWebhook",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "webhookId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "webhooks",
+    "method": "create",
+    "operationId": "CreateWebhook",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "WebhookCreateParams"
+      }
+    ],
+    "body": {
+      "type": "WebhookCreateParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "WebhookCreateParams": [
+          "url",
+          "eventTypes",
+          "subaccountId"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "webhooks",
+    "method": "update",
+    "operationId": "UpdateWebhook",
+    "httpMethod": "PATCH",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "webhookId",
+        "in": "path",
+        "type": "UUID"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "type": "WebhookUpdateParams"
+      }
+    ],
+    "body": {
+      "type": "WebhookUpdateParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "WebhookUpdateParams": []
+      }
+    }
+  },
+  {
+    "namespace": "webhooks",
+    "method": "delete",
+    "operationId": "DeleteWebhook",
+    "httpMethod": "DELETE",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "webhookId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "bankLinks",
+    "method": "list",
+    "operationId": "ListBankLinks",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "ListBankLinksRequest",
+    "required": [],
+    "body": null
+  },
+  {
+    "namespace": "bankLinks",
+    "method": "get",
+    "operationId": "GetBankLink",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "bankLinkId",
+        "in": "path",
+        "type": "String"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "bankLinks",
+    "method": "create",
+    "operationId": "CreateBankLink",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "BankLinkCreateParams"
+      }
+    ],
+    "body": {
+      "type": "BankLinkCreateParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "BankLinkCreateParams": [
+          "id",
+          "subaccountId"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "bankLinks",
+    "method": "update",
+    "operationId": "UpdateBankLink",
+    "httpMethod": "PATCH",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "bankLinkId",
+        "in": "path",
+        "type": "String"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "type": "BankLinkUpdateParams"
+      }
+    ],
+    "body": {
+      "type": "BankLinkUpdateParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "BankLinkUpdateParams": [
+          "state"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "bankLinks",
+    "method": "delete",
+    "operationId": "DeleteBankLink",
+    "httpMethod": "DELETE",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "bankLinkId",
+        "in": "path",
+        "type": "String"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "bankLinks",
+    "method": "sync",
+    "operationId": "SyncBankLink",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "bankLinkId",
+        "in": "path",
+        "type": "String"
+      }
+    ],
+    "body": {
+      "type": "BankLinkSyncParams",
+      "required": false,
+      "discriminator": null,
+      "shapes": {
+        "BankLinkSyncParams": []
+      }
+    }
+  },
+  {
+    "namespace": "bankAccounts",
+    "method": "list",
+    "operationId": "ListBankAccounts",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "ListBankAccountsRequest",
+    "required": [],
+    "body": null
+  },
+  {
+    "namespace": "bankAccounts",
+    "method": "get",
+    "operationId": "GetBankAccount",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "bankAccountId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "bankAccounts",
+    "method": "update",
+    "operationId": "UpdateBankAccount",
+    "httpMethod": "PATCH",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "bankAccountId",
+        "in": "path",
+        "type": "UUID"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "type": "BankAccountUpdateParams"
+      }
+    ],
+    "body": {
+      "type": "BankAccountUpdateParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "BankAccountCardsUpdate": [
+          "cardIds"
+        ],
+        "BankAccountDisconnect": [
+          "state"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "bankAccounts",
+    "method": "delete",
+    "operationId": "DeleteBankAccount",
+    "httpMethod": "DELETE",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "bankAccountId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "bankAccounts",
+    "method": "refresh",
+    "operationId": "RefreshBankAccount",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "bankAccountId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "bankAccounts",
+    "method": "refreshTransactions",
+    "operationId": "RefreshBankAccountTransactions",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "bankAccountId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "bankAccounts",
+    "method": "backfill",
+    "operationId": "BackfillBankAccount",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "bankAccountId",
+        "in": "path",
+        "type": "UUID"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "type": "BankAccountBackfillParams"
+      }
+    ],
+    "body": {
+      "type": "BankAccountBackfillParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "BankAccountBackfillParams": []
+      }
+    }
+  },
+  {
+    "namespace": "bankAccounts",
+    "method": "linkEnrolledCards",
+    "operationId": "LinkEnrolledCards",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "BankAccountLinkCardsParams"
+      }
+    ],
+    "body": {
+      "type": "BankAccountLinkCardsParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "BankAccountLinkCardsParams": [
+          "subaccountId"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "bankAccounts",
+    "method": "runMaintenance",
+    "operationId": "RunBankAccountMaintenance",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "BankAccountMaintenanceParams"
+      }
+    ],
+    "body": {
+      "type": "BankAccountMaintenanceParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "BankAccountMaintenanceParams": [
+          "subaccountId"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "bankSubscriptions",
+    "method": "list",
+    "operationId": "ListBankSubscriptions",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "ListBankSubscriptionsRequest",
+    "required": [],
+    "body": null
+  },
+  {
+    "namespace": "bankSubscriptions",
+    "method": "get",
+    "operationId": "GetBankSubscription",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "bankSubscriptionId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "bankSubscriptions",
+    "method": "getByConnection",
+    "operationId": "GetBankSubscriptionByConnection",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "connectionId",
+        "in": "path",
+        "type": "String"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "bankTransactions",
+    "method": "list",
+    "operationId": "ListBankTransactions",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": "ListBankTransactionsRequest",
+    "required": [
+      {
+        "name": "subaccountId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "bankTransactions",
+    "method": "get",
+    "operationId": "GetBankTransaction",
+    "httpMethod": "GET",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "subaccountId",
+        "in": "path",
+        "type": "UUID"
+      },
+      {
+        "name": "transactionId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "bankTransactions",
+    "method": "triggerWebhooks",
+    "operationId": "TriggerBankTransactionWebhooks",
+    "httpMethod": "POST",
+    "sandbox": false,
+    "request": null,
+    "required": [
+      {
+        "name": "subaccountId",
+        "in": "path",
+        "type": "UUID"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "type": "BankTransactionWebhooksParams"
+      }
+    ],
+    "body": {
+      "type": "BankTransactionWebhooksParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "BankTransactionWebhooksParams": [
+          "ids"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "sandbox",
+    "method": "deleteCardSubscription",
+    "operationId": "DeleteCardSubscription",
+    "httpMethod": "DELETE",
+    "sandbox": true,
+    "request": null,
+    "required": [
+      {
+        "name": "subscriptionId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "sandbox",
+    "method": "deleteNetworkBulkFeed",
+    "operationId": "DeleteNetworkBulkFeed",
+    "httpMethod": "DELETE",
+    "sandbox": true,
+    "request": null,
+    "required": [
+      {
+        "name": "networkBulkFeedId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "sandbox",
+    "method": "deleteSubaccount",
+    "operationId": "DeleteSubaccount",
+    "httpMethod": "DELETE",
+    "sandbox": true,
+    "request": null,
+    "required": [
+      {
+        "name": "subaccountId",
+        "in": "path",
+        "type": "UUID"
+      }
+    ],
+    "body": null
+  },
+  {
+    "namespace": "sandbox",
+    "method": "simulateBulkFeedFileGl",
+    "operationId": "SimulateBulkFeedFileGl",
+    "httpMethod": "POST",
+    "sandbox": true,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "SimulateBulkFeedFileParams"
+      }
+    ],
+    "body": {
+      "type": "SimulateBulkFeedFileParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "SimulateBulkFeedFileParams": [
+          "networkReference"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "sandbox",
+    "method": "simulateBulkFeedFileSmartdata",
+    "operationId": "SimulateBulkFeedFileSmartdata",
+    "httpMethod": "POST",
+    "sandbox": true,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "SimulateBulkFeedFileParams"
+      }
+    ],
+    "body": {
+      "type": "SimulateBulkFeedFileParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "SimulateBulkFeedFileParams": [
+          "networkReference"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "sandbox",
+    "method": "simulateBulkFeedFileVbds",
+    "operationId": "SimulateBulkFeedFileVbds",
+    "httpMethod": "POST",
+    "sandbox": true,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "SimulateBulkFeedFileParams"
+      }
+    ],
+    "body": {
+      "type": "SimulateBulkFeedFileParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "SimulateBulkFeedFileParams": [
+          "networkReference"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "sandbox",
+    "method": "simulateBulkFeedFileVcf",
+    "operationId": "SimulateBulkFeedFileVcf",
+    "httpMethod": "POST",
+    "sandbox": true,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "SimulateBulkFeedFileParams"
+      }
+    ],
+    "body": {
+      "type": "SimulateBulkFeedFileParams",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "SimulateBulkFeedFileParams": [
+          "networkReference"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "sandbox",
+    "method": "simulateTransaction",
+    "operationId": "SimulateTransaction",
+    "httpMethod": "POST",
+    "sandbox": true,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "SimulateTransactionRequest"
+      }
+    ],
+    "body": {
+      "type": "SimulateTransactionRequest",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "SimulateTransactionRequest": [
+          "cardId",
+          "type"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "sandbox",
+    "method": "simulateTransactionMessage",
+    "operationId": "SimulateTransactionMessage",
+    "httpMethod": "POST",
+    "sandbox": true,
+    "request": null,
+    "required": [
+      {
+        "name": "transactionId",
+        "in": "path",
+        "type": "UUID"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "type": "SimulateTransactionMessageRequest"
+      }
+    ],
+    "body": {
+      "type": "SimulateTransactionMessageRequest",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "SimulateTransactionMessageRequest": [
+          "type"
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "sandbox",
+    "method": "simulateTransactionScenario",
+    "operationId": "SimulateTransactionScenario",
+    "httpMethod": "POST",
+    "sandbox": true,
+    "request": null,
+    "required": [
+      {
+        "name": "body",
+        "in": "body",
+        "type": "SimulateTransactionScenarioRequest"
+      }
+    ],
+    "body": {
+      "type": "SimulateTransactionScenarioRequest",
+      "required": true,
+      "discriminator": null,
+      "shapes": {
+        "SimulateTransactionScenarioRequest": [
+          "scenario",
+          "cardId",
+          "subaccountId"
+        ]
+      }
+    }
+  }
+]

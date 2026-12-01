@@ -57,7 +57,7 @@ public class BankAccountLinkCardsResult {
   public static final String SERIALIZED_NAME_LINKED = "linked";
   @SerializedName(SERIALIZED_NAME_LINKED)
   @javax.annotation.Nonnull
-  private Map<String, List<UUID>> linked = new HashMap<>();
+  private Map<String, List<UUID>> linked;
 
   public BankAccountLinkCardsResult() {
   }
@@ -215,11 +215,13 @@ public class BankAccountLinkCardsResult {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BankAccountLinkCardsResult.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("linked")) {
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

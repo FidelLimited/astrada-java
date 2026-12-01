@@ -53,6 +53,11 @@ import co.astrada.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
 public class ValidationProblem {
+  public static final String SERIALIZED_NAME_STATUS = "status";
+  @SerializedName(SERIALIZED_NAME_STATUS)
+  @javax.annotation.Nullable
+  private Integer status;
+
   public static final String SERIALIZED_NAME_DETAIL = "detail";
   @SerializedName(SERIALIZED_NAME_DETAIL)
   @javax.annotation.Nonnull
@@ -66,10 +71,29 @@ public class ValidationProblem {
   public static final String SERIALIZED_NAME_ERRORS = "errors";
   @SerializedName(SERIALIZED_NAME_ERRORS)
   @javax.annotation.Nullable
-  private List<ValidationProblemItem> errors = new ArrayList<>();
+  private List<ValidationProblemItem> errors;
 
   public ValidationProblem() {
   }
+
+  public ValidationProblem status(@javax.annotation.Nullable Integer status) {
+    this.status = status;
+    return this;
+  }
+
+  /**
+   * The HTTP status code of the response, repeated in the body.
+   * @return status
+   */
+  @javax.annotation.Nullable
+  public Integer getStatus() {
+    return status;
+  }
+
+  public void setStatus(@javax.annotation.Nullable Integer status) {
+    this.status = status;
+  }
+
 
   public ValidationProblem detail(@javax.annotation.Nonnull String detail) {
     this.detail = detail;
@@ -192,7 +216,8 @@ public class ValidationProblem {
       return false;
     }
     ValidationProblem validationProblem = (ValidationProblem) o;
-    return Objects.equals(this.detail, validationProblem.detail) &&
+    return Objects.equals(this.status, validationProblem.status) &&
+        Objects.equals(this.detail, validationProblem.detail) &&
         Objects.equals(this.title, validationProblem.title) &&
         Objects.equals(this.errors, validationProblem.errors)&&
         Objects.equals(this.additionalProperties, validationProblem.additionalProperties);
@@ -200,13 +225,14 @@ public class ValidationProblem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(detail, title, errors, additionalProperties);
+    return Objects.hash(status, detail, title, errors, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ValidationProblem {\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    errors: ").append(toIndentedString(errors)).append("\n");
@@ -232,7 +258,7 @@ public class ValidationProblem {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("detail", "title", "errors"));
+    openapiFields = new HashSet<String>(Arrays.asList("status", "detail", "title", "errors"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("detail", "title"));
@@ -266,30 +292,39 @@ public class ValidationProblem {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : ValidationProblem.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("status")) {
+      }
+      if (jsonObj.has("detail")) {
       if (!jsonObj.get("detail").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `detail` to be a primitive type in the JSON string but got `%s`", jsonObj.get("detail").toString()));
+        throw new co.astrada.client.FieldPathException("detail", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("detail").toString()));
       }
+      }
+      if (jsonObj.has("title")) {
       if (!jsonObj.get("title").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `title` to be a primitive type in the JSON string but got `%s`", jsonObj.get("title").toString()));
+        throw new co.astrada.client.FieldPathException("title", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("title").toString()));
       }
+      }
+      if (jsonObj.has("errors")) {
       if (jsonObj.get("errors") != null && !jsonObj.get("errors").isJsonNull()) {
         JsonArray jsonArrayerrors = jsonObj.getAsJsonArray("errors");
         if (jsonArrayerrors != null) {
           // ensure the json data is an array
           if (!jsonObj.get("errors").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `errors` to be an array in the JSON string but got `%s`", jsonObj.get("errors").toString()));
+            throw new co.astrada.client.FieldPathException("errors", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("errors").toString()));
           }
 
           // validate the optional field `errors` (array)
           for (int i = 0; i < jsonArrayerrors.size(); i++) {
-            ValidationProblemItem.validateJsonElement(jsonArrayerrors.get(i));
+            final int aterrors = i;
+            co.astrada.client.FieldPathException.at("errors[" + aterrors + "]", () -> ValidationProblemItem.validateJsonElement(jsonArrayerrors.get(aterrors)));
           };
         }
+      }
       }
   }
 

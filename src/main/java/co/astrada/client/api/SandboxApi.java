@@ -44,6 +44,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * The generated SandboxApi methods, with every parameter by position.
+ *
+ * @deprecated since 3.0: use the client's namespaces ({@code client.subaccounts().list(request)} and
+ *     so on, see {@link co.astrada.client.AstradaResources}), which take request builders instead of
+ *     positional nulls. Kept in 3.x for code written against 2.x.
+ */
+@Deprecated
 public class SandboxApi {
     private ApiClient localVarApiClient;
     private int localHostIndex;
@@ -94,7 +102,7 @@ public class SandboxApi {
         <tr><td> 204 </td><td> The request has been successfully processed and there is no content to return </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The cascade delete did not complete; retrying the request resumes it </td><td>  -  </td></tr>
@@ -173,7 +181,7 @@ public class SandboxApi {
         <tr><td> 204 </td><td> The request has been successfully processed and there is no content to return </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The cascade delete did not complete; retrying the request resumes it </td><td>  -  </td></tr>
@@ -196,7 +204,7 @@ public class SandboxApi {
         <tr><td> 204 </td><td> The request has been successfully processed and there is no content to return </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The cascade delete did not complete; retrying the request resumes it </td><td>  -  </td></tr>
@@ -221,7 +229,7 @@ public class SandboxApi {
         <tr><td> 204 </td><td> The request has been successfully processed and there is no content to return </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The cascade delete did not complete; retrying the request resumes it </td><td>  -  </td></tr>
@@ -246,7 +254,7 @@ public class SandboxApi {
         <tr><td> 204 </td><td> The request has been successfully processed and there is no content to return </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The cascade delete did not complete; retrying the request resumes it </td><td>  -  </td></tr>
@@ -325,7 +333,7 @@ public class SandboxApi {
         <tr><td> 204 </td><td> The request has been successfully processed and there is no content to return </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The cascade delete did not complete; retrying the request resumes it </td><td>  -  </td></tr>
@@ -348,7 +356,7 @@ public class SandboxApi {
         <tr><td> 204 </td><td> The request has been successfully processed and there is no content to return </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The cascade delete did not complete; retrying the request resumes it </td><td>  -  </td></tr>
@@ -373,7 +381,7 @@ public class SandboxApi {
         <tr><td> 204 </td><td> The request has been successfully processed and there is no content to return </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The cascade delete did not complete; retrying the request resumes it </td><td>  -  </td></tr>
@@ -398,7 +406,7 @@ public class SandboxApi {
         <tr><td> 204 </td><td> The request has been successfully processed and there is no content to return </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The cascade delete did not complete; retrying the request resumes it </td><td>  -  </td></tr>
@@ -477,7 +485,7 @@ public class SandboxApi {
         <tr><td> 204 </td><td> The request has been successfully processed and there is no content to return </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The cascade delete did not complete; retrying the request resumes it </td><td>  -  </td></tr>
@@ -500,7 +508,7 @@ public class SandboxApi {
         <tr><td> 204 </td><td> The request has been successfully processed and there is no content to return </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The cascade delete did not complete; retrying the request resumes it </td><td>  -  </td></tr>
@@ -525,7 +533,7 @@ public class SandboxApi {
         <tr><td> 204 </td><td> The request has been successfully processed and there is no content to return </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The cascade delete did not complete; retrying the request resumes it </td><td>  -  </td></tr>
@@ -550,7 +558,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated file was created and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -610,6 +618,8 @@ public class SandboxApi {
             throw new ApiException("Missing the required parameter 'simulateBulkFeedFileParams' when calling simulateBulkFeedFileGl(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("SimulateBulkFeedFileGl", simulateBulkFeedFileParams, null);
         return simulateBulkFeedFileGlCall(simulateBulkFeedFileParams, _callback);
 
     }
@@ -626,7 +636,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated file was created and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -648,7 +658,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated file was created and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -672,7 +682,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated file was created and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -696,7 +706,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated file was created and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -756,6 +766,8 @@ public class SandboxApi {
             throw new ApiException("Missing the required parameter 'simulateBulkFeedFileParams' when calling simulateBulkFeedFileSmartdata(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("SimulateBulkFeedFileSmartdata", simulateBulkFeedFileParams, null);
         return simulateBulkFeedFileSmartdataCall(simulateBulkFeedFileParams, _callback);
 
     }
@@ -772,7 +784,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated file was created and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -794,7 +806,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated file was created and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -818,7 +830,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated file was created and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -842,7 +854,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated delivery was queued and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -902,6 +914,8 @@ public class SandboxApi {
             throw new ApiException("Missing the required parameter 'simulateBulkFeedFileParams' when calling simulateBulkFeedFileVbds(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("SimulateBulkFeedFileVbds", simulateBulkFeedFileParams, null);
         return simulateBulkFeedFileVbdsCall(simulateBulkFeedFileParams, _callback);
 
     }
@@ -918,7 +932,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated delivery was queued and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -940,7 +954,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated delivery was queued and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -964,7 +978,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated delivery was queued and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -988,7 +1002,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated file was created and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -1048,6 +1062,8 @@ public class SandboxApi {
             throw new ApiException("Missing the required parameter 'simulateBulkFeedFileParams' when calling simulateBulkFeedFileVcf(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("SimulateBulkFeedFileVcf", simulateBulkFeedFileParams, null);
         return simulateBulkFeedFileVcfCall(simulateBulkFeedFileParams, _callback);
 
     }
@@ -1064,7 +1080,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated file was created and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -1086,7 +1102,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated file was created and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -1110,7 +1126,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The simulated file was created and is processed asynchronously. The response has no body.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 413 </td><td> Content Too Large </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -1134,7 +1150,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The transaction message was published and is processed asynchronously. The transaction it creates is delivered through the &#x60;transaction.created&#x60; webhook and can be found with &#x60;GET /transactions?transactionMessageId&#x3D;&#x60;.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The card could not be read from the sandbox API. Retry the request. </td><td>  -  </td></tr>
@@ -1196,6 +1212,8 @@ public class SandboxApi {
             throw new ApiException("Missing the required parameter 'simulateTransactionRequest' when calling simulateTransaction(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("SimulateTransaction", simulateTransactionRequest, null);
         return simulateTransactionCall(simulateTransactionRequest, _callback);
 
     }
@@ -1213,7 +1231,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The transaction message was published and is processed asynchronously. The transaction it creates is delivered through the &#x60;transaction.created&#x60; webhook and can be found with &#x60;GET /transactions?transactionMessageId&#x3D;&#x60;.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The card could not be read from the sandbox API. Retry the request. </td><td>  -  </td></tr>
@@ -1237,7 +1255,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The transaction message was published and is processed asynchronously. The transaction it creates is delivered through the &#x60;transaction.created&#x60; webhook and can be found with &#x60;GET /transactions?transactionMessageId&#x3D;&#x60;.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The card could not be read from the sandbox API. Retry the request. </td><td>  -  </td></tr>
@@ -1263,7 +1281,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The transaction message was published and is processed asynchronously. The transaction it creates is delivered through the &#x60;transaction.created&#x60; webhook and can be found with &#x60;GET /transactions?transactionMessageId&#x3D;&#x60;.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> The card could not be read from the sandbox API. Retry the request. </td><td>  -  </td></tr>
@@ -1290,7 +1308,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The transaction message was published and is processed asynchronously. The updated transaction is delivered through the &#x60;transaction.updated&#x60; webhook.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Request conflict with the current state of the target resource </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
@@ -1359,6 +1377,8 @@ public class SandboxApi {
             throw new ApiException("Missing the required parameter 'simulateTransactionMessageRequest' when calling simulateTransactionMessage(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("SimulateTransactionMessage", simulateTransactionMessageRequest, null);
         return simulateTransactionMessageCall(transactionId, simulateTransactionMessageRequest, _callback);
 
     }
@@ -1377,7 +1397,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The transaction message was published and is processed asynchronously. The updated transaction is delivered through the &#x60;transaction.updated&#x60; webhook.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Request conflict with the current state of the target resource </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
@@ -1403,7 +1423,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The transaction message was published and is processed asynchronously. The updated transaction is delivered through the &#x60;transaction.updated&#x60; webhook.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Request conflict with the current state of the target resource </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
@@ -1431,7 +1451,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The transaction message was published and is processed asynchronously. The updated transaction is delivered through the &#x60;transaction.updated&#x60; webhook.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Request conflict with the current state of the target resource </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
@@ -1458,7 +1478,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The transaction messages were published and are processed asynchronously.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -1518,6 +1538,8 @@ public class SandboxApi {
             throw new ApiException("Missing the required parameter 'simulateTransactionScenarioRequest' when calling simulateTransactionScenario(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("SimulateTransactionScenario", simulateTransactionScenarioRequest, null);
         return simulateTransactionScenarioCall(simulateTransactionScenarioRequest, _callback);
 
     }
@@ -1535,7 +1557,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The transaction messages were published and are processed asynchronously.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -1557,7 +1579,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The transaction messages were published and are processed asynchronously.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -1581,7 +1603,7 @@ public class SandboxApi {
         <tr><td> 202 </td><td> Accepted. The transaction messages were published and are processed asynchronously.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */

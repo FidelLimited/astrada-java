@@ -78,6 +78,12 @@ public class BinLookup {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final TypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     TypeEnum(String value) {
@@ -141,6 +147,12 @@ public class BinLookup {
     PREPAID("PREPAID"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final FundingTypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -215,6 +227,7 @@ public class BinLookup {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+
     private String value;
 
     CardCategoryEnum(String value) {
@@ -285,6 +298,7 @@ public class BinLookup {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+
     private String value;
 
     CardFundingTypeEnum(String value) {
@@ -354,7 +368,7 @@ public class BinLookup {
   public static final String SERIALIZED_NAME_ISSUER_COUNTRY_CANDIDATES = "issuerCountryCandidates";
   @SerializedName(SERIALIZED_NAME_ISSUER_COUNTRY_CANDIDATES)
   @javax.annotation.Nullable
-  private List<String> issuerCountryCandidates = new ArrayList<>();
+  private List<String> issuerCountryCandidates;
 
   /**
    * The region of the issuing bank, derived from the issuer country. &#x60;EU&#x60; covers Europe and &#x60;MEA&#x60; covers the Middle East &amp; Africa. These are separate buckets; there is no combined &#x60;EMEA&#x60; value. &#x60;UNKNOWN&#x60; means the issuer country is missing or not mapped to a region; treat it as \&quot;not determined\&quot;. It always matches the returned &#x60;issuerCountry&#x60;. 
@@ -374,6 +388,7 @@ public class BinLookup {
     UNKNOWN("UNKNOWN"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
 
     private String value;
 
@@ -429,7 +444,7 @@ public class BinLookup {
   public static final String SERIALIZED_NAME_WARNINGS = "warnings";
   @SerializedName(SERIALIZED_NAME_WARNINGS)
   @javax.annotation.Nullable
-  private List<BinLookupWarning> warnings = new ArrayList<>();
+  private List<BinLookupWarning> warnings;
 
   public BinLookup() {
   }
@@ -459,7 +474,7 @@ public class BinLookup {
   }
 
   /**
-   * The card network (e.g., VISA, MASTERCARD, AMERICAN_EXPRESS). American Express is &#x60;AMERICAN_EXPRESS&#x60; here; other endpoints spell it &#x60;AMEX&#x60;.
+   * The card network (e.g., VISA, MASTERCARD, AMERICAN_EXPRESS). American Express is &#x60;AMERICAN_EXPRESS&#x60; here; transactions spell it &#x60;AMEX&#x60; and cards &#x60;amex&#x60;.
    * @return network
    */
   @javax.annotation.Nonnull
@@ -491,6 +506,21 @@ public class BinLookup {
   }
 
 
+  /**
+   * {@code type} as the API sent it, also a value this SDK does not know (then
+   * {@link #getType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getTypeRawValue() {
+    if (this.type == null) {
+      return null;
+    }
+    if (this.type == TypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("type") instanceof String) {
+      return (String) additionalProperties.get("type");
+    }
+    return String.valueOf(this.type.getValue());
+  }
+
   public BinLookup fundingType(@javax.annotation.Nonnull FundingTypeEnum fundingType) {
     this.fundingType = fundingType;
     return this;
@@ -509,6 +539,21 @@ public class BinLookup {
     this.fundingType = fundingType;
   }
 
+
+  /**
+   * {@code fundingType} as the API sent it, also a value this SDK does not know (then
+   * {@link #getFundingType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getFundingTypeRawValue() {
+    if (this.fundingType == null) {
+      return null;
+    }
+    if (this.fundingType == FundingTypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("fundingType") instanceof String) {
+      return (String) additionalProperties.get("fundingType");
+    }
+    return String.valueOf(this.fundingType.getValue());
+  }
 
   public BinLookup cardCategory(@javax.annotation.Nullable CardCategoryEnum cardCategory) {
     this.cardCategory = cardCategory;
@@ -529,6 +574,21 @@ public class BinLookup {
   }
 
 
+  /**
+   * {@code cardCategory} as the API sent it, also a value this SDK does not know (then
+   * {@link #getCardCategory()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getCardCategoryRawValue() {
+    if (this.cardCategory == null) {
+      return null;
+    }
+    if (this.cardCategory == CardCategoryEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("cardCategory") instanceof String) {
+      return (String) additionalProperties.get("cardCategory");
+    }
+    return String.valueOf(this.cardCategory.getValue());
+  }
+
   public BinLookup cardFundingType(@javax.annotation.Nullable CardFundingTypeEnum cardFundingType) {
     this.cardFundingType = cardFundingType;
     return this;
@@ -547,6 +607,21 @@ public class BinLookup {
     this.cardFundingType = cardFundingType;
   }
 
+
+  /**
+   * {@code cardFundingType} as the API sent it, also a value this SDK does not know (then
+   * {@link #getCardFundingType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getCardFundingTypeRawValue() {
+    if (this.cardFundingType == null) {
+      return null;
+    }
+    if (this.cardFundingType == CardFundingTypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("cardFundingType") instanceof String) {
+      return (String) additionalProperties.get("cardFundingType");
+    }
+    return String.valueOf(this.cardFundingType.getValue());
+  }
 
   public BinLookup issuerName(@javax.annotation.Nullable String issuerName) {
     this.issuerName = issuerName;
@@ -650,6 +725,21 @@ public class BinLookup {
     this.issuerRegion = issuerRegion;
   }
 
+
+  /**
+   * {@code issuerRegion} as the API sent it, also a value this SDK does not know (then
+   * {@link #getIssuerRegion()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getIssuerRegionRawValue() {
+    if (this.issuerRegion == null) {
+      return null;
+    }
+    if (this.issuerRegion == IssuerRegionEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("issuerRegion") instanceof String) {
+      return (String) additionalProperties.get("issuerRegion");
+    }
+    return String.valueOf(this.issuerRegion.getValue());
+  }
 
   public BinLookup warnings(@javax.annotation.Nullable List<BinLookupWarning> warnings) {
     this.warnings = warnings;
@@ -826,73 +916,98 @@ public class BinLookup {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BinLookup.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("bin")) {
       if (!jsonObj.get("bin").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bin` to be a primitive type in the JSON string but got `%s`", jsonObj.get("bin").toString()));
+        throw new co.astrada.client.FieldPathException("bin", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("bin").toString()));
       }
+      }
+      if (jsonObj.has("network")) {
       if (!jsonObj.get("network").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `network` to be a primitive type in the JSON string but got `%s`", jsonObj.get("network").toString()));
+        throw new co.astrada.client.FieldPathException("network", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("network").toString()));
       }
+      }
+      if (jsonObj.has("type")) {
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+        throw new co.astrada.client.FieldPathException("type", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("type").toString()));
       }
       // validate the optional field `type`
       if (jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) {
-        TypeEnum.validateJsonElement(jsonObj.get("type"));
+        co.astrada.client.FieldPathException.at("type", () -> TypeEnum.validateJsonElement(jsonObj.get("type")));
       }
+      }
+      if (jsonObj.has("fundingType")) {
       if (!jsonObj.get("fundingType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `fundingType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("fundingType").toString()));
+        throw new co.astrada.client.FieldPathException("fundingType", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("fundingType").toString()));
       }
       // validate the required field `fundingType`
-      FundingTypeEnum.validateJsonElement(jsonObj.get("fundingType"));
+      co.astrada.client.FieldPathException.at("fundingType", () -> FundingTypeEnum.validateJsonElement(jsonObj.get("fundingType")));
+      }
+      if (jsonObj.has("cardCategory")) {
       if ((jsonObj.get("cardCategory") != null && !jsonObj.get("cardCategory").isJsonNull()) && !jsonObj.get("cardCategory").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardCategory` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardCategory").toString()));
+        throw new co.astrada.client.FieldPathException("cardCategory", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cardCategory").toString()));
       }
       // validate the optional field `cardCategory`
       if (jsonObj.get("cardCategory") != null && !jsonObj.get("cardCategory").isJsonNull()) {
-        CardCategoryEnum.validateJsonElement(jsonObj.get("cardCategory"));
+        co.astrada.client.FieldPathException.at("cardCategory", () -> CardCategoryEnum.validateJsonElement(jsonObj.get("cardCategory")));
       }
+      }
+      if (jsonObj.has("cardFundingType")) {
       if ((jsonObj.get("cardFundingType") != null && !jsonObj.get("cardFundingType").isJsonNull()) && !jsonObj.get("cardFundingType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardFundingType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardFundingType").toString()));
+        throw new co.astrada.client.FieldPathException("cardFundingType", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cardFundingType").toString()));
       }
       // validate the optional field `cardFundingType`
       if (jsonObj.get("cardFundingType") != null && !jsonObj.get("cardFundingType").isJsonNull()) {
-        CardFundingTypeEnum.validateJsonElement(jsonObj.get("cardFundingType"));
+        co.astrada.client.FieldPathException.at("cardFundingType", () -> CardFundingTypeEnum.validateJsonElement(jsonObj.get("cardFundingType")));
       }
+      }
+      if (jsonObj.has("issuerName")) {
       if ((jsonObj.get("issuerName") != null && !jsonObj.get("issuerName").isJsonNull()) && !jsonObj.get("issuerName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `issuerName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("issuerName").toString()));
+        throw new co.astrada.client.FieldPathException("issuerName", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("issuerName").toString()));
       }
+      }
+      if (jsonObj.has("issuerCountry")) {
       if ((jsonObj.get("issuerCountry") != null && !jsonObj.get("issuerCountry").isJsonNull()) && !jsonObj.get("issuerCountry").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `issuerCountry` to be a primitive type in the JSON string but got `%s`", jsonObj.get("issuerCountry").toString()));
+        throw new co.astrada.client.FieldPathException("issuerCountry", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("issuerCountry").toString()));
       }
+      }
+      if (jsonObj.has("issuerCountryAmbiguous")) {
+      }
+      if (jsonObj.has("issuerCountryCandidates")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("issuerCountryCandidates") != null && !jsonObj.get("issuerCountryCandidates").isJsonNull() && !jsonObj.get("issuerCountryCandidates").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `issuerCountryCandidates` to be an array in the JSON string but got `%s`", jsonObj.get("issuerCountryCandidates").toString()));
+        throw new co.astrada.client.FieldPathException("issuerCountryCandidates", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("issuerCountryCandidates").toString()));
       }
+      }
+      if (jsonObj.has("issuerRegion")) {
       if ((jsonObj.get("issuerRegion") != null && !jsonObj.get("issuerRegion").isJsonNull()) && !jsonObj.get("issuerRegion").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `issuerRegion` to be a primitive type in the JSON string but got `%s`", jsonObj.get("issuerRegion").toString()));
+        throw new co.astrada.client.FieldPathException("issuerRegion", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("issuerRegion").toString()));
       }
       // validate the optional field `issuerRegion`
       if (jsonObj.get("issuerRegion") != null && !jsonObj.get("issuerRegion").isJsonNull()) {
-        IssuerRegionEnum.validateJsonElement(jsonObj.get("issuerRegion"));
+        co.astrada.client.FieldPathException.at("issuerRegion", () -> IssuerRegionEnum.validateJsonElement(jsonObj.get("issuerRegion")));
       }
+      }
+      if (jsonObj.has("warnings")) {
       if (jsonObj.get("warnings") != null && !jsonObj.get("warnings").isJsonNull()) {
         JsonArray jsonArraywarnings = jsonObj.getAsJsonArray("warnings");
         if (jsonArraywarnings != null) {
           // ensure the json data is an array
           if (!jsonObj.get("warnings").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `warnings` to be an array in the JSON string but got `%s`", jsonObj.get("warnings").toString()));
+            throw new co.astrada.client.FieldPathException("warnings", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("warnings").toString()));
           }
 
           // validate the optional field `warnings` (array)
           for (int i = 0; i < jsonArraywarnings.size(); i++) {
-            BinLookupWarning.validateJsonElement(jsonArraywarnings.get(i));
+            final int atwarnings = i;
+            co.astrada.client.FieldPathException.at("warnings[" + atwarnings + "]", () -> BinLookupWarning.validateJsonElement(jsonArraywarnings.get(atwarnings)));
           };
         }
+      }
       }
   }
 

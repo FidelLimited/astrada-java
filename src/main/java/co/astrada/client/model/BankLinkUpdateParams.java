@@ -60,6 +60,12 @@ public class BankLinkUpdateParams {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final StateEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     StateEnum(String value) {
@@ -134,6 +140,21 @@ public class BankLinkUpdateParams {
     this.state = state;
   }
 
+
+  /**
+   * {@code state} as the API sent it, also a value this SDK does not know (then
+   * {@link #getState()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getStateRawValue() {
+    if (this.state == null) {
+      return null;
+    }
+    if (this.state == StateEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("state") instanceof String) {
+      return (String) additionalProperties.get("state");
+    }
+    return String.valueOf(this.state.getValue());
+  }
 
   public BankLinkUpdateParams consent(@javax.annotation.Nullable BankLinkConsent consent) {
     this.consent = consent;
@@ -282,19 +303,23 @@ public class BankLinkUpdateParams {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BankLinkUpdateParams.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("state")) {
       if (!jsonObj.get("state").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `state` to be a primitive type in the JSON string but got `%s`", jsonObj.get("state").toString()));
+        throw new co.astrada.client.FieldPathException("state", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("state").toString()));
       }
       // validate the required field `state`
-      StateEnum.validateJsonElement(jsonObj.get("state"));
+      co.astrada.client.FieldPathException.at("state", () -> StateEnum.validateJsonElement(jsonObj.get("state")));
+      }
+      if (jsonObj.has("consent")) {
       // validate the optional field `consent`
       if (jsonObj.get("consent") != null && !jsonObj.get("consent").isJsonNull()) {
-        BankLinkConsent.validateJsonElement(jsonObj.get("consent"));
+        co.astrada.client.FieldPathException.at("consent", () -> BankLinkConsent.validateJsonElement(jsonObj.get("consent")));
+      }
       }
   }
 

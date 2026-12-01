@@ -13,57 +13,42 @@
 
 package co.astrada.client;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-import java.lang.reflect.Type;
-import java.util.Collections;
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.SocketTimeoutException;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
 
 /**
- * The one exception the Astrada SDK throws: for an error status from the API, for a network
- * failure, for a refused login and for a response body that cannot be read.
+ * What the generated API classes throw. Astrada template.
  *
- * <p>For an error status, {@link #getCode()} is the HTTP status and the error body is parsed:
- * {@link #getTitle()}, {@link #getDetail()} and {@link #getErrorCode()} read the common fields,
- * and {@link #getErrorBody(Class)} reads the body as one of the error models, for example
- * {@code ValidationProblem} for a 400 with a list of {@code errors}. {@link #getCode()} is 0
- * when no response arrived (see {@link #getCause()}).
- *
- * <p>Astrada template; unchecked, so it also passes through {@code Pages.iterate}.
+ * <p>Since 3.0 it is a {@link AstradaException}, and the SDK throws the subclass that names the
+ * case: {@link BadRequestException}, {@link UnauthorizedException}, {@link ForbiddenException},
+ * {@link NotFoundException}, {@link ConflictException}, {@link UnprocessableEntityException},
+ * {@link RateLimitException}, {@link ServerException}, {@link AstradaConnectionException} or
+ * {@link AstradaTimeoutException}. Catch {@link AstradaException} or one of those.
+ * {@link #getStatus()} is the HTTP status (0 when no response arrived) and {@link #getCode()} is
+ * the error's machine-readable code.
  */
 @SuppressWarnings("serial")
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
-public class ApiException extends RuntimeException {
+public class ApiException extends AstradaException {
     private static final long serialVersionUID = 1L;
 
-    private int code = 0;
-    private Map<String, List<String>> responseHeaders = Collections.emptyMap();
-    private String responseBody = null;
-    private transient JsonObject errorJson;
-    private transient boolean errorJsonParsed;
-
-    public ApiException() {}
+    public ApiException() {
+        this(null, (Throwable) null, 0, null, null);
+    }
 
     public ApiException(Throwable throwable) {
-        super(throwable == null ? null : throwable.getMessage(), throwable);
+        this(throwable == null ? null : throwable.getMessage(), throwable, 0, null, null);
     }
 
     public ApiException(String message) {
-        super(message);
+        this(message, (Throwable) null, 0, null, null);
     }
 
     public ApiException(String message, Throwable throwable, int code, Map<String, List<String>> responseHeaders, String responseBody) {
-        super(message, throwable);
-        this.code = code;
-        if (responseHeaders != null) {
-            Map<String, List<String>> headers = new TreeMap<String, List<String>>(String.CASE_INSENSITIVE_ORDER);
-            headers.putAll(responseHeaders);
-            this.responseHeaders = headers;
-        }
-        this.responseBody = responseBody;
+        super(message, throwable, code, responseHeaders, responseBody);
     }
 
     public ApiException(String message, int code, Map<String, List<String>> responseHeaders, String responseBody) {
@@ -86,114 +71,71 @@ public class ApiException extends RuntimeException {
         this(message, (Throwable) null, code, responseHeaders, responseBody);
     }
 
-    /** The HTTP status code, or 0 when no response arrived. */
-    public int getCode() {
-        return code;
-    }
-
-    /** The response headers; header names are matched without regard to case. */
-    public Map<String, List<String>> getResponseHeaders() {
-        return responseHeaders;
-    }
-
-    /** The first value of a response header, or null. */
-    public String getResponseHeader(String name) {
-        List<String> values = responseHeaders.get(name);
-        return values == null || values.isEmpty() ? null : values.get(0);
-    }
-
-    /** The response body as text, or null. */
-    public String getResponseBody() {
-        return responseBody;
-    }
-
-    /** The response body as a JSON object, or null when it is empty or not a JSON object. */
-    public JsonObject getErrorJson() {
-        if (!errorJsonParsed) {
-            errorJsonParsed = true;
-            try {
-                JsonElement element = responseBody == null ? null : JsonParser.parseString(responseBody);
-                errorJson = element != null && element.isJsonObject() ? element.getAsJsonObject() : null;
-            } catch (RuntimeException e) {
-                errorJson = null;
-            }
-        }
-        return errorJson;
-    }
-
     /**
-     * The error body read as the given model, for example {@code ValidationProblem.class} or
-     * {@code EnrollmentLinkConflictProblem.class}; null when there is no JSON body or it does not
-     * fit the model.
+     * The machine-readable code.
+     *
+     * @deprecated since 3.0; use {@link #getCode()}, which returns the same value
      */
-    public <T> T getErrorBody(Class<T> type) {
-        return getErrorBody((Type) type);
-    }
-
-    /** Same as {@link #getErrorBody(Class)}, for a generic type. */
-    public <T> T getErrorBody(Type type) {
-        if (getErrorJson() == null) {
-            return null;
-        }
-        try {
-            return JSON.getGson().fromJson(errorJson, type);
-        } catch (RuntimeException e) {
-            return null;
-        }
-    }
-
-    /** The error's {@code title} (for example {@code Not Found}), or null. */
-    public String getTitle() {
-        return stringField("title");
-    }
-
-    /**
-     * The error's {@code detail}, the text for people; for the Banking API's error body, its
-     * {@code message}. Null when the body has neither.
-     */
-    public String getDetail() {
-        String detail = stringField("detail");
-        return detail != null ? detail : stringField("message");
-    }
-
-    /**
-     * The error's machine-readable {@code code} where a refusal carries one (for example
-     * {@code RATE_LIMITED}); branch on this, not on the text. Null otherwise.
-     */
+    @Deprecated
     public String getErrorCode() {
-        String code = stringField("code");
-        return code != null ? code : stringField("errorCode"); // enrollment refusals send errorCode
+        return getCode();
     }
 
-    private String stringField(String name) {
-        JsonObject json = getErrorJson();
-        if (json == null || !json.has(name) || !json.get(name).isJsonPrimitive()) {
-            return null;
+    /**
+     * The exception for an error status: the subclass that names it ({@link NotFoundException} for a
+     * 404, and so on), or a plain {@code ApiException} for a status with no class of its own.
+     */
+    public static ApiException forStatus(String message, Throwable cause, int status,
+                                         Map<String, List<String>> headers, String body) {
+        switch (status) {
+            case 400:
+                return new BadRequestException(message, cause, status, headers, body);
+            case 401:
+                return new UnauthorizedException(message, cause, status, headers, body);
+            case 403:
+                return new ForbiddenException(message, cause, status, headers, body);
+            case 404:
+                return new NotFoundException(message, cause, status, headers, body);
+            case 409:
+                return new ConflictException(message, cause, status, headers, body);
+            case 422: {
+                UnprocessableEntityException e = new UnprocessableEntityException(message, cause, status, headers, body);
+                if (IdempotencyKeyReusedException.CODE.equals(e.getCode())) {
+                    return new IdempotencyKeyReusedException(message, cause, status, headers, body);
+                }
+                return e;
+            }
+            case 429:
+                return new RateLimitException(message, cause, status, headers, body);
+            default:
+                if (status >= 500 && status <= 599) {
+                    return new ServerException(message, cause, status, headers, body);
+                }
+                return new ApiException(message, cause, status, headers, body);
         }
-        return json.get(name).getAsString();
     }
 
-    @Override
-    public String getMessage() {
-        if (code == 0) {
-            return super.getMessage();
+    /**
+     * The exception for a call that got no response: {@link AstradaTimeoutException} for a timeout,
+     * {@link AstradaConnectionException} for any other network failure, and for a refused login the
+     * exception of the login's HTTP status.
+     */
+    public static ApiException forIOException(IOException e) {
+        if (e instanceof co.astrada.client.oauth.ClientCredentials.AuthenticationException) {
+            int status = ((co.astrada.client.oauth.ClientCredentials.AuthenticationException) e).getStatus();
+            return forStatus(e.getMessage(), e, status, null, null);
         }
-        StringBuilder message = new StringBuilder("HTTP ").append(code);
-        String title = getTitle();
-        String detail = getDetail();
-        String errorCode = getErrorCode();
-        if (title != null) {
-            message.append(' ').append(title);
+        // By type, not message text (checked against OkHttp 4.12 / Okio 3 in ForIOExceptionTest):
+        // a connect or read timeout is a SocketTimeoutException. OkHttp's call timeout is an
+        // InterruptedIOException on a thread that was not interrupted. An interrupted thread gets an
+        // InterruptedIOException too, but Okio leaves the thread's interrupt flag set, so that case
+        // is a connection failure, and the flag stays set for the caller.
+        if (e instanceof SocketTimeoutException) {
+            return new AstradaTimeoutException(e);
         }
-        if (detail != null) {
-            message.append(": ").append(detail);
+        if (e instanceof InterruptedIOException && !Thread.currentThread().isInterrupted()) {
+            return new AstradaTimeoutException(e);
         }
-        if (errorCode != null) {
-            message.append(" (").append(errorCode).append(')');
-        }
-        if (title == null && detail == null && super.getMessage() != null) {
-            message.append(": ").append(super.getMessage());
-        }
-        return message.toString();
+        return new AstradaConnectionException(e);
     }
 }

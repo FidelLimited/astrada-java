@@ -2,7 +2,7 @@
 
 # TransactionMatchReason
 
-One scoring factor of a match and what it added to the score.
+One scoring factor of a match and what it added to the score. `cardValue` and `bankValue` are the values compared, from the card transaction and from the bank transaction.
 
 ## Properties
 
@@ -10,8 +10,8 @@ One scoring factor of a match and what it added to the score.
 |------------ | ------------- | ------------- | -------------|
 |**type** | [**TypeEnum**](#TypeEnum) | The matching factor type. |  [optional] |
 |**score** | **BigDecimal** | The individual score for this factor. |  [optional] |
-|**cardValue** | **String** | The value from the card transaction used for comparison. May be a string or numeric value. |  [optional] |
-|**bankValue** | **String** | The value from the bank transaction used for comparison. May be a string or numeric value. |  [optional] |
+|**cardValue** | **Object** | A number for &#x60;Amount&#x60; and &#x60;PreAuth&#x60; (the absolute amount), a string for &#x60;Date&#x60;, &#x60;Merchant&#x60; and &#x60;ReferenceId&#x60;; null when that side had no value. |  [optional] |
+|**bankValue** | **Object** | A number for &#x60;Amount&#x60; and &#x60;PreAuth&#x60; (the absolute amount), a string for &#x60;Date&#x60;, &#x60;Merchant&#x60; and &#x60;ReferenceId&#x60;; null when that side had no value. |  [optional] |
 |**diff** | **BigDecimal** | The numeric difference between the card and bank values. |  [optional] |
 |**message** | **String** | Human-readable explanation of the score for this factor. |  [optional] |
 

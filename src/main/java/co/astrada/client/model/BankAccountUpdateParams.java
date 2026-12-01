@@ -113,7 +113,7 @@ public class BankAccountUpdateParams extends AbstractOpenApiSchema {
                     // deserialize BankAccountCardsUpdate
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        BankAccountCardsUpdate.validateJsonElement(jsonElement);
+                        co.astrada.client.Strictness.strictly(() -> BankAccountCardsUpdate.validateJsonElement(jsonElement));
                         actualAdapter = adapterBankAccountCardsUpdate;
                         match++;
                         log.log(Level.FINER, "Input data matches schema 'BankAccountCardsUpdate'");
@@ -125,7 +125,7 @@ public class BankAccountUpdateParams extends AbstractOpenApiSchema {
                     // deserialize BankAccountDisconnect
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        BankAccountDisconnect.validateJsonElement(jsonElement);
+                        co.astrada.client.Strictness.strictly(() -> BankAccountDisconnect.validateJsonElement(jsonElement));
                         actualAdapter = adapterBankAccountDisconnect;
                         match++;
                         log.log(Level.FINER, "Input data matches schema 'BankAccountDisconnect'");
@@ -237,7 +237,7 @@ public class BankAccountUpdateParams extends AbstractOpenApiSchema {
         ArrayList<String> errorMessages = new ArrayList<>();
         // validate the json string with BankAccountCardsUpdate
         try {
-            BankAccountCardsUpdate.validateJsonElement(jsonElement);
+            co.astrada.client.Strictness.strictly(() -> BankAccountCardsUpdate.validateJsonElement(jsonElement));
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BankAccountCardsUpdate failed with `%s`.", e.getMessage()));
@@ -245,7 +245,7 @@ public class BankAccountUpdateParams extends AbstractOpenApiSchema {
         }
         // validate the json string with BankAccountDisconnect
         try {
-            BankAccountDisconnect.validateJsonElement(jsonElement);
+            co.astrada.client.Strictness.strictly(() -> BankAccountDisconnect.validateJsonElement(jsonElement));
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BankAccountDisconnect failed with `%s`.", e.getMessage()));

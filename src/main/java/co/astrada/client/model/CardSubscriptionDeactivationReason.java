@@ -51,6 +51,12 @@ public enum CardSubscriptionDeactivationReason {
   
   UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+  /**
+   * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+   * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+   */
+  public static final CardSubscriptionDeactivationReason UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
   private String value;
 
   CardSubscriptionDeactivationReason(String value) {

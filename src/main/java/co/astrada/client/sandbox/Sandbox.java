@@ -11,6 +11,7 @@ import java.util.Objects;
  * {@link #simulateBulkFeedFile}. Hand-written. Every call is checked by {@link SandboxGuard}
  * first, so none can reach production.
  */
+@SuppressWarnings("deprecation")
 public class Sandbox extends SandboxApi {
     public Sandbox(ApiClient client) {
         super(client);

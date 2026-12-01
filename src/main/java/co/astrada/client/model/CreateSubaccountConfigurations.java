@@ -256,17 +256,23 @@ public class CreateSubaccountConfigurations {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("VISA")) {
       // validate the optional field `VISA`
       if (jsonObj.get("VISA") != null && !jsonObj.get("VISA").isJsonNull()) {
-        CreateSubaccountConfigurationsVISA.validateJsonElement(jsonObj.get("VISA"));
+        co.astrada.client.FieldPathException.at("VISA", () -> CreateSubaccountConfigurationsVISA.validateJsonElement(jsonObj.get("VISA")));
       }
+      }
+      if (jsonObj.has("MASTERCARD")) {
       // validate the optional field `MASTERCARD`
       if (jsonObj.get("MASTERCARD") != null && !jsonObj.get("MASTERCARD").isJsonNull()) {
-        CreateSubaccountConfigurationsMASTERCARD.validateJsonElement(jsonObj.get("MASTERCARD"));
+        co.astrada.client.FieldPathException.at("MASTERCARD", () -> CreateSubaccountConfigurationsMASTERCARD.validateJsonElement(jsonObj.get("MASTERCARD")));
       }
+      }
+      if (jsonObj.has("AMEX")) {
       // validate the optional field `AMEX`
       if (jsonObj.get("AMEX") != null && !jsonObj.get("AMEX").isJsonNull()) {
-        CreateSubaccountConfigurationsAMEX.validateJsonElement(jsonObj.get("AMEX"));
+        co.astrada.client.FieldPathException.at("AMEX", () -> CreateSubaccountConfigurationsAMEX.validateJsonElement(jsonObj.get("AMEX")));
+      }
       }
   }
 

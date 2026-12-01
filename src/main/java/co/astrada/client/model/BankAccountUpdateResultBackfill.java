@@ -227,6 +227,10 @@ public class BankAccountUpdateResultBackfill {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("transactionsProcessed")) {
+      }
+      if (jsonObj.has("matchesFound")) {
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

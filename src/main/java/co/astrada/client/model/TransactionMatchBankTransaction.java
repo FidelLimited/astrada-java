@@ -306,17 +306,27 @@ public class TransactionMatchBankTransaction {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("date")) {
       if ((jsonObj.get("date") != null && !jsonObj.get("date").isJsonNull()) && !jsonObj.get("date").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `date` to be a primitive type in the JSON string but got `%s`", jsonObj.get("date").toString()));
+        throw new co.astrada.client.FieldPathException("date", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("date").toString()));
       }
+      }
+      if (jsonObj.has("amount")) {
+      }
+      if (jsonObj.has("currency")) {
       if ((jsonObj.get("currency") != null && !jsonObj.get("currency").isJsonNull()) && !jsonObj.get("currency").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `currency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currency").toString()));
+        throw new co.astrada.client.FieldPathException("currency", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("currency").toString()));
       }
+      }
+      if (jsonObj.has("description")) {
       if ((jsonObj.get("description") != null && !jsonObj.get("description").isJsonNull()) && !jsonObj.get("description").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
+        throw new co.astrada.client.FieldPathException("description", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("description").toString()));
       }
+      }
+      if (jsonObj.has("merchantName")) {
       if ((jsonObj.get("merchantName") != null && !jsonObj.get("merchantName").isJsonNull()) && !jsonObj.get("merchantName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `merchantName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("merchantName").toString()));
+        throw new co.astrada.client.FieldPathException("merchantName", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("merchantName").toString()));
+      }
       }
   }
 

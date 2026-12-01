@@ -90,7 +90,7 @@ public class TransactionMatch {
   private UUID bankTransactionId;
 
   /**
-   * The confidence level of the match. - &#x60;HIGH&#x60;: Score &gt;&#x3D; 0.70 - &#x60;MEDIUM&#x60;: Score &gt;&#x3D; 0.50 - &#x60;LOW&#x60;: Score &gt;&#x3D; 0.20 
+   * The confidence level of the match. - &#x60;HIGH&#x60;: Score &gt;&#x3D; 0.70 - &#x60;MEDIUM&#x60;: Score &gt;&#x3D; 0.50 - &#x60;LOW&#x60;: Score &gt;&#x3D; 0.20. Matches below &#x60;MEDIUM&#x60; have not been kept since June 2026. 
    */
   @JsonAdapter(ConfidenceEnum.Adapter.class)
   public enum ConfidenceEnum {
@@ -101,6 +101,12 @@ public class TransactionMatch {
     LOW("LOW"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final ConfidenceEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -168,7 +174,7 @@ public class TransactionMatch {
   public static final String SERIALIZED_NAME_REASONS = "reasons";
   @SerializedName(SERIALIZED_NAME_REASONS)
   @javax.annotation.Nonnull
-  private List<TransactionMatchReason> reasons = new ArrayList<>();
+  private List<TransactionMatchReason> reasons;
 
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -298,7 +304,7 @@ public class TransactionMatch {
   }
 
   /**
-   * The confidence level of the match. - &#x60;HIGH&#x60;: Score &gt;&#x3D; 0.70 - &#x60;MEDIUM&#x60;: Score &gt;&#x3D; 0.50 - &#x60;LOW&#x60;: Score &gt;&#x3D; 0.20 
+   * The confidence level of the match. - &#x60;HIGH&#x60;: Score &gt;&#x3D; 0.70 - &#x60;MEDIUM&#x60;: Score &gt;&#x3D; 0.50 - &#x60;LOW&#x60;: Score &gt;&#x3D; 0.20. Matches below &#x60;MEDIUM&#x60; have not been kept since June 2026. 
    * @return confidence
    */
   @javax.annotation.Nonnull
@@ -310,6 +316,21 @@ public class TransactionMatch {
     this.confidence = confidence;
   }
 
+
+  /**
+   * {@code confidence} as the API sent it, also a value this SDK does not know (then
+   * {@link #getConfidence()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getConfidenceRawValue() {
+    if (this.confidence == null) {
+      return null;
+    }
+    if (this.confidence == ConfidenceEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("confidence") instanceof String) {
+      return (String) additionalProperties.get("confidence");
+    }
+    return String.valueOf(this.confidence.getValue());
+  }
 
   public TransactionMatch score(@javax.annotation.Nonnull BigDecimal score) {
     this.score = score;
@@ -564,46 +585,71 @@ public class TransactionMatch {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : TransactionMatch.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("_links")) {
       // validate the required field `_links`
-      TransactionMatchLinks.validateJsonElement(jsonObj.get("_links"));
+      co.astrada.client.FieldPathException.at("_links", () -> TransactionMatchLinks.validateJsonElement(jsonObj.get("_links")));
+      }
+      if (jsonObj.has("id")) {
       if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+        throw new co.astrada.client.FieldPathException("id", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("id").toString()));
       }
+      }
+      if (jsonObj.has("accountId")) {
       if (!jsonObj.get("accountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `accountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("accountId").toString()));
+        throw new co.astrada.client.FieldPathException("accountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("accountId").toString()));
       }
+      }
+      if (jsonObj.has("subaccountId")) {
       if (!jsonObj.get("subaccountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subaccountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subaccountId").toString()));
+        throw new co.astrada.client.FieldPathException("subaccountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("subaccountId").toString()));
       }
+      }
+      if (jsonObj.has("cardTransactionId")) {
       if (!jsonObj.get("cardTransactionId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardTransactionId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardTransactionId").toString()));
+        throw new co.astrada.client.FieldPathException("cardTransactionId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cardTransactionId").toString()));
       }
+      }
+      if (jsonObj.has("bankTransactionId")) {
       if (!jsonObj.get("bankTransactionId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bankTransactionId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("bankTransactionId").toString()));
+        throw new co.astrada.client.FieldPathException("bankTransactionId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("bankTransactionId").toString()));
       }
+      }
+      if (jsonObj.has("confidence")) {
       if (!jsonObj.get("confidence").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `confidence` to be a primitive type in the JSON string but got `%s`", jsonObj.get("confidence").toString()));
+        throw new co.astrada.client.FieldPathException("confidence", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("confidence").toString()));
       }
       // validate the required field `confidence`
-      ConfidenceEnum.validateJsonElement(jsonObj.get("confidence"));
+      co.astrada.client.FieldPathException.at("confidence", () -> ConfidenceEnum.validateJsonElement(jsonObj.get("confidence")));
+      }
+      if (jsonObj.has("score")) {
+      }
+      if (jsonObj.has("cardTransaction")) {
       // validate the required field `cardTransaction`
-      TransactionMatchCardTransaction.validateJsonElement(jsonObj.get("cardTransaction"));
+      co.astrada.client.FieldPathException.at("cardTransaction", () -> TransactionMatchCardTransaction.validateJsonElement(jsonObj.get("cardTransaction")));
+      }
+      if (jsonObj.has("bankTransaction")) {
       // validate the required field `bankTransaction`
-      TransactionMatchBankTransaction.validateJsonElement(jsonObj.get("bankTransaction"));
+      co.astrada.client.FieldPathException.at("bankTransaction", () -> TransactionMatchBankTransaction.validateJsonElement(jsonObj.get("bankTransaction")));
+      }
+      if (jsonObj.has("reasons")) {
       if (jsonObj.get("reasons") != null) {
         if (!jsonObj.get("reasons").isJsonArray()) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `reasons` to be an array in the JSON string but got `%s`", jsonObj.get("reasons").toString()));
+          throw new co.astrada.client.FieldPathException("reasons", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("reasons").toString()));
         }
         JsonArray jsonArrayreasons = jsonObj.getAsJsonArray("reasons");
         // validate the required field `reasons` (array)
         for (int i = 0; i < jsonArrayreasons.size(); i++) {
-          TransactionMatchReason.validateJsonElement(jsonArrayreasons.get(i));
+          final int atreasons = i;
+          co.astrada.client.FieldPathException.at("reasons[" + atreasons + "]", () -> TransactionMatchReason.validateJsonElement(jsonArrayreasons.get(atreasons)));
         }
+      }
+      }
+      if (jsonObj.has("createdAt")) {
       }
   }
 

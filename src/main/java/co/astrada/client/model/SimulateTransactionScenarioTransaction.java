@@ -56,7 +56,7 @@ public class SimulateTransactionScenarioTransaction {
   public static final String SERIALIZED_NAME_MESSAGE_IDS = "messageIds";
   @SerializedName(SERIALIZED_NAME_MESSAGE_IDS)
   @javax.annotation.Nonnull
-  private List<UUID> messageIds = new ArrayList<>();
+  private List<UUID> messageIds;
 
   public SimulateTransactionScenarioTransaction() {
   }
@@ -214,16 +214,18 @@ public class SimulateTransactionScenarioTransaction {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : SimulateTransactionScenarioTransaction.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("messageIds")) {
       // ensure the required json array is present
       if (jsonObj.get("messageIds") == null) {
-        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+        throw new IllegalArgumentException("The required field `messageIds` is missing (expected an array)");
       } else if (!jsonObj.get("messageIds").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `messageIds` to be an array in the JSON string but got `%s`", jsonObj.get("messageIds").toString()));
+        throw new co.astrada.client.FieldPathException("messageIds", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("messageIds").toString()));
+      }
       }
   }
 

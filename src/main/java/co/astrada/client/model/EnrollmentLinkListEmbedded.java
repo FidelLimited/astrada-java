@@ -56,7 +56,7 @@ public class EnrollmentLinkListEmbedded {
   public static final String SERIALIZED_NAME_ENROLLMENT_LINKS = "enrollmentLinks";
   @SerializedName(SERIALIZED_NAME_ENROLLMENT_LINKS)
   @javax.annotation.Nonnull
-  private List<EnrollmentLink> enrollmentLinks = new ArrayList<>();
+  private List<EnrollmentLink> enrollmentLinks;
 
   public EnrollmentLinkListEmbedded() {
   }
@@ -214,20 +214,23 @@ public class EnrollmentLinkListEmbedded {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : EnrollmentLinkListEmbedded.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("enrollmentLinks")) {
       if (jsonObj.get("enrollmentLinks") != null) {
         if (!jsonObj.get("enrollmentLinks").isJsonArray()) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `enrollmentLinks` to be an array in the JSON string but got `%s`", jsonObj.get("enrollmentLinks").toString()));
+          throw new co.astrada.client.FieldPathException("enrollmentLinks", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("enrollmentLinks").toString()));
         }
         JsonArray jsonArrayenrollmentLinks = jsonObj.getAsJsonArray("enrollmentLinks");
         // validate the required field `enrollmentLinks` (array)
         for (int i = 0; i < jsonArrayenrollmentLinks.size(); i++) {
-          EnrollmentLink.validateJsonElement(jsonArrayenrollmentLinks.get(i));
+          final int atenrollmentLinks = i;
+          co.astrada.client.FieldPathException.at("enrollmentLinks[" + atenrollmentLinks + "]", () -> EnrollmentLink.validateJsonElement(jsonArrayenrollmentLinks.get(atenrollmentLinks)));
         }
+      }
       }
   }
 

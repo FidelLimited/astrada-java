@@ -40,6 +40,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * The generated TransactionMatchesApi methods, with every parameter by position.
+ *
+ * @deprecated since 3.0: use the client's namespaces ({@code client.subaccounts().list(request)} and
+ *     so on, see {@link co.astrada.client.AstradaResources}), which take request builders instead of
+ *     positional nulls. Kept in 3.x for code written against 2.x.
+ */
+@Deprecated
 public class TransactionMatchesApi {
     private ApiClient localVarApiClient;
     private int localHostIndex;
@@ -89,6 +97,7 @@ public class TransactionMatchesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request was refused. &#x60;message&#x60;, and &#x60;code&#x60; where present, say why. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:read&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The resource was not found for this account. </td><td>  -  </td></tr>
@@ -170,6 +179,7 @@ public class TransactionMatchesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request was refused. &#x60;message&#x60;, and &#x60;code&#x60; where present, say why. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:read&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The resource was not found for this account. </td><td>  -  </td></tr>
@@ -193,6 +203,7 @@ public class TransactionMatchesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request was refused. &#x60;message&#x60;, and &#x60;code&#x60; where present, say why. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:read&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The resource was not found for this account. </td><td>  -  </td></tr>
@@ -218,6 +229,7 @@ public class TransactionMatchesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request was refused. &#x60;message&#x60;, and &#x60;code&#x60; where present, say why. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:read&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The resource was not found for this account. </td><td>  -  </td></tr>
@@ -251,6 +263,7 @@ public class TransactionMatchesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request was refused. &#x60;message&#x60;, and &#x60;code&#x60; where present, say why. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:read&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The service failed while handling the request. </td><td>  -  </td></tr>
@@ -369,6 +382,7 @@ public class TransactionMatchesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request was refused. &#x60;message&#x60;, and &#x60;code&#x60; where present, say why. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:read&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The service failed while handling the request. </td><td>  -  </td></tr>
@@ -399,6 +413,7 @@ public class TransactionMatchesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request was refused. &#x60;message&#x60;, and &#x60;code&#x60; where present, say why. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:read&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The service failed while handling the request. </td><td>  -  </td></tr>
@@ -431,6 +446,7 @@ public class TransactionMatchesApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request was refused. &#x60;message&#x60;, and &#x60;code&#x60; where present, say why. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:read&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The service failed while handling the request. </td><td>  -  </td></tr>

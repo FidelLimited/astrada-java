@@ -1,5 +1,8 @@
 # SubaccountsApi
 
+> Deprecated since 3.0: call these through the client's namespaces instead (for example
+> `client.subaccounts().list(ListSubaccountsRequest.builder().limit(10).build())`); see the README.
+
 All URIs are relative to *https://api.astrada.co*
 
 | Method | HTTP request | Description |
@@ -30,6 +33,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -38,12 +42,12 @@ public class Example {
             System.getenv("ASTRADA_CLIENT_SECRET"))
         .build();
     SubaccountsApi api = new SubaccountsApi(client);
-    SubaccountCreateParams subaccountCreateParams = null; // optional
+    SubaccountCreateParams subaccountCreateParams = new SubaccountCreateParams(); // optional
     try {
       Subaccount result = api.createSubaccount(subaccountCreateParams);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("createSubaccount failed: " + e.getMessage());
     }
@@ -76,7 +80,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **201** | New subaccount created successfully. The body is the same effective read model &#x60;GET /subaccounts/{subaccountId}&#x60; returns (&#x60;enrollmentPolicy&#x60;, &#x60;bankLinkingPolicy&#x60;, &#x60;plaidEndCustomer&#x60; and &#x60;enforceIssuerCountry&#x60; resolved against the parent account, and &#x60;networkBlockedCards&#x60; resolved from the platform network configuration), not the raw create-time snapshot. Account-level and platform-level settings therefore appear here even though the new subaccount stores no value for them.  |  -  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
 
 <a id="getSubaccount"></a>
@@ -99,6 +103,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -112,7 +117,7 @@ public class Example {
       Subaccount result = api.getSubaccount(subaccountId);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("getSubaccount failed: " + e.getMessage());
     }
@@ -145,7 +150,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **200** | Details of the subaccount giving the accountId and subaccountId |  -  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **404** | The requested resource was not found on the server |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
 
@@ -169,6 +174,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -183,7 +189,7 @@ public class Example {
       SubaccountList result = api.listSubaccounts(cursor, limit);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("listSubaccounts failed: " + e.getMessage());
     }
@@ -196,7 +202,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **cursor** | **String**| The cursor to use for pagination. Identifies your place on the list | [optional] |
-| **limit** | **Integer**| Maximum number of items to return | [optional] [default to 25] |
+| **limit** | **Integer**| Maximum number of items to return | [optional] [default to 50] |
 
 ### Return type
 
@@ -217,7 +223,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **200** | Subaccounts list retrieved successfully |  -  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **404** | The requested resource was not found on the server |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
 
@@ -241,6 +247,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -255,7 +262,7 @@ public class Example {
       SubaccountUpdateResult result = api.updateSubaccount(subaccountId, subaccountUpdateParams);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("updateSubaccount failed: " + e.getMessage());
     }
@@ -289,7 +296,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **200** | Specified subaccount updated successfully. The body is the same effective read model &#x60;GET /subaccounts/{subaccountId}&#x60; returns (&#x60;enrollmentPolicy&#x60;, &#x60;bankLinkingPolicy&#x60;, &#x60;plaidEndCustomer&#x60; and &#x60;enforceIssuerCountry&#x60; resolved against the parent account, and &#x60;networkBlockedCards&#x60; resolved from the platform network configuration), so it may include account-level and platform-level settings that were not part of the request and that the subaccount stores no value for.  When the request&#39;s &#x60;enrollmentPolicy&#x60; holds keys this endpoint does not accept, the body also carries &#x60;ignoredFields&#x60;, which names each of them. Unknown keys outside &#x60;enrollmentPolicy&#x60; are ignored and not listed.  |  -  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **404** | The requested resource was not found on the server |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
 

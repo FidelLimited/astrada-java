@@ -307,17 +307,27 @@ public class TransactionMatchCardTransaction {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("cardId")) {
       if ((jsonObj.get("cardId") != null && !jsonObj.get("cardId").isJsonNull()) && !jsonObj.get("cardId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardId").toString()));
+        throw new co.astrada.client.FieldPathException("cardId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cardId").toString()));
       }
+      }
+      if (jsonObj.has("date")) {
       if ((jsonObj.get("date") != null && !jsonObj.get("date").isJsonNull()) && !jsonObj.get("date").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `date` to be a primitive type in the JSON string but got `%s`", jsonObj.get("date").toString()));
+        throw new co.astrada.client.FieldPathException("date", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("date").toString()));
       }
+      }
+      if (jsonObj.has("amount")) {
+      }
+      if (jsonObj.has("currency")) {
       if ((jsonObj.get("currency") != null && !jsonObj.get("currency").isJsonNull()) && !jsonObj.get("currency").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `currency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currency").toString()));
+        throw new co.astrada.client.FieldPathException("currency", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("currency").toString()));
       }
+      }
+      if (jsonObj.has("descriptor")) {
       if ((jsonObj.get("descriptor") != null && !jsonObj.get("descriptor").isJsonNull()) && !jsonObj.get("descriptor").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `descriptor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("descriptor").toString()));
+        throw new co.astrada.client.FieldPathException("descriptor", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("descriptor").toString()));
+      }
       }
   }
 

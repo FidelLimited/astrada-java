@@ -117,7 +117,7 @@ public class NetworkBulkEnrollmentCreateResult extends AbstractOpenApiSchema {
                     // deserialize NetworkBulkEnrollment
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        NetworkBulkEnrollment.validateJsonElement(jsonElement);
+                        co.astrada.client.Strictness.strictly(() -> NetworkBulkEnrollment.validateJsonElement(jsonElement));
                         actualAdapter = adapterNetworkBulkEnrollment;
                         match++;
                         log.log(Level.FINER, "Input data matches schema 'NetworkBulkEnrollment'");
@@ -129,7 +129,7 @@ public class NetworkBulkEnrollmentCreateResult extends AbstractOpenApiSchema {
                     // deserialize NetworkBulkEnrollmentSummary
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        NetworkBulkEnrollmentSummary.validateJsonElement(jsonElement);
+                        co.astrada.client.Strictness.strictly(() -> NetworkBulkEnrollmentSummary.validateJsonElement(jsonElement));
                         actualAdapter = adapterNetworkBulkEnrollmentSummary;
                         match++;
                         log.log(Level.FINER, "Input data matches schema 'NetworkBulkEnrollmentSummary'");
@@ -241,7 +241,7 @@ public class NetworkBulkEnrollmentCreateResult extends AbstractOpenApiSchema {
         ArrayList<String> errorMessages = new ArrayList<>();
         // validate the json string with NetworkBulkEnrollment
         try {
-            NetworkBulkEnrollment.validateJsonElement(jsonElement);
+            co.astrada.client.Strictness.strictly(() -> NetworkBulkEnrollment.validateJsonElement(jsonElement));
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NetworkBulkEnrollment failed with `%s`.", e.getMessage()));
@@ -249,7 +249,7 @@ public class NetworkBulkEnrollmentCreateResult extends AbstractOpenApiSchema {
         }
         // validate the json string with NetworkBulkEnrollmentSummary
         try {
-            NetworkBulkEnrollmentSummary.validateJsonElement(jsonElement);
+            co.astrada.client.Strictness.strictly(() -> NetworkBulkEnrollmentSummary.validateJsonElement(jsonElement));
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NetworkBulkEnrollmentSummary failed with `%s`.", e.getMessage()));

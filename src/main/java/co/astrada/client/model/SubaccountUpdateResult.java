@@ -113,7 +113,7 @@ public class SubaccountUpdateResult {
   public static final String SERIALIZED_NAME_NETWORK_BLOCKED_CARDS = "networkBlockedCards";
   @SerializedName(SERIALIZED_NAME_NETWORK_BLOCKED_CARDS)
   @javax.annotation.Nullable
-  private Map<String, SubaccountNetworkBlockedCardsValue> networkBlockedCards = new HashMap<>();
+  private Map<String, SubaccountNetworkBlockedCardsValue> networkBlockedCards;
 
   public static final String SERIALIZED_NAME_AMEX_PRODUCT = "amexProduct";
   @SerializedName(SERIALIZED_NAME_AMEX_PRODUCT)
@@ -143,7 +143,7 @@ public class SubaccountUpdateResult {
   public static final String SERIALIZED_NAME_IGNORED_FIELDS = "ignoredFields";
   @SerializedName(SERIALIZED_NAME_IGNORED_FIELDS)
   @javax.annotation.Nullable
-  private List<String> ignoredFields = new ArrayList<>();
+  private List<String> ignoredFields;
 
   public SubaccountUpdateResult() {
   }
@@ -615,51 +615,83 @@ public class SubaccountUpdateResult {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : SubaccountUpdateResult.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("_links")) {
       // validate the required field `_links`
-      SubaccountLinks.validateJsonElement(jsonObj.get("_links"));
+      co.astrada.client.FieldPathException.at("_links", () -> SubaccountLinks.validateJsonElement(jsonObj.get("_links")));
+      }
+      if (jsonObj.has("accountId")) {
       if (!jsonObj.get("accountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `accountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("accountId").toString()));
+        throw new co.astrada.client.FieldPathException("accountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("accountId").toString()));
       }
+      }
+      if (jsonObj.has("id")) {
       if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+        throw new co.astrada.client.FieldPathException("id", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("id").toString()));
       }
+      }
+      if (jsonObj.has("name")) {
       if (!jsonObj.get("name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+        throw new co.astrada.client.FieldPathException("name", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("name").toString()));
       }
+      }
+      if (jsonObj.has("createdAt")) {
+      }
+      if (jsonObj.has("updatedAt")) {
+      }
+      if (jsonObj.has("configurations")) {
       // validate the required field `configurations`
-      SubaccountConfiguration.validateJsonElement(jsonObj.get("configurations"));
+      co.astrada.client.FieldPathException.at("configurations", () -> SubaccountConfiguration.validateJsonElement(jsonObj.get("configurations")));
+      }
+      if (jsonObj.has("verificationPolicy")) {
       // validate the optional field `verificationPolicy`
       if (jsonObj.get("verificationPolicy") != null && !jsonObj.get("verificationPolicy").isJsonNull()) {
-        VerificationPolicy.validateJsonElement(jsonObj.get("verificationPolicy"));
+        co.astrada.client.FieldPathException.at("verificationPolicy", () -> VerificationPolicy.validateJsonElement(jsonObj.get("verificationPolicy")));
       }
+      }
+      if (jsonObj.has("enforceIssuerCountry")) {
+      }
+      if (jsonObj.has("networkBlockedCards")) {
+      }
+      if (jsonObj.has("amexProduct")) {
       // validate the optional field `amexProduct`
       if (jsonObj.get("amexProduct") != null && !jsonObj.get("amexProduct").isJsonNull()) {
-        SubaccountAmexProduct.validateJsonElement(jsonObj.get("amexProduct"));
+        co.astrada.client.FieldPathException.at("amexProduct", () -> SubaccountAmexProduct.validateJsonElement(jsonObj.get("amexProduct")));
       }
+      }
+      if (jsonObj.has("enrollmentPolicy")) {
       // validate the optional field `enrollmentPolicy`
       if (jsonObj.get("enrollmentPolicy") != null && !jsonObj.get("enrollmentPolicy").isJsonNull()) {
-        SubaccountEnrollmentPolicy.validateJsonElement(jsonObj.get("enrollmentPolicy"));
+        co.astrada.client.FieldPathException.at("enrollmentPolicy", () -> SubaccountEnrollmentPolicy.validateJsonElement(jsonObj.get("enrollmentPolicy")));
       }
+      }
+      if (jsonObj.has("plaidEndCustomer")) {
       // validate the optional field `plaidEndCustomer`
       if (jsonObj.get("plaidEndCustomer") != null && !jsonObj.get("plaidEndCustomer").isJsonNull()) {
-        PlaidEndCustomer.validateJsonElement(jsonObj.get("plaidEndCustomer"));
+        co.astrada.client.FieldPathException.at("plaidEndCustomer", () -> PlaidEndCustomer.validateJsonElement(jsonObj.get("plaidEndCustomer")));
       }
+      }
+      if (jsonObj.has("bankLinkingPolicy")) {
       // validate the optional field `bankLinkingPolicy`
       if (jsonObj.get("bankLinkingPolicy") != null && !jsonObj.get("bankLinkingPolicy").isJsonNull()) {
-        BankLinkingPolicy.validateJsonElement(jsonObj.get("bankLinkingPolicy"));
+        co.astrada.client.FieldPathException.at("bankLinkingPolicy", () -> BankLinkingPolicy.validateJsonElement(jsonObj.get("bankLinkingPolicy")));
       }
+      }
+      if (jsonObj.has("consentPolicy")) {
       // validate the optional field `consentPolicy`
       if (jsonObj.get("consentPolicy") != null && !jsonObj.get("consentPolicy").isJsonNull()) {
-        ConsentPolicy.validateJsonElement(jsonObj.get("consentPolicy"));
+        co.astrada.client.FieldPathException.at("consentPolicy", () -> ConsentPolicy.validateJsonElement(jsonObj.get("consentPolicy")));
       }
+      }
+      if (jsonObj.has("ignoredFields")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("ignoredFields") != null && !jsonObj.get("ignoredFields").isJsonNull() && !jsonObj.get("ignoredFields").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ignoredFields` to be an array in the JSON string but got `%s`", jsonObj.get("ignoredFields").toString()));
+        throw new co.astrada.client.FieldPathException("ignoredFields", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("ignoredFields").toString()));
+      }
       }
   }
 

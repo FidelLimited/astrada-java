@@ -56,12 +56,12 @@ public class SubaccountNetworkBlockedCardsValue {
   public static final String SERIALIZED_NAME_SINGLE_ENROLLMENT = "single-enrollment";
   @SerializedName(SERIALIZED_NAME_SINGLE_ENROLLMENT)
   @javax.annotation.Nullable
-  private List<NetworkBlockedCardRule> singleEnrollment = new ArrayList<>();
+  private List<NetworkBlockedCardRule> singleEnrollment;
 
   public static final String SERIALIZED_NAME_BULK_ENROLLMENT = "bulk-enrollment";
   @SerializedName(SERIALIZED_NAME_BULK_ENROLLMENT)
   @javax.annotation.Nullable
-  private List<NetworkBlockedCardRule> bulkEnrollment = new ArrayList<>();
+  private List<NetworkBlockedCardRule> bulkEnrollment;
 
   public SubaccountNetworkBlockedCardsValue() {
   }
@@ -246,33 +246,39 @@ public class SubaccountNetworkBlockedCardsValue {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("single-enrollment")) {
       if (jsonObj.get("single-enrollment") != null && !jsonObj.get("single-enrollment").isJsonNull()) {
         JsonArray jsonArraysingleEnrollment = jsonObj.getAsJsonArray("single-enrollment");
         if (jsonArraysingleEnrollment != null) {
           // ensure the json data is an array
           if (!jsonObj.get("single-enrollment").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `single-enrollment` to be an array in the JSON string but got `%s`", jsonObj.get("single-enrollment").toString()));
+            throw new co.astrada.client.FieldPathException("single-enrollment", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("single-enrollment").toString()));
           }
 
           // validate the optional field `single-enrollment` (array)
           for (int i = 0; i < jsonArraysingleEnrollment.size(); i++) {
-            NetworkBlockedCardRule.validateJsonElement(jsonArraysingleEnrollment.get(i));
+            final int atsingleEnrollment = i;
+            co.astrada.client.FieldPathException.at("single-enrollment[" + atsingleEnrollment + "]", () -> NetworkBlockedCardRule.validateJsonElement(jsonArraysingleEnrollment.get(atsingleEnrollment)));
           };
         }
       }
+      }
+      if (jsonObj.has("bulk-enrollment")) {
       if (jsonObj.get("bulk-enrollment") != null && !jsonObj.get("bulk-enrollment").isJsonNull()) {
         JsonArray jsonArraybulkEnrollment = jsonObj.getAsJsonArray("bulk-enrollment");
         if (jsonArraybulkEnrollment != null) {
           // ensure the json data is an array
           if (!jsonObj.get("bulk-enrollment").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bulk-enrollment` to be an array in the JSON string but got `%s`", jsonObj.get("bulk-enrollment").toString()));
+            throw new co.astrada.client.FieldPathException("bulk-enrollment", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("bulk-enrollment").toString()));
           }
 
           // validate the optional field `bulk-enrollment` (array)
           for (int i = 0; i < jsonArraybulkEnrollment.size(); i++) {
-            NetworkBlockedCardRule.validateJsonElement(jsonArraybulkEnrollment.get(i));
+            final int atbulkEnrollment = i;
+            co.astrada.client.FieldPathException.at("bulk-enrollment[" + atbulkEnrollment + "]", () -> NetworkBlockedCardRule.validateJsonElement(jsonArraybulkEnrollment.get(atbulkEnrollment)));
           };
         }
+      }
       }
   }
 

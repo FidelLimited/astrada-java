@@ -162,11 +162,12 @@ class AstradaClientTest {
         ApiException e = assertThrows(ApiException.class,
                 () -> new SubaccountsApi(client).getSubaccount(UUID.fromString(SUB_ID)));
 
-        assertEquals(409, e.getCode());
+        assertEquals(409, e.getStatus());
         assertEquals("Conflict", e.getTitle());
         assertEquals("Enrollment links are off", e.getDetail());
-        assertEquals("ENROLLMENT_LINKS_NOT_ENABLED", e.getErrorCode());
-        assertEquals("HTTP 409 Conflict: Enrollment links are off (ENROLLMENT_LINKS_NOT_ENABLED)", e.getMessage());
+        assertEquals("ENROLLMENT_LINKS_NOT_ENABLED", e.getCode());
+        assertEquals("HTTP 409 Conflict: Enrollment links are off (ENROLLMENT_LINKS_NOT_ENABLED). Request id: none"
+                + " (correlation id " + e.getCorrelationId() + ")", e.getMessage());
         EnrollmentLinkConflictProblem problem = e.getErrorBody(EnrollmentLinkConflictProblem.class);
         assertEquals(EnrollmentLinkConflictProblem.CodeEnum.ENROLLMENT_LINKS_NOT_ENABLED, problem.getCode());
     }
@@ -178,9 +179,9 @@ class AstradaClientTest {
 
         ApiException e = assertThrows(ApiException.class, () -> new BankLinksApi(client).getBankLink("bl-9"));
 
-        assertEquals(404, e.getCode());
+        assertEquals(404, e.getStatus());
         assertEquals("Bank link not found", e.getDetail());
-        assertEquals("NOT_FOUND", e.getErrorCode());
+        assertEquals("NOT_FOUND", e.getCode());
     }
 
     @Test
@@ -190,7 +191,7 @@ class AstradaClientTest {
 
         ApiException e = assertThrows(ApiException.class, () -> new SubaccountsApi(client).listSubaccounts(null, 1));
 
-        assertEquals(200, e.getCode());
+        assertEquals(200, e.getStatus());
     }
 
     @Test
@@ -256,7 +257,7 @@ class AstradaClientTest {
         ApiException e = assertThrows(ApiException.class, () -> new SubaccountsApi(defaults).listSubaccounts(null, 1));
 
         assertTrue(e.getMessage().contains("Invalid client"), e.getMessage());
-        assertEquals(401, e.getCode(), "the login's status, not 0");
+        assertEquals(401, e.getStatus(), "the login's status, not 0");
         assertEquals(1, server.getRequestCount(), "one token request, no retries");
     }
 
@@ -288,7 +289,7 @@ class AstradaClientTest {
         });
 
         assertEquals(401, status.get(10, TimeUnit.SECONDS), "the login's status, not 0");
-        assertEquals(401, failure.get(10, TimeUnit.SECONDS).getCode());
+        assertEquals(401, failure.get(10, TimeUnit.SECONDS).getStatus());
         assertEquals(1, server.getRequestCount(), "one token request, no retries");
     }
 

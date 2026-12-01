@@ -91,13 +91,17 @@ public class CardSubscription {
   private UUID customerReferenceId;
 
   /**
-   * State of the subscription. &#x60;active&#x60; and &#x60;pending&#x60; subscriptions are both considered enrolled in Astrada&#39;s platform. A &#x60;pending&#x60; subscription is enrolled from a network roster while the card is still inactive at the network (e.g. Mastercard Smart Data &#x60;I&#x60; status): it is customer-visible but has not yet received a transaction. It exits only by promotion to &#x60;active&#x60; (a later roster &#x60;active&#x60; record or the card&#39;s first clearing transaction), explicit deactivation, or expiry. Virtual cards are excluded from &#x60;pending&#x60; enrollment. 
+   * State of the subscription. &#x60;active&#x60; and &#x60;pending&#x60; subscriptions are both considered enrolled in Astrada&#39;s platform. A &#x60;pending&#x60; subscription is enrolled from a network roster while the card is still inactive at the network (e.g. Mastercard Smart Data &#x60;I&#x60; status): it is customer-visible but has not yet received a transaction. It exits only by promotion to &#x60;active&#x60; (a later roster &#x60;active&#x60; record or the card&#39;s first clearing transaction), explicit deactivation, or expiry. Virtual cards are excluded from &#x60;pending&#x60; enrollment.  &#x60;creating&#x60; and &#x60;deactivating&#x60; are short-lived. &#x60;creating&#x60; appears while a &#x60;cardholder-single&#x60; subscription is being set up with the network; it then becomes &#x60;reqSCA&#x60; or &#x60;failed-to-create&#x60;. &#x60;deactivating&#x60; appears while a &#x60;network-bulk&#x60; subscription is being ended with the network; it then becomes &#x60;deactivated&#x60;. When you read either one, read the subscription again later. Neither can be used as a &#x60;state&#x60; filter. 
    */
   @JsonAdapter(StateEnum.Adapter.class)
   public enum StateEnum {
+    CREATING("creating"),
+    
     PENDING("pending"),
     
     ACTIVE("active"),
+    
+    DEACTIVATING("deactivating"),
     
     DEACTIVATED("deactivated"),
     
@@ -108,6 +112,12 @@ public class CardSubscription {
     FAILED_TO_CREATE("failed-to-create"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final StateEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -183,7 +193,7 @@ public class CardSubscription {
   private UUID bankAccountId;
 
   /**
-   * The flow that led to the creation of the card subscription. &#x60;cardholder-single&#x60; refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. &#x60;network-bulk&#x60; refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. &#x60;bank-feed&#x60; refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of &#x60;network-bulk&#x60;, with &#x60;bankAccountId&#x60; as the back-reference.
+   * The flow that led to the creation of the card subscription. &#x60;cardholder-single&#x60; refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. &#x60;network-bulk&#x60; refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. &#x60;bank-feed&#x60; refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of &#x60;network-bulk&#x60;, with &#x60;bankAccountId&#x60; as the back-reference. A &#x60;cardholder-single&#x60; Visa or Mastercard subscription becomes &#x60;network-bulk&#x60;, keeping its id, when the same card later arrives in a network bulk feed on its subaccount; it can then no longer be deactivated with &#x60;PATCH&#x60;.
    */
   @JsonAdapter(EnrollmentTypeEnum.Adapter.class)
   public enum EnrollmentTypeEnum {
@@ -194,6 +204,12 @@ public class CardSubscription {
     BANK_FEED("bank-feed"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final EnrollmentTypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -395,7 +411,7 @@ public class CardSubscription {
   }
 
   /**
-   * State of the subscription. &#x60;active&#x60; and &#x60;pending&#x60; subscriptions are both considered enrolled in Astrada&#39;s platform. A &#x60;pending&#x60; subscription is enrolled from a network roster while the card is still inactive at the network (e.g. Mastercard Smart Data &#x60;I&#x60; status): it is customer-visible but has not yet received a transaction. It exits only by promotion to &#x60;active&#x60; (a later roster &#x60;active&#x60; record or the card&#39;s first clearing transaction), explicit deactivation, or expiry. Virtual cards are excluded from &#x60;pending&#x60; enrollment. 
+   * State of the subscription. &#x60;active&#x60; and &#x60;pending&#x60; subscriptions are both considered enrolled in Astrada&#39;s platform. A &#x60;pending&#x60; subscription is enrolled from a network roster while the card is still inactive at the network (e.g. Mastercard Smart Data &#x60;I&#x60; status): it is customer-visible but has not yet received a transaction. It exits only by promotion to &#x60;active&#x60; (a later roster &#x60;active&#x60; record or the card&#39;s first clearing transaction), explicit deactivation, or expiry. Virtual cards are excluded from &#x60;pending&#x60; enrollment.  &#x60;creating&#x60; and &#x60;deactivating&#x60; are short-lived. &#x60;creating&#x60; appears while a &#x60;cardholder-single&#x60; subscription is being set up with the network; it then becomes &#x60;reqSCA&#x60; or &#x60;failed-to-create&#x60;. &#x60;deactivating&#x60; appears while a &#x60;network-bulk&#x60; subscription is being ended with the network; it then becomes &#x60;deactivated&#x60;. When you read either one, read the subscription again later. Neither can be used as a &#x60;state&#x60; filter. 
    * @return state
    */
   @javax.annotation.Nonnull
@@ -407,6 +423,21 @@ public class CardSubscription {
     this.state = state;
   }
 
+
+  /**
+   * {@code state} as the API sent it, also a value this SDK does not know (then
+   * {@link #getState()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getStateRawValue() {
+    if (this.state == null) {
+      return null;
+    }
+    if (this.state == StateEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("state") instanceof String) {
+      return (String) additionalProperties.get("state");
+    }
+    return String.valueOf(this.state.getValue());
+  }
 
   public CardSubscription deactivationReason(@javax.annotation.Nullable CardSubscriptionDeactivationReason deactivationReason) {
     this.deactivationReason = deactivationReason;
@@ -426,6 +457,21 @@ public class CardSubscription {
     this.deactivationReason = deactivationReason;
   }
 
+
+  /**
+   * {@code deactivationReason} as the API sent it, also a value this SDK does not know (then
+   * {@link #getDeactivationReason()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getDeactivationReasonRawValue() {
+    if (this.deactivationReason == null) {
+      return null;
+    }
+    if (this.deactivationReason == CardSubscriptionDeactivationReason.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("deactivationReason") instanceof String) {
+      return (String) additionalProperties.get("deactivationReason");
+    }
+    return String.valueOf(this.deactivationReason.getValue());
+  }
 
   public CardSubscription effectiveDate(@javax.annotation.Nonnull OffsetDateTime effectiveDate) {
     this.effectiveDate = effectiveDate;
@@ -452,7 +498,7 @@ public class CardSubscription {
   }
 
   /**
-   * Date and time when this card subscription will become expired and stop receiving data, in UTC, following ISO 8601 format.
+   * The card&#39;s expiry (the end of its expiry month), in UTC, following ISO 8601 format. A &#x60;pending&#x60; subscription moves to &#x60;expired&#x60; when it passes; an &#x60;active&#x60; one keeps receiving data. On a deactivated subscription it is the time of deactivation.
    * @return expirationDate
    */
   @javax.annotation.Nonnull
@@ -509,7 +555,7 @@ public class CardSubscription {
   }
 
   /**
-   * The flow that led to the creation of the card subscription. &#x60;cardholder-single&#x60; refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. &#x60;network-bulk&#x60; refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. &#x60;bank-feed&#x60; refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of &#x60;network-bulk&#x60;, with &#x60;bankAccountId&#x60; as the back-reference.
+   * The flow that led to the creation of the card subscription. &#x60;cardholder-single&#x60; refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. &#x60;network-bulk&#x60; refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. &#x60;bank-feed&#x60; refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of &#x60;network-bulk&#x60;, with &#x60;bankAccountId&#x60; as the back-reference. A &#x60;cardholder-single&#x60; Visa or Mastercard subscription becomes &#x60;network-bulk&#x60;, keeping its id, when the same card later arrives in a network bulk feed on its subaccount; it can then no longer be deactivated with &#x60;PATCH&#x60;.
    * @return enrollmentType
    */
   @javax.annotation.Nonnull
@@ -521,6 +567,21 @@ public class CardSubscription {
     this.enrollmentType = enrollmentType;
   }
 
+
+  /**
+   * {@code enrollmentType} as the API sent it, also a value this SDK does not know (then
+   * {@link #getEnrollmentType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getEnrollmentTypeRawValue() {
+    if (this.enrollmentType == null) {
+      return null;
+    }
+    if (this.enrollmentType == EnrollmentTypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("enrollmentType") instanceof String) {
+      return (String) additionalProperties.get("enrollmentType");
+    }
+    return String.valueOf(this.enrollmentType.getValue());
+  }
 
   public CardSubscription createdAt(@javax.annotation.Nonnull OffsetDateTime createdAt) {
     this.createdAt = createdAt;
@@ -716,52 +777,84 @@ public class CardSubscription {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : CardSubscription.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("_links")) {
       // validate the required field `_links`
-      CardSubscriptionLinks.validateJsonElement(jsonObj.get("_links"));
+      co.astrada.client.FieldPathException.at("_links", () -> CardSubscriptionLinks.validateJsonElement(jsonObj.get("_links")));
+      }
+      if (jsonObj.has("_embedded")) {
       // validate the optional field `_embedded`
       if (jsonObj.get("_embedded") != null && !jsonObj.get("_embedded").isJsonNull()) {
-        CardSubscriptionEmbedded.validateJsonElement(jsonObj.get("_embedded"));
+        co.astrada.client.FieldPathException.at("_embedded", () -> CardSubscriptionEmbedded.validateJsonElement(jsonObj.get("_embedded")));
       }
+      }
+      if (jsonObj.has("id")) {
       if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+        throw new co.astrada.client.FieldPathException("id", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("id").toString()));
       }
+      }
+      if (jsonObj.has("accountId")) {
       if ((jsonObj.get("accountId") != null && !jsonObj.get("accountId").isJsonNull()) && !jsonObj.get("accountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `accountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("accountId").toString()));
+        throw new co.astrada.client.FieldPathException("accountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("accountId").toString()));
       }
+      }
+      if (jsonObj.has("subaccountId")) {
       if (!jsonObj.get("subaccountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subaccountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subaccountId").toString()));
+        throw new co.astrada.client.FieldPathException("subaccountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("subaccountId").toString()));
       }
+      }
+      if (jsonObj.has("cardId")) {
       if (!jsonObj.get("cardId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardId").toString()));
+        throw new co.astrada.client.FieldPathException("cardId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cardId").toString()));
       }
+      }
+      if (jsonObj.has("customerReferenceId")) {
       if ((jsonObj.get("customerReferenceId") != null && !jsonObj.get("customerReferenceId").isJsonNull()) && !jsonObj.get("customerReferenceId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `customerReferenceId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("customerReferenceId").toString()));
+        throw new co.astrada.client.FieldPathException("customerReferenceId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("customerReferenceId").toString()));
       }
+      }
+      if (jsonObj.has("state")) {
       if (!jsonObj.get("state").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `state` to be a primitive type in the JSON string but got `%s`", jsonObj.get("state").toString()));
+        throw new co.astrada.client.FieldPathException("state", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("state").toString()));
       }
       // validate the required field `state`
-      StateEnum.validateJsonElement(jsonObj.get("state"));
+      co.astrada.client.FieldPathException.at("state", () -> StateEnum.validateJsonElement(jsonObj.get("state")));
+      }
+      if (jsonObj.has("deactivationReason")) {
       // validate the optional field `deactivationReason`
       if (jsonObj.get("deactivationReason") != null && !jsonObj.get("deactivationReason").isJsonNull()) {
-        CardSubscriptionDeactivationReason.validateJsonElement(jsonObj.get("deactivationReason"));
+        co.astrada.client.FieldPathException.at("deactivationReason", () -> CardSubscriptionDeactivationReason.validateJsonElement(jsonObj.get("deactivationReason")));
       }
+      }
+      if (jsonObj.has("effectiveDate")) {
+      }
+      if (jsonObj.has("expirationDate")) {
+      }
+      if (jsonObj.has("networkBulkFeedId")) {
       if ((jsonObj.get("networkBulkFeedId") != null && !jsonObj.get("networkBulkFeedId").isJsonNull()) && !jsonObj.get("networkBulkFeedId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `networkBulkFeedId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("networkBulkFeedId").toString()));
+        throw new co.astrada.client.FieldPathException("networkBulkFeedId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("networkBulkFeedId").toString()));
       }
+      }
+      if (jsonObj.has("bankAccountId")) {
       if ((jsonObj.get("bankAccountId") != null && !jsonObj.get("bankAccountId").isJsonNull()) && !jsonObj.get("bankAccountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bankAccountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("bankAccountId").toString()));
+        throw new co.astrada.client.FieldPathException("bankAccountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("bankAccountId").toString()));
       }
+      }
+      if (jsonObj.has("enrollmentType")) {
       if (!jsonObj.get("enrollmentType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `enrollmentType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("enrollmentType").toString()));
+        throw new co.astrada.client.FieldPathException("enrollmentType", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("enrollmentType").toString()));
       }
       // validate the required field `enrollmentType`
-      EnrollmentTypeEnum.validateJsonElement(jsonObj.get("enrollmentType"));
+      co.astrada.client.FieldPathException.at("enrollmentType", () -> EnrollmentTypeEnum.validateJsonElement(jsonObj.get("enrollmentType")));
+      }
+      if (jsonObj.has("createdAt")) {
+      }
+      if (jsonObj.has("updatedAt")) {
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

@@ -100,7 +100,7 @@ public class BankAccountMaintenanceResultCardholderCards {
   public static final String SERIALIZED_NAME_SKIPPED = "skipped";
   @SerializedName(SERIALIZED_NAME_SKIPPED)
   @javax.annotation.Nonnull
-  private Map<String, Integer> skipped = new HashMap<>();
+  private Map<String, Integer> skipped;
 
   public static final String SERIALIZED_NAME_DIRECTORY_UNAVAILABLE = "directoryUnavailable";
   @SerializedName(SERIALIZED_NAME_DIRECTORY_UNAVAILABLE)
@@ -473,11 +473,33 @@ public class BankAccountMaintenanceResultCardholderCards {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BankAccountMaintenanceResultCardholderCards.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("enabled")) {
+      }
+      if (jsonObj.has("routeEnabled")) {
+      }
+      if (jsonObj.has("accounts")) {
+      }
+      if (jsonObj.has("suffixesSeen")) {
+      }
+      if (jsonObj.has("created")) {
+      }
+      if (jsonObj.has("linkedEnrolled")) {
+      }
+      if (jsonObj.has("named")) {
+      }
+      if (jsonObj.has("relinked")) {
+      }
+      if (jsonObj.has("failed")) {
+      }
+      if (jsonObj.has("skipped")) {
+      }
+      if (jsonObj.has("directoryUnavailable")) {
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

@@ -67,6 +67,12 @@ public class NetworkBlockedCardRule {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final CardTypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     CardTypeEnum(String value) {
@@ -128,6 +134,12 @@ public class NetworkBlockedCardRule {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final FundingTypesEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     FundingTypesEnum(String value) {
@@ -174,7 +186,7 @@ public class NetworkBlockedCardRule {
   public static final String SERIALIZED_NAME_FUNDING_TYPES = "fundingTypes";
   @SerializedName(SERIALIZED_NAME_FUNDING_TYPES)
   @javax.annotation.Nullable
-  private Set<FundingTypesEnum> fundingTypes = new LinkedHashSet<>();
+  private Set<FundingTypesEnum> fundingTypes;
 
   public NetworkBlockedCardRule() {
   }
@@ -197,6 +209,21 @@ public class NetworkBlockedCardRule {
     this.cardType = cardType;
   }
 
+
+  /**
+   * {@code cardType} as the API sent it, also a value this SDK does not know (then
+   * {@link #getCardType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getCardTypeRawValue() {
+    if (this.cardType == null) {
+      return null;
+    }
+    if (this.cardType == CardTypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("cardType") instanceof String) {
+      return (String) additionalProperties.get("cardType");
+    }
+    return String.valueOf(this.cardType.getValue());
+  }
 
   public NetworkBlockedCardRule fundingTypes(@javax.annotation.Nullable Set<FundingTypesEnum> fundingTypes) {
     this.fundingTypes = fundingTypes;
@@ -224,6 +251,16 @@ public class NetworkBlockedCardRule {
     this.fundingTypes = fundingTypes;
   }
 
+
+  /**
+   * {@code fundingTypes} as the API sent it, every value as text in the order sent, also values this
+   * SDK does not know (those read {@code UNKNOWN} in {@link #getFundingTypes()}). Null when absent or null.
+   */
+  @SuppressWarnings("unchecked")
+  public List<String> getFundingTypesRawValues() {
+    return co.astrada.client.EnumValues.raw(this.fundingTypes, FundingTypesEnum.UNKNOWN_DEFAULT_OPEN_API,
+        additionalProperties == null ? null : additionalProperties.get("fundingTypes"), v -> v.getValue());
+  }
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -353,19 +390,23 @@ public class NetworkBlockedCardRule {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : NetworkBlockedCardRule.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("cardType")) {
       if (!jsonObj.get("cardType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardType").toString()));
+        throw new co.astrada.client.FieldPathException("cardType", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("cardType").toString()));
       }
       // validate the required field `cardType`
-      CardTypeEnum.validateJsonElement(jsonObj.get("cardType"));
+      co.astrada.client.FieldPathException.at("cardType", () -> CardTypeEnum.validateJsonElement(jsonObj.get("cardType")));
+      }
+      if (jsonObj.has("fundingTypes")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("fundingTypes") != null && !jsonObj.get("fundingTypes").isJsonNull() && !jsonObj.get("fundingTypes").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `fundingTypes` to be an array in the JSON string but got `%s`", jsonObj.get("fundingTypes").toString()));
+        throw new co.astrada.client.FieldPathException("fundingTypes", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("fundingTypes").toString()));
+      }
       }
   }
 
@@ -420,6 +461,7 @@ public class NetworkBlockedCardRule {
              if (value.getAdditionalProperties() != null) {
                Set<String> knownEnumFields = new HashSet<String>();
                if (value.getCardType() != CardTypeEnum.UNKNOWN_DEFAULT_OPEN_API) knownEnumFields.add("cardType");
+               if (value.getFundingTypes() == null || !value.getFundingTypes().contains(FundingTypesEnum.UNKNOWN_DEFAULT_OPEN_API)) knownEnumFields.add("fundingTypes");
                for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
                  if (knownEnumFields.contains(entry.getKey()))
                    continue;
@@ -480,6 +522,9 @@ public class NetworkBlockedCardRule {
              }
              if (instance.getCardType() == CardTypeEnum.UNKNOWN_DEFAULT_OPEN_API && jsonObj.get("cardType").isJsonPrimitive()) {
                instance.putAdditionalProperty("cardType", jsonObj.get("cardType").getAsString());
+             }
+             if (instance.getFundingTypes() != null && instance.getFundingTypes().contains(FundingTypesEnum.UNKNOWN_DEFAULT_OPEN_API) && jsonObj.get("fundingTypes").isJsonArray()) {
+               instance.putAdditionalProperty("fundingTypes", co.astrada.client.EnumValues.texts(jsonObj.get("fundingTypes").getAsJsonArray()));
              }
              return instance;
            }

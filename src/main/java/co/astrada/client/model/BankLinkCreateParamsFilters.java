@@ -65,6 +65,12 @@ public class BankLinkCreateParamsFilters {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final AccountTypesEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     AccountTypesEnum(String value) {
@@ -111,7 +117,7 @@ public class BankLinkCreateParamsFilters {
   public static final String SERIALIZED_NAME_ACCOUNT_TYPES = "accountTypes";
   @SerializedName(SERIALIZED_NAME_ACCOUNT_TYPES)
   @javax.annotation.Nullable
-  private List<AccountTypesEnum> accountTypes = new ArrayList<>();
+  private List<AccountTypesEnum> accountTypes;
 
   public static final String SERIALIZED_NAME_LINK_CUSTOMIZATION_NAME = "linkCustomizationName";
   @SerializedName(SERIALIZED_NAME_LINK_CUSTOMIZATION_NAME)
@@ -147,6 +153,16 @@ public class BankLinkCreateParamsFilters {
     this.accountTypes = accountTypes;
   }
 
+
+  /**
+   * {@code accountTypes} as the API sent it, every value as text in the order sent, also values this
+   * SDK does not know (those read {@code UNKNOWN} in {@link #getAccountTypes()}). Null when absent or null.
+   */
+  @SuppressWarnings("unchecked")
+  public List<String> getAccountTypesRawValues() {
+    return co.astrada.client.EnumValues.raw(this.accountTypes, AccountTypesEnum.UNKNOWN_DEFAULT_OPEN_API,
+        additionalProperties == null ? null : additionalProperties.get("accountTypes"), v -> v.getValue());
+  }
 
   public BankLinkCreateParamsFilters linkCustomizationName(@javax.annotation.Nullable String linkCustomizationName) {
     this.linkCustomizationName = linkCustomizationName;
@@ -293,12 +309,16 @@ public class BankLinkCreateParamsFilters {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("accountTypes")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("accountTypes") != null && !jsonObj.get("accountTypes").isJsonNull() && !jsonObj.get("accountTypes").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `accountTypes` to be an array in the JSON string but got `%s`", jsonObj.get("accountTypes").toString()));
+        throw new co.astrada.client.FieldPathException("accountTypes", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("accountTypes").toString()));
       }
+      }
+      if (jsonObj.has("linkCustomizationName")) {
       if ((jsonObj.get("linkCustomizationName") != null && !jsonObj.get("linkCustomizationName").isJsonNull()) && !jsonObj.get("linkCustomizationName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `linkCustomizationName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("linkCustomizationName").toString()));
+        throw new co.astrada.client.FieldPathException("linkCustomizationName", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("linkCustomizationName").toString()));
+      }
       }
   }
 
@@ -352,6 +372,7 @@ public class BankLinkCreateParamsFilters {
              // serialize additional properties
              if (value.getAdditionalProperties() != null) {
                Set<String> knownEnumFields = new HashSet<String>();
+               if (value.getAccountTypes() == null || !value.getAccountTypes().contains(AccountTypesEnum.UNKNOWN_DEFAULT_OPEN_API)) knownEnumFields.add("accountTypes");
                for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
                  if (knownEnumFields.contains(entry.getKey()))
                    continue;
@@ -409,6 +430,9 @@ public class BankLinkCreateParamsFilters {
                      instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
                  }
                }
+             }
+             if (instance.getAccountTypes() != null && instance.getAccountTypes().contains(AccountTypesEnum.UNKNOWN_DEFAULT_OPEN_API) && jsonObj.get("accountTypes").isJsonArray()) {
+               instance.putAdditionalProperty("accountTypes", co.astrada.client.EnumValues.texts(jsonObj.get("accountTypes").getAsJsonArray()));
              }
              return instance;
            }

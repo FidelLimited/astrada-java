@@ -20,7 +20,7 @@ import javax.crypto.spec.SecretKeySpec;
  *
  * <pre>{@code
  * WebhookVerifier verifier = new WebhookVerifier(webhookSecret);
- * WebhookEvent event = verifier.verifyAndParse(rawBody, headers); // throws when it must be rejected
+ * WebhookEvent event = verifier.verifyAndParse(rawBody, headers); // throws when it must not be handled
  * Transaction transaction = event.getTransaction(); // for transaction.created and .updated
  * }</pre>
  */
@@ -73,13 +73,65 @@ public class WebhookVerifier {
      */
     public WebhookEvent verifyAndParse(String payload, Map<String, String> headers)
             throws WebhookVerificationException {
-        verify(payload, headers);
-        return new WebhookEvent(header(headers, "webhook-id", "svix-id"),
-                header(headers, "webhook-event-type", "webhook-event-type"), payload);
+        long sentAt = check(payload, headers, System.currentTimeMillis() / 1000L);
+        String type = eventType(header(headers, "webhook-event-type", "webhook-event-type"), payload);
+        return new WebhookEvent(header(headers, "webhook-id", "svix-id"), type, payload,
+                java.time.Instant.ofEpochSecond(sentAt));
+    }
+
+    /**
+     * The delivery's event type. The {@code webhook-event-type} header is not covered by the
+     * signature (it covers the id, the timestamp and the body), so:
+     * <ul>
+     *   <li>When the signed body has a top-level {@code eventType}, that is the type, and a header
+     *       that names another type is refused.</li>
+     *   <li>When it has none (the body is the resource itself), the header is the type, and the
+     *       body must have that type's shape ({@link EventType#fits}).</li>
+     * </ul>
+     * A refusal is a {@link WebhookEventTypeMismatchException}: do not handle the delivery; log it and answer
+     * 2xx, since a retry would send the same delivery (unlike a bad signature, which gets 400).
+     *
+     * <p>Why the body's {@code eventType} wins: it is inside the signed payload, so only Astrada can
+     * have set it for this delivery, while anyone who captured a delivery can resend it with another
+     * header. That holds only while a top-level {@code eventType} means the delivery's type and is
+     * never a field of the resource itself. Today no webhook body carries {@code eventType} (api-spec
+     * #715, which would add it, is open). WebhookTypeTrustTest checks the models of the typed bodies and
+     * the body sample of every event type on the public Event types page (the JsonObject events have
+     * no model or schema), and fails if either gains a top-level {@code eventType}; this rule must then
+     * be revisited before that ships.
+     */
+    private static String eventType(String header, String payload) throws WebhookVerificationException {
+        com.google.gson.JsonElement body;
+        try {
+            body = com.google.gson.JsonParser.parseString(payload);
+        } catch (RuntimeException e) {
+            return header; // not JSON: WebhookEvent reports it as a payload error
+        }
+        if (!body.isJsonObject()) {
+            return header;
+        }
+        com.google.gson.JsonElement signed = body.getAsJsonObject().get("eventType");
+        if (signed != null && signed.isJsonPrimitive() && signed.getAsJsonPrimitive().isString()) {
+            String bodyType = signed.getAsString();
+            if (header != null && !header.equals(bodyType)) {
+                throw new WebhookEventTypeMismatchException(header, bodyType);
+            }
+            return bodyType;
+        }
+        if (header != null && !EventType.of(header).fits(body.getAsJsonObject())) {
+            throw new WebhookEventTypeMismatchException(header);
+        }
+        return header;
     }
 
     /** Same as {@link #verify(String, Map)}, with the current Unix time given; for tests. */
     public void verify(String payload, Map<String, String> headers, long nowSeconds)
+            throws WebhookVerificationException {
+        check(payload, headers, nowSeconds);
+    }
+
+    /** Checks the delivery and returns its {@code webhook-timestamp} (Unix seconds). */
+    private long check(String payload, Map<String, String> headers, long nowSeconds)
             throws WebhookVerificationException {
         String id = header(headers, "webhook-id", "svix-id");
         String timestamp = header(headers, "webhook-timestamp", "svix-timestamp");
@@ -117,7 +169,7 @@ public class WebhookVerifier {
                 continue;
             }
             if (MessageDigest.isEqual(received, expected)) {
-                return;
+                return sentAt;
             }
         }
         throw new WebhookVerificationException("No matching webhook signature");
@@ -149,10 +201,47 @@ public class WebhookVerifier {
         return value != null ? value : other;
     }
 
-    /** The delivery must be rejected: bad or missing signature, or too old. */
+    /**
+     * The delivery must not be handled: a bad or missing signature or a timestamp outside the window
+     * (answer 400), or a body that does not fit its type ({@link WebhookEventTypeMismatchException}:
+     * log it and answer 2xx, since a retry would send the same delivery).
+     */
     public static class WebhookVerificationException extends Exception {
         public WebhookVerificationException(String message) {
             super(message);
+        }
+    }
+
+    /**
+     * The {@code webhook-event-type} header names a type whose body shape this body does not have, or
+     * another type than the signed body's {@code eventType}. The header is not signed, so the delivery
+     * is not given to any listener. Log it and answer 2xx: a retry would send the same delivery.
+     */
+    public static class WebhookEventTypeMismatchException extends WebhookVerificationException {
+        private final String type;
+        private final String bodyType;
+
+        public WebhookEventTypeMismatchException(String type) {
+            super("The body does not have the shape of a " + type + " event (webhook-event-type is not signed)");
+            this.type = type;
+            this.bodyType = null;
+        }
+
+        /** The header named {@code type} but the signed body's {@code eventType} is {@code bodyType}. */
+        public WebhookEventTypeMismatchException(String type, String bodyType) {
+            super("webhook-event-type says " + type + " but the signed body's eventType is " + bodyType);
+            this.type = type;
+            this.bodyType = bodyType;
+        }
+
+        /** The signed body's {@code eventType}, or null when the body has none and its shape did not fit. */
+        public String getBodyType() {
+            return bodyType;
+        }
+
+        /** The event type the header named. */
+        public String getType() {
+            return type;
         }
     }
 }

@@ -60,6 +60,12 @@ public class CardSubscriptionUpdateParams {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final StateEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     StateEnum(String value) {
@@ -105,7 +111,7 @@ public class CardSubscriptionUpdateParams {
 
   public static final String SERIALIZED_NAME_STATE = "state";
   @SerializedName(SERIALIZED_NAME_STATE)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private StateEnum state;
 
   public static final String SERIALIZED_NAME_DEACTIVATION_REASON = "deactivationReason";
@@ -116,7 +122,7 @@ public class CardSubscriptionUpdateParams {
   public CardSubscriptionUpdateParams() {
   }
 
-  public CardSubscriptionUpdateParams state(@javax.annotation.Nullable StateEnum state) {
+  public CardSubscriptionUpdateParams state(@javax.annotation.Nonnull StateEnum state) {
     this.state = state;
     return this;
   }
@@ -125,15 +131,30 @@ public class CardSubscriptionUpdateParams {
    * Get state
    * @return state
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public StateEnum getState() {
     return state;
   }
 
-  public void setState(@javax.annotation.Nullable StateEnum state) {
+  public void setState(@javax.annotation.Nonnull StateEnum state) {
     this.state = state;
   }
 
+
+  /**
+   * {@code state} as the API sent it, also a value this SDK does not know (then
+   * {@link #getState()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getStateRawValue() {
+    if (this.state == null) {
+      return null;
+    }
+    if (this.state == StateEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("state") instanceof String) {
+      return (String) additionalProperties.get("state");
+    }
+    return String.valueOf(this.state.getValue());
+  }
 
   public CardSubscriptionUpdateParams deactivationReason(@javax.annotation.Nullable CardSubscriptionDeactivationReason deactivationReason) {
     this.deactivationReason = deactivationReason;
@@ -153,6 +174,21 @@ public class CardSubscriptionUpdateParams {
     this.deactivationReason = deactivationReason;
   }
 
+
+  /**
+   * {@code deactivationReason} as the API sent it, also a value this SDK does not know (then
+   * {@link #getDeactivationReason()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getDeactivationReasonRawValue() {
+    if (this.deactivationReason == null) {
+      return null;
+    }
+    if (this.deactivationReason == CardSubscriptionDeactivationReason.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("deactivationReason") instanceof String) {
+      return (String) additionalProperties.get("deactivationReason");
+    }
+    return String.valueOf(this.deactivationReason.getValue());
+  }
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -251,7 +287,7 @@ public class CardSubscriptionUpdateParams {
     openapiFields = new HashSet<String>(Arrays.asList("state", "deactivationReason"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(0);
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("state"));
   }
 
   /**
@@ -279,17 +315,26 @@ public class CardSubscriptionUpdateParams {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in CardSubscriptionUpdateParams is not found in the empty JSON string", CardSubscriptionUpdateParams.openapiRequiredFields.toString()));
         }
       }
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : CardSubscriptionUpdateParams.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
+        }
+      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("state") != null && !jsonObj.get("state").isJsonNull()) && !jsonObj.get("state").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `state` to be a primitive type in the JSON string but got `%s`", jsonObj.get("state").toString()));
+      if (jsonObj.has("state")) {
+      if (!jsonObj.get("state").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("state", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("state").toString()));
       }
-      // validate the optional field `state`
-      if (jsonObj.get("state") != null && !jsonObj.get("state").isJsonNull()) {
-        StateEnum.validateJsonElement(jsonObj.get("state"));
+      // validate the required field `state`
+      co.astrada.client.FieldPathException.at("state", () -> StateEnum.validateJsonElement(jsonObj.get("state")));
       }
+      if (jsonObj.has("deactivationReason")) {
       // validate the optional field `deactivationReason`
       if (jsonObj.get("deactivationReason") != null && !jsonObj.get("deactivationReason").isJsonNull()) {
-        CardSubscriptionDeactivationReason.validateJsonElement(jsonObj.get("deactivationReason"));
+        co.astrada.client.FieldPathException.at("deactivationReason", () -> CardSubscriptionDeactivationReason.validateJsonElement(jsonObj.get("deactivationReason")));
+      }
       }
   }
 

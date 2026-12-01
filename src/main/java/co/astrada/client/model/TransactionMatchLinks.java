@@ -282,20 +282,28 @@ public class TransactionMatchLinks {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : TransactionMatchLinks.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("self")) {
       // validate the required field `self`
-      Link.validateJsonElement(jsonObj.get("self"));
+      co.astrada.client.FieldPathException.at("self", () -> Link.validateJsonElement(jsonObj.get("self")));
+      }
+      if (jsonObj.has("cardTransaction")) {
       // validate the required field `cardTransaction`
-      Link.validateJsonElement(jsonObj.get("cardTransaction"));
+      co.astrada.client.FieldPathException.at("cardTransaction", () -> Link.validateJsonElement(jsonObj.get("cardTransaction")));
+      }
+      if (jsonObj.has("bankTransaction")) {
       // validate the required field `bankTransaction`
-      Link.validateJsonElement(jsonObj.get("bankTransaction"));
+      co.astrada.client.FieldPathException.at("bankTransaction", () -> Link.validateJsonElement(jsonObj.get("bankTransaction")));
+      }
+      if (jsonObj.has("card")) {
       // validate the optional field `card`
       if (jsonObj.get("card") != null && !jsonObj.get("card").isJsonNull()) {
-        Link.validateJsonElement(jsonObj.get("card"));
+        co.astrada.client.FieldPathException.at("card", () -> Link.validateJsonElement(jsonObj.get("card")));
+      }
       }
   }
 

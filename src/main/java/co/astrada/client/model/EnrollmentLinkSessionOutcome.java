@@ -58,22 +58,22 @@ public class EnrollmentLinkSessionOutcome {
   public static final String SERIALIZED_NAME_SUBSCRIPTION_IDS = "subscriptionIds";
   @SerializedName(SERIALIZED_NAME_SUBSCRIPTION_IDS)
   @javax.annotation.Nullable
-  private List<UUID> subscriptionIds = new ArrayList<>();
+  private List<UUID> subscriptionIds;
 
   public static final String SERIALIZED_NAME_CARD_IDS = "cardIds";
   @SerializedName(SERIALIZED_NAME_CARD_IDS)
   @javax.annotation.Nullable
-  private List<UUID> cardIds = new ArrayList<>();
+  private List<UUID> cardIds;
 
   public static final String SERIALIZED_NAME_BANK_LINK_IDS = "bankLinkIds";
   @SerializedName(SERIALIZED_NAME_BANK_LINK_IDS)
   @javax.annotation.Nullable
-  private List<UUID> bankLinkIds = new ArrayList<>();
+  private List<UUID> bankLinkIds;
 
   public static final String SERIALIZED_NAME_SUMMARY = "summary";
   @SerializedName(SERIALIZED_NAME_SUMMARY)
   @javax.annotation.Nullable
-  private Map<String, Integer> summary = new HashMap<>();
+  private Map<String, Integer> summary;
 
   public EnrollmentLinkSessionOutcome() {
   }
@@ -316,17 +316,25 @@ public class EnrollmentLinkSessionOutcome {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("subscriptionIds")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("subscriptionIds") != null && !jsonObj.get("subscriptionIds").isJsonNull() && !jsonObj.get("subscriptionIds").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subscriptionIds` to be an array in the JSON string but got `%s`", jsonObj.get("subscriptionIds").toString()));
+        throw new co.astrada.client.FieldPathException("subscriptionIds", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("subscriptionIds").toString()));
       }
+      }
+      if (jsonObj.has("cardIds")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("cardIds") != null && !jsonObj.get("cardIds").isJsonNull() && !jsonObj.get("cardIds").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardIds` to be an array in the JSON string but got `%s`", jsonObj.get("cardIds").toString()));
+        throw new co.astrada.client.FieldPathException("cardIds", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("cardIds").toString()));
       }
+      }
+      if (jsonObj.has("bankLinkIds")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("bankLinkIds") != null && !jsonObj.get("bankLinkIds").isJsonNull() && !jsonObj.get("bankLinkIds").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bankLinkIds` to be an array in the JSON string but got `%s`", jsonObj.get("bankLinkIds").toString()));
+        throw new co.astrada.client.FieldPathException("bankLinkIds", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("bankLinkIds").toString()));
+      }
+      }
+      if (jsonObj.has("summary")) {
       }
   }
 

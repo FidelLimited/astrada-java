@@ -1,0 +1,94 @@
+{
+  "_comment": "The Java column of the SDK naming table shared with the TypeScript and Python SDKs (docs-overhaul sdk-2.1 PLAN.md). src/test/java/co/astrada/client/VocabularyTest.java fails when the SDK's public names differ from this file.",
+  "language": "java",
+  "client": {
+    "class": "co.astrada.client.Astrada",
+    "builder": "builder",
+    "build": "build",
+    "returns": "co.astrada.client.ApiClient"
+  },
+  "namespaces": [
+    "subaccounts",
+    "cards",
+    "cardSubscriptions",
+    "cardVerifications",
+    "enrollmentLinks",
+    "enrollmentMethods",
+    "binLookup",
+    "networkBulkEnrollments",
+    "networkBulkFeeds",
+    "transactions",
+    "transactionMessages",
+    "transactionMatches",
+    "webhooks",
+    "bankLinks",
+    "bankAccounts",
+    "bankSubscriptions",
+    "bankTransactions",
+    "sandbox"
+  ],
+  "page": {
+    "class": "co.astrada.client.resources.Page",
+    "items": "getItems",
+    "hasMore": "hasMore",
+    "nextCursor": "getNextCursor",
+    "nextCursorOnOffsetLists": "the next offset as text; Page.getNextOffset() gives it as an Integer"
+  },
+  "allItems": "listAll",
+  "baseError": "co.astrada.client.AstradaException",
+  "httpErrors": {
+    "400": "co.astrada.client.BadRequestException",
+    "401": "co.astrada.client.UnauthorizedException",
+    "403": "co.astrada.client.ForbiddenException",
+    "404": "co.astrada.client.NotFoundException",
+    "409": "co.astrada.client.ConflictException",
+    "422": "co.astrada.client.UnprocessableEntityException",
+    "429": "co.astrada.client.RateLimitException",
+    "5xx": "co.astrada.client.ServerException"
+  },
+  "transportErrors": {
+    "connection": "co.astrada.client.AstradaConnectionException",
+    "timeout": "co.astrada.client.AstradaTimeoutException"
+  },
+  "errorFields": {
+    "status": "getStatus",
+    "code": "getCode",
+    "title": "getTitle",
+    "detail": "getDetail",
+    "items": "getItems",
+    "raw": "getRaw"
+  },
+  "retryAfter": "getRetryAfter",
+  "idempotencyKeyReused": "co.astrada.client.IdempotencyKeyReusedException",
+  "idempotentReplayed": "isIdempotentReplayed",
+  "unknownEnumValue": {
+    "constant": "UNKNOWN",
+    "rawValue": "get<Field>RawValue",
+    "rawValues": "get<Field>RawValues",
+    "javaException": "Java enum constants cannot carry the text of each value, so the raw text is on the model: get<Field>RawValue() and get<Field>RawValues(). Enums whose API values include UNKNOWN keep that constant for the API value; there UNKNOWN_DEFAULT_OPEN_API marks a value the SDK does not know."
+  },
+  "webhookDispatch": {
+    "class": "co.astrada.client.webhooks.WebhookHandler",
+    "method": "on",
+    "eventTypes": "co.astrada.client.webhooks.EventType"
+  },
+  "testWebhookSigning": {
+    "class": "co.astrada.client.webhooks.WebhookTestSigner",
+    "method": "sign"
+  },
+  "userAgent": "astrada-java/<version>",
+  "strict": {
+    "client": "Astrada.Builder.strict",
+    "webhooks": "WebhookHandler.strict",
+    "error": "co.astrada.client.FieldPathException"
+  },
+  "correlation": {
+    "header": "x-correlation-id",
+    "callerSupplied": "correlationId",
+    "callerSuppliedAnyCall": "co.astrada.client.http.CorrelationId.with",
+    "errorCorrelationId": "getCorrelationId",
+    "errorRequestId": "getRequestId",
+    "requestIdHeader": "x-amzn-requestid",
+    "errorText": "Request id: <requestId> (correlation id <correlationId>)"
+  }
+}

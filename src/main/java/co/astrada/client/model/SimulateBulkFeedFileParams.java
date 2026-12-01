@@ -287,13 +287,21 @@ public class SimulateBulkFeedFileParams {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : SimulateBulkFeedFileParams.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("networkReference")) {
       if (!jsonObj.get("networkReference").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `networkReference` to be a primitive type in the JSON string but got `%s`", jsonObj.get("networkReference").toString()));
+        throw new co.astrada.client.FieldPathException("networkReference", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("networkReference").toString()));
+      }
+      }
+      if (jsonObj.has("cardCount")) {
+      }
+      if (jsonObj.has("newCardCount")) {
+      }
+      if (jsonObj.has("transactionsPerCard")) {
       }
   }
 

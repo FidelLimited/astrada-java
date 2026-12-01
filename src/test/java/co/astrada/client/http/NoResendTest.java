@@ -66,7 +66,7 @@ class NoResendTest {
         ApiClient client = client();
 
         ApiException e = assertThrows(ApiException.class, () -> client.sandbox().simulateTransactionScenario(scenario()));
-        assertEquals(408, e.getCode());
+        assertEquals(408, e.getStatus());
         assertEquals(2, server.getRequestCount(), "the login and one POST");
     }
 
@@ -94,7 +94,7 @@ class NoResendTest {
         ApiClient client = client();
 
         ApiException e = assertThrows(ApiException.class, () -> client.sandbox().simulateTransactionScenario(scenario()));
-        assertEquals(503, e.getCode());
+        assertEquals(503, e.getStatus());
         assertEquals(2, server.getRequestCount(), "the login and one POST");
     }
 
@@ -241,7 +241,7 @@ class NoResendTest {
         server.enqueue(new MockResponse().setResponseCode(503).setHeader("Retry-After", "0"));
         server.enqueue(new MockResponse().setResponseCode(204));
         ApiException e = assertThrows(ApiException.class, () -> client().request("DELETE", "/subaccounts/s1", null, null));
-        assertEquals(503, e.getCode());
+        assertEquals(503, e.getStatus());
         assertEquals(2, server.getRequestCount(), "the login and one delete");
     }
 
@@ -265,10 +265,10 @@ class NoResendTest {
         server.takeRequest(); // the retry
         ApiException post = assertThrows(ApiException.class,
                 () -> client.request("POST", "/widgets", null, java.util.Collections.singletonMap("name", "x")));
-        assertEquals(503, post.getCode());
+        assertEquals(503, post.getStatus());
         assertEquals("{\"name\":\"x\"}", server.takeRequest().getBody().readUtf8());
         ApiException missing = assertThrows(ApiException.class, () -> client.request("GET", "/widgets/w1", null, null));
-        assertEquals(404, missing.getCode());
+        assertEquals(404, missing.getStatus());
         assertEquals(5, server.getRequestCount(), "the login, GET twice, POST once, the 404");
         assertThrows(IllegalArgumentException.class, () -> client.request("GET", "widgets", null, null));
         assertThrows(co.astrada.client.sandbox.SandboxOnlyException.class,

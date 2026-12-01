@@ -57,7 +57,7 @@ public class BankLinkList implements co.astrada.client.pagination.CursorPage {
   public static final String SERIALIZED_NAME_ITEMS = "items";
   @SerializedName(SERIALIZED_NAME_ITEMS)
   @javax.annotation.Nonnull
-  private List<BankLink> items = new ArrayList<>();
+  private List<BankLink> items;
 
   public static final String SERIALIZED_NAME_PAGINATION = "pagination";
   @SerializedName(SERIALIZED_NAME_PAGINATION)
@@ -241,23 +241,28 @@ public class BankLinkList implements co.astrada.client.pagination.CursorPage {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BankLinkList.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("items")) {
       if (jsonObj.get("items") != null) {
         if (!jsonObj.get("items").isJsonArray()) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `items` to be an array in the JSON string but got `%s`", jsonObj.get("items").toString()));
+          throw new co.astrada.client.FieldPathException("items", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("items").toString()));
         }
         JsonArray jsonArrayitems = jsonObj.getAsJsonArray("items");
         // validate the required field `items` (array)
         for (int i = 0; i < jsonArrayitems.size(); i++) {
-          BankLink.validateJsonElement(jsonArrayitems.get(i));
+          final int atitems = i;
+          co.astrada.client.FieldPathException.at("items[" + atitems + "]", () -> BankLink.validateJsonElement(jsonArrayitems.get(atitems)));
         }
       }
+      }
+      if (jsonObj.has("pagination")) {
       // validate the required field `pagination`
-      CursorPagination.validateJsonElement(jsonObj.get("pagination"));
+      co.astrada.client.FieldPathException.at("pagination", () -> CursorPagination.validateJsonElement(jsonObj.get("pagination")));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

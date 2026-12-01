@@ -65,6 +65,12 @@ public class VerificationPolicy {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final StripeValidationLevelEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     StripeValidationLevelEnum(String value) {
@@ -147,6 +153,21 @@ public class VerificationPolicy {
     this.stripeValidationLevel = stripeValidationLevel;
   }
 
+
+  /**
+   * {@code stripeValidationLevel} as the API sent it, also a value this SDK does not know (then
+   * {@link #getStripeValidationLevel()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getStripeValidationLevelRawValue() {
+    if (this.stripeValidationLevel == null) {
+      return null;
+    }
+    if (this.stripeValidationLevel == StripeValidationLevelEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("stripeValidationLevel") instanceof String) {
+      return (String) additionalProperties.get("stripeValidationLevel");
+    }
+    return String.valueOf(this.stripeValidationLevel.getValue());
+  }
 
   public VerificationPolicy sandbox(@javax.annotation.Nullable Boolean sandbox) {
     this.sandbox = sandbox;
@@ -314,12 +335,18 @@ public class VerificationPolicy {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("stripeValidationLevel")) {
       if ((jsonObj.get("stripeValidationLevel") != null && !jsonObj.get("stripeValidationLevel").isJsonNull()) && !jsonObj.get("stripeValidationLevel").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `stripeValidationLevel` to be a primitive type in the JSON string but got `%s`", jsonObj.get("stripeValidationLevel").toString()));
+        throw new co.astrada.client.FieldPathException("stripeValidationLevel", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("stripeValidationLevel").toString()));
       }
       // validate the optional field `stripeValidationLevel`
       if (jsonObj.get("stripeValidationLevel") != null && !jsonObj.get("stripeValidationLevel").isJsonNull()) {
-        StripeValidationLevelEnum.validateJsonElement(jsonObj.get("stripeValidationLevel"));
+        co.astrada.client.FieldPathException.at("stripeValidationLevel", () -> StripeValidationLevelEnum.validateJsonElement(jsonObj.get("stripeValidationLevel")));
+      }
+      }
+      if (jsonObj.has("sandbox")) {
+      }
+      if (jsonObj.has("failedAttemptLockout")) {
       }
   }
 

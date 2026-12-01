@@ -18,7 +18,7 @@ import okhttp3.Request;
 import okhttp3.Response;
 
 /**
- * Retries idempotent requests after a 429, a 5xx or a failed connection (refused, unreachable,
+ * Retries idempotent requests after a 408, a 429, a 5xx or a failed connection (refused, unreachable,
  * unknown host, or the connect timeout). A read timeout is not retried: the server may still be
  * working on the request, and retrying would multiply the wait. A refused login (the token
  * request answered 4xx other than 429) is never retried, so a wrong secret makes one token
@@ -26,14 +26,27 @@ import okhttp3.Response;
  * generated. {@code Astrada.builder()} adds it; add it yourself with
  * {@code httpClient.newBuilder().addInterceptor(new RetryInterceptor(2))}.
  *
- * <p>Only GET, HEAD, PUT, DELETE and OPTIONS are retried: sending a POST or PATCH again could
- * create or change something twice. The wait before a retry is the response's
- * {@code Retry-After} (seconds or an HTTP date) when it has one, otherwise an exponential backoff
- * with jitter (about 0.5, 1, 2 seconds and so on, at most 8). A {@code Retry-After} longer than
+ * <p>GET, HEAD, PUT, DELETE and OPTIONS are retried. A POST or PATCH is retried only when it carries
+ * an {@code Idempotency-Key} header and its operation declares that header (the client layer marks
+ * such requests, see {@link Idempotency}): the API then does the work once and answers a resend with
+ * the first result. A key added by hand to any other POST or PATCH does not make it retried. Such a request
+ * is also retried after a 409 with code {@code IDEMPOTENCY_KEY_IN_FLIGHT} (the first request with
+ * that key is still running). Every other POST or PATCH is sent once, since sending it again could
+ * create or change something twice; no operation of the API declares the header yet, so today that
+ * is every POST and PATCH. An interrupt during the wait before a retry stops the retries: it throws
+ * {@link InterruptedIOException} with the thread's interrupt flag set again. The wait before a
+ * retry is the response's {@code Retry-After} (seconds or an HTTP date) when it has one, otherwise
+ * an exponential backoff with jitter (about 0.5, 1, 2 seconds and so on, at most 8). A {@code Retry-After} longer than
  * {@link #MAX_RETRY_AFTER} is not waited out: the response is returned as it is.
  */
 public class RetryInterceptor implements Interceptor {
     public static final int DEFAULT_MAX_RETRIES = 2;
+    /** The request header that makes a POST or PATCH safe to send again. */
+    public static final String IDEMPOTENCY_KEY = "Idempotency-Key";
+    /** The response header that is {@code true} when the API answered with a stored earlier result. */
+    public static final String IDEMPOTENT_REPLAYED = "Idempotent-Replayed";
+    /** The 409 code for a key whose first request is still running. */
+    public static final String KEY_IN_FLIGHT = "IDEMPOTENCY_KEY_IN_FLIGHT";
     /** The longest {@code Retry-After} the interceptor waits for. */
     public static final Duration MAX_RETRY_AFTER = Duration.ofSeconds(60);
 
@@ -56,7 +69,10 @@ public class RetryInterceptor implements Interceptor {
     @Override
     public Response intercept(Chain chain) throws IOException {
         Request request = chain.request();
-        if (!isIdempotent(request.method())) {
+        // Keyed and declared: the key alone is not enough, since the API honours it only on the
+        // operations that declare it (Idempotency).
+        boolean keyed = request.header(IDEMPOTENCY_KEY) != null && request.tag(Idempotency.Declared.class) != null;
+        if (!isIdempotent(request.method()) && !keyed) {
             return chain.proceed(request);
         }
         for (int attempt = 0; ; attempt++) {
@@ -70,7 +86,7 @@ public class RetryInterceptor implements Interceptor {
                 sleep(backoffMillis(attempt));
                 continue;
             }
-            if (attempt >= maxRetries || !isRetryable(response.code())) {
+            if (attempt >= maxRetries || !(isRetryable(response.code()) || keyed && isKeyInFlight(response))) {
                 return response;
             }
             Long retryAfter = retryAfterMillis(response.header("Retry-After"));
@@ -96,9 +112,24 @@ public class RetryInterceptor implements Interceptor {
         }
     }
 
-    /** 429 Too Many Requests and every 5xx. */
+    /** 408 Request Timeout, 429 Too Many Requests and every 5xx. */
     public static boolean isRetryable(int status) {
-        return status == 429 || status >= 500 && status <= 599;
+        return status == 408 || status == 429 || status >= 500 && status <= 599;
+    }
+
+    /** A 409 whose body's {@code code} is {@code IDEMPOTENCY_KEY_IN_FLIGHT}. */
+    static boolean isKeyInFlight(Response response) throws IOException {
+        if (response.code() != 409) {
+            return false;
+        }
+        try {
+            com.google.gson.JsonElement body = com.google.gson.JsonParser.parseString(response.peekBody(64 * 1024).string());
+            return body.isJsonObject() && body.getAsJsonObject().has("code")
+                    && body.getAsJsonObject().get("code").isJsonPrimitive()
+                    && KEY_IN_FLIGHT.equals(body.getAsJsonObject().get("code").getAsString());
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
     /**

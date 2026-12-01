@@ -228,8 +228,12 @@ public class BankLinkLastRejection {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("institutionName")) {
       if ((jsonObj.get("institutionName") != null && !jsonObj.get("institutionName").isJsonNull()) && !jsonObj.get("institutionName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `institutionName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("institutionName").toString()));
+        throw new co.astrada.client.FieldPathException("institutionName", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("institutionName").toString()));
+      }
+      }
+      if (jsonObj.has("at")) {
       }
   }
 
