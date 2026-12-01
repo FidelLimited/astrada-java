@@ -11,7 +11,8 @@ name: Publish to Maven Central
 # Central. The publish job asks Central for each artifact right before its upload (the check job's
 # answer is only a hint, since "Re-run failed jobs" reuses the check job's old outputs) and uploads
 # only what Central does not serve, so a re-run (of the failed jobs, of the whole workflow, or the
-# next push to main) never uploads an artifact twice once Central serves it. Central serves a new version some
+# next push to main) never uploads an artifact twice once Central serves it. An answer from Central
+# other than 200 or 404 (a network error, for one) stops the job instead of guessing. Central serves a new version some
 # minutes after it accepts it: if publish succeeded and smoke failed only because Central was slow,
 # re-run the failed jobs (smoke, then release); do not start the whole workflow again until
 # https://repo1.maven.org/maven2/co/astrada/astrada-java/ lists the version, or the upload is
@@ -62,11 +63,11 @@ jobs:
           # Whether Central already serves each artifact (a run that published and then failed in
           # smoke or release leaves no tag): the publish job then uploads only what is missing.
           for artifact in astrada-java astrada-java-testing; do
-            if curl -sfI "https://repo1.maven.org/maven2/co/astrada/${artifact}/${version}/${artifact}-${version}.pom" > /dev/null; then
-              served=true
-            else
-              served=false
-            fi
+            # 200: served; 404: not there; anything else (a network error is 000) proves nothing, so
+            # the hint stays false and the publish job asks again before uploading.
+            code="$(curl -sI -o /dev/null -w '%{http_code}' \
+              "https://repo1.maven.org/maven2/co/astrada/${artifact}/${version}/${artifact}-${version}.pom" || true)"
+            if [[ "$code" == 200 ]]; then served=true; else served=false; fi
             echo "${artifact} ${version} on Central: ${served}"
             case "$artifact" in
               astrada-java) key=main ;;
@@ -139,8 +140,21 @@ jobs:
           # Central refuses a version twice. The check job's answer is a hint only: "Re-run failed jobs"
           # reuses its old outputs, so Central is asked again here right before each upload (curl
           # needs no secret). The testing artifact resolves astrada-java from Central then.
+          # True when Central serves the artifact (200), false when it does not have it (404). Any
+          # other answer, a network error included, stops the job: it proves neither, and uploading
+          # on a guess could make Central refuse a duplicate.
           on_central() {
-            curl -sfI "https://repo1.maven.org/maven2/co/astrada/$1/${VERSION}/$1-${VERSION}.pom" > /dev/null
+            local code
+            code="$(curl -sI --retry 3 -o /dev/null -w '%{http_code}' \
+              "https://repo1.maven.org/maven2/co/astrada/$1/${VERSION}/$1-${VERSION}.pom" || true)"
+            case "$code" in
+              200) return 0 ;;
+              404) return 1 ;;
+              *)
+                echo "Could not tell whether Central has $1 ${VERSION} (HTTP ${code:-none}); re-run the failed jobs" >&2
+                exit 1
+                ;;
+            esac
           }
           if [[ "$MAIN_ON_CENTRAL" == true ]] || on_central astrada-java; then
             echo "astrada-java ${VERSION} is already on Central"

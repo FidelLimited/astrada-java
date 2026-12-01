@@ -39,9 +39,13 @@ class WebhookRawBytesTest {
         String decoded = new String(BODY, StandardCharsets.UTF_8);
         assertThrows(WebhookVerifier.WebhookVerificationException.class,
                 () -> verifier.verify(decoded, headers, 1_700_000_000L));
-        // The handler's byte[] form checks the same bytes (it then reads the body; 0xff is no event).
+        // The handler's byte[] form checks the same bytes: the signature passes, so with no listener the
+        // 0xff body is a payload error (not JSON), not a verification error.
         Map<String, String> now = WebhookTestSigner.sign(SECRET, BODY);
         now.put("webhook-event-type", "future.event");
-        assertEquals(true, new WebhookHandler(SECRET).otherwise((e, same) -> { }).handle(BODY, now));
+        WebhookHandler handler = new WebhookHandler(SECRET);
+        WebhookEvent.WebhookPayloadException e = assertThrows(WebhookEvent.WebhookPayloadException.class,
+                () -> handler.handle(BODY, now));
+        assertEquals(true, e.isNotJson());
     }
 }

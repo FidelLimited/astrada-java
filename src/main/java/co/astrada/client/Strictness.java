@@ -49,6 +49,23 @@ public final class Strictness {
     }
 
     /**
+     * In strict mode, refuses a required date-time sent as an empty string, naming the field: strict
+     * reading reports data that deviates from the definition. Lenient reading (the default) reads
+     * {@code ""} as null and never throws. The generated models call this for each required
+     * date-time field.
+     */
+    public static void refuseEmptyDateTime(com.google.gson.JsonElement body, String field) {
+        if (!isStrict() || body == null || !body.isJsonObject()) {
+            return;
+        }
+        com.google.gson.JsonElement value = body.getAsJsonObject().get(field);
+        if (value != null && value.isJsonPrimitive() && value.getAsJsonPrimitive().isString()
+                && value.getAsString().isEmpty()) {
+            throw new FieldPathException(field, "a required date-time, but an empty string");
+        }
+    }
+
+    /**
      * Runs a check strictly. The generated one-of-several-shapes models check each shape this way:
      * the required fields are what tells the shapes apart.
      */

@@ -22,10 +22,15 @@ import java.util.Objects;
  * }</pre>
  *
  * <p>Answer 400 for a {@link WebhookVerificationException} (bad signature or timestamp), except a
- * {@link WebhookVerifier.WebhookEventTypeMismatchException} (the body does not fit its type): log that
- * one and answer 2xx without handling it, since a retry would send the same delivery. For a
- * {@link WebhookEvent.WebhookPayloadException} (a body this SDK cannot read), store the delivery and
- * answer 5xx, as {@link WebhookEvent#getData(Class)} explains.
+ * {@link WebhookVerifier.WebhookEventTypeMismatchException} (the body does not fit its type): keep
+ * that one and answer 2xx without handling it, since a retry would send the same delivery. A
+ * {@link WebhookEvent.WebhookPayloadException} for a signed body that is not JSON (thrown when a typed
+ * listener or no listener would take it; an {@code otherwise} listener receives it instead): keep it
+ * and answer 2xx too. For one on a JSON body this SDK cannot read, store the delivery and answer 5xx, as
+ * {@link WebhookEvent#getData(Class)} explains.
+ *
+ * <p>Keep listeners short: record or queue the event, then return. Answer 2xx as soon as handling
+ * returns, and do slow work afterwards.
  */
 public final class WebhookHandler {
     private final WebhookVerifier verifier;
@@ -76,7 +81,9 @@ public final class WebhookHandler {
      * @throws WebhookVerificationException the signature or timestamp check failed (answer 400), or,
      *     as a {@link WebhookVerifier.WebhookEventTypeMismatchException}, the body does not fit its
      *     type (log it and answer 2xx without handling it)
-     * @throws WebhookEvent.WebhookPayloadException the body does not fit its type's model (unchecked)
+     * @throws WebhookEvent.WebhookPayloadException the signed body is not JSON and a typed listener, or
+     *     no listener, would take it ({@code isNotJson()}; an {@code otherwise} listener receives it
+     *     instead), or the body does not fit its type's model (unchecked)
      */
     public boolean handle(String payload, Map<String, String> headers) throws WebhookVerificationException {
         return dispatch(verifier.verifyAndParse(payload, headers));
@@ -97,15 +104,23 @@ public final class WebhookHandler {
             registration = event.getType() == null ? null : listeners.get(event.getType());
         }
         if (registration != null) {
+            // A typed listener cannot be given a body that is not JSON (3.0.2 threw here too): it is
+            // a payload error with isNotJson(), so the receiver keeps it and answers 2xx.
+            WebhookVerifier.requireJson(event.getPayload());
             Object data = co.astrada.client.Strictness.read(strict, () -> registration.read(event));
             registration.deliver(data, event);
             return true;
         }
         WebhookListener<WebhookEvent> fallback = otherwise;
         if (fallback != null) {
+            // As in 3.0.2: the otherwise listener gets every delivery no typed listener takes, a body
+            // that is not JSON included (event.getPayload() is the text as received).
             fallback.onEvent(event, event);
             return true;
         }
+        // No listener would receive it: a body that is not JSON is a payload error with isNotJson()
+        // (keep it, answer 2xx) rather than a silent false.
+        WebhookVerifier.requireJson(event.getPayload());
         return false;
     }
 

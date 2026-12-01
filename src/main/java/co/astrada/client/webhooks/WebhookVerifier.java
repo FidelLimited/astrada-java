@@ -1,11 +1,21 @@
 package co.astrada.client.webhooks;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
+import com.google.gson.stream.MalformedJsonException;
+import java.io.EOFException;
+import java.io.IOException;
+import java.io.StringReader;
+import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.security.InvalidKeyException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
 import java.util.Map;
+import java.util.Objects;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
@@ -83,7 +93,7 @@ public class WebhookVerifier {
      */
     public WebhookEvent verifyAndParse(byte[] rawBody, Map<String, String> headers)
             throws WebhookVerificationException {
-        java.util.Objects.requireNonNull(rawBody, "rawBody");
+        Objects.requireNonNull(rawBody, "rawBody");
         long sentAt = check(rawBody, headers, System.currentTimeMillis() / 1000L);
         String payload = new String(rawBody, StandardCharsets.UTF_8);
         String type = eventType(header(headers, "webhook-event-type", "webhook-event-type"), payload);
@@ -113,16 +123,16 @@ public class WebhookVerifier {
      * be revisited before that ships.
      */
     private static String eventType(String header, String payload) throws WebhookVerificationException {
-        com.google.gson.JsonElement body;
+        JsonElement body;
         try {
-            body = com.google.gson.JsonParser.parseString(payload);
+            body = JsonParser.parseString(payload);
         } catch (RuntimeException e) {
-            return header; // not JSON: WebhookEvent reports it as a payload error
+            return header; // not JSON: no type of its own; WebhookHandler.dispatch decides what happens
         }
         if (!body.isJsonObject()) {
             return header;
         }
-        com.google.gson.JsonElement signed = body.getAsJsonObject().get("eventType");
+        JsonElement signed = body.getAsJsonObject().get("eventType");
         if (signed != null && signed.isJsonPrimitive() && signed.getAsJsonPrimitive().isString()) {
             String bodyType = signed.getAsString();
             if (header != null && !header.equals(bodyType)) {
@@ -145,7 +155,7 @@ public class WebhookVerifier {
     /** Same as {@link #verify(String, Map, long)}, with the body's raw bytes as received. */
     public void verify(byte[] rawBody, Map<String, String> headers, long nowSeconds)
             throws WebhookVerificationException {
-        check(java.util.Objects.requireNonNull(rawBody, "rawBody"), headers, nowSeconds);
+        check(Objects.requireNonNull(rawBody, "rawBody"), headers, nowSeconds);
     }
 
     /** Same as {@link #verify(String, Map)}, with the body's raw bytes as received. */
@@ -153,8 +163,34 @@ public class WebhookVerifier {
         verify(rawBody, headers, System.currentTimeMillis() / 1000L);
     }
 
+    /**
+     * Throws {@link WebhookEvent.WebhookPayloadException#isNotJson} unless {@code payload} is strict
+     * JSON: one value and nothing after it (Gson's own parser is lenient and would take a bare word).
+     * It walks the value with {@link JsonReader#skipValue()}, which builds no tree and does not recurse,
+     * so a deeply nested but valid body is not reported as "not JSON": only a syntax error (a
+     * {@link MalformedJsonException}, an {@link EOFException} for an empty or cut-off body, or text
+     * after the value) is. Anything else the reader throws is passed on unchanged.
+     */
+    static void requireJson(String payload) {
+        try (JsonReader reader = new JsonReader(new StringReader(payload))) {
+            reader.setLenient(false);
+            reader.skipValue();
+            if (reader.peek() != JsonToken.END_DOCUMENT) {
+                throw WebhookEvent.WebhookPayloadException.notJson(
+                        new MalformedJsonException("Text after the JSON value"));
+            }
+        } catch (MalformedJsonException | EOFException e) {
+            throw WebhookEvent.WebhookPayloadException.notJson(e);
+        } catch (IllegalStateException e) {
+            // A strict reader reports some syntax errors (a bare word, for one) as IllegalStateException.
+            throw WebhookEvent.WebhookPayloadException.notJson(e);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e); // a StringReader does not fail; kept for the compiler
+        }
+    }
+
     private static byte[] utf8(String payload) {
-        return java.util.Objects.requireNonNull(payload, "payload").getBytes(StandardCharsets.UTF_8);
+        return Objects.requireNonNull(payload, "payload").getBytes(StandardCharsets.UTF_8);
     }
 
     /**

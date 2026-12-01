@@ -7,7 +7,10 @@ The Java client for the [Astrada API](https://docs.astrada.co): subaccounts, car
 subscriptions and verifications, transactions, webhooks, and the Banking API (bank links, bank
 accounts, bank transactions and transaction matches), all from one client. Requires Java 11 or
 later; it is built and tested on Java 11, 17, 21 and 25.
-The SDKs have no card-enrollment methods. Card enrollment happens in the browser with the Unified Enrollment SDK v2 or an enrollment link. If you are an approved direct-API partner and send card data through the generic request method, it passes through your server and your PCI scope applies.
+
+The SDKs have no card-enrollment methods. Card enrollment happens in the browser with the Unified
+Enrollment SDK v2 or an enrollment link. If you are an approved direct-API partner and send card data
+through the generic request method, it passes through your server and your PCI scope applies.
 
 **Start here:** [sign up for a sandbox](https://astrada.co/sandbox) ·
 [Getting Started](https://docs.astrada.co/docs/getting-started) ·
@@ -43,91 +46,6 @@ implementation "co.astrada:astrada-java:VERSION"
 
 Runtime dependencies: OkHttp (with Okio and the Kotlin standard library it needs), Gson, gson-fire
 and the jsr305 annotations.
-
-## Upgrading from 2.x
-
-3.0 is a new way to call the API, built on the same generated models. Code written for 2.x needs these changes:
-
-- **One client with namespaces.** `Astrada.builder()...build()` still returns the `ApiClient`; call the API
-  through its namespaces, one per area: `client.subaccounts()`, `client.cards()`, `client.cardSubscriptions()`,
-  `client.cardVerifications()`, `client.enrollmentLinks()`, `client.enrollmentMethods()`,
-  `client.binLookup()`, `client.networkBulkEnrollments()`, `client.networkBulkFeeds()`,
-  `client.transactions()`, `client.transactionMessages()`, `client.transactionMatches()`,
-  `client.webhooks()`, `client.bankLinks()`, `client.bankAccounts()`, `client.bankSubscriptions()`,
-  `client.bankTransactions()` and `client.sandbox()`. The `XxxApi` classes (`new SubaccountsApi(client)`) still
-  work in 3.x and are deprecated.
-- **Request builders, no positional nulls.** A call with query parameters takes a request:
-  `new CardApi(client).listCards(null, null, null, null, feedId, null, 100, offset)` is
-  `client.cards().list(ListCardsRequest.builder().networkBulkFeedId(feedId).limit(100).build())`, and
-  `getCardSubscription(id, null)` is `client.cardSubscriptions().get(id)`. Ids and bodies stay positional.
-- **One page shape.** Every list returns `Page<T>` with `getItems()`, `hasMore()` and `getNextCursor()`
-  (for the card, card subscription and network bulk feed lists the cursor is the offset as text) instead of
-  `getEmbedded().getSubaccounts()` and its six other forms; `listAll(request)` replaces `Pages.iterate`.
-- **Errors by class.** `ApiException` is now one of `BadRequestException`, `UnauthorizedException`,
-  `ForbiddenException`, `NotFoundException`, `ConflictException`, `UnprocessableEntityException`,
-  `RateLimitException`, `ServerException`, `AstradaConnectionException` or `AstradaTimeoutException`, all under
-  `AstradaException`. **`getCode()` now returns the error's code (a `String`, such as `RATE_LIMITED`); the HTTP
-  status is `getStatus()`.** `e.getCode() == 404` no longer compiles: write `e.getStatus() == 404`, or catch
-  `NotFoundException`. Code that turns it into text still compiles and now gets the error code, not the
-  status: `"status=" + e.getCode()` or `String.valueOf(e.getCode())` gives a code such as `RATE_LIMITED`, not
-  `429`, so search for `getCode()` and use `getStatus()` where you meant the status. `getErrorCode()` is deprecated (same as `getCode()`). `getResponseBody()` is deprecated: use
-  `getRaw()`, which returns the same text. `getMessage()` now ends with the request and correlation ids when
-  either is known (see "Contacting support"), so code that compares messages must allow for them.
-- **Required values are checked before sending.** A missing required argument or request-builder field throws
-  `NullPointerException`, and a body missing a required top-level field throws `IllegalArgumentException`
-  (`CreateWebhook: body field "eventTypes" is required`), each naming it, with nothing sent. 2.x sent the
-  request and got a 400. These local errors, and `SandboxOnlyException`, carry no request or correlation id.
-- **The 2.x classes check too.** The deprecated `XxxApi` classes, their `*Async` methods included, now throw
-  `IllegalArgumentException` for a body missing a required field (and the existing `ApiException` for a missing
-  required parameter) before sending, where 2.x sent the request and got a 400. An `*Async` method throws it
-  synchronously, from the call itself, not through `ApiCallback.onFailure`.
-- **Money is `BigDecimal`.** `Transaction.getTransactionHoldAmount()`, `getTransactionSettledAmount()`,
-  `getCardholderBillingHoldAmount()` and `getCardholderBillingSettledAmount()` return `BigDecimal` (they returned
-  `Double`), like every other amount.
-- **Lists the API left out stay null.** A list field absent from a response reads as `null`, not an empty list.
-- **A missing required field reads as null.** 2.x refused a response or webhook that lacked a field the API
-  definition requires; 3.0 keeps it and reads the field as null. `Astrada.builder().strict(true)` refuses such a
-  response instead, with an `ApiException` whose `getCause()` is a `FieldPathException` naming the field, and
-  `WebhookHandler.strict(true)` refuses such a body with a `WebhookPayloadException` whose `getFieldPath()` names
-  it.
-- **Retries.** A 408 is retried like a 429 or a 5xx.
-- **Changed model types.** `TransactionMatchReason.getCardValue()` and `getBankValue()` (and their setters)
-  are `Object`, not `String`, because the API sends a number or a text there depending on the reason.
-- **The 2.x webhook check refuses more.** `WebhookVerifier.verifyAndParse` (and so `WebhookHandler.handle`) now
-  throws `WebhookEventTypeMismatchException`, a `WebhookVerificationException`, when the body does not fit the
-  type the `webhook-event-type` header names (see "Webhooks"), where 2.x passed it on under the header's type. A
-  mismatched delivery is answered 2xx: catch `WebhookEventTypeMismatchException` before
-  `WebhookVerificationException`, keep the delivery (Astrada does not send it again after a 2xx), log it and
-  answer 2xx without handling it. An endpoint written for 2.x that
-  answers 400 to every `WebhookVerificationException` would make Astrada send the same delivery again.
-- **Webhooks.** `WebhookHandler.on(EventType.X, listener)` calls a listener per event type with the body typed;
-  `WebhookEvent.getTimestamp()` and `getCardholder()` are new; `WebhookTestSigner.sign` signs a test delivery.
-- **Webhook listeners throw no checked exceptions.** `WebhookListener.onEvent` declares none, and
-  `WebhookHandler.handle` throws only `WebhookVerificationException`; a listener that does JDBC or other I/O
-  wraps its checked exceptions (in `UncheckedIOException`, for example), which `handle` passes on unchanged.
-- **A new User-Agent.** Requests send `astrada-java/<version>`.
-
-## Upgrading from 1.x
-
-- The artifact moved: 1.x was `co.astrada:java-astrada-sdk` on GitHub Packages; 2.0.0 is `co.astrada:astrada-java`
-  on Maven Central, published from [FidelLimited/astrada-java](https://github.com/FidelLimited/astrada-java).
-  GitHub Packages gets no new versions, so change the dependency and remove that repository from your build. Java
-  11 or later is required.
-- Build the client with `Astrada.builder().environment(...).credentials(...)`; the `co.astrada.client.auth` OAuth
-  classes are gone.
-- Methods: `CardApi.getCard` takes an `expand` list as a second argument, and `listCards` has a new argument list
-  (see `docs/CardApi.md`) and returns `CardList`. `cardVerificationList` is `listCardVerifications` and
-  `cardVerificationAttemptLockoutUnlock` is `unlockCardVerificationAttempts`, whose result has `getCleared()` in
-  place of `getVaultCardFingerprint()`.
-- Models: `EnrollmentPolicy.getSpinwheelEnabled()` and `getProgramBins()` are gone, and models are named for what
-  they hold, not for the status code: `GetSubaccounts200Response` is `SubaccountList`, `ListCards200Response` is
-  `CardList`, `CreateSubaccountRequest` is `SubaccountCreateParams` and `CreateWebhookRequest` is
-  `WebhookCreateParams`.
-- `ApiException` is unchecked and reads the problem body, and `TransactionMessage.getDateTime()` returns a
-  `TransactionDateTime`, not a `String` (see "Reading transaction times").
-
-Every change is listed in the [releases](https://github.com/FidelLimited/astrada-java/releases) and
-`CHANGELOG.md`.
 
 ## First call
 
@@ -180,25 +98,38 @@ threads, and every API class, the Banking API ones included, takes the same clie
 ## Mint a token for the browser enrollment SDK
 
 The Unified Enrollment SDK v2 in your page asks your backend for a token (its `getAccessToken` option). Mint it
-with your **SDK client**: the separate client id and secret Astrada gives you for the browser. Never hand the
-browser a token of your backend client: it would carry every scope the backend holds, writes and `banking:admin`
-included, so `mintSdkAccessToken` refuses the backend client's own id unless that client calls the sandbox API.
+with your **SDK client**: the separate client id and secret Astrada gives you for the browser.
 
-The token carries every scope the SDK client holds; the login does not narrow a token on request. List in
-`allowedScopes` only the scopes the browser calls need, from the [SDK credentials
-table](https://docs.astrada.co/docs/authentication#sdk-credentials): the eight in the sample, plus `cards:read`
-if you want the card lookup and `network-bulk-enrollments:write` or `network-bulk-feeds:write` for bulk
-enrollment requests on admin pages. Never list `banking:admin` or `webhooks:write`, and if your SDK client holds
-any scope the browser does not need, ask Astrada to remove it. If you do not offer bank sign-in, leave out the
-two banking scopes and have them removed too. With `allowedScopes`, the call throws `UnexpectedScopesException`
-instead of returning a token that carries any scope outside the list (the check covers the scopes the login
-states in its answer); a token missing a listed scope is still returned.
+**Never hand the browser a token of your backend client.** It would carry every scope the backend holds, writes
+and `banking:admin` included, so `mintSdkAccessToken` refuses the backend client's own id unless that client
+calls the sandbox API.
 
-The token is not tied to one subaccount: for its five minutes it works on every subaccount of your account, for
-card enrollment and card lookups, with the banking scopes for bank links and bank data, and with the bulk
-enrollment scopes for bulk enrollment requests. Your server decides who gets a token, not what the token reaches,
-so check that the signed-in user may use the subaccount the page opens, and remember that a user who copies the
-token can call the API with it until it expires.
+**Choosing `allowedScopes`.** The token carries every scope the SDK client holds; the login does not narrow a
+token on request. List in `allowedScopes` only the scopes the browser calls need, from the [SDK credentials
+table](https://docs.astrada.co/docs/authentication#sdk-credentials):
+
+- the eight in the sample;
+- `cards:read` if you want the card lookup;
+- `network-bulk-enrollments:write` or `network-bulk-feeds:write` for bulk enrollment requests on admin pages.
+
+Never list `banking:admin` or `webhooks:write`, and if your SDK client holds any scope the browser does not need,
+ask Astrada to remove it. If you do not offer bank sign-in, leave out the two banking scopes and have them
+removed too.
+
+**What `allowedScopes` checks.** With `allowedScopes`, the call throws `UnexpectedScopesException` instead of
+returning a token that carries any scope outside the list (the check covers the scopes the login states in its
+answer). A token missing a listed scope is still returned.
+
+**What the token reaches.** The token is not tied to one subaccount. For its five minutes it works on every
+subaccount of your account:
+
+- for card enrollment and card lookups;
+- with the banking scopes, for bank links and bank data;
+- with the bulk enrollment scopes, for bulk enrollment requests.
+
+Your server decides who gets a token, not what the token reaches. So check that the signed-in user may use the
+subaccount the page opens, and remember that a user who copies the token can call the API with it until it
+expires.
 
 Sandbox self sign-up only, never in production: that account has one client for both uses, so its token carries
 every backend scope. There, leave `allowedScopes` out (pass null).
@@ -254,19 +185,25 @@ Subaccount shop = client.subaccounts().create(new SubaccountCreateParams()
 UUID subaccountId = shop.getId();
 ```
 
-Each call with query parameters has a request class named after the operation (`ListSubaccountsRequest`,
-`ListCardsRequest`, `GetCardSubscriptionRequest` and so on) with one builder setter per parameter; `build()` throws
-`NullPointerException` when a required one is missing. Ids and request bodies are passed directly
-(`client.subaccounts().get(id)`), and no method takes a nullable argument by position. A call that also has
-query parameters has both forms: `client.transactionMatches().list(subaccountId)`, or a request that carries
-the id with the rest (`ListTransactionMatchesRequest.builder().subaccountId(subaccountId).limit(50).build()`).
-A list with no required parameter also has `list()` and `listAll()` with no argument. "Client methods" below
-shows every form.
+How calls take their arguments:
+
+- **Query parameters** go in a request class named after the operation (`ListSubaccountsRequest`,
+  `ListCardsRequest`, `GetCardSubscriptionRequest` and so on), with one builder setter per parameter. `build()`
+  throws `NullPointerException` when a required one is missing.
+- **Ids and request bodies** are passed directly (`client.subaccounts().get(id)`). No method takes a nullable
+  argument by position.
+- **A call with an id and query parameters** has both forms: `client.transactionMatches().list(subaccountId)`,
+  or a request that carries the id with the rest
+  (`ListTransactionMatchesRequest.builder().subaccountId(subaccountId).limit(50).build()`).
+- **A list with no required parameter** also has `list()` and `listAll()` with no argument.
+
+"Client methods" below shows every form.
 
 One rule for every list: pass `page.getNextCursor()` to the next request's `cursor(...)`; it is null on the last
 page. The card, card subscription and network bulk feed lists page by offset, so their cursor is the next offset
-as text (`getNextOffset()` gives it as a number), and their request builders take it the same way. `listAll`
-does this for you. `page.getBody()` is the list body as the API sent it.
+as text (`getNextOffset()` gives it as a number), and their request builders take it the same way.
+
+`listAll` does this for you. `page.getBody()` is the list body as the API sent it.
 
 ## Enroll a card
 
@@ -327,11 +264,14 @@ Every error a call to the API ends in (an error status, no response, or a respon
 | `AstradaConnectionException` | no response: the connection failed or dropped |
 | `AstradaTimeoutException` | no response in time. It is an `AstradaConnectionException`, so catch it first to handle it apart |
 
-All of them are `ApiException`s. A refused login (a wrong secret or account) throws the class of the login's own
-status: `UnauthorizedException` for a 401, `BadRequestException` for a 400, `ForbiddenException` for a 403. A
-status with no class of its own (a 408 after the retries, for example) is a plain `ApiException`, and so is a
-response the SDK cannot read (or, with `strict(true)`, one that lacks a required field), with the reason in
-`getCause()`. `SandboxOnlyException` is an `ApiException` with status 0.
+All of them are `ApiException`s. Some cases have no row of their own:
+
+- **A refused login** (a wrong secret or account) throws the class of the login's own status:
+  `UnauthorizedException` for a 401, `BadRequestException` for a 400, `ForbiddenException` for a 403.
+- **A status with no class of its own** (a 408 after the retries, for example) is a plain `ApiException`.
+- **A response the SDK cannot read** (or, with `strict(true)`, one that lacks a required field) is a plain
+  `ApiException`, with the reason in `getCause()`.
+- **`SandboxOnlyException`** is an `ApiException` with status 0.
 
 These are not `AstradaException`s:
 
@@ -375,9 +315,10 @@ try {
 
 Quote the request id when you ask Astrada about a failed call: `e.getRequestId()` (the API's `x-amzn-requestid`),
 with `e.getCorrelationId()`. When either is known, the error's message ends with both ("Request id: ...
-(correlation id ...)", with `none` for one that is missing). Each call sends a new `x-correlation-id`, the same on
-its retries; to send your own (a trace id, for example), set `.correlationId("...")` on the request builder, or
-wrap the call in `CorrelationId.with("...", () -> ...)`.
+(correlation id ...)", with `none` for one that is missing).
+
+Each call sends a new `x-correlation-id`, the same on its retries. To send your own (a trace id, for example),
+set `.correlationId("...")` on the request builder, or wrap the call in `CorrelationId.with("...", () -> ...)`.
 
 ## Money
 
@@ -451,21 +392,34 @@ for (Card card : client.cards().listAll(ListCardsRequest.builder().networkBulkFe
 
 ## Clear test data in the sandbox
 
-`client.sandbox()` also has the sandbox-only deletes, for clearing test data between runs:
-`deleteSubaccount` (the subaccount and everything under it: bank links, card subscriptions, cards,
-transactions, bulk feeds and webhooks), `deleteCardSubscription` and `deleteNetworkBulkFeed`. They
-cannot be undone. Each returns when the delete has finished, or throws a `ServerException` (status
-502) when a step failed; calling it again after a failure is safe, because finished steps are
-skipped. The SDK never retries them itself, since a second call while the first is still running is
-not safe. The exceptions are answers that show the delete never ran: after a 401 it is sent once more
-with a new token, and after an HTTP/2 refused stream or a connection shut down before the stream was
-accepted it is sent again, three sends at most. The sandbox API's gateway answers 504 after 29 seconds
-while a longer delete keeps running: after a 504, read the resource (`getSubaccount`, `getCardSubscription`,
-`getNetworkBulkFeed`) every few seconds; a `NotFoundException` means the delete finished. A delete runs
-for at most about 5 minutes, so if the resource still answers after 6 minutes, the first delete stopped part-way
-and calling it again is safe (finished steps are skipped). It waits up to 5 minutes for the answer (`SandboxGuard.DELETE_TIMEOUT`, or your read
-timeout when it is longer or off). Production has no delete calls, and these throw
-`SandboxOnlyException` outside the sandbox.
+`client.sandbox()` also has the sandbox-only deletes, for clearing test data between runs. They cannot be undone.
+
+- `deleteSubaccount`: the subaccount and everything under it (bank links, card subscriptions, cards,
+  transactions, bulk feeds and webhooks).
+- `deleteCardSubscription`.
+- `deleteNetworkBulkFeed`.
+
+**Result.** Each returns when the delete has finished, or throws a `ServerException` (status 502) when a step
+failed. Calling it again after a failure is safe, because finished steps are skipped.
+
+**No retries, with two exceptions.** The SDK never retries them itself, since a second call while the first is
+still running is not safe. The exceptions are answers that show the delete never ran:
+
+- after a 401 it is sent once more with a new token;
+- after an HTTP/2 refused stream or a connection shut down before the stream was accepted, it is sent again,
+  three sends at most.
+
+**After a 504.** The sandbox API's gateway answers 504 after 29 seconds while a longer delete keeps running:
+
+1. Read the resource (`getSubaccount`, `getCardSubscription`, `getNetworkBulkFeed`) every few seconds; a
+   `NotFoundException` means the delete finished.
+2. A delete runs for at most about 5 minutes, so if the resource still answers after 6 minutes, the first delete
+   stopped part-way, and calling it again is safe (finished steps are skipped).
+
+**Timeout.** It waits up to 5 minutes for the answer (`SandboxGuard.DELETE_TIMEOUT`, or your read timeout when it
+is longer or off).
+
+Production has no delete calls, and these throw `SandboxOnlyException` outside the sandbox.
 
 ```java
 client.sandbox().deleteSubaccount(subaccountId);
@@ -482,11 +436,16 @@ network:
   used. Astrada does not receive that merchant's time zone, so it is not an exact moment: `getOffset()`,
   `toInstant()` and `toOffsetDateTime()` are empty. Show `getLocalDateTime()` as the merchant's local time, or
   use `atOffset(offset)` if you know the merchant's offset.
-- Some messages carry an end-of-day value rather than the moment they happened: Visa clearings (`FINL_ADVC`) the
-  settlement date at `23:59:59Z`, Visa refunds `23:59:59Z` on the day Astrada received them, Mastercard
-  clearings the settlement date at `23:59:59` with no offset, Amex clearings the business date at `23:59:59Z`.
-  Visa reversals keep the time they happened. Use the transaction's `getTransactionOccurrenceDate()` for the
-  purchase date.
+- Some messages carry an end-of-day value rather than the moment they happened. Use the transaction's
+  `getTransactionOccurrenceDate()` for the purchase date.
+
+  | Message | Value |
+  |---|---|
+  | Visa clearings (`FINL_ADVC`) | the settlement date at `23:59:59Z` |
+  | Visa refunds | `23:59:59Z` on the day Astrada received them |
+  | Mastercard clearings | the settlement date at `23:59:59` with no offset |
+  | Amex clearings | the business date at `23:59:59Z` |
+  | Visa reversals | the time they happened |
 - For other networks (such as `OPEN_BANKING`) the definition does not say which zone applies: a value with an
   offset is exact, one without is a wall time of unknown zone.
 
@@ -513,17 +472,31 @@ System.out.println("recorded " + message.getCreatedDateTime());
 ## Webhooks
 
 `WebhookHandler` checks each delivery's signature and calls the listener for its event type with the body already
-read as its model. Pass the raw request body (exactly as received, before any JSON parsing; when your framework
-gives you the bytes, pass the `byte[]`, since the signature covers the bytes as sent), the request headers
-and the webhook's `secret` (returned once when you create the webhook). `handle` throws
-`WebhookVerificationException` when the signature does not match, the delivery's timestamp is more than five
-minutes from the current time (older or ahead), or the body does not fit its event type (below). Answer 400 for
-a bad signature or timestamp. For a body that does not fit its type (`WebhookEventTypeMismatchException`), keep the
-delivery, alert on it and answer 2xx without handling it. A retry would send the same delivery, and after the 2xx
-Astrada does not send the event again, so the kept copy is the only one left: when an API change outruns this SDK's
-shape check, every delivery of that type lands here, and you replay the kept ones after upgrading the SDK. Answer
-2xx promptly (do slow work after answering), and use `event.getId()` to skip a delivery you have already handled (a
-failed delivery is sent again).
+read as its model. Pass it:
+
+- the raw request body, exactly as received, before any JSON parsing (when your framework gives you the bytes,
+  pass the `byte[]`, since the signature covers the bytes as sent);
+- the request headers;
+- the webhook's `secret` (returned once when you create the webhook).
+
+What to answer:
+
+| Outcome | What it means | Answer |
+|---|---|---|
+| `handle` returns | the listener ran (or no listener takes the type) | 2xx as soon as `handle` returns |
+| `WebhookVerificationException` | the signature does not match, the delivery's timestamp is more than five minutes from the current time (older or ahead), or the webhook headers are missing | 400 |
+| `WebhookEventTypeMismatchException` (a `WebhookVerificationException`) | the body does not fit its event type (below) | keep the delivery, alert on it, and answer 2xx without handling it |
+| `WebhookEvent.WebhookPayloadException` with `isNotJson()` | signed, so it came from Astrada, but not JSON, and a typed listener or no listener would take it; a retry cannot fix it | keep the delivery, alert on it, and answer 2xx |
+| `WebhookEvent.WebhookPayloadException` for a JSON body | signed, but this SDK cannot read it for its type | store it and answer 500; 2xx once stored and failed `MAX_UNREADABLE_DELIVERIES` times |
+
+**Answering.** Keep listeners short: record or queue the event, then return. Answer 2xx as soon as handling
+returns, and do slow work afterwards.
+
+**Why keep a mismatched delivery.** A retry would send the same delivery, and after the 2xx Astrada does not send
+the event again, so the kept copy is the only one left. When an API change outruns this SDK's shape check, every
+delivery of that type lands here, and you replay the kept ones after upgrading the SDK.
+
+**Repeats.** Use `event.getId()` to skip a delivery you have already handled (a failed delivery is sent again).
 
 ```java
 import co.astrada.client.webhooks.EventType;
@@ -589,6 +562,17 @@ public class AstradaWebhooks {
     } catch (WebhookVerifier.WebhookVerificationException e) {
       return 400; // not from Astrada, or too old: refuse it
     } catch (WebhookEvent.WebhookPayloadException e) {
+      if (e.isNotJson()) {
+        // Signed by Astrada but not JSON: a retry cannot fix it. Keep it, alert on it, answer 2xx.
+        try {
+          storeUnreadable(rawBody, headers, e.getMessage());
+        } catch (RuntimeException storeError) {
+          return 500; // not kept: Astrada must deliver it again
+        }
+        LOG.warning("webhook " + oneLine(headers.get("webhook-id")) + ": the signed body is not JSON; kept, and"
+            + " Astrada will not send this event again.");
+        return 200;
+      }
       // Signed by Astrada, but not the shape this SDK knows for its type (e.getFieldPath() names the
       // field), often because the SDK is older than the event. Store it first; answer 2xx only once stored.
       int failures;
@@ -603,40 +587,81 @@ public class AstradaWebhooks {
 }
 ```
 
-Answer 400 only when the signature or timestamp check fails (a `WebhookVerificationException` other than
-`WebhookEventTypeMismatchException`). A `WebhookPayloadException` means the
-delivery is signed but this SDK cannot read it, and `getFieldPath()` names the field. A required field the body
-lacks (for example `transactionOccurrenceDate`) does not cause one: it reads as null, so the event is kept; with
-`webhooks.strict(true)` it does, naming the field. Store it, answer 500 so Astrada delivers it again, and answer 2xx once it is
-stored and has failed `MAX_UNREADABLE_DELIVERIES` times (3 here; choose your own). After updating the SDK, read
-each stored delivery with `WebhookEvent.parseStored(id, type, body)` and pass it to `webhooks.dispatch(event)`.
-It checks no signature, so give it only deliveries you stored after the check passed. Replay with care: skip a
-stored delivery whose id you already handled. The stored body is a snapshot: for a transaction, apply it only if
-its `getUpdatedAt()` is newer than your copy's; for other resources, fetch the current state first.
+Answer 400 only for a bad signature, a stale timestamp or missing webhook headers (a
+`WebhookVerificationException` other than `WebhookEventTypeMismatchException`).
+
+**A signed body that is not JSON.** It came from Astrada and a retry cannot fix it. What `handle` does depends on
+who would take it:
+
+| Who would take the type | What `handle` does |
+|---|---|
+| a typed listener (`on(...)`) | throws `WebhookPayloadException` with `isNotJson()` true |
+| no typed listener, but an `otherwise` listener | calls `otherwise` with the event, as in 3.0.2 (`event.getPayload()` is the text as received) |
+| no listener at all | throws `WebhookPayloadException` with `isNotJson()` true |
+
+It is never a `WebhookVerificationException`, so you can tell it from a bad signature. When it is thrown, keep the
+delivery, alert on it and answer 2xx, as for a type mismatch. `verifyAndParse` itself returns the event, as in
+3.0.2.
+
+**Unreadable bodies.** For a JSON body, a `WebhookPayloadException` means the delivery is signed but this SDK
+cannot read it, and `getFieldPath()` names the field. A required field the body lacks (for example `transactionOccurrenceDate`) does
+not cause one: it reads as null, so the event is kept; with `webhooks.strict(true)` it does, naming the field.
+Then:
+
+1. Store it, and answer 500 so Astrada delivers it again.
+2. Answer 2xx once it is stored and has failed `MAX_UNREADABLE_DELIVERIES` times (3 here; choose your own).
+
+**Replaying stored deliveries.** After updating the SDK, read each stored delivery with
+`WebhookEvent.parseStored(id, type, body)` and pass it to `webhooks.dispatch(event)`. Replay with care:
+
+- It checks no signature, so give it only deliveries you stored after the check passed.
+- Skip a stored delivery whose id you already handled.
+- The stored body is a snapshot: for a transaction, apply it only if its `getUpdatedAt()` is newer than your
+  copy's; for other resources, fetch the current state first.
+
 `event.getTimestamp()` is when the delivery was sent (its `webhook-timestamp`), so a late retry carries a newer
 one; do not use it to order events.
 
-The listener's first argument is typed by its `EventType`: `Transaction` for `transaction.created` and
-`transaction.updated` (`event.getTransactionMessages()` gives the short messages in its `_embedded.messages`),
-`TransactionMessage` for `transactionmessage.created`, `CardSubscription` for `cardsubscription.created` and
-`.updated`, and `Cardholder` for `cardholder.updated` (also `event.getCardholder()`). The bank-linking, match, bulk
-feed and enrichment events have no model in the API definition and arrive as a Gson `JsonObject`.
-`otherwise(listener)` takes the deliveries of event types with no listener. The signature covers the delivery id,
-timestamp and body but not the `webhook-event-type` header, so the SDK checks the header against the signed body.
-When the body has a top-level `eventType` (signed with it), the SDK uses that type and refuses a delivery whose
-header names another. A body without one (the resource itself) must have the shape of the type the header names:
-its `_links.self` resource (relative or absolute; the path is compared), or the fields that bank, match and
-enrichment events must have. The check only looks for what tells the events apart, so a field the SDK does not know
-never fails it, with two exceptions that stop a deleted delivery passing as its created sibling:
-`banktransaction.created` refuses a body with a non-null `deletedAt`, and `transaction.match.created` refuses a
-body with a top-level `reason` (a created match has `reasons`). An event type newer than the SDK passes whatever its
-body. Either refusal is a
-`WebhookEventTypeMismatchException` (a `WebhookVerificationException`; `getType()` is the header's type and
-`getBodyType()` the body's `eventType`, or null when the shape did not fit), handled as described above; replay
-a kept one with `WebhookEvent.parseStored` once a newer SDK reads it. One limit: a resource's
-`.created` and `.updated` events have the same body, so the header still chooses between those two when the body
-has no `eventType`. The events and their bodies are listed in [Event
-types](https://docs.astrada.co/reference/event-types); every sample there is parsed by this SDK's tests.
+The listener's first argument is typed by its `EventType`:
+
+| Event type | First argument |
+|---|---|
+| `transaction.created`, `transaction.updated` | `Transaction` (`event.getTransactionMessages()` gives the short messages in its `_embedded.messages`) |
+| `transactionmessage.created` | `TransactionMessage` |
+| `cardsubscription.created`, `cardsubscription.updated` | `CardSubscription` |
+| `cardholder.updated` | `Cardholder` (also `event.getCardholder()`) |
+| bank-linking, match, bulk feed and enrichment events | a Gson `JsonObject` (they have no model in the API definition) |
+
+`otherwise(listener)` takes the deliveries of event types with no listener.
+
+**How the type is checked.** The signature covers the delivery id, timestamp and body but not the
+`webhook-event-type` header, so the SDK checks the header against the signed body:
+
+- When the body has a top-level `eventType` (signed with it), the SDK uses that type and refuses a delivery whose
+  header names another.
+- A body without one (the resource itself) must have the shape of the type the header names: its `_links.self`
+  resource (relative or absolute; the path is compared), or the fields that bank, match and enrichment events must
+  have.
+- A `transactionmessage.created` body is recognised by its `id` and `messageType` (both set) and a `cardId` key,
+  which may be null (real deliveries have no `_links`); if it has a self link, the link must name a transaction message. `strict(true)` checks every other
+  field of it but does not require the `_links` the API resource has.
+- The check only looks for what tells the events apart, so a field the SDK does not know never fails it, with two
+  exceptions that stop a deleted delivery passing as its created sibling: `banktransaction.created` refuses a body
+  with a non-null `deletedAt`, and `transaction.match.created` refuses a body with a top-level `reason` (a created
+  match has `reasons`).
+- An event type newer than the SDK passes whatever its body.
+
+Either refusal is a `WebhookEventTypeMismatchException` (a `WebhookVerificationException`; `getType()` is the
+header's type and `getBodyType()` the body's `eventType`, or null when the shape did not fit), handled as described
+above. Replay a kept one with `WebhookEvent.parseStored` once a newer SDK reads it.
+
+**One limit.** A resource's `.created` and `.updated` events have the same body, so the header still chooses
+between those two when the body has no `eventType`. A captured delivery can be sent again within the five-minute
+window under its sibling type; the SDK does not detect that, so de-duplicate on the delivery id (`event.getId()`,
+the `webhook-id` header).
+
+The events and their bodies are listed in [Event types](https://docs.astrada.co/reference/event-types); every
+sample there is parsed by this SDK's tests.
 
 ### Testing your webhook endpoint
 
@@ -680,12 +705,19 @@ those classes.
 
 ## New fields and values
 
-The SDK reads responses leniently, so an API addition does not break a deployed client. A field the SDK does not
-know yet is kept in `getAdditionalProperties()`. An enum value it does not know yet reads as the enum's `UNKNOWN`
-(never null, never an exception), and the field's `get<Field>RawValue()` returns the value as sent; for a list of
-enum values, `get<Field>RawValues()` returns every value as sent, in order. `toJson()` writes the values back as
-sent until you set known ones. (A few enums have an API value named `UNKNOWN` of their own; in those,
-`UNKNOWN_DEFAULT_OPEN_API` marks a value the SDK does not know.)
+The SDK reads responses leniently, so an API addition does not break a deployed client:
+
+- **A field the SDK does not know yet** is kept in `getAdditionalProperties()`.
+- **An enum value it does not know yet** reads as the enum's `UNKNOWN` (never null, never an exception), and the
+  field's `get<Field>RawValue()` returns the value as sent. For a list of enum values, `get<Field>RawValues()`
+  returns every value as sent, in order.
+- **An empty date-time string** (`""`, which some Mastercard clearings carry) reads as null. With `strict(true)`
+  (`Astrada.builder().strict(true)` or `WebhookHandler.strict(true)`), an empty string on a required date-time is
+  refused instead, naming the field, as a missing required field is.
+- **`toJson()`** writes the values back as sent until you set known ones.
+
+A few enums have an API value named `UNKNOWN` of their own; in those, `UNKNOWN_DEFAULT_OPEN_API` marks a value the
+SDK does not know.
 
 ```java
 import co.astrada.client.model.Transaction;
@@ -702,16 +734,18 @@ API left out stays absent. A model you build in code writes no nulls for the fie
 ## Calling an endpoint the SDK doesn't wrap
 
 If the API has an endpoint this version of the SDK has no method for, call it with `client.request(method,
-path, query, body)`. It uses the client's login, environment and timeouts, and throws the same exceptions
-(with `getStatus()`, `getCode()` and the problem body) for any status outside 200 to 299. It retries a GET, PUT or DELETE on
-the same rules as the rest of the SDK and never sends a POST or PATCH twice (except once more after a 401, with
-a new token, as every call does). Every sandbox-only operation (listed from the sandbox API definition when the SDK
-is built, such as `DELETE /subaccounts/{id}`) and any `/simulate` path get the same sandbox check as
-`client.sandbox()`, and the sandbox-only deletes are never retried. The path is normalised once (`.` and `..`
-resolved, repeated slashes dropped; a raw `?`, `#`, `\`, space or control character, or an encoded `/`, `\`, `.`, `?`, `#`
-or control character, refused, see
-`ApiClient.normaliseRequestPath`), and the checks run on the path that is sent. It returns the parsed JSON body as
-a Gson `JsonElement`, or null for an empty one.
+path, query, body)`. It returns the parsed JSON body as a Gson `JsonElement`, or null for an empty one.
+
+- **Login and errors.** It uses the client's login, environment and timeouts, and throws the same exceptions (with
+  `getStatus()`, `getCode()` and the problem body) for any status outside 200 to 299.
+- **Retries.** It retries a GET, PUT or DELETE on the same rules as the rest of the SDK and never sends a POST or
+  PATCH twice (except once more after a 401, with a new token, as every call does).
+- **Sandbox check.** Every sandbox-only operation (listed from the sandbox API definition when the SDK is built,
+  such as `DELETE /subaccounts/{id}`) and any `/simulate` path get the same sandbox check as `client.sandbox()`,
+  and the sandbox-only deletes are never retried.
+- **Path.** The path is normalised once (`.` and `..` resolved, repeated slashes dropped; a raw `?`, `#`, `\`,
+  space or control character, or an encoded `/`, `\`, `.`, `?`, `#` or control character, refused, see
+  `ApiClient.normaliseRequestPath`), and the checks run on the path that is sent.
 
 ```java
 com.google.gson.JsonElement cardPage = client.request("GET", "/cards", java.util.Map.of("limit", 5), null);
@@ -773,10 +807,12 @@ credentials. The same definition is in the testing jar as `co/astrada/client/tes
 ## Operations that need banking:admin
 
 Some Banking API methods need the `banking:admin` scope. Their entries in [docs/](docs/) and their
-Javadoc start with "Needs banking:admin". If your API client does not have the scope, the API
-answers 403 and the SDK throws a `ScopeRequiredException`, a `ForbiddenException` (status 403) that
-names the scope. Ask Astrada to enable it if you need one of these operations. As with any 403, the
-resource may also not be your account's, so the message names the scope as the likely cause.
+Javadoc start with "Needs banking:admin".
+
+If your API client does not have the scope, the API answers 403 and the SDK throws a `ScopeRequiredException`, a
+`ForbiddenException` (status 403) that names the scope. Ask Astrada to enable it if you need one of these
+operations. As with any 403, the resource may also not be your account's, so the message names the scope as the
+likely cause.
 
 ```java
 import co.astrada.client.ScopeRequiredException;
@@ -792,15 +828,23 @@ Catch `AstradaException` to handle it with every other error.
 
 ## Retries and timeouts
 
-GET, HEAD, PUT, DELETE and OPTIONS requests that get a 408, a 429 or a 5xx response, or cannot connect, are
-retried twice with exponential backoff and jitter. A refused login (wrong secret or account) and a read timeout are
-not retried. A `Retry-After` header sets the wait instead (up to 60 seconds; a longer one is returned to you as the
-error). After a 401 the SDK logs in again once and sends the request again.
+| Request | Retried? |
+|---|---|
+| GET, HEAD, PUT, DELETE or OPTIONS that gets a 408, a 429 or a 5xx response, or cannot connect | twice, with exponential backoff and jitter |
+| any request after a 401 | once: the SDK logs in again and sends the request again |
+| a refused login (wrong secret or account) | no |
+| a read timeout | no |
+| a POST or PATCH | no (apart from the resend after a 401): it is sent once, so a create is never made twice |
+| the sandbox deletes | no (see "Clear test data in the sandbox") |
 
-A POST or PATCH is sent once, so a create is never made twice: after a timeout or a 5xx on one, read the resource
-(or list it) before you send the create again. With a client from `Astrada.builder()`, OkHttp itself does not
-resend a POST or PATCH either, and does not follow a 307 or 308 for one. The sandbox deletes are never retried
-(above). Timeouts default to 10 seconds to connect and 30 seconds to read or write.
+**Waits.** A `Retry-After` header sets the wait instead of the backoff (up to 60 seconds; a longer one is returned
+to you as the error).
+
+**After a failed create.** After a timeout or a 5xx on a POST or PATCH, read the resource (or list it) before you
+send the create again. With a client from `Astrada.builder()`, OkHttp itself does not resend a POST or PATCH
+either, and does not follow a 307 or 308 for one.
+
+**Timeouts** default to 10 seconds to connect and 30 seconds to read or write.
 
 ```java
 import java.time.Duration;
@@ -825,6 +869,100 @@ uses the same client and timeouts, without OkHttp logging interceptors. Every re
 logging interceptor. The `Authorization` header (the bearer token) is always replaced by `██`, and
 the login request is never logged. `client.setDebugging(HttpLoggingInterceptor.Level.BODY)` adds
 bodies, which can hold cardholder data: use it in the sandbox only.
+
+## Upgrading from 2.x
+
+3.0 is a new way to call the API, built on the same generated models. Code written for 2.x needs these changes:
+
+- **`getCode()` returns the error code, not the HTTP status.** It now returns a `String` such as `RATE_LIMITED`;
+  the HTTP status is `getStatus()`.
+  - `e.getCode() == 404` no longer compiles: write `e.getStatus() == 404`, or catch `NotFoundException`.
+  - Code that turns it into text still compiles and now gets the error code, not the status:
+    `"status=" + e.getCode()` or `String.valueOf(e.getCode())` gives a code such as `RATE_LIMITED`, not `429`, so
+    search for `getCode()` and use `getStatus()` where you meant the status.
+- **One client with namespaces.** `Astrada.builder()...build()` still returns the `ApiClient`; call the API
+  through its namespaces, one per area: `client.subaccounts()`, `client.cards()`, `client.cardSubscriptions()`,
+  `client.cardVerifications()`, `client.enrollmentLinks()`, `client.enrollmentMethods()`,
+  `client.binLookup()`, `client.networkBulkEnrollments()`, `client.networkBulkFeeds()`,
+  `client.transactions()`, `client.transactionMessages()`, `client.transactionMatches()`,
+  `client.webhooks()`, `client.bankLinks()`, `client.bankAccounts()`, `client.bankSubscriptions()`,
+  `client.bankTransactions()` and `client.sandbox()`. The `XxxApi` classes (`new SubaccountsApi(client)`) still
+  work in 3.x and are deprecated.
+- **Request builders, no positional nulls.** A call with query parameters takes a request:
+  `new CardApi(client).listCards(null, null, null, null, feedId, null, 100, offset)` is
+  `client.cards().list(ListCardsRequest.builder().networkBulkFeedId(feedId).limit(100).build())`, and
+  `getCardSubscription(id, null)` is `client.cardSubscriptions().get(id)`. Ids and bodies stay positional.
+- **One page shape.** Every list returns `Page<T>` with `getItems()`, `hasMore()` and `getNextCursor()`
+  (for the card, card subscription and network bulk feed lists the cursor is the offset as text) instead of
+  `getEmbedded().getSubaccounts()` and its six other forms; `listAll(request)` replaces `Pages.iterate`.
+- **Errors by class.** `ApiException` is now one of `BadRequestException`, `UnauthorizedException`,
+  `ForbiddenException`, `NotFoundException`, `ConflictException`, `UnprocessableEntityException`,
+  `RateLimitException`, `ServerException`, `AstradaConnectionException` or `AstradaTimeoutException`, all under
+  `AstradaException`.
+  - `getErrorCode()` is deprecated (same as `getCode()`). `getResponseBody()` is deprecated: use `getRaw()`, which
+    returns the same text.
+  - `getMessage()` now ends with the request and correlation ids when either is known (see "Contacting
+    support"), so code that compares messages must allow for them.
+- **Required values are checked before sending.** A missing required argument or request-builder field throws
+  `NullPointerException`, and a body missing a required top-level field throws `IllegalArgumentException`
+  (`CreateWebhook: body field "eventTypes" is required`), each naming it, with nothing sent. 2.x sent the
+  request and got a 400. These local errors, and `SandboxOnlyException`, carry no request or correlation id.
+- **The 2.x classes check too.** The deprecated `XxxApi` classes, their `*Async` methods included, now throw
+  `IllegalArgumentException` for a body missing a required field (and the existing `ApiException` for a missing
+  required parameter) before sending, where 2.x sent the request and got a 400. An `*Async` method throws it
+  synchronously, from the call itself, not through `ApiCallback.onFailure`.
+- **Money is `BigDecimal`.** `Transaction.getTransactionHoldAmount()`, `getTransactionSettledAmount()`,
+  `getCardholderBillingHoldAmount()` and `getCardholderBillingSettledAmount()` return `BigDecimal` (they returned
+  `Double`), like every other amount.
+- **Lists the API left out stay null.** A list field absent from a response reads as `null`, not an empty list.
+- **A missing required field reads as null.** 2.x refused a response or webhook that lacked a field the API
+  definition requires; 3.0 keeps it and reads the field as null.
+  - `Astrada.builder().strict(true)` refuses such a response instead, with an `ApiException` whose `getCause()` is
+    a `FieldPathException` naming the field.
+  - `WebhookHandler.strict(true)` refuses such a body with a `WebhookPayloadException` whose `getFieldPath()`
+    names it.
+- **Retries.** A 408 is retried like a 429 or a 5xx.
+- **Changed model types.** `TransactionMatchReason.getCardValue()` and `getBankValue()` (and their setters)
+  are `Object`, not `String`, because the API sends a number or a text there depending on the reason.
+- **The 2.x webhook check refuses more.** `WebhookVerifier.verifyAndParse` (and so `WebhookHandler.handle`) now
+  throws `WebhookEventTypeMismatchException`, a `WebhookVerificationException`, when the body does not fit the
+  type the `webhook-event-type` header names (see "Webhooks"), where 2.x passed it on under the header's type.
+  - A mismatched delivery is answered 2xx: catch `WebhookEventTypeMismatchException` before
+    `WebhookVerificationException`, keep the delivery (Astrada does not send it again after a 2xx), log it and
+    answer 2xx without handling it.
+  - An endpoint written for 2.x that answers 400 to every `WebhookVerificationException` would make Astrada send
+    the same delivery again.
+  - A signed body that is not JSON throws `WebhookEvent.WebhookPayloadException` (its `isNotJson()` is true) when a
+    typed listener or no listener would take it; an `otherwise` listener still receives it. Keep it and answer
+    2xx.
+- **Webhooks.** `WebhookHandler.on(EventType.X, listener)` calls a listener per event type with the body typed;
+  `WebhookEvent.getTimestamp()` and `getCardholder()` are new; `WebhookTestSigner.sign` signs a test delivery.
+- **Webhook listeners throw no checked exceptions.** `WebhookListener.onEvent` declares none, and
+  `WebhookHandler.handle` throws only `WebhookVerificationException`; a listener that does JDBC or other I/O
+  wraps its checked exceptions (in `UncheckedIOException`, for example), which `handle` passes on unchanged.
+- **A new User-Agent.** Requests send `astrada-java/<version>`.
+
+## Upgrading from 1.x
+
+- The artifact moved: 1.x was `co.astrada:java-astrada-sdk` on GitHub Packages; 2.0.0 is `co.astrada:astrada-java`
+  on Maven Central, published from [FidelLimited/astrada-java](https://github.com/FidelLimited/astrada-java).
+  GitHub Packages gets no new versions, so change the dependency and remove that repository from your build. Java
+  11 or later is required.
+- Build the client with `Astrada.builder().environment(...).credentials(...)`; the `co.astrada.client.auth` OAuth
+  classes are gone.
+- Methods: `CardApi.getCard` takes an `expand` list as a second argument, and `listCards` has a new argument list
+  (see `docs/CardApi.md`) and returns `CardList`. `cardVerificationList` is `listCardVerifications` and
+  `cardVerificationAttemptLockoutUnlock` is `unlockCardVerificationAttempts`, whose result has `getCleared()` in
+  place of `getVaultCardFingerprint()`.
+- Models: `EnrollmentPolicy.getSpinwheelEnabled()` and `getProgramBins()` are gone, and models are named for what
+  they hold, not for the status code: `GetSubaccounts200Response` is `SubaccountList`, `ListCards200Response` is
+  `CardList`, `CreateSubaccountRequest` is `SubaccountCreateParams` and `CreateWebhookRequest` is
+  `WebhookCreateParams`.
+- `ApiException` is unchecked and reads the problem body, and `TransactionMessage.getDateTime()` returns a
+  `TransactionDateTime`, not a `String` (see "Reading transaction times").
+
+Every change is listed in the [releases](https://github.com/FidelLimited/astrada-java/releases) and
+`CHANGELOG.md`.
 
 ## Client methods
 

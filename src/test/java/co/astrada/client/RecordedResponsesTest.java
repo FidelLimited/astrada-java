@@ -193,6 +193,18 @@ class RecordedResponsesTest {
     }
 
     @Test
+    void aLinkSentAsABarePathReadsInStrictModeToo() throws Exception {
+        // The real GET /transaction-messages/{id} sends _links.self as a bare string; strict mode must
+        // read it, not refuse it (TS 3.0.2 strict threw here).
+        String name = "GET_transaction-messages_id.200.json";
+        answering(name);
+        ApiClient strict = Astrada.builder().sandboxBaseUrl(server.url("/").toString()).credentials("a", "b", "c")
+                .maxRetries(0).strict(true).build();
+        TransactionMessage message = (TransactionMessage) CALLS.get(name).run(strict);
+        assertTrue(message.getLinks().getSelf().getHref().startsWith("/transaction-messages/"));
+    }
+
+    @Test
     void aBareStringIsStillRefusedByAModelWithoutHref() {
         // The model's own check refuses it: getAsJsonObject() on a string, which Gson wraps.
         JsonSyntaxException e = assertThrows(JsonSyntaxException.class, () -> JSON.deserialize("\"/subaccounts/1\"", Subaccount.class));
