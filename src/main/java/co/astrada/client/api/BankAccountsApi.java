@@ -49,6 +49,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * The generated BankAccountsApi methods, with every parameter by position.
+ *
+ * @deprecated since 3.0: use the client's namespaces ({@code client.subaccounts().list(request)} and
+ *     so on, see {@link co.astrada.client.AstradaResources}), which take request builders instead of
+ *     positional nulls. Kept in 3.x for code written against 2.x.
+ */
+@Deprecated
 public class BankAccountsApi {
     private ApiClient localVarApiClient;
     private int localHostIndex;
@@ -165,6 +173,8 @@ public class BankAccountsApi {
             throw new ApiException("Missing the required parameter 'bankAccountBackfillParams' when calling backfillBankAccount(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("BackfillBankAccount", bankAccountBackfillParams, null);
         return backfillBankAccountCall(bankAccountId, bankAccountBackfillParams, _callback);
 
     }
@@ -619,6 +629,8 @@ public class BankAccountsApi {
             throw new ApiException("Missing the required parameter 'bankAccountLinkCardsParams' when calling linkEnrolledCards(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("LinkEnrolledCards", bankAccountLinkCardsParams, null);
         return linkEnrolledCardsCall(bankAccountLinkCardsParams, _callback);
 
     }
@@ -883,6 +895,7 @@ public class BankAccountsApi {
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:write&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The resource was not found for this account. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The service failed while handling the request. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> The bank data provider is temporarily unavailable. Try again later. The message can change, so do not parse it.  </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call refreshBankAccountCall(@javax.annotation.Nonnull UUID bankAccountId, final ApiCallback _callback) throws ApiException {
@@ -944,7 +957,7 @@ public class BankAccountsApi {
 
     /**
      * Refresh bank account
-     * Creates a new hosted link URL for the user to re-authenticate an account in &#x60;auth_required&#x60;. Any other state answers &#x60;400&#x60;. To ask the bank for new transactions, use &#x60;POST /bank-accounts/{bankAccountId}/transactions/refresh&#x60;. 
+     * Creates a new hosted link URL for the user to re-authenticate an account in &#x60;auth_required&#x60;. Any other state answers &#x60;400&#x60;. To ask the bank for new transactions, use &#x60;POST /bank-accounts/{bankAccountId}/transactions/refresh&#x60;.  When the bank data provider is temporarily unavailable it answers &#x60;503&#x60;; try again later. 
      * @param bankAccountId  (required)
      * @return BankAccountRefreshResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -958,6 +971,7 @@ public class BankAccountsApi {
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:write&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The resource was not found for this account. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The service failed while handling the request. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> The bank data provider is temporarily unavailable. Try again later. The message can change, so do not parse it.  </td><td>  -  </td></tr>
      </table>
      */
     public BankAccountRefreshResult refreshBankAccount(@javax.annotation.Nonnull UUID bankAccountId) throws ApiException {
@@ -967,7 +981,7 @@ public class BankAccountsApi {
 
     /**
      * Refresh bank account
-     * Creates a new hosted link URL for the user to re-authenticate an account in &#x60;auth_required&#x60;. Any other state answers &#x60;400&#x60;. To ask the bank for new transactions, use &#x60;POST /bank-accounts/{bankAccountId}/transactions/refresh&#x60;. 
+     * Creates a new hosted link URL for the user to re-authenticate an account in &#x60;auth_required&#x60;. Any other state answers &#x60;400&#x60;. To ask the bank for new transactions, use &#x60;POST /bank-accounts/{bankAccountId}/transactions/refresh&#x60;.  When the bank data provider is temporarily unavailable it answers &#x60;503&#x60;; try again later. 
      * @param bankAccountId  (required)
      * @return ApiResponse&lt;BankAccountRefreshResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -981,6 +995,7 @@ public class BankAccountsApi {
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:write&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The resource was not found for this account. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The service failed while handling the request. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> The bank data provider is temporarily unavailable. Try again later. The message can change, so do not parse it.  </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<BankAccountRefreshResult> refreshBankAccountWithHttpInfo(@javax.annotation.Nonnull UUID bankAccountId) throws ApiException {
@@ -991,7 +1006,7 @@ public class BankAccountsApi {
 
     /**
      * Refresh bank account (asynchronously)
-     * Creates a new hosted link URL for the user to re-authenticate an account in &#x60;auth_required&#x60;. Any other state answers &#x60;400&#x60;. To ask the bank for new transactions, use &#x60;POST /bank-accounts/{bankAccountId}/transactions/refresh&#x60;. 
+     * Creates a new hosted link URL for the user to re-authenticate an account in &#x60;auth_required&#x60;. Any other state answers &#x60;400&#x60;. To ask the bank for new transactions, use &#x60;POST /bank-accounts/{bankAccountId}/transactions/refresh&#x60;.  When the bank data provider is temporarily unavailable it answers &#x60;503&#x60;; try again later. 
      * @param bankAccountId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1006,6 +1021,7 @@ public class BankAccountsApi {
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:write&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The resource was not found for this account. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The service failed while handling the request. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> The bank data provider is temporarily unavailable. Try again later. The message can change, so do not parse it.  </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call refreshBankAccountAsync(@javax.annotation.Nonnull UUID bankAccountId, final ApiCallback<BankAccountRefreshResult> _callback) throws ApiException {
@@ -1243,6 +1259,8 @@ public class BankAccountsApi {
             throw new ApiException("Missing the required parameter 'bankAccountMaintenanceParams' when calling runBankAccountMaintenance(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("RunBankAccountMaintenance", bankAccountMaintenanceParams, null);
         return runBankAccountMaintenanceCall(bankAccountMaintenanceParams, _callback);
 
     }
@@ -1340,7 +1358,9 @@ public class BankAccountsApi {
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:write&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The resource was not found for this account. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> The resource is not in a state that allows this request. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> A card being added is not enrolled in the bank account&#39;s subaccount. Nothing is saved. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The service failed while handling the request. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> The API could not check which subaccount the cards being added are enrolled in. Nothing is saved; retry the request shortly. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call updateBankAccountCall(@javax.annotation.Nonnull UUID bankAccountId, @javax.annotation.Nonnull BankAccountUpdateParams bankAccountUpdateParams, final ApiCallback _callback) throws ApiException {
@@ -1402,13 +1422,15 @@ public class BankAccountsApi {
             throw new ApiException("Missing the required parameter 'bankAccountUpdateParams' when calling updateBankAccount(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("UpdateBankAccount", bankAccountUpdateParams, null);
         return updateBankAccountCall(bankAccountId, bankAccountUpdateParams, _callback);
 
     }
 
     /**
      * Update bank account
-     * Updates a bank account. Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account&#39;s mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.  Each card in &#x60;cardIds&#x60; must belong to the same subaccount as the bank account. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a &#x60;409 Conflict&#x60; error.  A card that cannot take a bank-account link is also rejected with &#x60;409 Conflict&#x60; before any change is applied: one whose only enrollment is a bulk feed, or whose subscriptions are all in a dead, non-attachable state. The &#x60;message&#x60; names the card and says whether it is bulk-enrolled or has no live subscription. This body, like the \&quot;already linked\&quot; &#x60;409&#x60;, has no &#x60;code&#x60;. If the cards directory cannot be consulted, this screen is skipped (fail-open) rather than blocking the update.  &#x60;cardIds&#x60; is a full replacement. Send &#x60;cardIds: []&#x60; to clear explicit links (the scheduled mask sweep can re-link a matching card on its next run).  Cards Astrada created for the individual cardholders of a pooled American Express billing account are managed by the platform: a &#x60;cardIds&#x60; list without them does not remove them (they leave when the card is deactivated or the account is disconnected or deleted). An enrolled card that was linked for one such cardholder can be removed here, and stays removed: it is not linked again automatically.  Optionally include a &#x60;backfill&#x60; object with &#x60;startDate&#x60; and/or &#x60;endDate&#x60; to trigger a backfill of historical bank transactions for the specified date range. An automatically detected link re-matches the account&#39;s already-synced unmatched transactions around the new card&#39;s activity on its own; IMPORTING bank history from before the link (pulling older transactions from the provider) still happens only through this endpoint&#39;s &#x60;backfill&#x60;.  The current card set is always readable at &#x60;GET /bank-accounts/{bankAccountId}&#x60; (&#x60;cardIds&#x60;), and &#x60;GET /bank-accounts?cardId&#x3D;&#x60; finds the account a card is linked to. 
+     * Updates a bank account. Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account&#39;s mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.  Every card must be enrolled in the bank account&#39;s subaccount: a card being added from another subaccount answers &#x60;422&#x60; (&#x60;SUBACCOUNT_MISMATCH&#x60;) and nothing is saved. Cards already linked are not checked again. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a &#x60;409 Conflict&#x60; error.  A card that cannot take a bank-account link is also rejected with &#x60;409 Conflict&#x60; before any change is applied: one whose only enrollment is a bulk feed, or whose subscriptions are all in a dead, non-attachable state. The &#x60;message&#x60; names the card and says whether it is bulk-enrolled or has no live subscription. This body, like the \&quot;already linked\&quot; &#x60;409&#x60;, has no &#x60;code&#x60;. If the cards directory cannot be reached, a request that adds cards answers &#x60;503&#x60; (&#x60;CARDS_DIRECTORY_UNAVAILABLE&#x60;) and nothing is saved; a request that only removes cards goes through.  &#x60;cardIds&#x60; is a full replacement. Send &#x60;cardIds: []&#x60; to clear explicit links (the scheduled mask sweep can re-link a matching card on its next run).  Cards Astrada created for the individual cardholders of a pooled American Express billing account are managed by the platform: a &#x60;cardIds&#x60; list without them does not remove them (they leave when the card is deactivated or the account is disconnected or deleted). An enrolled card that was linked for one such cardholder can be removed here, and stays removed: it is not linked again automatically.  Optionally include a &#x60;backfill&#x60; object with &#x60;startDate&#x60; and/or &#x60;endDate&#x60; to trigger a backfill of historical bank transactions for the specified date range. An automatically detected link re-matches the account&#39;s already-synced unmatched transactions around the new card&#39;s activity on its own; IMPORTING bank history from before the link (pulling older transactions from the provider) still happens only through this endpoint&#39;s &#x60;backfill&#x60;.  The current card set is always readable at &#x60;GET /bank-accounts/{bankAccountId}&#x60; (&#x60;cardIds&#x60;), and &#x60;GET /bank-accounts?cardId&#x3D;&#x60; finds the account a card is linked to. 
      * @param bankAccountId  (required)
      * @param bankAccountUpdateParams Bank account update request (required)
      * @return BankAccountUpdateResult
@@ -1423,7 +1445,9 @@ public class BankAccountsApi {
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:write&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The resource was not found for this account. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> The resource is not in a state that allows this request. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> A card being added is not enrolled in the bank account&#39;s subaccount. Nothing is saved. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The service failed while handling the request. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> The API could not check which subaccount the cards being added are enrolled in. Nothing is saved; retry the request shortly. </td><td>  -  </td></tr>
      </table>
      */
     public BankAccountUpdateResult updateBankAccount(@javax.annotation.Nonnull UUID bankAccountId, @javax.annotation.Nonnull BankAccountUpdateParams bankAccountUpdateParams) throws ApiException {
@@ -1433,7 +1457,7 @@ public class BankAccountsApi {
 
     /**
      * Update bank account
-     * Updates a bank account. Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account&#39;s mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.  Each card in &#x60;cardIds&#x60; must belong to the same subaccount as the bank account. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a &#x60;409 Conflict&#x60; error.  A card that cannot take a bank-account link is also rejected with &#x60;409 Conflict&#x60; before any change is applied: one whose only enrollment is a bulk feed, or whose subscriptions are all in a dead, non-attachable state. The &#x60;message&#x60; names the card and says whether it is bulk-enrolled or has no live subscription. This body, like the \&quot;already linked\&quot; &#x60;409&#x60;, has no &#x60;code&#x60;. If the cards directory cannot be consulted, this screen is skipped (fail-open) rather than blocking the update.  &#x60;cardIds&#x60; is a full replacement. Send &#x60;cardIds: []&#x60; to clear explicit links (the scheduled mask sweep can re-link a matching card on its next run).  Cards Astrada created for the individual cardholders of a pooled American Express billing account are managed by the platform: a &#x60;cardIds&#x60; list without them does not remove them (they leave when the card is deactivated or the account is disconnected or deleted). An enrolled card that was linked for one such cardholder can be removed here, and stays removed: it is not linked again automatically.  Optionally include a &#x60;backfill&#x60; object with &#x60;startDate&#x60; and/or &#x60;endDate&#x60; to trigger a backfill of historical bank transactions for the specified date range. An automatically detected link re-matches the account&#39;s already-synced unmatched transactions around the new card&#39;s activity on its own; IMPORTING bank history from before the link (pulling older transactions from the provider) still happens only through this endpoint&#39;s &#x60;backfill&#x60;.  The current card set is always readable at &#x60;GET /bank-accounts/{bankAccountId}&#x60; (&#x60;cardIds&#x60;), and &#x60;GET /bank-accounts?cardId&#x3D;&#x60; finds the account a card is linked to. 
+     * Updates a bank account. Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account&#39;s mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.  Every card must be enrolled in the bank account&#39;s subaccount: a card being added from another subaccount answers &#x60;422&#x60; (&#x60;SUBACCOUNT_MISMATCH&#x60;) and nothing is saved. Cards already linked are not checked again. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a &#x60;409 Conflict&#x60; error.  A card that cannot take a bank-account link is also rejected with &#x60;409 Conflict&#x60; before any change is applied: one whose only enrollment is a bulk feed, or whose subscriptions are all in a dead, non-attachable state. The &#x60;message&#x60; names the card and says whether it is bulk-enrolled or has no live subscription. This body, like the \&quot;already linked\&quot; &#x60;409&#x60;, has no &#x60;code&#x60;. If the cards directory cannot be reached, a request that adds cards answers &#x60;503&#x60; (&#x60;CARDS_DIRECTORY_UNAVAILABLE&#x60;) and nothing is saved; a request that only removes cards goes through.  &#x60;cardIds&#x60; is a full replacement. Send &#x60;cardIds: []&#x60; to clear explicit links (the scheduled mask sweep can re-link a matching card on its next run).  Cards Astrada created for the individual cardholders of a pooled American Express billing account are managed by the platform: a &#x60;cardIds&#x60; list without them does not remove them (they leave when the card is deactivated or the account is disconnected or deleted). An enrolled card that was linked for one such cardholder can be removed here, and stays removed: it is not linked again automatically.  Optionally include a &#x60;backfill&#x60; object with &#x60;startDate&#x60; and/or &#x60;endDate&#x60; to trigger a backfill of historical bank transactions for the specified date range. An automatically detected link re-matches the account&#39;s already-synced unmatched transactions around the new card&#39;s activity on its own; IMPORTING bank history from before the link (pulling older transactions from the provider) still happens only through this endpoint&#39;s &#x60;backfill&#x60;.  The current card set is always readable at &#x60;GET /bank-accounts/{bankAccountId}&#x60; (&#x60;cardIds&#x60;), and &#x60;GET /bank-accounts?cardId&#x3D;&#x60; finds the account a card is linked to. 
      * @param bankAccountId  (required)
      * @param bankAccountUpdateParams Bank account update request (required)
      * @return ApiResponse&lt;BankAccountUpdateResult&gt;
@@ -1448,7 +1472,9 @@ public class BankAccountsApi {
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:write&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The resource was not found for this account. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> The resource is not in a state that allows this request. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> A card being added is not enrolled in the bank account&#39;s subaccount. Nothing is saved. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The service failed while handling the request. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> The API could not check which subaccount the cards being added are enrolled in. Nothing is saved; retry the request shortly. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<BankAccountUpdateResult> updateBankAccountWithHttpInfo(@javax.annotation.Nonnull UUID bankAccountId, @javax.annotation.Nonnull BankAccountUpdateParams bankAccountUpdateParams) throws ApiException {
@@ -1459,7 +1485,7 @@ public class BankAccountsApi {
 
     /**
      * Update bank account (asynchronously)
-     * Updates a bank account. Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account&#39;s mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.  Each card in &#x60;cardIds&#x60; must belong to the same subaccount as the bank account. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a &#x60;409 Conflict&#x60; error.  A card that cannot take a bank-account link is also rejected with &#x60;409 Conflict&#x60; before any change is applied: one whose only enrollment is a bulk feed, or whose subscriptions are all in a dead, non-attachable state. The &#x60;message&#x60; names the card and says whether it is bulk-enrolled or has no live subscription. This body, like the \&quot;already linked\&quot; &#x60;409&#x60;, has no &#x60;code&#x60;. If the cards directory cannot be consulted, this screen is skipped (fail-open) rather than blocking the update.  &#x60;cardIds&#x60; is a full replacement. Send &#x60;cardIds: []&#x60; to clear explicit links (the scheduled mask sweep can re-link a matching card on its next run).  Cards Astrada created for the individual cardholders of a pooled American Express billing account are managed by the platform: a &#x60;cardIds&#x60; list without them does not remove them (they leave when the card is deactivated or the account is disconnected or deleted). An enrolled card that was linked for one such cardholder can be removed here, and stays removed: it is not linked again automatically.  Optionally include a &#x60;backfill&#x60; object with &#x60;startDate&#x60; and/or &#x60;endDate&#x60; to trigger a backfill of historical bank transactions for the specified date range. An automatically detected link re-matches the account&#39;s already-synced unmatched transactions around the new card&#39;s activity on its own; IMPORTING bank history from before the link (pulling older transactions from the provider) still happens only through this endpoint&#39;s &#x60;backfill&#x60;.  The current card set is always readable at &#x60;GET /bank-accounts/{bankAccountId}&#x60; (&#x60;cardIds&#x60;), and &#x60;GET /bank-accounts?cardId&#x3D;&#x60; finds the account a card is linked to. 
+     * Updates a bank account. Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account&#39;s mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.  Every card must be enrolled in the bank account&#39;s subaccount: a card being added from another subaccount answers &#x60;422&#x60; (&#x60;SUBACCOUNT_MISMATCH&#x60;) and nothing is saved. Cards already linked are not checked again. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a &#x60;409 Conflict&#x60; error.  A card that cannot take a bank-account link is also rejected with &#x60;409 Conflict&#x60; before any change is applied: one whose only enrollment is a bulk feed, or whose subscriptions are all in a dead, non-attachable state. The &#x60;message&#x60; names the card and says whether it is bulk-enrolled or has no live subscription. This body, like the \&quot;already linked\&quot; &#x60;409&#x60;, has no &#x60;code&#x60;. If the cards directory cannot be reached, a request that adds cards answers &#x60;503&#x60; (&#x60;CARDS_DIRECTORY_UNAVAILABLE&#x60;) and nothing is saved; a request that only removes cards goes through.  &#x60;cardIds&#x60; is a full replacement. Send &#x60;cardIds: []&#x60; to clear explicit links (the scheduled mask sweep can re-link a matching card on its next run).  Cards Astrada created for the individual cardholders of a pooled American Express billing account are managed by the platform: a &#x60;cardIds&#x60; list without them does not remove them (they leave when the card is deactivated or the account is disconnected or deleted). An enrolled card that was linked for one such cardholder can be removed here, and stays removed: it is not linked again automatically.  Optionally include a &#x60;backfill&#x60; object with &#x60;startDate&#x60; and/or &#x60;endDate&#x60; to trigger a backfill of historical bank transactions for the specified date range. An automatically detected link re-matches the account&#39;s already-synced unmatched transactions around the new card&#39;s activity on its own; IMPORTING bank history from before the link (pulling older transactions from the provider) still happens only through this endpoint&#39;s &#x60;backfill&#x60;.  The current card set is always readable at &#x60;GET /bank-accounts/{bankAccountId}&#x60; (&#x60;cardIds&#x60;), and &#x60;GET /bank-accounts?cardId&#x3D;&#x60; finds the account a card is linked to. 
      * @param bankAccountId  (required)
      * @param bankAccountUpdateParams Bank account update request (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1475,7 +1501,9 @@ public class BankAccountsApi {
         <tr><td> 403 </td><td> The token does not hold the &#x60;banking:write&#x60; scope this route needs. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The resource was not found for this account. </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> The resource is not in a state that allows this request. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> A card being added is not enrolled in the bank account&#39;s subaccount. Nothing is saved. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The service failed while handling the request. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> The API could not check which subaccount the cards being added are enrolled in. Nothing is saved; retry the request shortly. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call updateBankAccountAsync(@javax.annotation.Nonnull UUID bankAccountId, @javax.annotation.Nonnull BankAccountUpdateParams bankAccountUpdateParams, final ApiCallback<BankAccountUpdateResult> _callback) throws ApiException {

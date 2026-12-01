@@ -36,7 +36,7 @@ jobs:
         with:
           node-version: 22
       - name: Build the reference site
-        run: tools/reference.sh site
+        run: bash tools/reference.sh site
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload the reference

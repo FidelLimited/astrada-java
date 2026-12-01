@@ -78,6 +78,12 @@ public class FailureReason {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final CategoryEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     CategoryEnum(String value) {
@@ -182,6 +188,21 @@ public class FailureReason {
     this.category = category;
   }
 
+
+  /**
+   * {@code category} as the API sent it, also a value this SDK does not know (then
+   * {@link #getCategory()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getCategoryRawValue() {
+    if (this.category == null) {
+      return null;
+    }
+    if (this.category == CategoryEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("category") instanceof String) {
+      return (String) additionalProperties.get("category");
+    }
+    return String.valueOf(this.category.getValue());
+  }
 
   public FailureReason description(@javax.annotation.Nonnull String description) {
     this.description = description;
@@ -456,34 +477,50 @@ public class FailureReason {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : FailureReason.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("category")) {
       if (!jsonObj.get("category").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `category` to be a primitive type in the JSON string but got `%s`", jsonObj.get("category").toString()));
+        throw new co.astrada.client.FieldPathException("category", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("category").toString()));
       }
       // validate the required field `category`
-      CategoryEnum.validateJsonElement(jsonObj.get("category"));
+      co.astrada.client.FieldPathException.at("category", () -> CategoryEnum.validateJsonElement(jsonObj.get("category")));
+      }
+      if (jsonObj.has("description")) {
       if (!jsonObj.get("description").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
+        throw new co.astrada.client.FieldPathException("description", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("description").toString()));
       }
+      }
+      if (jsonObj.has("retryable")) {
+      }
+      if (jsonObj.has("issuerMessage")) {
       if ((jsonObj.get("issuerMessage") != null && !jsonObj.get("issuerMessage").isJsonNull()) && !jsonObj.get("issuerMessage").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `issuerMessage` to be a primitive type in the JSON string but got `%s`", jsonObj.get("issuerMessage").toString()));
+        throw new co.astrada.client.FieldPathException("issuerMessage", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("issuerMessage").toString()));
       }
+      }
+      if (jsonObj.has("code")) {
       if ((jsonObj.get("code") != null && !jsonObj.get("code").isJsonNull()) && !jsonObj.get("code").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("code").toString()));
+        throw new co.astrada.client.FieldPathException("code", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("code").toString()));
       }
+      }
+      if (jsonObj.has("providerMessage")) {
       if ((jsonObj.get("providerMessage") != null && !jsonObj.get("providerMessage").isJsonNull()) && !jsonObj.get("providerMessage").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `providerMessage` to be a primitive type in the JSON string but got `%s`", jsonObj.get("providerMessage").toString()));
+        throw new co.astrada.client.FieldPathException("providerMessage", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("providerMessage").toString()));
       }
+      }
+      if (jsonObj.has("adviceCode")) {
       if ((jsonObj.get("adviceCode") != null && !jsonObj.get("adviceCode").isJsonNull()) && !jsonObj.get("adviceCode").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `adviceCode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("adviceCode").toString()));
+        throw new co.astrada.client.FieldPathException("adviceCode", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("adviceCode").toString()));
       }
+      }
+      if (jsonObj.has("acsReferences")) {
       // validate the optional field `acsReferences`
       if (jsonObj.get("acsReferences") != null && !jsonObj.get("acsReferences").isJsonNull()) {
-        FailureReasonAcsReferences.validateJsonElement(jsonObj.get("acsReferences"));
+        co.astrada.client.FieldPathException.at("acsReferences", () -> FailureReasonAcsReferences.validateJsonElement(jsonObj.get("acsReferences")));
+      }
       }
   }
 

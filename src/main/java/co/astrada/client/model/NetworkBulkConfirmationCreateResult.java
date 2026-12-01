@@ -115,7 +115,7 @@ public class NetworkBulkConfirmationCreateResult extends AbstractOpenApiSchema {
                     // deserialize NetworkBulkConfirmation
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        NetworkBulkConfirmation.validateJsonElement(jsonElement);
+                        co.astrada.client.Strictness.strictly(() -> NetworkBulkConfirmation.validateJsonElement(jsonElement));
                         actualAdapter = adapterNetworkBulkConfirmation;
                         match++;
                         log.log(Level.FINER, "Input data matches schema 'NetworkBulkConfirmation'");
@@ -127,7 +127,7 @@ public class NetworkBulkConfirmationCreateResult extends AbstractOpenApiSchema {
                     // deserialize NetworkBulkConfirmationSummary
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        NetworkBulkConfirmationSummary.validateJsonElement(jsonElement);
+                        co.astrada.client.Strictness.strictly(() -> NetworkBulkConfirmationSummary.validateJsonElement(jsonElement));
                         actualAdapter = adapterNetworkBulkConfirmationSummary;
                         match++;
                         log.log(Level.FINER, "Input data matches schema 'NetworkBulkConfirmationSummary'");
@@ -239,7 +239,7 @@ public class NetworkBulkConfirmationCreateResult extends AbstractOpenApiSchema {
         ArrayList<String> errorMessages = new ArrayList<>();
         // validate the json string with NetworkBulkConfirmation
         try {
-            NetworkBulkConfirmation.validateJsonElement(jsonElement);
+            co.astrada.client.Strictness.strictly(() -> NetworkBulkConfirmation.validateJsonElement(jsonElement));
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NetworkBulkConfirmation failed with `%s`.", e.getMessage()));
@@ -247,7 +247,7 @@ public class NetworkBulkConfirmationCreateResult extends AbstractOpenApiSchema {
         }
         // validate the json string with NetworkBulkConfirmationSummary
         try {
-            NetworkBulkConfirmationSummary.validateJsonElement(jsonElement);
+            co.astrada.client.Strictness.strictly(() -> NetworkBulkConfirmationSummary.validateJsonElement(jsonElement));
             validCount++;
         } catch (Exception e) {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for NetworkBulkConfirmationSummary failed with `%s`.", e.getMessage()));

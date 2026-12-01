@@ -48,7 +48,7 @@ import java.util.Set;
 import co.astrada.client.JSON;
 
 /**
- * The error body of the Banking API: plain JSON with &#x60;statusCode&#x60; and &#x60;message&#x60;. The card APIs use a different body (&#x60;title&#x60; and &#x60;detail&#x60;). Branch on &#x60;code&#x60; where a refusal carries one; &#x60;message&#x60; is text for people.  One exception: a &#x60;401&#x60; for a missing or invalid token comes from the gateway, before the request reaches the Banking API, and carries &#x60;title&#x60; and &#x60;detail&#x60; like the card APIs. 
+ * The error body of the Banking API: plain JSON with &#x60;statusCode&#x60; and &#x60;message&#x60;. The card APIs use a different body (&#x60;title&#x60; and &#x60;detail&#x60;). Branch on &#x60;code&#x60; where a refusal carries one; &#x60;message&#x60; is text for people.  One exception: a &#x60;401&#x60; for a missing or invalid token comes from the gateway, before the request reaches the Banking API, and carries &#x60;title&#x60; and &#x60;detail&#x60; like the card APIs. A token that passes the gateway but is refused by the Banking API gets a &#x60;401&#x60; in this format. 
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
 public class BankingError {
@@ -80,7 +80,7 @@ public class BankingError {
   public static final String SERIALIZED_NAME_ERRORS = "errors";
   @SerializedName(SERIALIZED_NAME_ERRORS)
   @javax.annotation.Nullable
-  private List<Object> errors = new ArrayList<>();
+  private List<Object> errors;
 
   public BankingError() {
   }
@@ -343,26 +343,38 @@ public class BankingError {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BankingError.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("statusCode")) {
+      }
+      if (jsonObj.has("message")) {
       if (!jsonObj.get("message").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
+        throw new co.astrada.client.FieldPathException("message", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("message").toString()));
       }
+      }
+      if (jsonObj.has("code")) {
       if ((jsonObj.get("code") != null && !jsonObj.get("code").isJsonNull()) && !jsonObj.get("code").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("code").toString()));
+        throw new co.astrada.client.FieldPathException("code", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("code").toString()));
       }
+      }
+      if (jsonObj.has("error")) {
       if ((jsonObj.get("error") != null && !jsonObj.get("error").isJsonNull()) && !jsonObj.get("error").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `error` to be a primitive type in the JSON string but got `%s`", jsonObj.get("error").toString()));
+        throw new co.astrada.client.FieldPathException("error", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("error").toString()));
       }
+      }
+      if (jsonObj.has("reason")) {
       if ((jsonObj.get("reason") != null && !jsonObj.get("reason").isJsonNull()) && !jsonObj.get("reason").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reason").toString()));
+        throw new co.astrada.client.FieldPathException("reason", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("reason").toString()));
       }
+      }
+      if (jsonObj.has("errors")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("errors") != null && !jsonObj.get("errors").isJsonNull() && !jsonObj.get("errors").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `errors` to be an array in the JSON string but got `%s`", jsonObj.get("errors").toString()));
+        throw new co.astrada.client.FieldPathException("errors", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("errors").toString()));
+      }
       }
   }
 

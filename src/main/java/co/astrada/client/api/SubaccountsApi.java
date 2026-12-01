@@ -42,6 +42,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * The generated SubaccountsApi methods, with every parameter by position.
+ *
+ * @deprecated since 3.0: use the client's namespaces ({@code client.subaccounts().list(request)} and
+ *     so on, see {@link co.astrada.client.AstradaResources}), which take request builders instead of
+ *     positional nulls. Kept in 3.x for code written against 2.x.
+ */
+@Deprecated
 public class SubaccountsApi {
     private ApiClient localVarApiClient;
     private int localHostIndex;
@@ -92,7 +100,7 @@ public class SubaccountsApi {
         <tr><td> 201 </td><td> New subaccount created successfully. The body is the same effective read model &#x60;GET /subaccounts/{subaccountId}&#x60; returns (&#x60;enrollmentPolicy&#x60;, &#x60;bankLinkingPolicy&#x60;, &#x60;plaidEndCustomer&#x60; and &#x60;enforceIssuerCountry&#x60; resolved against the parent account, and &#x60;networkBlockedCards&#x60; resolved from the platform network configuration), not the raw create-time snapshot. Account-level and platform-level settings therefore appear here even though the new subaccount stores no value for them.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -144,6 +152,8 @@ public class SubaccountsApi {
 
     @SuppressWarnings("rawtypes")
     private okhttp3.Call createSubaccountValidateBeforeCall(@javax.annotation.Nullable SubaccountCreateParams subaccountCreateParams, final ApiCallback _callback) throws ApiException {
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("CreateSubaccount", subaccountCreateParams, null);
         return createSubaccountCall(subaccountCreateParams, _callback);
 
     }
@@ -161,7 +171,7 @@ public class SubaccountsApi {
         <tr><td> 201 </td><td> New subaccount created successfully. The body is the same effective read model &#x60;GET /subaccounts/{subaccountId}&#x60; returns (&#x60;enrollmentPolicy&#x60;, &#x60;bankLinkingPolicy&#x60;, &#x60;plaidEndCustomer&#x60; and &#x60;enforceIssuerCountry&#x60; resolved against the parent account, and &#x60;networkBlockedCards&#x60; resolved from the platform network configuration), not the raw create-time snapshot. Account-level and platform-level settings therefore appear here even though the new subaccount stores no value for them.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -183,7 +193,7 @@ public class SubaccountsApi {
         <tr><td> 201 </td><td> New subaccount created successfully. The body is the same effective read model &#x60;GET /subaccounts/{subaccountId}&#x60; returns (&#x60;enrollmentPolicy&#x60;, &#x60;bankLinkingPolicy&#x60;, &#x60;plaidEndCustomer&#x60; and &#x60;enforceIssuerCountry&#x60; resolved against the parent account, and &#x60;networkBlockedCards&#x60; resolved from the platform network configuration), not the raw create-time snapshot. Account-level and platform-level settings therefore appear here even though the new subaccount stores no value for them.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -207,7 +217,7 @@ public class SubaccountsApi {
         <tr><td> 201 </td><td> New subaccount created successfully. The body is the same effective read model &#x60;GET /subaccounts/{subaccountId}&#x60; returns (&#x60;enrollmentPolicy&#x60;, &#x60;bankLinkingPolicy&#x60;, &#x60;plaidEndCustomer&#x60; and &#x60;enforceIssuerCountry&#x60; resolved against the parent account, and &#x60;networkBlockedCards&#x60; resolved from the platform network configuration), not the raw create-time snapshot. Account-level and platform-level settings therefore appear here even though the new subaccount stores no value for them.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -231,7 +241,7 @@ public class SubaccountsApi {
         <tr><td> 200 </td><td> Details of the subaccount giving the accountId and subaccountId </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -306,7 +316,7 @@ public class SubaccountsApi {
         <tr><td> 200 </td><td> Details of the subaccount giving the accountId and subaccountId </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -329,7 +339,7 @@ public class SubaccountsApi {
         <tr><td> 200 </td><td> Details of the subaccount giving the accountId and subaccountId </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -354,7 +364,7 @@ public class SubaccountsApi {
         <tr><td> 200 </td><td> Details of the subaccount giving the accountId and subaccountId </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -369,7 +379,7 @@ public class SubaccountsApi {
     /**
      * Build call for listSubaccounts
      * @param cursor The cursor to use for pagination. Identifies your place on the list (optional)
-     * @param limit Maximum number of items to return (optional, default to 25)
+     * @param limit Maximum number of items to return (optional, default to 50)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -380,7 +390,7 @@ public class SubaccountsApi {
         <tr><td> 200 </td><td> Subaccounts list retrieved successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -448,7 +458,7 @@ public class SubaccountsApi {
      * List subaccounts
      * Returns a list of all subaccounts associated with the account.  This endpoint supports [cursor-based pagination](https://docs.astrada.co/reference/pagination). 
      * @param cursor The cursor to use for pagination. Identifies your place on the list (optional)
-     * @param limit Maximum number of items to return (optional, default to 25)
+     * @param limit Maximum number of items to return (optional, default to 50)
      * @return SubaccountList
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -458,7 +468,7 @@ public class SubaccountsApi {
         <tr><td> 200 </td><td> Subaccounts list retrieved successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -472,7 +482,7 @@ public class SubaccountsApi {
      * List subaccounts
      * Returns a list of all subaccounts associated with the account.  This endpoint supports [cursor-based pagination](https://docs.astrada.co/reference/pagination). 
      * @param cursor The cursor to use for pagination. Identifies your place on the list (optional)
-     * @param limit Maximum number of items to return (optional, default to 25)
+     * @param limit Maximum number of items to return (optional, default to 50)
      * @return ApiResponse&lt;SubaccountList&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -482,7 +492,7 @@ public class SubaccountsApi {
         <tr><td> 200 </td><td> Subaccounts list retrieved successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -497,7 +507,7 @@ public class SubaccountsApi {
      * List subaccounts (asynchronously)
      * Returns a list of all subaccounts associated with the account.  This endpoint supports [cursor-based pagination](https://docs.astrada.co/reference/pagination). 
      * @param cursor The cursor to use for pagination. Identifies your place on the list (optional)
-     * @param limit Maximum number of items to return (optional, default to 25)
+     * @param limit Maximum number of items to return (optional, default to 50)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -508,7 +518,7 @@ public class SubaccountsApi {
         <tr><td> 200 </td><td> Subaccounts list retrieved successfully </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -534,7 +544,7 @@ public class SubaccountsApi {
         <tr><td> 200 </td><td> Specified subaccount updated successfully. The body is the same effective read model &#x60;GET /subaccounts/{subaccountId}&#x60; returns (&#x60;enrollmentPolicy&#x60;, &#x60;bankLinkingPolicy&#x60;, &#x60;plaidEndCustomer&#x60; and &#x60;enforceIssuerCountry&#x60; resolved against the parent account, and &#x60;networkBlockedCards&#x60; resolved from the platform network configuration), so it may include account-level and platform-level settings that were not part of the request and that the subaccount stores no value for.  When the request&#39;s &#x60;enrollmentPolicy&#x60; holds keys this endpoint does not accept, the body also carries &#x60;ignoredFields&#x60;, which names each of them. Unknown keys outside &#x60;enrollmentPolicy&#x60; are ignored and not listed.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -598,6 +608,8 @@ public class SubaccountsApi {
             throw new ApiException("Missing the required parameter 'subaccountUpdateParams' when calling updateSubaccount(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("UpdateSubaccount", subaccountUpdateParams, null);
         return updateSubaccountCall(subaccountId, subaccountUpdateParams, _callback);
 
     }
@@ -616,7 +628,7 @@ public class SubaccountsApi {
         <tr><td> 200 </td><td> Specified subaccount updated successfully. The body is the same effective read model &#x60;GET /subaccounts/{subaccountId}&#x60; returns (&#x60;enrollmentPolicy&#x60;, &#x60;bankLinkingPolicy&#x60;, &#x60;plaidEndCustomer&#x60; and &#x60;enforceIssuerCountry&#x60; resolved against the parent account, and &#x60;networkBlockedCards&#x60; resolved from the platform network configuration), so it may include account-level and platform-level settings that were not part of the request and that the subaccount stores no value for.  When the request&#39;s &#x60;enrollmentPolicy&#x60; holds keys this endpoint does not accept, the body also carries &#x60;ignoredFields&#x60;, which names each of them. Unknown keys outside &#x60;enrollmentPolicy&#x60; are ignored and not listed.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -640,7 +652,7 @@ public class SubaccountsApi {
         <tr><td> 200 </td><td> Specified subaccount updated successfully. The body is the same effective read model &#x60;GET /subaccounts/{subaccountId}&#x60; returns (&#x60;enrollmentPolicy&#x60;, &#x60;bankLinkingPolicy&#x60;, &#x60;plaidEndCustomer&#x60; and &#x60;enforceIssuerCountry&#x60; resolved against the parent account, and &#x60;networkBlockedCards&#x60; resolved from the platform network configuration), so it may include account-level and platform-level settings that were not part of the request and that the subaccount stores no value for.  When the request&#39;s &#x60;enrollmentPolicy&#x60; holds keys this endpoint does not accept, the body also carries &#x60;ignoredFields&#x60;, which names each of them. Unknown keys outside &#x60;enrollmentPolicy&#x60; are ignored and not listed.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -666,7 +678,7 @@ public class SubaccountsApi {
         <tr><td> 200 </td><td> Specified subaccount updated successfully. The body is the same effective read model &#x60;GET /subaccounts/{subaccountId}&#x60; returns (&#x60;enrollmentPolicy&#x60;, &#x60;bankLinkingPolicy&#x60;, &#x60;plaidEndCustomer&#x60; and &#x60;enforceIssuerCountry&#x60; resolved against the parent account, and &#x60;networkBlockedCards&#x60; resolved from the platform network configuration), so it may include account-level and platform-level settings that were not part of the request and that the subaccount stores no value for.  When the request&#39;s &#x60;enrollmentPolicy&#x60; holds keys this endpoint does not accept, the body also carries &#x60;ignoredFields&#x60;, which names each of them. Unknown keys outside &#x60;enrollmentPolicy&#x60; are ignored and not listed.  </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>

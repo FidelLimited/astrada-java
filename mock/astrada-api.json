@@ -224,7 +224,7 @@
           "card-subscription"
         ],
         "summary": "List card subscriptions",
-        "description": "Returns all card subscriptions under the account, ordered by `createdAt` descending (most recently created first).\n\nThe `subaccountId`, `cardId`, `bankAccountId`, `state`, `networkBulkFeedId`, `companyId`, `legalEntityId` and `legalEntityName` filters are independent and combine additively; supplying more than one narrows the result set to subscriptions matching **all** of them.\n\n`companyId`, `legalEntityId` and `legalEntityName` filter on the card's cardholder as it is now: `corporate.id`, `corporate.legalEntity.id` and `corporate.legalEntity.name` (see the [Glossary](https://docs.astrada.co/docs/glossary)). Each is an exact match; `legalEntityName` is case-sensitive, and each of `legalEntityId` and `legalEntityName` never matches a cardholder whose legal entity lacks that field, so copy it from the cardholder (`expand=cardholder` shows each cardholder's company and legal entity in the same response). For example, this returns the active subscriptions of one legal entity on one feed:\n\n`GET /card-subscriptions?networkBulkFeedId=<feed>&legalEntityId=<id>&state=active`\n\nThese three filters read cardholder data, so they need the `cardholder:read` scope, like `expand=cardholder`. Without it the request returns `403`.\n\nFiltering by `state` accepts any of the states a card subscription reports in its response payload:\n\n- `pending`: enrolled from a network roster while the card is still inactive at the network. The subscription is fully enrolled and billable, but has not yet transacted.\n- `active`: also returns subscriptions still completing activation, which already report their own `state` as `active`.\n- `deactivated`, `expired`, `reqSCA`, `failed-to-create`: matched exactly.\n\nThis endpoint supports [offset-based pagination](https://docs.astrada.co/reference/pagination). Pagination links preserve any filters applied to the original request.\n\nUse `expand` to embed each subscription's card and cardholder in the same response (`?expand=card,cardholder`) instead of calling `GET /cards/{cardId}` and `GET /cards/{cardId}/cardholder` per item. Each embedded resource appears under the item's `_embedded` with the exact body its own endpoint serves, and requires that endpoint's scope (`cards:read` for `card`, `cardholder:read` for `cardholder`). Pagination links preserve `expand` like any other parameter.\n",
+        "description": "Returns all card subscriptions under the account, ordered by `createdAt` descending (most recently created first).\n\nThe `subaccountId`, `cardId`, `bankAccountId`, `state`, `networkBulkFeedId`, `companyId`, `legalEntityId` and `legalEntityName` filters are independent and combine additively; supplying more than one narrows the result set to subscriptions matching **all** of them.\n\n`companyId`, `legalEntityId` and `legalEntityName` filter on the card's cardholder as it is now: `corporate.id`, `corporate.legalEntity.id` and `corporate.legalEntity.name` (see the [Glossary](https://docs.astrada.co/docs/glossary)). Each is an exact match; `legalEntityName` is case-sensitive, and each of `legalEntityId` and `legalEntityName` never matches a cardholder whose legal entity lacks that field, so copy it from the cardholder (`expand=cardholder` shows each cardholder's company and legal entity in the same response). For example, this returns the active subscriptions of one legal entity on one feed:\n\n`GET /card-subscriptions?networkBulkFeedId=<feed>&legalEntityId=<id>&state=active`\n\nThese three filters read cardholder data, so they need the `cardholder:read` scope, like `expand=cardholder`. Without it the request returns `403`.\n\nFiltering by `state` accepts the states a card subscription reports in its response payload, except the short-lived `creating` and `deactivating`:\n\n- `pending`: enrolled from a network roster while the card is still inactive at the network. The subscription is fully enrolled and billable, but has not yet transacted.\n- `active`: also returns subscriptions still completing activation, which already report their own `state` as `active`.\n- `deactivated`, `expired`, `reqSCA`, `failed-to-create`: matched exactly.\n\nThis endpoint supports [offset-based pagination](https://docs.astrada.co/reference/pagination). Pagination links preserve any filters applied to the original request.\n\nUse `expand` to embed each subscription's card and cardholder in the same response (`?expand=card,cardholder`) instead of calling `GET /cards/{cardId}` and `GET /cards/{cardId}/cardholder` per item. Each embedded resource appears under the item's `_embedded` with the exact body its own endpoint serves, and requires that endpoint's scope (`cards:read` for `card`, `cardholder:read` for `cardholder`). Pagination links preserve `expand` like any other parameter.\n",
         "operationId": "ListCardSubscriptions",
         "responses": {
           "200": {
@@ -796,6 +796,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
           "401": {
             "$ref": "#/components/responses/unauthorized"
           },
@@ -913,7 +916,7 @@
           "card-verification"
         ],
         "summary": "Unlock a card's verification attempt lockout",
-        "description": "Clear the cross-network verification **attempt lockout** for a card,\nidentified by its `cardId`. This re-enables verification attempts for the\ncard after it has been throttled by too many recent hard failures; the\naccount-scoped, cross-network throttle that protects the non-HIGHEST tiers\n(Visa/Stripe, Mastercard/TNS). Idempotent: unlocking a card that has no\nactive lock succeeds and clears nothing. The HIGHEST per-fingerprint lockout\nis **not** affected by this endpoint.\n",
+        "description": "Clear the cross-network verification **attempt lockout** for a card,\nidentified by its `cardId`. This re-enables verification attempts for the\ncard after it has been throttled by too many recent hard failures; the\naccount-scoped, cross-network throttle that protects the non-HIGHEST tiers.\nIdempotent: unlocking a card that has no active lock succeeds and clears\nnothing. The HIGHEST per-fingerprint lockout is **not** affected by this\nendpoint.\n",
         "operationId": "UnlockCardVerificationAttempts",
         "requestBody": {
           "required": true,
@@ -1255,7 +1258,7 @@
           "card"
         ],
         "summary": "Update cardholder information",
-        "description": "Updates cardholder information for a specific card. Use this endpoint to simulate cardholder data that would typically be received through a Network Bulk Feed. This is useful for testing your integration against bulk-enrolled cards without waiting for actual network feed data.\n\n**Note:** This endpoint requires the `cardholder:write` scope and must be directly enabled by Astrada.\n",
+        "description": "Updates cardholder information for a specific card. Use this endpoint on a single-enrolled card to simulate the cardholder data that would typically be received through a Network Bulk Feed. This is useful for testing how your integration handles bulk-enrolled cards when you have no bulk program to test with.\n\nA card that was itself enrolled through a Network Bulk Feed gets its cardholder data from the feed, and this endpoint answers `422` for it.\n\n**Note:** This endpoint requires the `cardholder:write` scope and must be directly enabled by Astrada.\n",
         "operationId": "UpdateCardholder",
         "requestBody": {
           "required": true,
@@ -1294,6 +1297,20 @@
           },
           "404": {
             "$ref": "#/components/responses/not-found"
+          },
+          "422": {
+            "description": "The card was enrolled through a Network Bulk Feed, which supplies its cardholder data, so it cannot be updated here.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unprocessable-entity"
+                },
+                "example": {
+                  "title": "Unprocessable Entity",
+                  "detail": "Cannot update cardholder for bulk-enrolled card: 5dec2c49-0aa5-4683-a317-427eb5d115f3"
+                }
+              }
+            }
           },
           "500": {
             "$ref": "#/components/responses/server-error"
@@ -1592,7 +1609,7 @@
             "schema": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 50,
+              "maximum": 100,
               "default": 50
             },
             "example": 50
@@ -1876,17 +1893,7 @@
             "$ref": "#/components/parameters/subaccount-id"
           },
           {
-            "in": "query",
-            "name": "limit",
-            "description": "Maximum number of items to return",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 100,
-              "default": 50
-            },
-            "example": 50
+            "$ref": "#/components/parameters/limit"
           },
           {
             "$ref": "#/components/parameters/offset"
@@ -3097,7 +3104,7 @@
             "$ref": "#/components/parameters/transaction-legal-entity-name"
           },
           {
-            "$ref": "#/components/parameters/limit"
+            "$ref": "#/components/parameters/transactions-limit"
           },
           {
             "$ref": "#/components/parameters/order"
@@ -3166,7 +3173,6 @@
                             "transactionHoldAmount": 0,
                             "transactionOccurrenceDate": "2024-05-01",
                             "transactionSettledAmount": 1,
-                            "transactionType": "DEBIT_01",
                             "updatedAt": "2024-05-02T08:41:43.810Z"
                           }
                         ]
@@ -3688,7 +3694,7 @@
                         }
                       },
                       "_embedded": {
-                        "webhooks": [
+                        "items": [
                           {
                             "_links": {
                               "self": {
@@ -3735,7 +3741,7 @@
                         }
                       },
                       "_embedded": {
-                        "webhooks": []
+                        "items": []
                       }
                     }
                   }
@@ -3926,6 +3932,9 @@
           },
           "500": {
             "$ref": "#/components/responses/banking_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/banking_provider_unavailable"
           }
         }
       },
@@ -3934,7 +3943,7 @@
           "bank-links"
         ],
         "summary": "Complete bank link",
-        "description": "Completes a bank link enrollment, transitioning it from `pending` to `completed` state. The request body must contain `state: \"completed\"`.\n\nWhen a bank link is completed, the system exchanges the enrollment credentials with the provider, creates a bank subscription (connection), and discovers the associated bank accounts.\n\nA link that is no longer `pending` answers `409`; read it with `GET /bank-links/{bankLinkId}`.\n\nThe PATCH response echoes the bank link record only. The discovered `bankAccounts` (with each account's `cardIds` and any minted `cards`) are returned by `GET /bank-links/{bankLinkId}`, not by this PATCH.\n",
+        "description": "Completes a bank link enrollment, transitioning it from `pending` to `completed` state. The request body must contain `state: \"completed\"`.\n\nWhen a bank link is completed, the system exchanges the enrollment credentials with the provider, creates a bank subscription (connection), and discovers the associated bank accounts.\n\nA link that is no longer `pending` answers `409`; read it with `GET /bank-links/{bankLinkId}`. A `409` with `code: BANK_LINK_COMPLETION_IN_FLIGHT` means another completion of the same link is still running: retry the request shortly.\n\nIf the person signed in at a bank this link does not allow (for example a bank other than American Express on an `amex_only` link), the answer is `200` with `state: pending` and `lastRejection`, and the same hosted link can be completed again.\n\nThe PATCH response echoes the bank link record only. The discovered `bankAccounts` (with each account's `cardIds` and any minted `cards`) are returned by `GET /bank-links/{bankLinkId}`, not by this PATCH.\n",
         "operationId": "UpdateBankLink",
         "requestBody": {
           "description": "Bank link completion request",
@@ -3983,10 +3992,13 @@
             "$ref": "#/components/responses/banking_not_found"
           },
           "409": {
-            "$ref": "#/components/responses/banking_conflict"
+            "$ref": "#/components/responses/banking_link_completion_conflict"
           },
           "500": {
             "$ref": "#/components/responses/banking_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/banking_provider_unavailable"
           }
         }
       },
@@ -4003,9 +4015,6 @@
           "204": {
             "description": "Bank link deleted"
           },
-          "400": {
-            "$ref": "#/components/responses/banking_bad_request"
-          },
           "401": {
             "$ref": "#/components/responses/unauthorized"
           },
@@ -4014,9 +4023,6 @@
           },
           "404": {
             "$ref": "#/components/responses/banking_not_found"
-          },
-          "409": {
-            "$ref": "#/components/responses/banking_conflict"
           },
           "500": {
             "$ref": "#/components/responses/banking_server_error"
@@ -4157,7 +4163,7 @@
           "bank-accounts"
         ],
         "summary": "Update bank account",
-        "description": "Updates a bank account. Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account's mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.\n\nEach card in `cardIds` must belong to the same subaccount as the bank account. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a `409 Conflict` error.\n\nA card that cannot take a bank-account link is also rejected with `409 Conflict` before any change is applied: one whose only enrollment is a bulk feed, or whose subscriptions are all in a dead, non-attachable state. The `message` names the card and says whether it is bulk-enrolled or has no live subscription. This body, like the \"already linked\" `409`, has no `code`. If the cards directory cannot be consulted, this screen is skipped (fail-open) rather than blocking the update.\n\n`cardIds` is a full replacement. Send `cardIds: []` to clear explicit links (the scheduled mask sweep can re-link a matching card on its next run).\n\nCards Astrada created for the individual cardholders of a pooled American Express billing account are managed by the platform: a `cardIds` list without them does not remove them (they leave when the card is deactivated or the account is disconnected or deleted). An enrolled card that was linked for one such cardholder can be removed here, and stays removed: it is not linked again automatically.\n\nOptionally include a `backfill` object with `startDate` and/or `endDate` to trigger a backfill of historical bank transactions for the specified date range. An automatically detected link re-matches the account's already-synced unmatched transactions around the new card's activity on its own; IMPORTING bank history from before the link (pulling older transactions from the provider) still happens only through this endpoint's `backfill`.\n\nThe current card set is always readable at `GET /bank-accounts/{bankAccountId}` (`cardIds`), and `GET /bank-accounts?cardId=` finds the account a card is linked to.\n",
+        "description": "Updates a bank account. Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account's mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.\n\nEvery card must be enrolled in the bank account's subaccount: a card being added from another subaccount answers `422` (`SUBACCOUNT_MISMATCH`) and nothing is saved. Cards already linked are not checked again. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a `409 Conflict` error.\n\nA card that cannot take a bank-account link is also rejected with `409 Conflict` before any change is applied: one whose only enrollment is a bulk feed, or whose subscriptions are all in a dead, non-attachable state. The `message` names the card and says whether it is bulk-enrolled or has no live subscription. This body, like the \"already linked\" `409`, has no `code`. If the cards directory cannot be reached, a request that adds cards answers `503` (`CARDS_DIRECTORY_UNAVAILABLE`) and nothing is saved; a request that only removes cards goes through.\n\n`cardIds` is a full replacement. Send `cardIds: []` to clear explicit links (the scheduled mask sweep can re-link a matching card on its next run).\n\nCards Astrada created for the individual cardholders of a pooled American Express billing account are managed by the platform: a `cardIds` list without them does not remove them (they leave when the card is deactivated or the account is disconnected or deleted). An enrolled card that was linked for one such cardholder can be removed here, and stays removed: it is not linked again automatically.\n\nOptionally include a `backfill` object with `startDate` and/or `endDate` to trigger a backfill of historical bank transactions for the specified date range. An automatically detected link re-matches the account's already-synced unmatched transactions around the new card's activity on its own; IMPORTING bank history from before the link (pulling older transactions from the provider) still happens only through this endpoint's `backfill`.\n\nThe current card set is always readable at `GET /bank-accounts/{bankAccountId}` (`cardIds`), and `GET /bank-accounts?cardId=` finds the account a card is linked to.\n",
         "operationId": "UpdateBankAccount",
         "requestBody": {
           "description": "Bank account update request",
@@ -4254,8 +4260,14 @@
           "409": {
             "$ref": "#/components/responses/banking_conflict"
           },
+          "422": {
+            "$ref": "#/components/responses/banking_subaccount_mismatch"
+          },
           "500": {
             "$ref": "#/components/responses/banking_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/banking_cards_directory_unavailable"
           }
         }
       },
@@ -4386,7 +4398,7 @@
           "bank-accounts"
         ],
         "summary": "Refresh bank account",
-        "description": "Creates a new hosted link URL for the user to re-authenticate an account in `auth_required`. Any other state answers `400`. To ask the bank for new transactions, use `POST /bank-accounts/{bankAccountId}/transactions/refresh`.\n",
+        "description": "Creates a new hosted link URL for the user to re-authenticate an account in `auth_required`. Any other state answers `400`. To ask the bank for new transactions, use `POST /bank-accounts/{bankAccountId}/transactions/refresh`.\n\nWhen the bank data provider is temporarily unavailable it answers `503`; try again later.\n",
         "operationId": "RefreshBankAccount",
         "responses": {
           "201": {
@@ -4422,6 +4434,9 @@
           },
           "500": {
             "$ref": "#/components/responses/banking_server_error"
+          },
+          "503": {
+            "$ref": "#/components/responses/banking_provider_unavailable"
           }
         }
       }
@@ -4790,6 +4805,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/banking_bad_request"
+          },
           "401": {
             "$ref": "#/components/responses/unauthorized"
           },
@@ -4985,8 +5003,8 @@
                             {
                               "type": "Amount",
                               "score": 1,
-                              "cardValue": "42.50",
-                              "bankValue": "42.50",
+                              "cardValue": 42.5,
+                              "bankValue": 42.5,
                               "diff": 0,
                               "message": "Exact amount match ($42.50)"
                             },
@@ -5027,6 +5045,9 @@
                 "description": "Retrieve the first transaction match from the list."
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/banking_bad_request"
           },
           "401": {
             "$ref": "#/components/responses/unauthorized"
@@ -5071,6 +5092,9 @@
                 }
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/banking_bad_request"
           },
           "401": {
             "$ref": "#/components/responses/unauthorized"
@@ -5369,7 +5393,7 @@
           "bank-links"
         ],
         "summary": "Create bank link",
-        "description": "Creates a new bank link to initiate a bank enrollment. The response includes a `hostedLink` URL where the user can connect their bank account via Plaid.\n\nThe hosted link expires after 4 hours. If the link expires before the user completes enrollment, retrieve the bank link via `GET /bank-links/{bankLinkId}` to get a refreshed URL.\n\nCreating a bank link with an ID that already exists for the account will return a `409 Conflict` error, unless the existing link has expired.\n\nA refused create returns a JSON body with `statusCode` and `message`. These errors also carry a `code`, a stable name to branch on so that you never match on `message` text (the `409` above has no `code`):\n\n- `404` `SUBACCOUNT_NOT_FOUND`: `subaccountId` is not one of the account's subaccounts. Nothing is created. The message is `Subaccount not found for this account`.\n- `403` `BANK_ENROLLMENT_DISABLED`: a create is refused when the account has locked bank enrollment (`enrollmentPolicy.bankEnrollmentLocked` is `true` on the subaccount) and the subaccount's `enrollmentPolicy.bankEnrollment` value does not allow a bank link for this card. Otherwise the check does not refuse. Nothing is created. The message is `Bank linking is not enabled for this card on this account`. The body also has a `reason`: `bank-enrollment-off` when the setting is `off`, `network-not-allowed` when it does not allow the card's network, and `network-unknown` when it limits the networks and the request does not show the card's network. The card's network comes from the request: American Express when the link uses the `amex_only` customization, otherwise `bin6` (a first digit of `4` is Visa, `2` or `5` is Mastercard, and any other digit, a `3` included, is unknown). Without `bin6` it is unknown.\n- `403` `MASTERCARD_CLIENT_NOT_PROVISIONED` and `PLAID_EC_NOT_PROVISIONED`: the account is not set up for bank linking on that provider yet. The messages are `This account is not set up for Mastercard bank linking yet` and `This account is not set up for Plaid bank linking yet`.\n- `403` `PLAID_CUSTOMIZATION_NOT_PROVISIONED`: Plaid refused the Link customization this link asked for, because the account's Plaid client cannot use it, and no fallback applied. Nothing is created. The message is `This account is not fully set up for Plaid bank linking yet`. A customization other than `amex_only` (one set by the bank-linking policy's `plaidLinkCustomizationName`) answers this at once. When Plaid refuses `amex_only`, from `filters.linkCustomizationName` or from the policy, the create is retried once with the environment's pinned customization in its place, or with no customization when the environment pins none. If Plaid accepts the retry, the link is created as usual: its hosted session opens without the `amex_only` customization, and its completion is still held to American Express institutions. For `amex_only`, only a refused retry answers this error. Astrada fixes it in the account's Plaid setup, so sending the same request again does not help.\n- `400` `INVALID_LINK_FILTERS`: `filters` asks for more than the account's bank-linking policy allows, or for a customization that is not allowed.\n- `400` `PROVIDER_NOT_ENABLED_FOR_ACCOUNT`: `provider` is not enabled for the account.\n- `400` `PROVIDER_NOT_SUPPORTED_FOR_COUNTRY`: no provider supports `countryCode` for the chosen `provider`.\n- `503` `BANK_FEED_OWNER_NOT_CONFIGURED`: `persona: cardholder` in an environment where cardholder links are not set up yet. Nothing is created; a link without `persona: cardholder` still works. The message is `Cardholder bank linking is not available yet`.\n\nA body that breaks the field formats (for example an empty `accountTypes` or a lower-case `countryCode`) answers `400` with message `Bad Request` and an `errors` list naming each field, and no `code`.\n",
+        "description": "Creates a new bank link to initiate a bank enrollment. The response includes a `hostedLink` URL where the user can connect their bank account via Plaid.\n\nThe hosted link expires after 4 hours. If the link expires before the user completes enrollment, retrieve the bank link via `GET /bank-links/{bankLinkId}` to get a refreshed URL.\n\nCreating a bank link with an ID that already exists for the account will return a `409 Conflict` error, unless the existing link has expired.\n\nA refused create returns a JSON body with `statusCode` and `message`. These errors also carry a `code`, a stable name to branch on so that you never match on `message` text (the `409` above has no `code`):\n\n- `404` `SUBACCOUNT_NOT_FOUND`: `subaccountId` is not one of the account's subaccounts. Nothing is created. The message is `Subaccount not found for this account`.\n- `403` `BANK_ENROLLMENT_DISABLED`: a create is refused when the account has locked bank enrollment (`enrollmentPolicy.bankEnrollmentLocked` is `true` on the subaccount) and the subaccount's `enrollmentPolicy.bankEnrollment` value does not allow a bank link for this card. Otherwise the check does not refuse. Nothing is created. The message is `Bank linking is not enabled for this card on this account`. The body also has a `reason`: `bank-enrollment-off` when the setting is `off`, `network-not-allowed` when it does not allow the card's network, and `network-unknown` when it limits the networks and the request does not show the card's network. The card's network comes from the request: American Express when the link uses the `amex_only` customization, otherwise `bin6` (a first digit of `4` is Visa, `2` or `5` is Mastercard, and any other digit, a `3` included, is unknown). Without `bin6` it is unknown.\n- `403` `MASTERCARD_CLIENT_NOT_PROVISIONED` and `PLAID_EC_NOT_PROVISIONED`: the account is not set up for bank linking on that provider yet. The messages are `This account is not set up for Mastercard bank linking yet` and `This account is not set up for Plaid bank linking yet`.\n- `403` `PLAID_CUSTOMIZATION_NOT_PROVISIONED`: Plaid refused the Link customization this link asked for, because the account's Plaid client cannot use it, and no fallback applied. Nothing is created. The message is `This account is not fully set up for Plaid bank linking yet`. A customization other than `amex_only` (one set by the bank-linking policy's `plaidLinkCustomizationName`) answers this at once. When Plaid refuses `amex_only`, from `filters.linkCustomizationName` or from the policy, the create is retried once with the environment's pinned customization in its place, or with no customization when the environment pins none. If Plaid accepts the retry, the link is created as usual: its hosted session opens without the `amex_only` customization, and its completion is still held to American Express institutions. For `amex_only`, only a refused retry answers this error. Astrada fixes it in the account's Plaid setup, so sending the same request again does not help.\n- `400` `INVALID_LINK_FILTERS`: `filters` asks for more than the account's bank-linking policy allows, or for a customization that is not allowed.\n- `400` `PROVIDER_NOT_ENABLED_FOR_ACCOUNT`: `provider` is not enabled for the account.\n- `400` `PROVIDER_NOT_SUPPORTED_FOR_COUNTRY`: no provider supports `countryCode` for the chosen `provider`.\n- `503` `BANK_FEED_OWNER_NOT_CONFIGURED`: `persona: cardholder` in an environment where cardholder links are not set up yet. Nothing is created; a link without `persona: cardholder` still works. The message is `Cardholder bank linking is not available yet`.\n- `503` with no `code`: the bank data provider is temporarily unavailable. Send the request again later.\n\nA body that breaks the field formats (for example an empty `accountTypes` or a lower-case `countryCode`) answers `400` with message `Bad Request` and an `errors` list naming each field, and no `code`.\n",
         "operationId": "CreateBankLink",
         "requestBody": {
           "description": "Bank link creation request",
@@ -5554,6 +5578,9 @@
                           "state": "active",
                           "subscriptionState": "active",
                           "lastSyncedAt": "2025-10-03T11:12:07.000Z",
+                          "institutionLastCheckedAt": "2025-10-03T11:10:00.000Z",
+                          "institutionLastFailedAt": null,
+                          "institutionHealth": null,
                           "createdAt": "2025-10-03T10:55:42.000Z",
                           "updatedAt": "2025-10-03T10:55:42.000Z"
                         },
@@ -5584,6 +5611,9 @@
                           "state": "active",
                           "subscriptionState": "active",
                           "lastSyncedAt": "2025-10-03T11:12:07.000Z",
+                          "institutionLastCheckedAt": "2025-10-03T11:10:00.000Z",
+                          "institutionLastFailedAt": null,
+                          "institutionHealth": null,
                           "createdAt": "2025-10-03T10:55:42.000Z",
                           "updatedAt": "2025-10-03T10:55:42.000Z"
                         }
@@ -6474,9 +6504,9 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 100,
-          "default": 25
+          "default": 50
         },
-        "example": 25
+        "example": 50
       },
       "offset": {
         "in": "query",
@@ -6721,6 +6751,19 @@
           "maxLength": 255
         },
         "example": "Astrada Life"
+      },
+      "transactions-limit": {
+        "in": "query",
+        "name": "limit",
+        "description": "Maximum number of items to return",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 100
+        },
+        "example": 100
       },
       "order": {
         "in": "query",
@@ -7281,6 +7324,11 @@
             "format": "uuid",
             "description": "The unique identifier of this card entity."
           },
+          "accountId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The unique identifier of the account related to this entity."
+          },
           "subaccountId": {
             "type": "string",
             "format": "uuid",
@@ -7290,11 +7338,11 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 12,
-            "description": "The month that the card will expire in MM format."
+            "description": "The month the card expires, 1 to 12. A card from a bank sign-in shows 12/2099 until the card is entered by number. When the issuer sends no expiry, Astrada sets a date 24 months after it first received the card."
           },
           "expiryYear": {
             "type": "integer",
-            "description": "The year that the card will expire in YYYY format."
+            "description": "The year the card expires, in YYYY format. See `expiryMonth` for the values that stand in for a missing expiry."
           },
           "first6digits": {
             "type": "string",
@@ -7313,7 +7361,7 @@
               "mastercard",
               "amex"
             ],
-            "description": "The card network that processes payments for this card. `amex` and `null` occur only\non bank-derived cards: Amex-institution connections mint `amex`; other institutions\ncannot reveal the network from bank data, so it stays `null` until the card is\nPAN-enrolled (upgrade-in-place).\n"
+            "description": "The card network that processes payments for this card. `null` occurs only on\nbank-derived cards whose institution cannot reveal the network from bank data, until\nthe card is PAN-enrolled (upgrade-in-place).\n"
           },
           "country": {
             "type": "string",
@@ -7431,10 +7479,12 @@
           },
           "state": {
             "type": "string",
-            "description": "State of the subscription. `active` and `pending` subscriptions are both considered enrolled in Astrada's\nplatform. A `pending` subscription is enrolled from a network roster while the card is still inactive at the\nnetwork (e.g. Mastercard Smart Data `I` status): it is customer-visible but has not yet received a\ntransaction. It exits only by promotion to `active` (a later roster `active` record or the card's first\nclearing transaction), explicit deactivation, or expiry. Virtual cards are excluded from `pending` enrollment.\n",
+            "description": "State of the subscription. `active` and `pending` subscriptions are both considered enrolled in Astrada's\nplatform. A `pending` subscription is enrolled from a network roster while the card is still inactive at the\nnetwork (e.g. Mastercard Smart Data `I` status): it is customer-visible but has not yet received a\ntransaction. It exits only by promotion to `active` (a later roster `active` record or the card's first\nclearing transaction), explicit deactivation, or expiry. Virtual cards are excluded from `pending` enrollment.\n\n`creating` and `deactivating` are short-lived. `creating` appears while a `cardholder-single` subscription is\nbeing set up with the network; it then becomes `reqSCA` or `failed-to-create`. `deactivating` appears while\na `network-bulk` subscription is being ended with the network; it then becomes `deactivated`. When you read\neither one, read the subscription again later. Neither can be used as a `state` filter.\n",
             "enum": [
+              "creating",
               "pending",
               "active",
+              "deactivating",
               "deactivated",
               "expired",
               "reqSCA",
@@ -7455,7 +7505,7 @@
             "format": "date-time"
           },
           "expirationDate": {
-            "description": "Date and time when this card subscription will become expired and stop receiving data, in UTC, following ISO 8601 format.",
+            "description": "The card's expiry (the end of its expiry month), in UTC, following ISO 8601 format. A `pending` subscription moves to `expired` when it passes; an `active` one keeps receiving data. On a deactivated subscription it is the time of deactivation.",
             "type": "string",
             "format": "date-time"
           },
@@ -7473,7 +7523,7 @@
           },
           "enrollmentType": {
             "type": "string",
-            "description": "The flow that led to the creation of the card subscription. `cardholder-single` refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. `network-bulk` refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. `bank-feed` refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of `network-bulk`, with `bankAccountId` as the back-reference.",
+            "description": "The flow that led to the creation of the card subscription. `cardholder-single` refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. `network-bulk` refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. `bank-feed` refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of `network-bulk`, with `bankAccountId` as the back-reference. A `cardholder-single` Visa or Mastercard subscription becomes `network-bulk`, keeping its id, when the same card later arrives in a network bulk feed on its subaccount; it can then no longer be deactivated with `PATCH`.",
             "enum": [
               "cardholder-single",
               "network-bulk",
@@ -7532,6 +7582,10 @@
       "validation-problem-item": {
         "type": "object",
         "properties": {
+          "instance": {
+            "type": "string",
+            "description": "The field the problem is about, as `/` and the field's name, such as `/url`. For a field inside an object only the last name is given. Absent when the problem is about the whole request."
+          },
           "title": {
             "type": "string"
           },
@@ -7548,6 +7602,10 @@
         "description": "A `400 Bad Request` body. `errors`, when present, lists each problem found in the request.\n",
         "type": "object",
         "properties": {
+          "status": {
+            "type": "integer",
+            "description": "The HTTP status code of the response, repeated in the body."
+          },
           "detail": {
             "type": "string"
           },
@@ -7577,6 +7635,10 @@
           "instance": {
             "type": "string"
           },
+          "status": {
+            "type": "integer",
+            "description": "The HTTP status code of the response, repeated in the body."
+          },
           "detail": {
             "type": "string"
           },
@@ -7592,7 +7654,9 @@
       },
       "card-subscription-update-params": {
         "type": "object",
-        "minProperties": 1,
+        "required": [
+          "state"
+        ],
         "properties": {
           "state": {
             "type": "string",
@@ -7777,13 +7841,19 @@
             "format": "uuid"
           },
           "type": {
-            "description": "Verification Step Type",
+            "description": "How the card was verified. `3DS`: the cardholder went through 3-D Secure. The other values\nmean no 3-D Secure was done: the issuer or our provider did not ask for it, or your risk tier\nlet the card through (`AUTOMATIC_BYPASS`), Astrada staff verified it (`MANUAL_BYPASS`), or it\nis a published test card (`TEST_CARD_BYPASS`).\n",
             "type": "string",
             "enum": [
-              "3DS"
+              "3DS",
+              "AUTOMATIC_BYPASS",
+              "MANUAL_BYPASS",
+              "TEST_CARD_BYPASS"
             ],
             "x-enum-varnames": [
               "THREE_DS",
+              "AUTOMATIC_BYPASS",
+              "MANUAL_BYPASS",
+              "TEST_CARD_BYPASS",
               "UNKNOWN_DEFAULT_OPEN_API"
             ]
           },
@@ -7918,7 +7988,7 @@
             ]
           },
           "cleared": {
-            "description": "Whether an active lock actually existed and was cleared. `false`\nwhen the card had no active lock (the idempotent no-op case).\n",
+            "description": "`true` when the card had failed attempts on record (locked or not)\nand they were cleared. `false` when there was nothing to clear (the\nidempotent no-op case).\n",
             "type": "boolean"
           }
         }
@@ -10045,6 +10115,7 @@
                 "ITA",
                 "ROU",
                 "FIN",
+                "DNK",
                 "MLT",
                 "AUT",
                 "FRA",
@@ -11650,13 +11721,11 @@
           },
           "cardholderBillingHoldAmount": {
             "type": "number",
-            "format": "double",
-            "description": "This amount models the hold on the cardholder account, in the card's issued currency, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it."
+            "description": "This amount models the hold on the cardholder account, in the card's issued currency, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it. A decimal amount in the currency's main unit (for example `45.00` USD), not cents."
           },
           "cardholderBillingSettledAmount": {
             "type": "number",
-            "format": "double",
-            "description": "The settled amount models the bottom line impact to the customer's bank statement in the card's issued currency. This amount will change as financial messages are added to the Transaction."
+            "description": "The settled amount models the bottom line impact to the customer's bank statement in the card's issued currency. This amount will change as financial messages are added to the Transaction. A decimal amount in the currency's main unit (for example `45.00` USD), not cents."
           },
           "controlAccountNumber": {
             "type": "string",
@@ -11665,7 +11734,7 @@
           "descriptor": {
             "type": "string",
             "nullable": true,
-            "description": "Cleansed merchant name."
+            "description": "The merchant name as the transaction's messages carry it, unchanged (the first non-empty acceptor name among them). For a bank-only movement it is the bank's merchant name, or the bank's description when there is none."
           },
           "id": {
             "type": "string",
@@ -11674,7 +11743,7 @@
           },
           "network": {
             "type": "string",
-            "description": "The card network that processed this payment."
+            "description": "The card network that processed this payment, in upper case (unlike `network` on a card), one of `VISA`, `MASTERCARD`, `AMEX` or `OPEN_BANKING` for a transaction built from a bank posting whose card network isn't known."
           },
           "networkBulkFeedId": {
             "type": "string",
@@ -11710,19 +11779,33 @@
           },
           "transactionHoldAmount": {
             "type": "number",
-            "format": "double",
-            "description": "This amount models the hold on the cardholder account, in the currency the transaction was conducted in, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it."
+            "description": "This amount models the hold on the cardholder account, in the currency the transaction was conducted in, that occurs after an authorization and before a financial message. This amount will change as both authorization and financial messages are added to the Transaction in order to reflect the remaining hold amount. A pending refund (an approved credit authorization) reflects its signed amount here as a negative hold while pending, released back to zero once the clearing financial message settles it. A decimal amount in the currency's main unit (for example `45.00` USD), not cents."
           },
           "transactionOccurrenceDate": {
             "type": "string",
             "format": "date",
             "nullable": true,
-            "description": "The UTC date when the transaction took place, following ISO 8601 format (YYYY-MM-DD). This is a date-only field with no time component."
+            "description": "The date of the transaction as the card network reports it, following ISO 8601 format (YYYY-MM-DD), with no time or time zone. For Mastercard this is the network's settlement date, which can be a day after the purchase."
           },
           "transactionSettledAmount": {
             "type": "number",
-            "format": "double",
-            "description": "The settled amount models the bottom line impact to the customer's bank statement in the currency the transaction was conducted in. This amount will change as financial messages are added to the Transaction."
+            "description": "The settled amount models the bottom line impact to the customer's bank statement in the currency the transaction was conducted in. This amount will change as financial messages are added to the Transaction. A decimal amount in the currency's main unit (for example `45.00` USD), not cents."
+          },
+          "transactionType": {
+            "type": "string",
+            "description": "The `transactionType` of the transaction's first message (see the transaction message). Absent when that message had none.",
+            "enum": [
+              "DEBIT_01",
+              "DEBIT_02",
+              "DEBIT_19",
+              "CREDIT_01",
+              "CREDIT_02",
+              "CREDIT_08",
+              "INQUIRY_01",
+              "TRANSFER_01",
+              "ADMIN_01",
+              "ADMIN_02"
+            ]
           },
           "createdAt": {
             "description": "Date and time when this resource was created, in UTC, following ISO 8601 format.",
@@ -11907,10 +11990,15 @@
           "acceptor": {
             "$ref": "#/components/schemas/transaction-message-acceptor"
           },
+          "accountId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The unique identifier of the account related to this entity."
+          },
           "approvalCode": {
             "type": "string",
             "nullable": true,
-            "description": "Unique code that authorizes a transaction message, sent by the card issuer/issuer-processor when approving a transaction. Always absent on bank-only messages; no card authorization occurred (its absence, together with the `bank_`-prefixed transactionReference, is the marker of a bank-only message)."
+            "description": "Unique code that authorizes a transaction message, sent by the card issuer/issuer-processor when approving a transaction. `UNKNOWN` when the network sent no usable code. Always absent on bank-only messages; no card authorization occurred (its absence, together with the `bank_`-prefixed transactionReference, is the marker of a bank-only message)."
           },
           "traceId": {
             "type": "string",
@@ -11935,11 +12023,12 @@
           },
           "cardType": {
             "type": "string",
-            "description": "The type of card used in the transaction. The only available value is 'virtual' and the field is nullable."
+            "nullable": true,
+            "description": "The type of card used in the transaction. The only value is `virtual`; `null` otherwise."
           },
           "cardholderBillingAmount": {
             "type": "number",
-            "description": "The amount in the currency of the country of issuance. The transactionAmount and cardholderBillingAmount values may differ in case of international transactions."
+            "description": "The amount in the currency of the country of issuance. The transactionAmount and cardholderBillingAmount values may differ in case of international transactions. A decimal amount in the currency's main unit (for example `45.00` USD), not cents."
           },
           "cardholderBillingCurrency": {
             "type": "string",
@@ -11952,7 +12041,8 @@
           },
           "dateTime": {
             "type": "string",
-            "description": "The timestamp of the transaction message (e.g. authorization, movement of funds, etc) following ISO 8601 format. The timezone depends on the card network:\n- **Visa/Amex**: UTC (suffixed with `Z`)\n- **Mastercard**: Local time zone of the merchant/acquirer (no `Z` suffix, timezone offset not included)\n\nThe presence or absence of the `Z` suffix indicates whether the value is UTC or local time.\n\nSome messages carry an end-of-day value rather than the moment they happened:\n- **Visa clearings** (`FINL_ADVC`, `FINL_REQU`): the settlement date at `23:59:59Z`.\n- **Visa reversals** (`AUTH_ADVC` with a negative `transactionAmount`): `23:59:59Z` on the UTC day Astrada received the reversal.\n- **Amex clearings**: the business date at `23:59:59Z`.\n\nFor the date of the purchase itself, use the transaction's `transactionOccurrenceDate`.\n"
+            "x-offset-optional": true,
+            "description": "The timestamp of the transaction message (e.g. authorization, movement of funds, etc) following ISO 8601 format. The timezone depends on the card network:\n- **Visa/Amex**: UTC (suffixed with `Z`)\n- **Mastercard**: Local time zone of the merchant/acquirer (no `Z` suffix, timezone offset not included)\n\nThe presence or absence of the `Z` suffix indicates whether the value is UTC or local time.\n\nSome messages carry an end-of-day value rather than the moment they happened:\n- **Mastercard clearings** (`FINL_ADVC`): the settlement date at `23:59:59` (no `Z`).\n- **Visa clearings** (`FINL_ADVC`): the settlement date at `23:59:59Z`.\n- **Visa refunds** (`FINL_ADVC` with a negative `transactionAmount`): `23:59:59Z` on the UTC day Astrada received them.\n- **Amex clearings**: the business date at `23:59:59Z`.\n\nVisa reversals (`AUTH_ADVC` with a negative `transactionAmount`) and Visa `FINL_REQU` messages carry the time they happened.\n\nFor the date of the purchase itself, use the transaction's `transactionOccurrenceDate`.\n"
           },
           "messageType": {
             "type": "string",
@@ -11967,7 +12057,7 @@
           },
           "network": {
             "type": "string",
-            "description": "The rail that processed this payment. `OPEN_BANKING` marks a bank-sourced message with no card-network involvement (the concrete provider is in `bankData.provider`).",
+            "description": "The rail that processed this payment. `OPEN_BANKING` marks a message built from a bank posting whose card network isn't known (the concrete provider is in `bankData.provider`). Not every bank-built message carries it; see [Bank-only transactions](https://docs.astrada.co/docs/bank-linking-webhooks-and-events#bank-only-transactions).",
             "enum": [
               "VISA",
               "MASTERCARD",
@@ -11990,7 +12080,7 @@
           },
           "transactionAmount": {
             "type": "number",
-            "description": "The amount of the transaction message in the currency it was charged in. In the case of international transactions, the transactionAmount and cardholderBillingAmount may differ due to being in different currencies."
+            "description": "The amount of the transaction message in the currency it was charged in. In the case of international transactions, the transactionAmount and cardholderBillingAmount may differ due to being in different currencies. A decimal amount in the currency's main unit (for example `45.00` USD), not cents."
           },
           "transactionCurrency": {
             "type": "string",
@@ -12293,7 +12383,7 @@
           },
           "network": {
             "type": "string",
-            "description": "The card network (e.g., VISA, MASTERCARD, AMERICAN_EXPRESS). American Express is `AMERICAN_EXPRESS` here; other endpoints spell it `AMEX`.",
+            "description": "The card network (e.g., VISA, MASTERCARD, AMERICAN_EXPRESS). American Express is `AMERICAN_EXPRESS` here; transactions spell it `AMEX` and cards `amex`.",
             "example": "VISA"
           },
           "type": {
@@ -12761,7 +12851,7 @@
       },
       "banking-error": {
         "type": "object",
-        "description": "The error body of the Banking API: plain JSON with `statusCode` and `message`. The card APIs use a different body (`title` and `detail`). Branch on `code` where a refusal carries one; `message` is text for people.\n\nOne exception: a `401` for a missing or invalid token comes from the gateway, before the request reaches the Banking API, and carries `title` and `detail` like the card APIs.\n",
+        "description": "The error body of the Banking API: plain JSON with `statusCode` and `message`. The card APIs use a different body (`title` and `detail`). Branch on `code` where a refusal carries one; `message` is text for people.\n\nOne exception: a `401` for a missing or invalid token comes from the gateway, before the request reaches the Banking API, and carries `title` and `detail` like the card APIs. A token that passes the gateway but is refused by the Banking API gets a `401` in this format.\n",
         "properties": {
           "statusCode": {
             "type": "integer",
@@ -12837,7 +12927,7 @@
       },
       "bank-link-consent": {
         "type": "object",
-        "description": "The bank-link consent record. The Unified Enrollment SDK sets it on channel `sdk-unified`, naming the Astrada consent text of the bank-connect screen the person saw. Integrators do not send it. Astrada relays it to each card subscription the bank link creates, where it is recorded and never refused. A consent without `textVersionId` is accepted but not kept.\n",
+        "description": "The bank-link consent record. The Unified Enrollment SDK sets it on channel `sdk-unified`, naming the Astrada consent text of the bank-connect screen the person saw. Integrators do not send it. Astrada relays it to each card subscription the bank link creates, where it is recorded and never refused. A consent without `textVersionId` is accepted but not kept. A consent that does not pass these checks is dropped, never refused; the request still succeeds.\n",
         "required": [
           "channel"
         ],
@@ -12860,6 +12950,18 @@
             "type": "string",
             "pattern": "^sha256:[0-9a-f]{64}$",
             "description": "`sha256:` and the lowercase hex SHA-256 of the text named by `textVersionId`, compared with the registered text when sent."
+          },
+          "customerTermsVersionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "The id of the Astrada terms text the SDK showed."
+          },
+          "customerTermsHash": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 71,
+            "description": "`sha256:` and the lowercase hex SHA-256 of the terms text named by `customerTermsVersionId`."
           },
           "sdkVersion": {
             "type": "string",
@@ -13010,6 +13112,77 @@
           }
         }
       },
+      "bank-institution-incident": {
+        "description": "An outage or maintenance the bank data provider published for the bank.",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The provider's title for the incident."
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "When the incident started, as the provider published it."
+          },
+          "endedAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "When the incident ended, as the provider published it. Null while it is open."
+          },
+          "status": {
+            "type": "string",
+            "nullable": true,
+            "description": "The status on the provider's latest update to the incident."
+          },
+          "update": {
+            "type": "string",
+            "nullable": true,
+            "description": "The text of the provider's latest update to the incident."
+          }
+        }
+      },
+      "bank-subscription-institutionHealth": {
+        "type": "object",
+        "nullable": true,
+        "description": "The bank data provider's health figures for this connection's bank. Null when the provider publishes none.",
+        "properties": {
+          "success": {
+            "type": "number",
+            "description": "The share of the provider's recent transaction updates for this bank that succeeded, from 0 to 1."
+          },
+          "errorInstitution": {
+            "type": "number",
+            "description": "The share that failed because of the bank, from 0 to 1."
+          },
+          "errorProvider": {
+            "type": "number",
+            "description": "The share that failed because of the provider, from 0 to 1."
+          },
+          "refreshInterval": {
+            "type": "string",
+            "nullable": true,
+            "description": "Whether the provider is refreshing this bank on schedule (`NORMAL`), late (`DELAYED`) or not at all (`STOPPED`).",
+            "enum": [
+              "NORMAL",
+              "DELAYED",
+              "STOPPED",
+              null
+            ]
+          },
+          "incidents": {
+            "type": "array",
+            "description": "The provider's published outages and maintenance for this bank.",
+            "items": {
+              "$ref": "#/components/schemas/bank-institution-incident"
+            }
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When Astrada read these figures, in UTC, following ISO 8601 format."
+          }
+        }
+      },
       "bank-account": {
         "type": "object",
         "required": [
@@ -13062,7 +13235,7 @@
               "type": "string",
               "format": "uuid"
             },
-            "description": "The identifiers of cards linked to this bank account for transaction matching, always current. A card links when its last 4 digits match this account's mask (the same rule applied at bank-link completion and by a scheduled sweep that re-checks each cardless credit account every few hours), or when set manually via PATCH. Cards must belong to the same subaccount."
+            "description": "The identifiers of cards linked to this bank account for transaction matching, always current. A card links when its last 4 digits match this account's mask (the same rule applied at bank-link completion and by a scheduled sweep that re-checks each cardless credit account every few hours), or when set manually via PATCH. Every card must be enrolled in this account's subaccount (PATCH refuses a card being added from another subaccount with `422`)."
           },
           "noLinkReason": {
             "type": "string",
@@ -13152,6 +13325,21 @@
             "type": "string",
             "format": "date-time",
             "nullable": true
+          },
+          "institutionLastCheckedAt": {
+            "description": "When the bank data provider last reached the bank for this account's connection, in UTC, following ISO 8601 format. Null when the provider gives no such time or no connection is linked.",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "institutionLastFailedAt": {
+            "description": "When the bank data provider last failed to reach the bank for this account's connection, in UTC, following ISO 8601 format. Null when the provider gives no such time or no connection is linked.",
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "institutionHealth": {
+            "$ref": "#/components/schemas/bank-subscription-institutionHealth"
           },
           "createdAt": {
             "description": "Date and time when this resource was created, in UTC, following ISO 8601 format.",
@@ -13426,7 +13614,7 @@
         ],
         "properties": {
           "cardIds": {
-            "description": "The identifiers of cards to link to this bank account for transaction matching. Send an empty array to unlink all cards. Each card must belong to the same subaccount.",
+            "description": "The identifiers of cards to link to this bank account for transaction matching. Send an empty array to unlink all cards. Every card must be enrolled in the bank account's subaccount; a card being added from another subaccount answers `422` and nothing is saved. Cards already linked are not checked again.",
             "type": "array",
             "items": {
               "type": "string",
@@ -13635,77 +13823,6 @@
               "confirmed",
               "none"
             ]
-          }
-        }
-      },
-      "bank-institution-incident": {
-        "description": "An outage or maintenance the bank data provider published for the bank.",
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "description": "The provider's title for the incident."
-          },
-          "startedAt": {
-            "type": "string",
-            "description": "When the incident started, as the provider published it."
-          },
-          "endedAt": {
-            "type": "string",
-            "nullable": true,
-            "description": "When the incident ended, as the provider published it. Null while it is open."
-          },
-          "status": {
-            "type": "string",
-            "nullable": true,
-            "description": "The status on the provider's latest update to the incident."
-          },
-          "update": {
-            "type": "string",
-            "nullable": true,
-            "description": "The text of the provider's latest update to the incident."
-          }
-        }
-      },
-      "bank-subscription-institutionHealth": {
-        "type": "object",
-        "nullable": true,
-        "description": "The bank data provider's health figures for this connection's bank. Null when the provider publishes none.",
-        "properties": {
-          "success": {
-            "type": "number",
-            "description": "The share of the provider's recent transaction updates for this bank that succeeded, from 0 to 1."
-          },
-          "errorInstitution": {
-            "type": "number",
-            "description": "The share that failed because of the bank, from 0 to 1."
-          },
-          "errorProvider": {
-            "type": "number",
-            "description": "The share that failed because of the provider, from 0 to 1."
-          },
-          "refreshInterval": {
-            "type": "string",
-            "nullable": true,
-            "description": "Whether the provider is refreshing this bank on schedule (`NORMAL`), late (`DELAYED`) or not at all (`STOPPED`).",
-            "enum": [
-              "NORMAL",
-              "DELAYED",
-              "STOPPED",
-              null
-            ]
-          },
-          "incidents": {
-            "type": "array",
-            "description": "The provider's published outages and maintenance for this bank.",
-            "items": {
-              "$ref": "#/components/schemas/bank-institution-incident"
-            }
-          },
-          "observedAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When Astrada read these figures, in UTC, following ISO 8601 format."
           }
         }
       },
@@ -14226,8 +14343,11 @@
           }
         }
       },
+      "transaction-match-reason-value": {
+        "description": "A number for `Amount` and `PreAuth` (the absolute amount), a string for `Date`, `Merchant` and `ReferenceId`; null when that side had no value."
+      },
       "transaction-match-reason": {
-        "description": "One scoring factor of a match and what it added to the score.",
+        "description": "One scoring factor of a match and what it added to the score. `cardValue` and `bankValue` are the values compared, from the card transaction and from the bank transaction.",
         "type": "object",
         "properties": {
           "type": {
@@ -14246,14 +14366,10 @@
             "description": "The individual score for this factor."
           },
           "cardValue": {
-            "description": "The value from the card transaction used for comparison. May be a string or numeric value.",
-            "type": "string",
-            "nullable": true
+            "$ref": "#/components/schemas/transaction-match-reason-value"
           },
           "bankValue": {
-            "description": "The value from the bank transaction used for comparison. May be a string or numeric value.",
-            "type": "string",
-            "nullable": true
+            "$ref": "#/components/schemas/transaction-match-reason-value"
           },
           "diff": {
             "type": "number",
@@ -14312,7 +14428,7 @@
           },
           "confidence": {
             "type": "string",
-            "description": "The confidence level of the match.\n- `HIGH`: Score >= 0.70\n- `MEDIUM`: Score >= 0.50\n- `LOW`: Score >= 0.20\n",
+            "description": "The confidence level of the match.\n- `HIGH`: Score >= 0.70\n- `MEDIUM`: Score >= 0.50\n- `LOW`: Score >= 0.20. Matches below `MEDIUM` have not been kept since June 2026.\n",
             "enum": [
               "HIGH",
               "MEDIUM",
@@ -14407,7 +14523,7 @@
             "format": "uuid"
           },
           "amount": {
-            "description": "Optional transaction amount in minor units (cents). When omitted, the\nscenario's default amount is used.\n",
+            "description": "Optional transaction amount in minor units, by the currency's ISO 4217\nexponent (cents for USD; JPY and KRW have none, so `450` is 450 JPY).\nWhen omitted, the scenario's default amount is used. Amounts you read\nback are decimals in the main unit (`4500` USD reads back as `45.00`).\n",
             "type": "integer",
             "minimum": 1
           },
@@ -14530,7 +14646,7 @@
             ]
           },
           "amount": {
-            "description": "Transaction amount in minor units of `currency` (for example `4500` for\n45.00 USD). Defaults to `4500`.\n",
+            "description": "Transaction amount in minor units of `currency`, by its ISO 4217\nexponent (for example `4500` for 45.00 USD, `450` for 450 JPY).\nDefaults to `4500`. Amounts you read back are decimals in the main unit\n(`4500` USD reads back as `45.00`).\n",
             "type": "integer",
             "minimum": 1
           },
@@ -14591,12 +14707,12 @@
             ]
           },
           "amount": {
-            "description": "Amount in minor units of the transaction's currency. See `type` for\nwhich types require it and what it defaults to otherwise.\n",
+            "description": "Amount in minor units of the transaction's currency, by its ISO 4217\nexponent (`4500` for 45.00 USD, `450` for 450 JPY). See `type` for\nwhich types require it and what it defaults to otherwise. Amounts you\nread back are decimals in the main unit.\n",
             "type": "integer",
             "minimum": 1
           },
           "dateTime": {
-            "description": "Timestamp of the message, ISO 8601 with a timezone offset. Must not be in\nthe future. Defaults to one second after the transaction's latest\nmessage, or to the time of the request if that is later; when the latest\nmessage is already ahead of the clock (an end-of-day message, see below),\nthe time of the request. Set an earlier value to backdate a message (for\nexample an authorization that joins a settlement-first transaction).\n\nAs in production, Visa settlements and reversals and Amex settlements\nare published with an end-of-day `dateTime`: the UTC date of this value\nat `23:59:59Z`.\n",
+            "description": "Timestamp of the message, ISO 8601 with a timezone offset. Must not be in\nthe future. Defaults to one second after the transaction's latest\nmessage, or to the time of the request if that is later; when the latest\nmessage is already ahead of the clock (an end-of-day message, see below),\nthe time of the request. Set an earlier value to backdate a message (for\nexample an authorization that joins a settlement-first transaction).\n\nAs in production, Visa settlements and refunds and Amex settlements\nare published with an end-of-day `dateTime`: the UTC date of this value\nat `23:59:59Z`. Mastercard settlements and refunds carry the date of\nthis value at `23:59:59`, with no `Z`. Every other message keeps this\nvalue's time.\n",
             "type": "string",
             "format": "date-time"
           }
@@ -14673,7 +14789,7 @@
         }
       },
       "forbidden": {
-        "description": "Authentication credentials used do not have have permissions to perform the request",
+        "description": "The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); `errorCode` says which.",
         "content": {
           "application/problem+json": {
             "schema": {
@@ -14943,7 +15059,32 @@
         }
       },
       "banking_owner_not_configured": {
-        "description": "Cardholder bank links are not set up in this environment yet (`BANK_FEED_OWNER_NOT_CONFIGURED`). Nothing was created.",
+        "description": "Either cardholder bank links are not set up in this environment yet (`code` `BANK_FEED_OWNER_NOT_CONFIGURED`; nothing was created), or the bank data provider is temporarily unavailable (no `code`, and a message that can change; send the request again later).\n",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/banking-error"
+            },
+            "examples": {
+              "Cardholder links not set up": {
+                "value": {
+                  "statusCode": 503,
+                  "code": "BANK_FEED_OWNER_NOT_CONFIGURED",
+                  "message": "Cardholder bank linking is not available yet"
+                }
+              },
+              "Provider temporarily unavailable": {
+                "value": {
+                  "statusCode": 503,
+                  "message": "Bank provider temporarily unavailable; retry later"
+                }
+              }
+            }
+          }
+        }
+      },
+      "banking_provider_unavailable": {
+        "description": "The bank data provider is temporarily unavailable. Try again later. The message can change, so do not parse it.\n",
         "content": {
           "application/json": {
             "schema": {
@@ -14951,8 +15092,7 @@
             },
             "example": {
               "statusCode": 503,
-              "code": "BANK_FEED_OWNER_NOT_CONFIGURED",
-              "message": "Cardholder bank linking is not available yet"
+              "message": "Bank provider temporarily unavailable; retry later"
             }
           }
         }
@@ -14987,6 +15127,31 @@
           }
         }
       },
+      "banking_link_completion_conflict": {
+        "description": "The link is no longer `pending`, or another completion of it is still running (`BANK_LINK_COMPLETION_IN_FLIGHT`; retry shortly).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/banking-error"
+            },
+            "examples": {
+              "Not pending": {
+                "value": {
+                  "statusCode": 409,
+                  "message": "Bank link with id enrollment_792dcb7d cannot be completed from state COMPLETED"
+                }
+              },
+              "Completion in flight": {
+                "value": {
+                  "statusCode": 409,
+                  "code": "BANK_LINK_COMPLETION_IN_FLIGHT",
+                  "message": "Another completion of this bank link is still running. Retry the request shortly."
+                }
+              }
+            }
+          }
+        }
+      },
       "banking_service_unavailable": {
         "description": "The bank is temporarily unavailable. Nothing was synced; try again later. The message comes from the bank data provider and can change, so do not parse it.\n",
         "content": {
@@ -14997,6 +15162,36 @@
             "example": {
               "statusCode": 503,
               "message": "Bank institution temporarily unavailable (Plaid INSTITUTION_DOWN); sync will retry later."
+            }
+          }
+        }
+      },
+      "banking_subaccount_mismatch": {
+        "description": "A card being added is not enrolled in the bank account's subaccount. Nothing is saved.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/banking-error"
+            },
+            "example": {
+              "statusCode": 422,
+              "code": "SUBACCOUNT_MISMATCH",
+              "message": "Card 3fa85f64-5717-4562-b3fc-2c963f66afa6 is not enrolled in this bank account's subaccount."
+            }
+          }
+        }
+      },
+      "banking_cards_directory_unavailable": {
+        "description": "The API could not check which subaccount the cards being added are enrolled in. Nothing is saved; retry the request shortly.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/banking-error"
+            },
+            "example": {
+              "statusCode": 503,
+              "code": "CARDS_DIRECTORY_UNAVAILABLE",
+              "message": "Could not check which subaccount the cards are enrolled in. Retry the request shortly."
             }
           }
         }
@@ -15291,6 +15486,7 @@
           "updatedAt": "2024-02-04T18:41:16.142Z",
           "first6digits": "434343",
           "last4digits": "4343",
+          "accountId": "8f3a1b2c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
           "subaccountId": "da6649a8-f0ea-4af0-b342-c0b5c3e024dd"
         }
       },
@@ -15361,6 +15557,7 @@
           "updatedAt": "2024-02-04T18:41:16.142Z",
           "first6digits": "434343",
           "last4digits": "4343",
+          "accountId": "8f3a1b2c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
           "subaccountId": "fd03abe1-5ac3-41ac-96cc-d2a66aafc74f"
         }
       },
@@ -16275,7 +16472,7 @@
           "cardholderBillingAmount": 1.18,
           "cardholderBillingCurrency": "GBP",
           "createdDateTime": "2024-04-26T01:41:22.544Z",
-          "dateTime": "2024-04-24T13:39:45Z",
+          "dateTime": "2024-04-25T23:59:59",
           "discountAmount": null,
           "id": "80b08eeb-c4cc-4e5c-8d0b-15bc2e04b4dc",
           "messageType": "FINL_ADVC",
@@ -16441,6 +16638,7 @@
           "accountId": "8f3a1b2c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
           "subaccountId": "1fcb895e-9217-4a6f-9d10-5a7dcef86c11",
           "state": "completed",
+          "provider": "plaid",
           "hostedLink": null,
           "linkExpiresAt": null,
           "completedAt": "2025-10-03T10:55:42.000Z",
@@ -16489,6 +16687,9 @@
           "state": "active",
           "subscriptionState": "active",
           "lastSyncedAt": "2025-10-03T11:12:07.000Z",
+          "institutionLastCheckedAt": "2025-10-03T11:10:00.000Z",
+          "institutionLastFailedAt": null,
+          "institutionHealth": null,
           "createdAt": "2025-10-03T10:55:42.000Z",
           "updatedAt": "2025-10-03T10:55:42.000Z"
         }
@@ -16597,8 +16798,8 @@
             {
               "type": "Amount",
               "score": 1,
-              "cardValue": "42.50",
-              "bankValue": "42.50",
+              "cardValue": 42.5,
+              "bankValue": 42.5,
               "diff": 0,
               "message": "Exact amount match ($42.50)"
             },

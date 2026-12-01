@@ -65,6 +65,12 @@ public class BankLinkingPolicy {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final AccountTypesEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     AccountTypesEnum(String value) {
@@ -134,6 +140,12 @@ public class BankLinkingPolicy {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final ProvidersEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     ProvidersEnum(String value) {
@@ -192,6 +204,12 @@ public class BankLinkingPolicy {
     MASTERCARD("mastercard"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final DefaultProviderEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -279,6 +297,16 @@ public class BankLinkingPolicy {
   }
 
 
+  /**
+   * {@code accountTypes} as the API sent it, every value as text in the order sent, also values this
+   * SDK does not know (those read {@code UNKNOWN} in {@link #getAccountTypes()}). Null when absent or null.
+   */
+  @SuppressWarnings("unchecked")
+  public List<String> getAccountTypesRawValues() {
+    return co.astrada.client.EnumValues.raw(this.accountTypes, AccountTypesEnum.UNKNOWN_DEFAULT_OPEN_API,
+        additionalProperties == null ? null : additionalProperties.get("accountTypes"), v -> v.getValue());
+  }
+
   public BankLinkingPolicy pinnedInstitutionId(@javax.annotation.Nullable String pinnedInstitutionId) {
     this.pinnedInstitutionId = pinnedInstitutionId;
     return this;
@@ -344,6 +372,16 @@ public class BankLinkingPolicy {
   }
 
 
+  /**
+   * {@code providers} as the API sent it, every value as text in the order sent, also values this
+   * SDK does not know (those read {@code UNKNOWN} in {@link #getProviders()}). Null when absent or null.
+   */
+  @SuppressWarnings("unchecked")
+  public List<String> getProvidersRawValues() {
+    return co.astrada.client.EnumValues.raw(this.providers, ProvidersEnum.UNKNOWN_DEFAULT_OPEN_API,
+        additionalProperties == null ? null : additionalProperties.get("providers"), v -> v.getValue());
+  }
+
   public BankLinkingPolicy defaultProvider(@javax.annotation.Nullable DefaultProviderEnum defaultProvider) {
     this.defaultProvider = defaultProvider;
     return this;
@@ -362,6 +400,21 @@ public class BankLinkingPolicy {
     this.defaultProvider = defaultProvider;
   }
 
+
+  /**
+   * {@code defaultProvider} as the API sent it, also a value this SDK does not know (then
+   * {@link #getDefaultProvider()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getDefaultProviderRawValue() {
+    if (this.defaultProvider == null) {
+      return null;
+    }
+    if (this.defaultProvider == DefaultProviderEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("defaultProvider") instanceof String) {
+      return (String) additionalProperties.get("defaultProvider");
+    }
+    return String.valueOf(this.defaultProvider.getValue());
+  }
 
   public BankLinkingPolicy defaultCountryCode(@javax.annotation.Nullable String defaultCountryCode) {
     this.defaultCountryCode = defaultCountryCode;
@@ -516,29 +569,41 @@ public class BankLinkingPolicy {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("accountTypes")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("accountTypes") != null && !jsonObj.get("accountTypes").isJsonNull() && !jsonObj.get("accountTypes").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `accountTypes` to be an array in the JSON string but got `%s`", jsonObj.get("accountTypes").toString()));
+        throw new co.astrada.client.FieldPathException("accountTypes", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("accountTypes").toString()));
       }
+      }
+      if (jsonObj.has("pinnedInstitutionId")) {
       if ((jsonObj.get("pinnedInstitutionId") != null && !jsonObj.get("pinnedInstitutionId").isJsonNull()) && !jsonObj.get("pinnedInstitutionId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `pinnedInstitutionId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("pinnedInstitutionId").toString()));
+        throw new co.astrada.client.FieldPathException("pinnedInstitutionId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("pinnedInstitutionId").toString()));
       }
+      }
+      if (jsonObj.has("plaidLinkCustomizationName")) {
       if ((jsonObj.get("plaidLinkCustomizationName") != null && !jsonObj.get("plaidLinkCustomizationName").isJsonNull()) && !jsonObj.get("plaidLinkCustomizationName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `plaidLinkCustomizationName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("plaidLinkCustomizationName").toString()));
+        throw new co.astrada.client.FieldPathException("plaidLinkCustomizationName", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("plaidLinkCustomizationName").toString()));
       }
+      }
+      if (jsonObj.has("providers")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("providers") != null && !jsonObj.get("providers").isJsonNull() && !jsonObj.get("providers").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `providers` to be an array in the JSON string but got `%s`", jsonObj.get("providers").toString()));
+        throw new co.astrada.client.FieldPathException("providers", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("providers").toString()));
       }
+      }
+      if (jsonObj.has("defaultProvider")) {
       if ((jsonObj.get("defaultProvider") != null && !jsonObj.get("defaultProvider").isJsonNull()) && !jsonObj.get("defaultProvider").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `defaultProvider` to be a primitive type in the JSON string but got `%s`", jsonObj.get("defaultProvider").toString()));
+        throw new co.astrada.client.FieldPathException("defaultProvider", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("defaultProvider").toString()));
       }
       // validate the optional field `defaultProvider`
       if (jsonObj.get("defaultProvider") != null && !jsonObj.get("defaultProvider").isJsonNull()) {
-        DefaultProviderEnum.validateJsonElement(jsonObj.get("defaultProvider"));
+        co.astrada.client.FieldPathException.at("defaultProvider", () -> DefaultProviderEnum.validateJsonElement(jsonObj.get("defaultProvider")));
       }
+      }
+      if (jsonObj.has("defaultCountryCode")) {
       if ((jsonObj.get("defaultCountryCode") != null && !jsonObj.get("defaultCountryCode").isJsonNull()) && !jsonObj.get("defaultCountryCode").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `defaultCountryCode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("defaultCountryCode").toString()));
+        throw new co.astrada.client.FieldPathException("defaultCountryCode", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("defaultCountryCode").toString()));
+      }
       }
   }
 
@@ -592,6 +657,8 @@ public class BankLinkingPolicy {
              // serialize additional properties
              if (value.getAdditionalProperties() != null) {
                Set<String> knownEnumFields = new HashSet<String>();
+               if (value.getAccountTypes() == null || !value.getAccountTypes().contains(AccountTypesEnum.UNKNOWN_DEFAULT_OPEN_API)) knownEnumFields.add("accountTypes");
+               if (value.getProviders() == null || !value.getProviders().contains(ProvidersEnum.UNKNOWN_DEFAULT_OPEN_API)) knownEnumFields.add("providers");
                if (value.getDefaultProvider() != DefaultProviderEnum.UNKNOWN_DEFAULT_OPEN_API) knownEnumFields.add("defaultProvider");
                for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
                  if (knownEnumFields.contains(entry.getKey()))
@@ -650,6 +717,12 @@ public class BankLinkingPolicy {
                      instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
                  }
                }
+             }
+             if (instance.getAccountTypes() != null && instance.getAccountTypes().contains(AccountTypesEnum.UNKNOWN_DEFAULT_OPEN_API) && jsonObj.get("accountTypes").isJsonArray()) {
+               instance.putAdditionalProperty("accountTypes", co.astrada.client.EnumValues.texts(jsonObj.get("accountTypes").getAsJsonArray()));
+             }
+             if (instance.getProviders() != null && instance.getProviders().contains(ProvidersEnum.UNKNOWN_DEFAULT_OPEN_API) && jsonObj.get("providers").isJsonArray()) {
+               instance.putAdditionalProperty("providers", co.astrada.client.EnumValues.texts(jsonObj.get("providers").getAsJsonArray()));
              }
              if (instance.getDefaultProvider() == DefaultProviderEnum.UNKNOWN_DEFAULT_OPEN_API && jsonObj.get("defaultProvider").isJsonPrimitive()) {
                instance.putAdditionalProperty("defaultProvider", jsonObj.get("defaultProvider").getAsString());

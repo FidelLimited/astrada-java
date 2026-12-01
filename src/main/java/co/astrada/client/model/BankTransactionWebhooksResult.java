@@ -81,7 +81,7 @@ public class BankTransactionWebhooksResult {
   public static final String SERIALIZED_NAME_FAILED = "failed";
   @SerializedName(SERIALIZED_NAME_FAILED)
   @javax.annotation.Nonnull
-  private List<BankTransactionWebhookFailure> failed = new ArrayList<>();
+  private List<BankTransactionWebhookFailure> failed;
 
   public static final String SERIALIZED_NAME_DISPATCHED = "dispatched";
   @SerializedName(SERIALIZED_NAME_DISPATCHED)
@@ -396,26 +396,43 @@ public class BankTransactionWebhooksResult {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BankTransactionWebhooksResult.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("message")) {
       if (!jsonObj.get("message").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
+        throw new co.astrada.client.FieldPathException("message", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("message").toString()));
       }
+      }
+      if (jsonObj.has("emitted")) {
+      }
+      if (jsonObj.has("resent")) {
+      }
+      if (jsonObj.has("matched")) {
+      }
+      if (jsonObj.has("skipped")) {
+      }
+      if (jsonObj.has("failed")) {
       if (jsonObj.get("failed") != null) {
         if (!jsonObj.get("failed").isJsonArray()) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `failed` to be an array in the JSON string but got `%s`", jsonObj.get("failed").toString()));
+          throw new co.astrada.client.FieldPathException("failed", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("failed").toString()));
         }
         JsonArray jsonArrayfailed = jsonObj.getAsJsonArray("failed");
         // validate the required field `failed` (array)
         for (int i = 0; i < jsonArrayfailed.size(); i++) {
-          BankTransactionWebhookFailure.validateJsonElement(jsonArrayfailed.get(i));
+          final int atfailed = i;
+          co.astrada.client.FieldPathException.at("failed[" + atfailed + "]", () -> BankTransactionWebhookFailure.validateJsonElement(jsonArrayfailed.get(atfailed)));
         }
       }
+      }
+      if (jsonObj.has("dispatched")) {
+      }
+      if (jsonObj.has("dispatchError")) {
       if ((jsonObj.get("dispatchError") != null && !jsonObj.get("dispatchError").isJsonNull()) && !jsonObj.get("dispatchError").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `dispatchError` to be a primitive type in the JSON string but got `%s`", jsonObj.get("dispatchError").toString()));
+        throw new co.astrada.client.FieldPathException("dispatchError", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("dispatchError").toString()));
+      }
       }
   }
 

@@ -308,26 +308,36 @@ public class CardSubscriptionLinks {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : CardSubscriptionLinks.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("self")) {
       // validate the required field `self`
-      Link.validateJsonElement(jsonObj.get("self"));
+      co.astrada.client.FieldPathException.at("self", () -> Link.validateJsonElement(jsonObj.get("self")));
+      }
+      if (jsonObj.has("card")) {
       // validate the required field `card`
-      Link.validateJsonElement(jsonObj.get("card"));
+      co.astrada.client.FieldPathException.at("card", () -> Link.validateJsonElement(jsonObj.get("card")));
+      }
+      if (jsonObj.has("verifications")) {
       // validate the optional field `verifications`
       if (jsonObj.get("verifications") != null && !jsonObj.get("verifications").isJsonNull()) {
-        Link.validateJsonElement(jsonObj.get("verifications"));
+        co.astrada.client.FieldPathException.at("verifications", () -> Link.validateJsonElement(jsonObj.get("verifications")));
       }
+      }
+      if (jsonObj.has("networkBulkFeed")) {
       // validate the optional field `networkBulkFeed`
       if (jsonObj.get("networkBulkFeed") != null && !jsonObj.get("networkBulkFeed").isJsonNull()) {
-        Link.validateJsonElement(jsonObj.get("networkBulkFeed"));
+        co.astrada.client.FieldPathException.at("networkBulkFeed", () -> Link.validateJsonElement(jsonObj.get("networkBulkFeed")));
       }
+      }
+      if (jsonObj.has("bankAccount")) {
       // validate the optional field `bankAccount`
       if (jsonObj.get("bankAccount") != null && !jsonObj.get("bankAccount").isJsonNull()) {
-        Link.validateJsonElement(jsonObj.get("bankAccount"));
+        co.astrada.client.FieldPathException.at("bankAccount", () -> Link.validateJsonElement(jsonObj.get("bankAccount")));
+      }
       }
   }
 

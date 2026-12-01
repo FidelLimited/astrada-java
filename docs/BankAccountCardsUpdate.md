@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**cardIds** | **List&lt;UUID&gt;** | The identifiers of cards to link to this bank account for transaction matching. Send an empty array to unlink all cards. Each card must belong to the same subaccount. |  |
+|**cardIds** | **List&lt;UUID&gt;** | The identifiers of cards to link to this bank account for transaction matching. Send an empty array to unlink all cards. Every card must be enrolled in the bank account&#39;s subaccount; a card being added from another subaccount answers &#x60;422&#x60; and nothing is saved. Cards already linked are not checked again. |  |
 |**backfill** | [**BankAccountCardsUpdateBackfill**](BankAccountCardsUpdateBackfill.md) |  |  [optional] |
 
 

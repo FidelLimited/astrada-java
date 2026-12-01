@@ -230,16 +230,20 @@ public class SubaccountCreateParams {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : SubaccountCreateParams.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("name")) {
       if (!jsonObj.get("name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+        throw new co.astrada.client.FieldPathException("name", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("name").toString()));
       }
+      }
+      if (jsonObj.has("configurations")) {
       // validate the required field `configurations`
-      CreateSubaccountConfigurations.validateJsonElement(jsonObj.get("configurations"));
+      co.astrada.client.FieldPathException.at("configurations", () -> CreateSubaccountConfigurations.validateJsonElement(jsonObj.get("configurations")));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

@@ -16,6 +16,7 @@ package co.astrada.client.model;
 import java.util.Objects;
 import co.astrada.client.model.BankAccountLinks;
 import co.astrada.client.model.BankFeedCard;
+import co.astrada.client.model.BankSubscriptionInstitutionHealth;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -89,7 +90,7 @@ public class BankAccount {
   public static final String SERIALIZED_NAME_CARD_IDS = "cardIds";
   @SerializedName(SERIALIZED_NAME_CARD_IDS)
   @javax.annotation.Nonnull
-  private List<UUID> cardIds = new ArrayList<>();
+  private List<UUID> cardIds;
 
   /**
    * Why this credit account has no card. Present ONLY while the account is still cardless; once any card links, the field disappears, so it can never contradict &#x60;cardIds&#x60;. See the identically-named field on the bank link response for the full meaning of each value. 
@@ -111,6 +112,12 @@ public class BankAccount {
     MASK_MATCHES_NO_PLAUSIBLE_CARD("mask_matches_no_plausible_card"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final NoLinkReasonEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -166,7 +173,7 @@ public class BankAccount {
   public static final String SERIALIZED_NAME_CARDS = "cards";
   @SerializedName(SERIALIZED_NAME_CARDS)
   @javax.annotation.Nonnull
-  private List<BankFeedCard> cards = new ArrayList<>();
+  private List<BankFeedCard> cards;
 
   public static final String SERIALIZED_NAME_INSTITUTION_NAME = "institutionName";
   @SerializedName(SERIALIZED_NAME_INSTITUTION_NAME)
@@ -208,6 +215,12 @@ public class BankAccount {
     OTHER("other"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final TypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -280,6 +293,12 @@ public class BankAccount {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final StateEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     StateEnum(String value) {
@@ -343,6 +362,12 @@ public class BankAccount {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final SubscriptionStateEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     SubscriptionStateEnum(String value) {
@@ -398,6 +423,21 @@ public class BankAccount {
   @SerializedName(SERIALIZED_NAME_LAST_SYNCED_AT)
   @javax.annotation.Nullable
   private OffsetDateTime lastSyncedAt;
+
+  public static final String SERIALIZED_NAME_INSTITUTION_LAST_CHECKED_AT = "institutionLastCheckedAt";
+  @SerializedName(SERIALIZED_NAME_INSTITUTION_LAST_CHECKED_AT)
+  @javax.annotation.Nullable
+  private OffsetDateTime institutionLastCheckedAt;
+
+  public static final String SERIALIZED_NAME_INSTITUTION_LAST_FAILED_AT = "institutionLastFailedAt";
+  @SerializedName(SERIALIZED_NAME_INSTITUTION_LAST_FAILED_AT)
+  @javax.annotation.Nullable
+  private OffsetDateTime institutionLastFailedAt;
+
+  public static final String SERIALIZED_NAME_INSTITUTION_HEALTH = "institutionHealth";
+  @SerializedName(SERIALIZED_NAME_INSTITUTION_HEALTH)
+  @javax.annotation.Nullable
+  private BankSubscriptionInstitutionHealth institutionHealth;
 
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -540,7 +580,7 @@ public class BankAccount {
   }
 
   /**
-   * The identifiers of cards linked to this bank account for transaction matching, always current. A card links when its last 4 digits match this account&#39;s mask (the same rule applied at bank-link completion and by a scheduled sweep that re-checks each cardless credit account every few hours), or when set manually via PATCH. Cards must belong to the same subaccount.
+   * The identifiers of cards linked to this bank account for transaction matching, always current. A card links when its last 4 digits match this account&#39;s mask (the same rule applied at bank-link completion and by a scheduled sweep that re-checks each cardless credit account every few hours), or when set manually via PATCH. Every card must be enrolled in this account&#39;s subaccount (PATCH refuses a card being added from another subaccount with &#x60;422&#x60;).
    * @return cardIds
    */
   @javax.annotation.Nonnull
@@ -571,6 +611,21 @@ public class BankAccount {
     this.noLinkReason = noLinkReason;
   }
 
+
+  /**
+   * {@code noLinkReason} as the API sent it, also a value this SDK does not know (then
+   * {@link #getNoLinkReason()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getNoLinkReasonRawValue() {
+    if (this.noLinkReason == null) {
+      return null;
+    }
+    if (this.noLinkReason == NoLinkReasonEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("noLinkReason") instanceof String) {
+      return (String) additionalProperties.get("noLinkReason");
+    }
+    return String.valueOf(this.noLinkReason.getValue());
+  }
 
   public BankAccount cards(@javax.annotation.Nonnull List<BankFeedCard> cards) {
     this.cards = cards;
@@ -694,6 +749,21 @@ public class BankAccount {
   }
 
 
+  /**
+   * {@code type} as the API sent it, also a value this SDK does not know (then
+   * {@link #getType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getTypeRawValue() {
+    if (this.type == null) {
+      return null;
+    }
+    if (this.type == TypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("type") instanceof String) {
+      return (String) additionalProperties.get("type");
+    }
+    return String.valueOf(this.type.getValue());
+  }
+
   public BankAccount subtype(@javax.annotation.Nullable String subtype) {
     this.subtype = subtype;
     return this;
@@ -751,6 +821,21 @@ public class BankAccount {
   }
 
 
+  /**
+   * {@code state} as the API sent it, also a value this SDK does not know (then
+   * {@link #getState()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getStateRawValue() {
+    if (this.state == null) {
+      return null;
+    }
+    if (this.state == StateEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("state") instanceof String) {
+      return (String) additionalProperties.get("state");
+    }
+    return String.valueOf(this.state.getValue());
+  }
+
   public BankAccount subscriptionState(@javax.annotation.Nullable SubscriptionStateEnum subscriptionState) {
     this.subscriptionState = subscriptionState;
     return this;
@@ -770,6 +855,21 @@ public class BankAccount {
   }
 
 
+  /**
+   * {@code subscriptionState} as the API sent it, also a value this SDK does not know (then
+   * {@link #getSubscriptionState()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getSubscriptionStateRawValue() {
+    if (this.subscriptionState == null) {
+      return null;
+    }
+    if (this.subscriptionState == SubscriptionStateEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("subscriptionState") instanceof String) {
+      return (String) additionalProperties.get("subscriptionState");
+    }
+    return String.valueOf(this.subscriptionState.getValue());
+  }
+
   public BankAccount lastSyncedAt(@javax.annotation.Nullable OffsetDateTime lastSyncedAt) {
     this.lastSyncedAt = lastSyncedAt;
     return this;
@@ -786,6 +886,63 @@ public class BankAccount {
 
   public void setLastSyncedAt(@javax.annotation.Nullable OffsetDateTime lastSyncedAt) {
     this.lastSyncedAt = lastSyncedAt;
+  }
+
+
+  public BankAccount institutionLastCheckedAt(@javax.annotation.Nullable OffsetDateTime institutionLastCheckedAt) {
+    this.institutionLastCheckedAt = institutionLastCheckedAt;
+    return this;
+  }
+
+  /**
+   * When the bank data provider last reached the bank for this account&#39;s connection, in UTC, following ISO 8601 format. Null when the provider gives no such time or no connection is linked.
+   * @return institutionLastCheckedAt
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getInstitutionLastCheckedAt() {
+    return institutionLastCheckedAt;
+  }
+
+  public void setInstitutionLastCheckedAt(@javax.annotation.Nullable OffsetDateTime institutionLastCheckedAt) {
+    this.institutionLastCheckedAt = institutionLastCheckedAt;
+  }
+
+
+  public BankAccount institutionLastFailedAt(@javax.annotation.Nullable OffsetDateTime institutionLastFailedAt) {
+    this.institutionLastFailedAt = institutionLastFailedAt;
+    return this;
+  }
+
+  /**
+   * When the bank data provider last failed to reach the bank for this account&#39;s connection, in UTC, following ISO 8601 format. Null when the provider gives no such time or no connection is linked.
+   * @return institutionLastFailedAt
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getInstitutionLastFailedAt() {
+    return institutionLastFailedAt;
+  }
+
+  public void setInstitutionLastFailedAt(@javax.annotation.Nullable OffsetDateTime institutionLastFailedAt) {
+    this.institutionLastFailedAt = institutionLastFailedAt;
+  }
+
+
+  public BankAccount institutionHealth(@javax.annotation.Nullable BankSubscriptionInstitutionHealth institutionHealth) {
+    this.institutionHealth = institutionHealth;
+    return this;
+  }
+
+  /**
+   * Get institutionHealth
+   * @return institutionHealth
+   */
+  @javax.annotation.Nullable
+  public BankSubscriptionInstitutionHealth getInstitutionHealth() {
+    return institutionHealth;
+  }
+
+  public void setInstitutionHealth(@javax.annotation.Nullable BankSubscriptionInstitutionHealth institutionHealth) {
+    this.institutionHealth = institutionHealth;
   }
 
 
@@ -902,6 +1059,9 @@ public class BankAccount {
         Objects.equals(this.state, bankAccount.state) &&
         Objects.equals(this.subscriptionState, bankAccount.subscriptionState) &&
         Objects.equals(this.lastSyncedAt, bankAccount.lastSyncedAt) &&
+        Objects.equals(this.institutionLastCheckedAt, bankAccount.institutionLastCheckedAt) &&
+        Objects.equals(this.institutionLastFailedAt, bankAccount.institutionLastFailedAt) &&
+        Objects.equals(this.institutionHealth, bankAccount.institutionHealth) &&
         Objects.equals(this.createdAt, bankAccount.createdAt) &&
         Objects.equals(this.updatedAt, bankAccount.updatedAt)&&
         Objects.equals(this.additionalProperties, bankAccount.additionalProperties);
@@ -909,7 +1069,7 @@ public class BankAccount {
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, accountId, subaccountId, bankLinkId, externalId, cardIds, noLinkReason, cards, institutionName, institutionId, name, mask, type, subtype, currency, state, subscriptionState, lastSyncedAt, createdAt, updatedAt, additionalProperties);
+    return Objects.hash(links, id, accountId, subaccountId, bankLinkId, externalId, cardIds, noLinkReason, cards, institutionName, institutionId, name, mask, type, subtype, currency, state, subscriptionState, lastSyncedAt, institutionLastCheckedAt, institutionLastFailedAt, institutionHealth, createdAt, updatedAt, additionalProperties);
   }
 
   @Override
@@ -935,6 +1095,9 @@ public class BankAccount {
     sb.append("    state: ").append(toIndentedString(state)).append("\n");
     sb.append("    subscriptionState: ").append(toIndentedString(subscriptionState)).append("\n");
     sb.append("    lastSyncedAt: ").append(toIndentedString(lastSyncedAt)).append("\n");
+    sb.append("    institutionLastCheckedAt: ").append(toIndentedString(institutionLastCheckedAt)).append("\n");
+    sb.append("    institutionLastFailedAt: ").append(toIndentedString(institutionLastFailedAt)).append("\n");
+    sb.append("    institutionHealth: ").append(toIndentedString(institutionHealth)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -959,7 +1122,7 @@ public class BankAccount {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("_links", "id", "accountId", "subaccountId", "bankLinkId", "externalId", "cardIds", "noLinkReason", "cards", "institutionName", "institutionId", "name", "mask", "type", "subtype", "currency", "state", "subscriptionState", "lastSyncedAt", "createdAt", "updatedAt"));
+    openapiFields = new HashSet<String>(Arrays.asList("_links", "id", "accountId", "subaccountId", "bankLinkId", "externalId", "cardIds", "noLinkReason", "cards", "institutionName", "institutionId", "name", "mask", "type", "subtype", "currency", "state", "subscriptionState", "lastSyncedAt", "institutionLastCheckedAt", "institutionLastFailedAt", "institutionHealth", "createdAt", "updatedAt"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("_links", "id", "accountId", "subaccountId", "externalId", "cardIds", "cards", "institutionName", "name", "type", "currency", "state", "createdAt", "updatedAt"));
@@ -993,85 +1156,138 @@ public class BankAccount {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BankAccount.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("_links")) {
       // validate the required field `_links`
-      BankAccountLinks.validateJsonElement(jsonObj.get("_links"));
+      co.astrada.client.FieldPathException.at("_links", () -> BankAccountLinks.validateJsonElement(jsonObj.get("_links")));
+      }
+      if (jsonObj.has("id")) {
       if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+        throw new co.astrada.client.FieldPathException("id", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("id").toString()));
       }
+      }
+      if (jsonObj.has("accountId")) {
       if (!jsonObj.get("accountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `accountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("accountId").toString()));
+        throw new co.astrada.client.FieldPathException("accountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("accountId").toString()));
       }
+      }
+      if (jsonObj.has("subaccountId")) {
       if (!jsonObj.get("subaccountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subaccountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subaccountId").toString()));
+        throw new co.astrada.client.FieldPathException("subaccountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("subaccountId").toString()));
       }
+      }
+      if (jsonObj.has("bankLinkId")) {
       if ((jsonObj.get("bankLinkId") != null && !jsonObj.get("bankLinkId").isJsonNull()) && !jsonObj.get("bankLinkId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bankLinkId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("bankLinkId").toString()));
+        throw new co.astrada.client.FieldPathException("bankLinkId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("bankLinkId").toString()));
       }
+      }
+      if (jsonObj.has("externalId")) {
       if (!jsonObj.get("externalId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `externalId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("externalId").toString()));
+        throw new co.astrada.client.FieldPathException("externalId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("externalId").toString()));
       }
+      }
+      if (jsonObj.has("cardIds")) {
       // ensure the required json array is present
       if (jsonObj.get("cardIds") == null) {
-        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+        throw new IllegalArgumentException("The required field `cardIds` is missing (expected an array)");
       } else if (!jsonObj.get("cardIds").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardIds` to be an array in the JSON string but got `%s`", jsonObj.get("cardIds").toString()));
+        throw new co.astrada.client.FieldPathException("cardIds", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("cardIds").toString()));
       }
+      }
+      if (jsonObj.has("noLinkReason")) {
       if ((jsonObj.get("noLinkReason") != null && !jsonObj.get("noLinkReason").isJsonNull()) && !jsonObj.get("noLinkReason").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `noLinkReason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("noLinkReason").toString()));
+        throw new co.astrada.client.FieldPathException("noLinkReason", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("noLinkReason").toString()));
       }
       // validate the optional field `noLinkReason`
       if (jsonObj.get("noLinkReason") != null && !jsonObj.get("noLinkReason").isJsonNull()) {
-        NoLinkReasonEnum.validateJsonElement(jsonObj.get("noLinkReason"));
+        co.astrada.client.FieldPathException.at("noLinkReason", () -> NoLinkReasonEnum.validateJsonElement(jsonObj.get("noLinkReason")));
       }
+      }
+      if (jsonObj.has("cards")) {
       if (jsonObj.get("cards") != null) {
         if (!jsonObj.get("cards").isJsonArray()) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cards` to be an array in the JSON string but got `%s`", jsonObj.get("cards").toString()));
+          throw new co.astrada.client.FieldPathException("cards", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("cards").toString()));
         }
         JsonArray jsonArraycards = jsonObj.getAsJsonArray("cards");
         // validate the required field `cards` (array)
         for (int i = 0; i < jsonArraycards.size(); i++) {
-          BankFeedCard.validateJsonElement(jsonArraycards.get(i));
+          final int atcards = i;
+          co.astrada.client.FieldPathException.at("cards[" + atcards + "]", () -> BankFeedCard.validateJsonElement(jsonArraycards.get(atcards)));
         }
       }
+      }
+      if (jsonObj.has("institutionName")) {
       if (!jsonObj.get("institutionName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `institutionName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("institutionName").toString()));
+        throw new co.astrada.client.FieldPathException("institutionName", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("institutionName").toString()));
       }
+      }
+      if (jsonObj.has("institutionId")) {
       if ((jsonObj.get("institutionId") != null && !jsonObj.get("institutionId").isJsonNull()) && !jsonObj.get("institutionId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `institutionId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("institutionId").toString()));
+        throw new co.astrada.client.FieldPathException("institutionId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("institutionId").toString()));
       }
+      }
+      if (jsonObj.has("name")) {
       if (!jsonObj.get("name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+        throw new co.astrada.client.FieldPathException("name", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("name").toString()));
       }
+      }
+      if (jsonObj.has("mask")) {
       if ((jsonObj.get("mask") != null && !jsonObj.get("mask").isJsonNull()) && !jsonObj.get("mask").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mask` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mask").toString()));
+        throw new co.astrada.client.FieldPathException("mask", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("mask").toString()));
       }
+      }
+      if (jsonObj.has("type")) {
       if (!jsonObj.get("type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+        throw new co.astrada.client.FieldPathException("type", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("type").toString()));
       }
       // validate the required field `type`
-      TypeEnum.validateJsonElement(jsonObj.get("type"));
+      co.astrada.client.FieldPathException.at("type", () -> TypeEnum.validateJsonElement(jsonObj.get("type")));
+      }
+      if (jsonObj.has("subtype")) {
       if ((jsonObj.get("subtype") != null && !jsonObj.get("subtype").isJsonNull()) && !jsonObj.get("subtype").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subtype` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subtype").toString()));
+        throw new co.astrada.client.FieldPathException("subtype", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("subtype").toString()));
       }
+      }
+      if (jsonObj.has("currency")) {
       if (!jsonObj.get("currency").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `currency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currency").toString()));
+        throw new co.astrada.client.FieldPathException("currency", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("currency").toString()));
       }
+      }
+      if (jsonObj.has("state")) {
       if (!jsonObj.get("state").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `state` to be a primitive type in the JSON string but got `%s`", jsonObj.get("state").toString()));
+        throw new co.astrada.client.FieldPathException("state", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("state").toString()));
       }
       // validate the required field `state`
-      StateEnum.validateJsonElement(jsonObj.get("state"));
+      co.astrada.client.FieldPathException.at("state", () -> StateEnum.validateJsonElement(jsonObj.get("state")));
+      }
+      if (jsonObj.has("subscriptionState")) {
       if ((jsonObj.get("subscriptionState") != null && !jsonObj.get("subscriptionState").isJsonNull()) && !jsonObj.get("subscriptionState").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subscriptionState` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subscriptionState").toString()));
+        throw new co.astrada.client.FieldPathException("subscriptionState", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("subscriptionState").toString()));
       }
       // validate the optional field `subscriptionState`
       if (jsonObj.get("subscriptionState") != null && !jsonObj.get("subscriptionState").isJsonNull()) {
-        SubscriptionStateEnum.validateJsonElement(jsonObj.get("subscriptionState"));
+        co.astrada.client.FieldPathException.at("subscriptionState", () -> SubscriptionStateEnum.validateJsonElement(jsonObj.get("subscriptionState")));
+      }
+      }
+      if (jsonObj.has("lastSyncedAt")) {
+      }
+      if (jsonObj.has("institutionLastCheckedAt")) {
+      }
+      if (jsonObj.has("institutionLastFailedAt")) {
+      }
+      if (jsonObj.has("institutionHealth")) {
+      // validate the optional field `institutionHealth`
+      if (jsonObj.get("institutionHealth") != null && !jsonObj.get("institutionHealth").isJsonNull()) {
+        co.astrada.client.FieldPathException.at("institutionHealth", () -> BankSubscriptionInstitutionHealth.validateJsonElement(jsonObj.get("institutionHealth")));
+      }
+      }
+      if (jsonObj.has("createdAt")) {
+      }
+      if (jsonObj.has("updatedAt")) {
       }
   }
 
@@ -1079,7 +1295,7 @@ public class BankAccount {
     private static final java.util.Set<String> KEPT_NULLS = java.util.Collections.unmodifiableSet(
         new java.util.HashSet<String>(java.util.Arrays.asList(new String[] {  })));
     private static final java.util.Set<String> NULLABLE_FIELDS = java.util.Collections.unmodifiableSet(
-        new java.util.HashSet<String>(java.util.Arrays.asList(new String[] { "bankLinkId", "noLinkReason", "institutionId", "mask", "subtype", "subscriptionState", "lastSyncedAt",  })));
+        new java.util.HashSet<String>(java.util.Arrays.asList(new String[] { "bankLinkId", "noLinkReason", "institutionId", "mask", "subtype", "subscriptionState", "lastSyncedAt", "institutionLastCheckedAt", "institutionLastFailedAt", "institutionHealth",  })));
 
     private static void rememberNulls(BankAccount instance, JsonObject jsonObj) {
       for (String key : NULLABLE_FIELDS) {

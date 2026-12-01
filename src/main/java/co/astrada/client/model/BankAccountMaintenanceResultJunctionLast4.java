@@ -255,11 +255,17 @@ public class BankAccountMaintenanceResultJunctionLast4 {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BankAccountMaintenanceResultJunctionLast4.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("rowsUpdated")) {
+      }
+      if (jsonObj.has("rowsUnresolved")) {
+      }
+      if (jsonObj.has("directoryUnavailable")) {
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

@@ -42,6 +42,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * The generated WebhooksApi methods, with every parameter by position.
+ *
+ * @deprecated since 3.0: use the client's namespaces ({@code client.subaccounts().list(request)} and
+ *     so on, see {@link co.astrada.client.AstradaResources}), which take request builders instead of
+ *     positional nulls. Kept in 3.x for code written against 2.x.
+ */
+@Deprecated
 public class WebhooksApi {
     private ApiClient localVarApiClient;
     private int localHostIndex;
@@ -92,7 +100,7 @@ public class WebhooksApi {
         <tr><td> 201 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -150,6 +158,8 @@ public class WebhooksApi {
             throw new ApiException("Missing the required parameter 'webhookCreateParams' when calling createWebhook(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("CreateWebhook", webhookCreateParams, null);
         return createWebhookCall(webhookCreateParams, _callback);
 
     }
@@ -167,7 +177,7 @@ public class WebhooksApi {
         <tr><td> 201 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -190,7 +200,7 @@ public class WebhooksApi {
         <tr><td> 201 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -215,7 +225,7 @@ public class WebhooksApi {
         <tr><td> 201 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -240,7 +250,7 @@ public class WebhooksApi {
         <tr><td> 204 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -313,7 +323,7 @@ public class WebhooksApi {
         <tr><td> 204 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -335,7 +345,7 @@ public class WebhooksApi {
         <tr><td> 204 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -359,7 +369,7 @@ public class WebhooksApi {
         <tr><td> 204 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -383,7 +393,7 @@ public class WebhooksApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -458,7 +468,7 @@ public class WebhooksApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -481,7 +491,7 @@ public class WebhooksApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -506,7 +516,7 @@ public class WebhooksApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -521,7 +531,7 @@ public class WebhooksApi {
     /**
      * Build call for listWebhooks
      * @param subaccountId  (optional)
-     * @param limit Maximum number of items to return (optional, default to 25)
+     * @param limit Maximum number of items to return (optional, default to 50)
      * @param cursor The cursor to use for pagination. Identifies your place on the list (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -533,7 +543,7 @@ public class WebhooksApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -604,7 +614,7 @@ public class WebhooksApi {
      * List webhooks
      * Returns all webhooks configured under the account, optionally filtered by subaccount, including details on the events each webhook is subscribed to.  This endpoint supports [cursor-based pagination](https://docs.astrada.co/reference/pagination). 
      * @param subaccountId  (optional)
-     * @param limit Maximum number of items to return (optional, default to 25)
+     * @param limit Maximum number of items to return (optional, default to 50)
      * @param cursor The cursor to use for pagination. Identifies your place on the list (optional)
      * @return WebhookList
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -615,7 +625,7 @@ public class WebhooksApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -628,7 +638,7 @@ public class WebhooksApi {
      * List webhooks
      * Returns all webhooks configured under the account, optionally filtered by subaccount, including details on the events each webhook is subscribed to.  This endpoint supports [cursor-based pagination](https://docs.astrada.co/reference/pagination). 
      * @param subaccountId  (optional)
-     * @param limit Maximum number of items to return (optional, default to 25)
+     * @param limit Maximum number of items to return (optional, default to 50)
      * @param cursor The cursor to use for pagination. Identifies your place on the list (optional)
      * @return ApiResponse&lt;WebhookList&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -639,7 +649,7 @@ public class WebhooksApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -653,7 +663,7 @@ public class WebhooksApi {
      * List webhooks (asynchronously)
      * Returns all webhooks configured under the account, optionally filtered by subaccount, including details on the events each webhook is subscribed to.  This endpoint supports [cursor-based pagination](https://docs.astrada.co/reference/pagination). 
      * @param subaccountId  (optional)
-     * @param limit Maximum number of items to return (optional, default to 25)
+     * @param limit Maximum number of items to return (optional, default to 50)
      * @param cursor The cursor to use for pagination. Identifies your place on the list (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -665,7 +675,7 @@ public class WebhooksApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -690,7 +700,7 @@ public class WebhooksApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -754,6 +764,8 @@ public class WebhooksApi {
             throw new ApiException("Missing the required parameter 'webhookUpdateParams' when calling updateWebhook(Async)");
         }
 
+        // Astrada: the body's required top-level fields, before anything is sent.
+        co.astrada.client.RequiredFields.check("UpdateWebhook", webhookUpdateParams, null);
         return updateWebhookCall(webhookId, webhookUpdateParams, _callback);
 
     }
@@ -772,7 +784,7 @@ public class WebhooksApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -796,7 +808,7 @@ public class WebhooksApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
@@ -822,7 +834,7 @@ public class WebhooksApi {
         <tr><td> 200 </td><td> Successful operation </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Authentication credentials used do not have have permissions to perform the request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>

@@ -63,6 +63,12 @@ public class TransactionMessageBankData {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final ProviderEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     ProviderEnum(String value) {
@@ -142,6 +148,21 @@ public class TransactionMessageBankData {
     this.provider = provider;
   }
 
+
+  /**
+   * {@code provider} as the API sent it, also a value this SDK does not know (then
+   * {@link #getProvider()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getProviderRawValue() {
+    if (this.provider == null) {
+      return null;
+    }
+    if (this.provider == ProviderEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("provider") instanceof String) {
+      return (String) additionalProperties.get("provider");
+    }
+    return String.valueOf(this.provider.getValue());
+  }
 
   public TransactionMessageBankData bankTransactionId(@javax.annotation.Nonnull UUID bankTransactionId) {
     this.bankTransactionId = bankTransactionId;
@@ -311,22 +332,28 @@ public class TransactionMessageBankData {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : TransactionMessageBankData.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("provider")) {
       if (!jsonObj.get("provider").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `provider` to be a primitive type in the JSON string but got `%s`", jsonObj.get("provider").toString()));
+        throw new co.astrada.client.FieldPathException("provider", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("provider").toString()));
       }
       // validate the required field `provider`
-      ProviderEnum.validateJsonElement(jsonObj.get("provider"));
-      if (!jsonObj.get("bankTransactionId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bankTransactionId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("bankTransactionId").toString()));
+      co.astrada.client.FieldPathException.at("provider", () -> ProviderEnum.validateJsonElement(jsonObj.get("provider")));
       }
+      if (jsonObj.has("bankTransactionId")) {
+      if (!jsonObj.get("bankTransactionId").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("bankTransactionId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("bankTransactionId").toString()));
+      }
+      }
+      if (jsonObj.has("personalFinanceCategory")) {
       // validate the optional field `personalFinanceCategory`
       if (jsonObj.get("personalFinanceCategory") != null && !jsonObj.get("personalFinanceCategory").isJsonNull()) {
-        TransactionMessageBankDataPersonalFinanceCategory.validateJsonElement(jsonObj.get("personalFinanceCategory"));
+        co.astrada.client.FieldPathException.at("personalFinanceCategory", () -> TransactionMessageBankDataPersonalFinanceCategory.validateJsonElement(jsonObj.get("personalFinanceCategory")));
+      }
       }
   }
 

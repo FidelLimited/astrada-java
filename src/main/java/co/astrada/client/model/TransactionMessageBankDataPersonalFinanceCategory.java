@@ -227,11 +227,15 @@ public class TransactionMessageBankDataPersonalFinanceCategory {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("primary")) {
       if ((jsonObj.get("primary") != null && !jsonObj.get("primary").isJsonNull()) && !jsonObj.get("primary").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `primary` to be a primitive type in the JSON string but got `%s`", jsonObj.get("primary").toString()));
+        throw new co.astrada.client.FieldPathException("primary", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("primary").toString()));
       }
+      }
+      if (jsonObj.has("detailed")) {
       if ((jsonObj.get("detailed") != null && !jsonObj.get("detailed").isJsonNull()) && !jsonObj.get("detailed").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `detailed` to be a primitive type in the JSON string but got `%s`", jsonObj.get("detailed").toString()));
+        throw new co.astrada.client.FieldPathException("detailed", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("detailed").toString()));
+      }
       }
   }
 

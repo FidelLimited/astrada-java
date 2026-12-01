@@ -81,6 +81,12 @@ public class EnrollmentPolicy {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final BankEnrollmentEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     BankEnrollmentEnum(String value) {
@@ -149,6 +155,12 @@ public class EnrollmentPolicy {
     FORCED("forced"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final BulkEnrollmentEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -284,6 +296,21 @@ public class EnrollmentPolicy {
   }
 
 
+  /**
+   * {@code bankEnrollment} as the API sent it, also a value this SDK does not know (then
+   * {@link #getBankEnrollment()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getBankEnrollmentRawValue() {
+    if (this.bankEnrollment == null) {
+      return null;
+    }
+    if (this.bankEnrollment == BankEnrollmentEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("bankEnrollment") instanceof String) {
+      return (String) additionalProperties.get("bankEnrollment");
+    }
+    return String.valueOf(this.bankEnrollment.getValue());
+  }
+
   public EnrollmentPolicy bankEnrollmentLocked(@javax.annotation.Nullable Boolean bankEnrollmentLocked) {
     this.bankEnrollmentLocked = bankEnrollmentLocked;
     return this;
@@ -321,6 +348,21 @@ public class EnrollmentPolicy {
     this.bulkEnrollment = bulkEnrollment;
   }
 
+
+  /**
+   * {@code bulkEnrollment} as the API sent it, also a value this SDK does not know (then
+   * {@link #getBulkEnrollment()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getBulkEnrollmentRawValue() {
+    if (this.bulkEnrollment == null) {
+      return null;
+    }
+    if (this.bulkEnrollment == BulkEnrollmentEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("bulkEnrollment") instanceof String) {
+      return (String) additionalProperties.get("bulkEnrollment");
+    }
+    return String.valueOf(this.bulkEnrollment.getValue());
+  }
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -456,19 +498,31 @@ public class EnrollmentPolicy {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("linkAnotherCard")) {
+      }
+      if (jsonObj.has("bulkEnrollmentEnabled")) {
+      }
+      if (jsonObj.has("cardEnrollment")) {
+      }
+      if (jsonObj.has("bankEnrollment")) {
       if ((jsonObj.get("bankEnrollment") != null && !jsonObj.get("bankEnrollment").isJsonNull()) && !jsonObj.get("bankEnrollment").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bankEnrollment` to be a primitive type in the JSON string but got `%s`", jsonObj.get("bankEnrollment").toString()));
+        throw new co.astrada.client.FieldPathException("bankEnrollment", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("bankEnrollment").toString()));
       }
       // validate the optional field `bankEnrollment`
       if (jsonObj.get("bankEnrollment") != null && !jsonObj.get("bankEnrollment").isJsonNull()) {
-        BankEnrollmentEnum.validateJsonElement(jsonObj.get("bankEnrollment"));
+        co.astrada.client.FieldPathException.at("bankEnrollment", () -> BankEnrollmentEnum.validateJsonElement(jsonObj.get("bankEnrollment")));
       }
+      }
+      if (jsonObj.has("bankEnrollmentLocked")) {
+      }
+      if (jsonObj.has("bulkEnrollment")) {
       if ((jsonObj.get("bulkEnrollment") != null && !jsonObj.get("bulkEnrollment").isJsonNull()) && !jsonObj.get("bulkEnrollment").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bulkEnrollment` to be a primitive type in the JSON string but got `%s`", jsonObj.get("bulkEnrollment").toString()));
+        throw new co.astrada.client.FieldPathException("bulkEnrollment", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("bulkEnrollment").toString()));
       }
       // validate the optional field `bulkEnrollment`
       if (jsonObj.get("bulkEnrollment") != null && !jsonObj.get("bulkEnrollment").isJsonNull()) {
-        BulkEnrollmentEnum.validateJsonElement(jsonObj.get("bulkEnrollment"));
+        co.astrada.client.FieldPathException.at("bulkEnrollment", () -> BulkEnrollmentEnum.validateJsonElement(jsonObj.get("bulkEnrollment")));
+      }
       }
   }
 

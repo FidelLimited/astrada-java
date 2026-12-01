@@ -17,14 +17,14 @@ import okhttp3.logging.HttpLoggingInterceptor;
  *     .environment(Environment.SANDBOX)
  *     .credentials(accountId, clientId, clientSecret)
  *     .build();
- * new SubaccountsApi(client).listSubaccounts(null, 10);
- * new BankLinksApi(client).listBankLinks(null, null, 10, null);
+ * client.subaccounts().list(ListSubaccountsRequest.builder().limit(10).build());
+ * client.bankLinks().list(ListBankLinksRequest.builder().limit(10).build());
  * client.sandbox().simulateTransactionScenario(...); // sandbox only, refused elsewhere
  * }</pre>
  *
- * <p>One {@code ApiClient} serves every API class, the Banking API ones included, and is safe to
- * share between threads: build it once and reuse it. Defaults: production, 10 second connect
- * timeout, 30 second read and write timeouts, 2 retries.
+ * <p>One {@code ApiClient} serves every namespace, the Banking API ones included, and is safe to
+ * share between threads: build it once and reuse it. The environment (or a base URL) is required.
+ * Defaults: 10 second connect timeout, 30 second read and write timeouts, 2 retries.
  */
 public final class Astrada {
     private Astrada() {}
@@ -48,6 +48,7 @@ public final class Astrada {
         private Duration writeTimeout = Duration.ofSeconds(30);
         private int maxRetries = RetryInterceptor.DEFAULT_MAX_RETRIES;
         private OkHttpClient httpClient;
+        private boolean strict;
 
         private Builder() {}
 
@@ -123,15 +124,27 @@ public final class Astrada {
         }
 
         /**
-         * How many times to retry a GET, HEAD, PUT, DELETE or OPTIONS request that got a 429 or a
-         * 5xx response or failed to connect (default 2; 0 turns retries off). POST and PATCH are
-         * never retried. See {@link RetryInterceptor}.
+         * How many times to retry a GET, HEAD, PUT, DELETE or OPTIONS request that got a 408, a 429
+         * or a 5xx response or failed to connect (default 2; 0 turns retries off). A POST or PATCH
+         * is retried only when it carries an {@code Idempotency-Key} and its operation declares that
+         * header; no operation of the API declares it yet, so today every POST and PATCH is sent
+         * once. See {@link RetryInterceptor}.
          */
         public Builder maxRetries(int maxRetries) {
             if (maxRetries < 0) {
                 throw new IllegalArgumentException("maxRetries must be 0 or more");
             }
             this.maxRetries = maxRetries;
+            return this;
+        }
+
+        /**
+         * Strict reading (default off). Off: a response missing a field the API definition requires
+         * reads that field as null, so no answer is lost over one field. On: such a response throws,
+         * and the exception's cause, a {@link FieldPathException}, names the field.
+         */
+        public Builder strict(boolean strict) {
+            this.strict = strict;
             return this;
         }
 
@@ -161,6 +174,7 @@ public final class Astrada {
             String base = baseUrl != null ? baseUrl : environment.getBaseUrl();
             ApiClient client = new ApiClient();
             client.setEnvironment(environment);
+            client.setStrict(strict);
             client.setBasePath(base);
             if (baseUrlIsSandbox) {
                 client.markSandboxBaseUrl(base);

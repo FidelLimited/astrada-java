@@ -56,7 +56,7 @@ public class CardVerificationListEmbedded {
   public static final String SERIALIZED_NAME_CARD_VERIFICATIONS = "cardVerifications";
   @SerializedName(SERIALIZED_NAME_CARD_VERIFICATIONS)
   @javax.annotation.Nonnull
-  private List<CardVerification> cardVerifications = new ArrayList<>();
+  private List<CardVerification> cardVerifications;
 
   public CardVerificationListEmbedded() {
   }
@@ -214,20 +214,23 @@ public class CardVerificationListEmbedded {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : CardVerificationListEmbedded.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("cardVerifications")) {
       if (jsonObj.get("cardVerifications") != null) {
         if (!jsonObj.get("cardVerifications").isJsonArray()) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardVerifications` to be an array in the JSON string but got `%s`", jsonObj.get("cardVerifications").toString()));
+          throw new co.astrada.client.FieldPathException("cardVerifications", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("cardVerifications").toString()));
         }
         JsonArray jsonArraycardVerifications = jsonObj.getAsJsonArray("cardVerifications");
         // validate the required field `cardVerifications` (array)
         for (int i = 0; i < jsonArraycardVerifications.size(); i++) {
-          CardVerification.validateJsonElement(jsonArraycardVerifications.get(i));
+          final int atcardVerifications = i;
+          co.astrada.client.FieldPathException.at("cardVerifications[" + atcardVerifications + "]", () -> CardVerification.validateJsonElement(jsonArraycardVerifications.get(atcardVerifications)));
         }
+      }
       }
   }
 

@@ -82,12 +82,12 @@ public class BankLinkBankAccount {
   public static final String SERIALIZED_NAME_CARD_IDS = "cardIds";
   @SerializedName(SERIALIZED_NAME_CARD_IDS)
   @javax.annotation.Nullable
-  private List<UUID> cardIds = new ArrayList<>();
+  private List<UUID> cardIds;
 
   public static final String SERIALIZED_NAME_CARDS = "cards";
   @SerializedName(SERIALIZED_NAME_CARDS)
   @javax.annotation.Nullable
-  private List<BankFeedCard> cards = new ArrayList<>();
+  private List<BankFeedCard> cards;
 
   /**
    * Why this credit account has no card. Present on this API response; not included on the &#x60;banklink.completed&#x60; event payload. Present ONLY while the account is still cardless; once any card links, the field disappears.  A credit account can legitimately finish linking with no card, and this says which case it was rather than leaving an unexplained empty &#x60;cardIds&#x60;:   - &#x60;bulk_card_owns_mask&#x60;: a bulk-enrolled card is the live owner of this last 4. It correctly suppresses a duplicate card, and a bulk subscription cannot take an automatic bank-account link.   - &#x60;mask_ambiguous_accounts&#x60;: several accounts on this link share the mask, so no automatic link is safe.   - &#x60;mask_ambiguous_cards&#x60;: several enrolled cards share the mask, and card-number (BIN) evidence could not narrow them to one.   - &#x60;card_linked_elsewhere&#x60;: the matching card is already linked to another bank account.   - &#x60;card_not_attachable&#x60;: the matching card has no active subscription to attach to.   - &#x60;no_institution_id&#x60;: the provider reported no institution, so no stable card identity can be derived.   - &#x60;mask_matches_no_plausible_card&#x60;: enrolled cards share the mask, but BIN evidence ruled every one of them out for the connected institution (wrong issuing bank, or debit/prepaid funding), so nothing linked rather than linking a known-wrong card.  The scheduled mask sweep and a manual &#x60;PATCH cardIds&#x60; both remain available; the field describes the state at completion, not a permanent verdict. 
@@ -109,6 +109,12 @@ public class BankLinkBankAccount {
     MASK_MATCHES_NO_PLAUSIBLE_CARD("mask_matches_no_plausible_card"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final NoLinkReasonEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -331,6 +337,21 @@ public class BankLinkBankAccount {
     this.noLinkReason = noLinkReason;
   }
 
+
+  /**
+   * {@code noLinkReason} as the API sent it, also a value this SDK does not know (then
+   * {@link #getNoLinkReason()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getNoLinkReasonRawValue() {
+    if (this.noLinkReason == null) {
+      return null;
+    }
+    if (this.noLinkReason == NoLinkReasonEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("noLinkReason") instanceof String) {
+      return (String) additionalProperties.get("noLinkReason");
+    }
+    return String.valueOf(this.noLinkReason.getValue());
+  }
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -470,45 +491,62 @@ public class BankLinkBankAccount {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("id")) {
       if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+        throw new co.astrada.client.FieldPathException("id", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("id").toString()));
       }
+      }
+      if (jsonObj.has("name")) {
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+        throw new co.astrada.client.FieldPathException("name", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("name").toString()));
       }
+      }
+      if (jsonObj.has("institutionName")) {
       if ((jsonObj.get("institutionName") != null && !jsonObj.get("institutionName").isJsonNull()) && !jsonObj.get("institutionName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `institutionName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("institutionName").toString()));
+        throw new co.astrada.client.FieldPathException("institutionName", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("institutionName").toString()));
       }
+      }
+      if (jsonObj.has("mask")) {
       if ((jsonObj.get("mask") != null && !jsonObj.get("mask").isJsonNull()) && !jsonObj.get("mask").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mask` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mask").toString()));
+        throw new co.astrada.client.FieldPathException("mask", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("mask").toString()));
       }
+      }
+      if (jsonObj.has("type")) {
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+        throw new co.astrada.client.FieldPathException("type", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("type").toString()));
       }
+      }
+      if (jsonObj.has("cardIds")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("cardIds") != null && !jsonObj.get("cardIds").isJsonNull() && !jsonObj.get("cardIds").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardIds` to be an array in the JSON string but got `%s`", jsonObj.get("cardIds").toString()));
+        throw new co.astrada.client.FieldPathException("cardIds", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("cardIds").toString()));
       }
+      }
+      if (jsonObj.has("cards")) {
       if (jsonObj.get("cards") != null && !jsonObj.get("cards").isJsonNull()) {
         JsonArray jsonArraycards = jsonObj.getAsJsonArray("cards");
         if (jsonArraycards != null) {
           // ensure the json data is an array
           if (!jsonObj.get("cards").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cards` to be an array in the JSON string but got `%s`", jsonObj.get("cards").toString()));
+            throw new co.astrada.client.FieldPathException("cards", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("cards").toString()));
           }
 
           // validate the optional field `cards` (array)
           for (int i = 0; i < jsonArraycards.size(); i++) {
-            BankFeedCard.validateJsonElement(jsonArraycards.get(i));
+            final int atcards = i;
+            co.astrada.client.FieldPathException.at("cards[" + atcards + "]", () -> BankFeedCard.validateJsonElement(jsonArraycards.get(atcards)));
           };
         }
       }
+      }
+      if (jsonObj.has("noLinkReason")) {
       if ((jsonObj.get("noLinkReason") != null && !jsonObj.get("noLinkReason").isJsonNull()) && !jsonObj.get("noLinkReason").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `noLinkReason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("noLinkReason").toString()));
+        throw new co.astrada.client.FieldPathException("noLinkReason", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("noLinkReason").toString()));
       }
       // validate the optional field `noLinkReason`
       if (jsonObj.get("noLinkReason") != null && !jsonObj.get("noLinkReason").isJsonNull()) {
-        NoLinkReasonEnum.validateJsonElement(jsonObj.get("noLinkReason"));
+        co.astrada.client.FieldPathException.at("noLinkReason", () -> NoLinkReasonEnum.validateJsonElement(jsonObj.get("noLinkReason")));
+      }
       }
   }
 

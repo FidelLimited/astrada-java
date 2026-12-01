@@ -256,17 +256,23 @@ public class TransactionEmbedded {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("cardSubscription")) {
       // validate the optional field `cardSubscription`
       if (jsonObj.get("cardSubscription") != null && !jsonObj.get("cardSubscription").isJsonNull()) {
-        CardSubscription.validateJsonElement(jsonObj.get("cardSubscription"));
+        co.astrada.client.FieldPathException.at("cardSubscription", () -> CardSubscription.validateJsonElement(jsonObj.get("cardSubscription")));
       }
+      }
+      if (jsonObj.has("card")) {
       // validate the optional field `card`
       if (jsonObj.get("card") != null && !jsonObj.get("card").isJsonNull()) {
-        Card.validateJsonElement(jsonObj.get("card"));
+        co.astrada.client.FieldPathException.at("card", () -> Card.validateJsonElement(jsonObj.get("card")));
       }
+      }
+      if (jsonObj.has("cardholder")) {
       // validate the optional field `cardholder`
       if (jsonObj.get("cardholder") != null && !jsonObj.get("cardholder").isJsonNull()) {
-        Cardholder.validateJsonElement(jsonObj.get("cardholder"));
+        co.astrada.client.FieldPathException.at("cardholder", () -> Cardholder.validateJsonElement(jsonObj.get("cardholder")));
+      }
       }
   }
 

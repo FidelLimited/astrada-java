@@ -1,5 +1,8 @@
 # SandboxApi
 
+> Deprecated since 3.0: call these through the client's namespaces instead (for example
+> `client.subaccounts().list(ListSubaccountsRequest.builder().limit(10).build())`); see the README.
+
 All URIs are relative to *https://api.astrada.co*
 
 | Method | HTTP request | Description |
@@ -36,6 +39,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -48,7 +52,7 @@ public class Example {
     try {
       api.deleteCardSubscription(subscriptionId);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("deleteCardSubscription failed: " + e.getMessage());
     }
@@ -81,7 +85,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **204** | The request has been successfully processed and there is no content to return |  -  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **404** | The requested resource was not found on the server |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
 | **502** | The cascade delete did not complete; retrying the request resumes it |  -  |
@@ -106,6 +110,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -118,7 +123,7 @@ public class Example {
     try {
       api.deleteNetworkBulkFeed(networkBulkFeedId);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("deleteNetworkBulkFeed failed: " + e.getMessage());
     }
@@ -151,7 +156,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **204** | The request has been successfully processed and there is no content to return |  -  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **404** | The requested resource was not found on the server |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
 | **502** | The cascade delete did not complete; retrying the request resumes it |  -  |
@@ -176,6 +181,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -188,7 +194,7 @@ public class Example {
     try {
       api.deleteSubaccount(subaccountId);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("deleteSubaccount failed: " + e.getMessage());
     }
@@ -221,7 +227,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **204** | The request has been successfully processed and there is no content to return |  -  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **404** | The requested resource was not found on the server |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
 | **502** | The cascade delete did not complete; retrying the request resumes it |  -  |
@@ -246,6 +252,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -258,7 +265,7 @@ public class Example {
     try {
       api.simulateBulkFeedFileGl(simulateBulkFeedFileParams);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("simulateBulkFeedFileGl failed: " + e.getMessage());
     }
@@ -291,7 +298,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **202** | Accepted. The simulated file was created and is processed asynchronously. The response has no body.  |  -  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **413** | Content Too Large |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
 
@@ -315,6 +322,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -327,7 +335,7 @@ public class Example {
     try {
       api.simulateBulkFeedFileSmartdata(simulateBulkFeedFileParams);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("simulateBulkFeedFileSmartdata failed: " + e.getMessage());
     }
@@ -360,7 +368,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **202** | Accepted. The simulated file was created and is processed asynchronously. The response has no body.  |  -  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **413** | Content Too Large |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
 
@@ -384,6 +392,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -396,7 +405,7 @@ public class Example {
     try {
       api.simulateBulkFeedFileVbds(simulateBulkFeedFileParams);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("simulateBulkFeedFileVbds failed: " + e.getMessage());
     }
@@ -429,7 +438,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **202** | Accepted. The simulated delivery was queued and is processed asynchronously. The response has no body.  |  -  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **413** | Content Too Large |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
 
@@ -453,6 +462,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -465,7 +475,7 @@ public class Example {
     try {
       api.simulateBulkFeedFileVcf(simulateBulkFeedFileParams);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("simulateBulkFeedFileVcf failed: " + e.getMessage());
     }
@@ -498,7 +508,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **202** | Accepted. The simulated file was created and is processed asynchronously. The response has no body.  |  -  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **413** | Content Too Large |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
 
@@ -522,6 +532,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -535,7 +546,7 @@ public class Example {
       SimulateTransactionAccepted result = api.simulateTransaction(simulateTransactionRequest);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("simulateTransaction failed: " + e.getMessage());
     }
@@ -568,7 +579,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **202** | Accepted. The transaction message was published and is processed asynchronously. The transaction it creates is delivered through the &#x60;transaction.created&#x60; webhook and can be found with &#x60;GET /transactions?transactionMessageId&#x3D;&#x60;.  |  -  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **404** | The requested resource was not found on the server |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
 | **502** | The card could not be read from the sandbox API. Retry the request. |  -  |
@@ -593,6 +604,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -607,7 +619,7 @@ public class Example {
       SimulateTransactionAccepted result = api.simulateTransactionMessage(transactionId, simulateTransactionMessageRequest);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("simulateTransactionMessage failed: " + e.getMessage());
     }
@@ -641,7 +653,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **202** | Accepted. The transaction message was published and is processed asynchronously. The updated transaction is delivered through the &#x60;transaction.updated&#x60; webhook.  |  -  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **404** | The requested resource was not found on the server |  -  |
 | **409** | Request conflict with the current state of the target resource |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
@@ -667,6 +679,7 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 
+@SuppressWarnings("deprecation") // the 2.x API classes; see the README for the 3.0 client
 public class Example {
   public static void main(String[] args) {
     ApiClient client = Astrada.builder()
@@ -680,7 +693,7 @@ public class Example {
       SimulateTransactionScenarioAccepted result = api.simulateTransactionScenario(simulateTransactionScenarioRequest);
       System.out.println(result);
     } catch (ApiException e) {
-      // getCode() is the HTTP status (0 if no response arrived); getMessage() has the title,
+      // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
       // detail and error code from the body.
       System.err.println("simulateTransactionScenario failed: " + e.getMessage());
     }
@@ -713,6 +726,6 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | **202** | Accepted. The transaction messages were published and are processed asynchronously.  |  -  |
 | **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
-| **403** | Authentication credentials used do not have have permissions to perform the request |  -  |
+| **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
 

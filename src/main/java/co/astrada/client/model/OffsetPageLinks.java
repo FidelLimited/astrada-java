@@ -308,28 +308,38 @@ public class OffsetPageLinks implements co.astrada.client.pagination.NextLink {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : OffsetPageLinks.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("self")) {
       // validate the required field `self`
-      Link.validateJsonElement(jsonObj.get("self"));
+      co.astrada.client.FieldPathException.at("self", () -> Link.validateJsonElement(jsonObj.get("self")));
+      }
+      if (jsonObj.has("first")) {
       // validate the optional field `first`
       if (jsonObj.get("first") != null && !jsonObj.get("first").isJsonNull()) {
-        Link.validateJsonElement(jsonObj.get("first"));
+        co.astrada.client.FieldPathException.at("first", () -> Link.validateJsonElement(jsonObj.get("first")));
       }
+      }
+      if (jsonObj.has("next")) {
       // validate the optional field `next`
       if (jsonObj.get("next") != null && !jsonObj.get("next").isJsonNull()) {
-        Link.validateJsonElement(jsonObj.get("next"));
+        co.astrada.client.FieldPathException.at("next", () -> Link.validateJsonElement(jsonObj.get("next")));
       }
+      }
+      if (jsonObj.has("prev")) {
       // validate the optional field `prev`
       if (jsonObj.get("prev") != null && !jsonObj.get("prev").isJsonNull()) {
-        Link.validateJsonElement(jsonObj.get("prev"));
+        co.astrada.client.FieldPathException.at("prev", () -> Link.validateJsonElement(jsonObj.get("prev")));
       }
+      }
+      if (jsonObj.has("last")) {
       // validate the optional field `last`
       if (jsonObj.get("last") != null && !jsonObj.get("last").isJsonNull()) {
-        Link.validateJsonElement(jsonObj.get("last"));
+        co.astrada.client.FieldPathException.at("last", () -> Link.validateJsonElement(jsonObj.get("last")));
+      }
       }
   }
 

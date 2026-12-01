@@ -64,6 +64,12 @@ public class Conflict {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final TitleEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     TitleEnum(String value) {
@@ -162,6 +168,21 @@ public class Conflict {
     this.title = title;
   }
 
+
+  /**
+   * {@code title} as the API sent it, also a value this SDK does not know (then
+   * {@link #getTitle()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getTitleRawValue() {
+    if (this.title == null) {
+      return null;
+    }
+    if (this.title == TitleEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("title") instanceof String) {
+      return (String) additionalProperties.get("title");
+    }
+    return String.valueOf(this.title.getValue());
+  }
 
   public Conflict currentValue(@javax.annotation.Nullable String currentValue) {
     this.currentValue = currentValue;
@@ -333,26 +354,34 @@ public class Conflict {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : Conflict.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("detail")) {
       if (!jsonObj.get("detail").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `detail` to be a primitive type in the JSON string but got `%s`", jsonObj.get("detail").toString()));
+        throw new co.astrada.client.FieldPathException("detail", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("detail").toString()));
       }
+      }
+      if (jsonObj.has("title")) {
       if ((jsonObj.get("title") != null && !jsonObj.get("title").isJsonNull()) && !jsonObj.get("title").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `title` to be a primitive type in the JSON string but got `%s`", jsonObj.get("title").toString()));
+        throw new co.astrada.client.FieldPathException("title", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("title").toString()));
       }
       // validate the optional field `title`
       if (jsonObj.get("title") != null && !jsonObj.get("title").isJsonNull()) {
-        TitleEnum.validateJsonElement(jsonObj.get("title"));
+        co.astrada.client.FieldPathException.at("title", () -> TitleEnum.validateJsonElement(jsonObj.get("title")));
       }
+      }
+      if (jsonObj.has("currentValue")) {
       if ((jsonObj.get("currentValue") != null && !jsonObj.get("currentValue").isJsonNull()) && !jsonObj.get("currentValue").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `currentValue` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currentValue").toString()));
+        throw new co.astrada.client.FieldPathException("currentValue", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("currentValue").toString()));
       }
+      }
+      if (jsonObj.has("requestedValue")) {
       if ((jsonObj.get("requestedValue") != null && !jsonObj.get("requestedValue").isJsonNull()) && !jsonObj.get("requestedValue").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `requestedValue` to be a primitive type in the JSON string but got `%s`", jsonObj.get("requestedValue").toString()));
+        throw new co.astrada.client.FieldPathException("requestedValue", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("requestedValue").toString()));
+      }
       }
   }
 

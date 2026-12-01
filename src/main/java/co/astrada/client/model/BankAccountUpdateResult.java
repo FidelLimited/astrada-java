@@ -63,7 +63,7 @@ public class BankAccountUpdateResult {
   public static final String SERIALIZED_NAME_CARD_IDS = "cardIds";
   @SerializedName(SERIALIZED_NAME_CARD_IDS)
   @javax.annotation.Nonnull
-  private List<UUID> cardIds = new ArrayList<>();
+  private List<UUID> cardIds;
 
   public static final String SERIALIZED_NAME_STATE = "state";
   @SerializedName(SERIALIZED_NAME_STATE)
@@ -320,26 +320,36 @@ public class BankAccountUpdateResult {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BankAccountUpdateResult.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("id")) {
       if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+        throw new co.astrada.client.FieldPathException("id", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("id").toString()));
       }
+      }
+      if (jsonObj.has("cardIds")) {
       // ensure the required json array is present
       if (jsonObj.get("cardIds") == null) {
-        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+        throw new IllegalArgumentException("The required field `cardIds` is missing (expected an array)");
       } else if (!jsonObj.get("cardIds").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardIds` to be an array in the JSON string but got `%s`", jsonObj.get("cardIds").toString()));
+        throw new co.astrada.client.FieldPathException("cardIds", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("cardIds").toString()));
       }
+      }
+      if (jsonObj.has("state")) {
       if (!jsonObj.get("state").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `state` to be a primitive type in the JSON string but got `%s`", jsonObj.get("state").toString()));
+        throw new co.astrada.client.FieldPathException("state", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("state").toString()));
       }
+      }
+      if (jsonObj.has("updatedAt")) {
+      }
+      if (jsonObj.has("backfill")) {
       // validate the optional field `backfill`
       if (jsonObj.get("backfill") != null && !jsonObj.get("backfill").isJsonNull()) {
-        BankAccountUpdateResultBackfill.validateJsonElement(jsonObj.get("backfill"));
+        co.astrada.client.FieldPathException.at("backfill", () -> BankAccountUpdateResultBackfill.validateJsonElement(jsonObj.get("backfill")));
+      }
       }
   }
 

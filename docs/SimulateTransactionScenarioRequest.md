@@ -10,7 +10,7 @@
 |**scenario** | [**ScenarioEnum**](#ScenarioEnum) | The predefined scenario to simulate. |  |
 |**cardId** | **UUID** | The identifier of the enrolled card to transact against. |  |
 |**subaccountId** | **UUID** | The subaccount identifier the card belongs to. |  |
-|**amount** | **Integer** | Optional transaction amount in minor units (cents). When omitted, the scenario&#39;s default amount is used.  |  [optional] |
+|**amount** | **Integer** | Optional transaction amount in minor units, by the currency&#39;s ISO 4217 exponent (cents for USD; JPY and KRW have none, so &#x60;450&#x60; is 450 JPY). When omitted, the scenario&#39;s default amount is used. Amounts you read back are decimals in the main unit (&#x60;4500&#x60; USD reads back as &#x60;45.00&#x60;).  |  [optional] |
 |**currency** | **String** | Optional ISO 4217 three-letter currency code, case insensitive. A code that is not a currency transactions can be made in is rejected with &#x60;400&#x60;. When omitted, the scenario&#39;s default currency is used.  |  [optional] |
 |**network** | [**NetworkEnum**](#NetworkEnum) | Optional card network override, so one scenario can be run against any network. When omitted, the scenario&#39;s own default network is used.  |  [optional] |
 |**source** | [**SourceEnum**](#SourceEnum) | Optional ingestion-source tag applied to every message the scenario emits, so simulated activity can be attributed to a given network feed. When omitted, defaults to the scenario&#39;s own source if it sets one (the &#x60;amex_auth_*&#x60; scenarios default to &#x60;amexrta&#x60;), else &#x60;tns&#x60;, or &#x60;amexgl&#x60; when the resolved network is AMEX.  |  [optional] |

@@ -60,22 +60,22 @@ public class BankAccountMaintenanceResult {
   public static final String SERIALIZED_NAME_LINKED = "linked";
   @SerializedName(SERIALIZED_NAME_LINKED)
   @javax.annotation.Nonnull
-  private Map<String, List<UUID>> linked = new HashMap<>();
+  private Map<String, List<UUID>> linked;
 
   public static final String SERIALIZED_NAME_MINTED = "minted";
   @SerializedName(SERIALIZED_NAME_MINTED)
   @javax.annotation.Nullable
-  private Map<String, BankAccountMaintenanceResultMintedValue> minted = new HashMap<>();
+  private Map<String, BankAccountMaintenanceResultMintedValue> minted;
 
   public static final String SERIALIZED_NAME_SKIPPED = "skipped";
   @SerializedName(SERIALIZED_NAME_SKIPPED)
   @javax.annotation.Nullable
-  private Map<String, String> skipped = new HashMap<>();
+  private Map<String, String> skipped;
 
   public static final String SERIALIZED_NAME_FAILURES = "failures";
   @SerializedName(SERIALIZED_NAME_FAILURES)
   @javax.annotation.Nullable
-  private Map<String, String> failures = new HashMap<>();
+  private Map<String, String> failures;
 
   public static final String SERIALIZED_NAME_JUNCTION_LAST4 = "junctionLast4";
   @SerializedName(SERIALIZED_NAME_JUNCTION_LAST4)
@@ -372,18 +372,30 @@ public class BankAccountMaintenanceResult {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BankAccountMaintenanceResult.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("linked")) {
+      }
+      if (jsonObj.has("minted")) {
+      }
+      if (jsonObj.has("skipped")) {
+      }
+      if (jsonObj.has("failures")) {
+      }
+      if (jsonObj.has("junctionLast4")) {
       // validate the optional field `junctionLast4`
       if (jsonObj.get("junctionLast4") != null && !jsonObj.get("junctionLast4").isJsonNull()) {
-        BankAccountMaintenanceResultJunctionLast4.validateJsonElement(jsonObj.get("junctionLast4"));
+        co.astrada.client.FieldPathException.at("junctionLast4", () -> BankAccountMaintenanceResultJunctionLast4.validateJsonElement(jsonObj.get("junctionLast4")));
       }
+      }
+      if (jsonObj.has("cardholderCards")) {
       // validate the optional field `cardholderCards`
       if (jsonObj.get("cardholderCards") != null && !jsonObj.get("cardholderCards").isJsonNull()) {
-        BankAccountMaintenanceResultCardholderCards.validateJsonElement(jsonObj.get("cardholderCards"));
+        co.astrada.client.FieldPathException.at("cardholderCards", () -> BankAccountMaintenanceResultCardholderCards.validateJsonElement(jsonObj.get("cardholderCards")));
+      }
       }
   }
 

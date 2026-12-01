@@ -2,12 +2,14 @@ package co.astrada.client.webhooks;
 
 import co.astrada.client.JSON;
 import co.astrada.client.model.CardSubscription;
+import co.astrada.client.model.Cardholder;
 import co.astrada.client.model.Transaction;
 import co.astrada.client.model.TransactionMessage;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -24,7 +26,15 @@ import java.util.List;
  *   <li>{@code transactionmessage.created}: {@link #getTransactionMessage()}</li>
  *   <li>{@code cardsubscription.created}, {@code cardsubscription.updated}:
  *       {@link #getCardSubscription()}</li>
+ *   <li>{@code cardholder.updated}: {@link #getCardholder()}</li>
  * </ul>
+ * {@link #getData(EventType)} reads any event by its {@link EventType}, and {@link WebhookHandler}
+ * calls a listener per event type.
+ *
+ * <p>A body that does not fit its model throws {@link WebhookPayloadException}, whose
+ * {@link WebhookPayloadException#getFieldPath()} names the field. A field the definition requires
+ * but the body lacks (for example {@code transactionOccurrenceDate}) reads as null, so the event is
+ * kept; {@link WebhookHandler#strict(boolean)} makes such a body throw, naming the field.
  * For any other event read {@link #getData()}, or {@link #getData(Class)} with a model.
  */
 public final class WebhookEvent {
@@ -33,10 +43,12 @@ public final class WebhookEvent {
     public static final String TRANSACTION_MESSAGE_CREATED = "transactionmessage.created";
     public static final String CARD_SUBSCRIPTION_CREATED = "cardsubscription.created";
     public static final String CARD_SUBSCRIPTION_UPDATED = "cardsubscription.updated";
+    public static final String CARDHOLDER_UPDATED = "cardholder.updated";
 
     private final String id;
     private final String type;
     private final String payload;
+    private final Instant timestamp;
     private JsonObject data;
 
     /**
@@ -67,13 +79,32 @@ public final class WebhookEvent {
         if (payload == null) {
             throw new IllegalArgumentException("parseStored needs the stored body");
         }
-        return new WebhookEvent(id, type, payload);
+        return new WebhookEvent(id, type, payload, null);
     }
 
-    WebhookEvent(String id, String type, String payload) {
+    /**
+     * Same as {@link #parseStored(String, String, String)}, with the delivery's stored
+     * {@code webhook-timestamp} so {@link #getTimestamp()} has it.
+     */
+    public static WebhookEvent parseStored(String id, String type, String payload, Instant timestamp) {
+        WebhookEvent event = parseStored(id, type, payload);
+        return new WebhookEvent(event.id, event.type, event.payload, timestamp);
+    }
+
+    WebhookEvent(String id, String type, String payload, Instant timestamp) {
         this.id = id;
         this.type = type;
         this.payload = payload;
+        this.timestamp = timestamp;
+    }
+
+    /**
+     * When Astrada sent this delivery (its {@code webhook-timestamp} header, the time the signature
+     * covers); a retry has a later time than the first attempt. Null for a stored delivery read
+     * without one. It is not when the event happened: read that from the body.
+     */
+    public Instant getTimestamp() {
+        return timestamp;
     }
 
     /** The delivery's {@code webhook-id}; the same on every retry of one event, so use it to skip duplicates. */
@@ -82,9 +113,10 @@ public final class WebhookEvent {
     }
 
     /**
-     * The {@code webhook-event-type} header, for example {@code transaction.created}; null if
-     * absent. The signature covers the id, the timestamp and the body, not this header, so the
-     * typed getters trust it as far as the transport does (HTTPS to your endpoint).
+     * The event type, for example {@code transaction.created}: the signed body's top-level
+     * {@code eventType} when it has one, otherwise the {@code webhook-event-type} header (which the
+     * signature does not cover; {@link WebhookVerifier#verifyAndParse} then checks the body has
+     * that type's shape). Null when neither is there.
      */
     public String getType() {
         return type;
@@ -124,7 +156,7 @@ public final class WebhookEvent {
      *     event). Store the delivery first ({@link #getId()}, {@link #getType()},
      *     {@link #getPayload()} and the time of the check), then answer 5xx so Astrada delivers it
      *     again; answer 2xx once it is stored and has failed a few times. After updating the SDK,
-     *     read the stored copy with {@link #parseStored}. Answer 400 only for a failed verification.
+     *     read the stored copy with {@link #parseStored}. Answer 400 only for a bad signature or timestamp.
      */
     public <T> T getData(Class<T> type) {
         JsonObject json = getData();
@@ -132,7 +164,7 @@ public final class WebhookEvent {
             return JSON.getGson().fromJson(json, type);
         } catch (RuntimeException e) {
             throw new WebhookPayloadException("The webhook body (" + this.type + ") does not fit "
-                    + type.getSimpleName() + ": " + e.getMessage(), e);
+                    + type.getSimpleName() + ": " + e.getMessage(), e, fieldPath(e));
         }
     }
 
@@ -141,12 +173,57 @@ public final class WebhookEvent {
      * or a stored one read with {@link #parseStored}. For a delivery just received, store it first
      * (id, type, raw body and the time of the check), then answer 5xx so Astrada delivers it again,
      * and answer 2xx once it is stored and has failed a few times. After updating the SDK, read the
-     * stored copy with {@link #parseStored}. Answer 400 only for a failed verification.
+     * stored copy with {@link #parseStored}. Answer 400 only for a bad signature or timestamp.
      */
     public static final class WebhookPayloadException extends RuntimeException {
+        private final String fieldPath;
+
         WebhookPayloadException(String message, Throwable cause) {
-            super(message, cause);
+            this(message, cause, null);
         }
+
+        WebhookPayloadException(String message, Throwable cause, String fieldPath) {
+            super(message, cause);
+            this.fieldPath = fieldPath;
+        }
+
+        /**
+         * The path of the field that does not fit, from the top of the body (for example
+         * {@code transactionOccurrenceDate} or {@code _embedded.card.id}); null when the body as a
+         * whole is unreadable.
+         */
+        public String getFieldPath() {
+            return fieldPath;
+        }
+    }
+
+    private static String fieldPath(Throwable e) {
+        for (Throwable t = e; t != null; t = t.getCause()) {
+            if (t instanceof co.astrada.client.FieldPathException) {
+                return ((co.astrada.client.FieldPathException) t).getPath();
+            }
+        }
+        return null;
+    }
+
+    /** The cardholder, for {@code cardholder.updated}; else null. */
+    public Cardholder getCardholder() {
+        return isType(CARDHOLDER_UPDATED) ? getData(Cardholder.class) : null;
+    }
+
+    /**
+     * The body read as {@code eventType}'s model ({@code JsonObject} for an event the definition
+     * gives no model). Reads the body whatever this delivery's type is; check {@link #getType()} or
+     * use {@link WebhookHandler}.
+     *
+     * @throws WebhookPayloadException the body does not fit, with the field's path
+     */
+    @SuppressWarnings("unchecked")
+    public <T> T getData(EventType<T> eventType) {
+        if (eventType.getDataType() == JsonObject.class) {
+            return (T) getData();
+        }
+        return getData(eventType.getDataType());
     }
 
     /** The transaction, for {@code transaction.created} and {@code transaction.updated}; else null. */

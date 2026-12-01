@@ -61,7 +61,7 @@ public class BankLinkLinks {
   public static final String SERIALIZED_NAME_BANK_ACCOUNTS = "bankAccounts";
   @SerializedName(SERIALIZED_NAME_BANK_ACCOUNTS)
   @javax.annotation.Nullable
-  private List<Link> bankAccounts = new ArrayList<>();
+  private List<Link> bankAccounts;
 
   public BankLinkLinks() {
   }
@@ -240,26 +240,31 @@ public class BankLinkLinks {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : BankLinkLinks.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("self")) {
       // validate the required field `self`
-      Link.validateJsonElement(jsonObj.get("self"));
+      co.astrada.client.FieldPathException.at("self", () -> Link.validateJsonElement(jsonObj.get("self")));
+      }
+      if (jsonObj.has("bankAccounts")) {
       if (jsonObj.get("bankAccounts") != null && !jsonObj.get("bankAccounts").isJsonNull()) {
         JsonArray jsonArraybankAccounts = jsonObj.getAsJsonArray("bankAccounts");
         if (jsonArraybankAccounts != null) {
           // ensure the json data is an array
           if (!jsonObj.get("bankAccounts").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bankAccounts` to be an array in the JSON string but got `%s`", jsonObj.get("bankAccounts").toString()));
+            throw new co.astrada.client.FieldPathException("bankAccounts", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("bankAccounts").toString()));
           }
 
           // validate the optional field `bankAccounts` (array)
           for (int i = 0; i < jsonArraybankAccounts.size(); i++) {
-            Link.validateJsonElement(jsonArraybankAccounts.get(i));
+            final int atbankAccounts = i;
+            co.astrada.client.FieldPathException.at("bankAccounts[" + atbankAccounts + "]", () -> Link.validateJsonElement(jsonArraybankAccounts.get(atbankAccounts)));
           };
         }
+      }
       }
   }
 

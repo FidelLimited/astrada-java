@@ -98,6 +98,12 @@ public class WebhookUpdateParams {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final EventTypesEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     EventTypesEnum(String value) {
@@ -144,7 +150,7 @@ public class WebhookUpdateParams {
   public static final String SERIALIZED_NAME_EVENT_TYPES = "eventTypes";
   @SerializedName(SERIALIZED_NAME_EVENT_TYPES)
   @javax.annotation.Nullable
-  private List<EventTypesEnum> eventTypes = new ArrayList<>();
+  private List<EventTypesEnum> eventTypes;
 
   public static final String SERIALIZED_NAME_ENABLED = "enabled";
   @SerializedName(SERIALIZED_NAME_ENABLED)
@@ -218,6 +224,16 @@ public class WebhookUpdateParams {
     this.eventTypes = eventTypes;
   }
 
+
+  /**
+   * {@code eventTypes} as the API sent it, every value as text in the order sent, also values this
+   * SDK does not know (those read {@code UNKNOWN} in {@link #getEventTypes()}). Null when absent or null.
+   */
+  @SuppressWarnings("unchecked")
+  public List<String> getEventTypesRawValues() {
+    return co.astrada.client.EnumValues.raw(this.eventTypes, EventTypesEnum.UNKNOWN_DEFAULT_OPEN_API,
+        additionalProperties == null ? null : additionalProperties.get("eventTypes"), v -> v.getValue());
+  }
 
   public WebhookUpdateParams enabled(@javax.annotation.Nullable Boolean enabled) {
     this.enabled = enabled;
@@ -368,15 +384,23 @@ public class WebhookUpdateParams {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("url")) {
       if ((jsonObj.get("url") != null && !jsonObj.get("url").isJsonNull()) && !jsonObj.get("url").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("url").toString()));
+        throw new co.astrada.client.FieldPathException("url", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("url").toString()));
       }
+      }
+      if (jsonObj.has("description")) {
       if ((jsonObj.get("description") != null && !jsonObj.get("description").isJsonNull()) && !jsonObj.get("description").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
+        throw new co.astrada.client.FieldPathException("description", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("description").toString()));
       }
+      }
+      if (jsonObj.has("eventTypes")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("eventTypes") != null && !jsonObj.get("eventTypes").isJsonNull() && !jsonObj.get("eventTypes").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `eventTypes` to be an array in the JSON string but got `%s`", jsonObj.get("eventTypes").toString()));
+        throw new co.astrada.client.FieldPathException("eventTypes", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("eventTypes").toString()));
+      }
+      }
+      if (jsonObj.has("enabled")) {
       }
   }
 
@@ -430,6 +454,7 @@ public class WebhookUpdateParams {
              // serialize additional properties
              if (value.getAdditionalProperties() != null) {
                Set<String> knownEnumFields = new HashSet<String>();
+               if (value.getEventTypes() == null || !value.getEventTypes().contains(EventTypesEnum.UNKNOWN_DEFAULT_OPEN_API)) knownEnumFields.add("eventTypes");
                for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
                  if (knownEnumFields.contains(entry.getKey()))
                    continue;
@@ -487,6 +512,9 @@ public class WebhookUpdateParams {
                      instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
                  }
                }
+             }
+             if (instance.getEventTypes() != null && instance.getEventTypes().contains(EventTypesEnum.UNKNOWN_DEFAULT_OPEN_API) && jsonObj.get("eventTypes").isJsonArray()) {
+               instance.putAdditionalProperty("eventTypes", co.astrada.client.EnumValues.texts(jsonObj.get("eventTypes").getAsJsonArray()));
              }
              return instance;
            }

@@ -67,6 +67,12 @@ public class EnrollmentLinkCreateParams {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final KindEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     KindEnum(String value) {
@@ -138,6 +144,12 @@ public class EnrollmentLinkCreateParams {
     CARD("card"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final StartingPointEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -238,6 +250,21 @@ public class EnrollmentLinkCreateParams {
   }
 
 
+  /**
+   * {@code kind} as the API sent it, also a value this SDK does not know (then
+   * {@link #getKind()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getKindRawValue() {
+    if (this.kind == null) {
+      return null;
+    }
+    if (this.kind == KindEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("kind") instanceof String) {
+      return (String) additionalProperties.get("kind");
+    }
+    return String.valueOf(this.kind.getValue());
+  }
+
   public EnrollmentLinkCreateParams customerReferenceId(@javax.annotation.Nullable UUID customerReferenceId) {
     this.customerReferenceId = customerReferenceId;
     return this;
@@ -313,6 +340,21 @@ public class EnrollmentLinkCreateParams {
     this.startingPoint = startingPoint;
   }
 
+
+  /**
+   * {@code startingPoint} as the API sent it, also a value this SDK does not know (then
+   * {@link #getStartingPoint()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getStartingPointRawValue() {
+    if (this.startingPoint == null) {
+      return null;
+    }
+    if (this.startingPoint == StartingPointEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("startingPoint") instanceof String) {
+      return (String) additionalProperties.get("startingPoint");
+    }
+    return String.valueOf(this.startingPoint.getValue());
+  }
 
   public EnrollmentLinkCreateParams expiresInHours(@javax.annotation.Nullable Integer expiresInHours) {
     this.expiresInHours = expiresInHours;
@@ -496,34 +538,50 @@ public class EnrollmentLinkCreateParams {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : EnrollmentLinkCreateParams.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("subaccountId")) {
       if (!jsonObj.get("subaccountId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subaccountId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subaccountId").toString()));
+        throw new co.astrada.client.FieldPathException("subaccountId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("subaccountId").toString()));
       }
+      }
+      if (jsonObj.has("kind")) {
       if (!jsonObj.get("kind").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `kind` to be a primitive type in the JSON string but got `%s`", jsonObj.get("kind").toString()));
+        throw new co.astrada.client.FieldPathException("kind", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("kind").toString()));
       }
       // validate the required field `kind`
-      KindEnum.validateJsonElement(jsonObj.get("kind"));
+      co.astrada.client.FieldPathException.at("kind", () -> KindEnum.validateJsonElement(jsonObj.get("kind")));
+      }
+      if (jsonObj.has("customerReferenceId")) {
       if ((jsonObj.get("customerReferenceId") != null && !jsonObj.get("customerReferenceId").isJsonNull()) && !jsonObj.get("customerReferenceId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `customerReferenceId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("customerReferenceId").toString()));
+        throw new co.astrada.client.FieldPathException("customerReferenceId", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("customerReferenceId").toString()));
       }
+      }
+      if (jsonObj.has("platformName")) {
       if ((jsonObj.get("platformName") != null && !jsonObj.get("platformName").isJsonNull()) && !jsonObj.get("platformName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `platformName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("platformName").toString()));
+        throw new co.astrada.client.FieldPathException("platformName", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("platformName").toString()));
       }
+      }
+      if (jsonObj.has("organizationName")) {
       if ((jsonObj.get("organizationName") != null && !jsonObj.get("organizationName").isJsonNull()) && !jsonObj.get("organizationName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `organizationName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("organizationName").toString()));
+        throw new co.astrada.client.FieldPathException("organizationName", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("organizationName").toString()));
       }
+      }
+      if (jsonObj.has("startingPoint")) {
       if ((jsonObj.get("startingPoint") != null && !jsonObj.get("startingPoint").isJsonNull()) && !jsonObj.get("startingPoint").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `startingPoint` to be a primitive type in the JSON string but got `%s`", jsonObj.get("startingPoint").toString()));
+        throw new co.astrada.client.FieldPathException("startingPoint", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("startingPoint").toString()));
       }
       // validate the optional field `startingPoint`
       if (jsonObj.get("startingPoint") != null && !jsonObj.get("startingPoint").isJsonNull()) {
-        StartingPointEnum.validateJsonElement(jsonObj.get("startingPoint"));
+        co.astrada.client.FieldPathException.at("startingPoint", () -> StartingPointEnum.validateJsonElement(jsonObj.get("startingPoint")));
+      }
+      }
+      if (jsonObj.has("expiresInHours")) {
+      }
+      if (jsonObj.has("maxUses")) {
       }
   }
 

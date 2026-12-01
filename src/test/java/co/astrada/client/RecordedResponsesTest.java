@@ -59,31 +59,31 @@ class RecordedResponsesTest {
     private static final UUID ID = UUID.fromString("00000000-0000-4000-8000-000000000001");
     private static final Map<String, Call> CALLS = new LinkedHashMap<>();
     static {
-        CALLS.put("GET_subaccounts.200.json", c -> new SubaccountsApi(c).listSubaccounts(null, 2));
-        CALLS.put("GET_subaccounts_id.200.json", c -> new SubaccountsApi(c).getSubaccount(ID));
-        CALLS.put("GET_card-subscriptions.200.json", c -> new CardSubscriptionApi(c).listCardSubscriptions(null, null, null, null, null, null, null, null, null, null, null));
-        CALLS.put("GET_cards_id.200.json", c -> new CardApi(c).getCard(ID, null));
-        CALLS.put("POST_webhooks.201.json", c -> new WebhooksApi(c).createWebhook(new WebhookCreateParams().url(URI.create("https://example.com"))
+        CALLS.put("GET_subaccounts.200.json", c -> c.subaccounts().list(co.astrada.client.resources.ListSubaccountsRequest.builder().limit(2).build()));
+        CALLS.put("GET_subaccounts_id.200.json", c -> c.subaccounts().get(ID));
+        CALLS.put("GET_card-subscriptions.200.json", c -> c.cardSubscriptions().list());
+        CALLS.put("GET_cards_id.200.json", c -> c.cards().get(ID));
+        CALLS.put("POST_webhooks.201.json", c -> c.webhooks().create(new WebhookCreateParams().url(URI.create("https://example.com"))
                 .addEventTypesItem(WebhookCreateParams.EventTypesEnum.fromValue("transaction.created")).subaccountId(ID)));
-        CALLS.put("GET_webhooks.200.json", c -> new WebhooksApi(c).listWebhooks(null, null, null));
-        CALLS.put("GET_webhooks_id.200.json", c -> new WebhooksApi(c).getWebhook(ID));
-        CALLS.put("POST_enrollment-links.201.json", c -> new EnrollmentLinksApi(c).createEnrollmentLink(new EnrollmentLinkCreateParams().subaccountId(ID)
+        CALLS.put("GET_webhooks.200.json", c -> c.webhooks().list());
+        CALLS.put("GET_webhooks_id.200.json", c -> c.webhooks().get(ID));
+        CALLS.put("POST_enrollment-links.201.json", c -> c.enrollmentLinks().create(new EnrollmentLinkCreateParams().subaccountId(ID)
                 .kind(EnrollmentLinkCreateParams.KindEnum.fromValue("cardholder"))));
-        CALLS.put("GET_enrollment-links_id.200.json", c -> new EnrollmentLinksApi(c).getEnrollmentLink(ID));
-        CALLS.put("POST_enrollment-links_id_revoke.200.json", c -> new EnrollmentLinksApi(c).revokeEnrollmentLink(ID));
-        CALLS.put("GET_transactions.200.json", c -> new TransactionsApi(c).listTransactions(null, null, null, null, null, null, null, null, null, null, null));
-        CALLS.put("GET_transactions_id.200.json", c -> new TransactionsApi(c).getTransaction(ID, null));
-        CALLS.put("GET_transaction-messages_id.200.json", c -> new TransactionMessagesApi(c).getTransactionMessage(ID));
+        CALLS.put("GET_enrollment-links_id.200.json", c -> c.enrollmentLinks().get(ID));
+        CALLS.put("POST_enrollment-links_id_revoke.200.json", c -> c.enrollmentLinks().revoke(ID));
+        CALLS.put("GET_transactions.200.json", c -> c.transactions().list());
+        CALLS.put("GET_transactions_id.200.json", c -> c.transactions().get(ID));
+        CALLS.put("GET_transaction-messages_id.200.json", c -> c.transactionMessages().get(ID));
         CALLS.put("POST_simulate_transactions.202.json", c -> c.sandbox().simulateTransaction(new SimulateTransactionRequest().cardId(ID)
                 .type(SimulateTransactionRequest.TypeEnum.fromValue("authorization")).amount(100)));
-        CALLS.put("GET_bank-links.200.json", c -> new BankLinksApi(c).listBankLinks(ID, null, null, null));
+        CALLS.put("GET_bank-links.200.json", c -> c.bankLinks().list(co.astrada.client.resources.ListBankLinksRequest.builder().subaccountId(ID).build()));
     }
 
     /** Recordings of refusals: the call must throw an ApiException with the recorded status. */
     private static final Map<String, Call> ERRORS = new LinkedHashMap<>();
     static {
-        ERRORS.put("GET_subaccounts_id.404.json", c -> new SubaccountsApi(c).getSubaccount(ID));
-        ERRORS.put("POST_webhooks.400.json", c -> new WebhooksApi(c).createWebhook(new WebhookCreateParams().url(URI.create("not-a-url"))
+        ERRORS.put("GET_subaccounts_id.404.json", c -> c.subaccounts().get(ID));
+        ERRORS.put("POST_webhooks.400.json", c -> c.webhooks().create(new WebhookCreateParams().url(URI.create("not-a-url"))
                 .addEventTypesItem(WebhookCreateParams.EventTypesEnum.fromValue("transaction.created")).subaccountId(ID)));
     }
 
@@ -161,7 +161,7 @@ class RecordedResponsesTest {
             int status = recording(call.getKey()).get("status").getAsInt();
             ApiClient client = answering(call.getKey());
             ApiException e = assertThrows(ApiException.class, () -> call.getValue().run(client), call.getKey());
-            assertEquals(status, e.getCode(), call.getKey());
+            assertEquals(status, e.getStatus(), call.getKey());
         }
     }
 
@@ -170,17 +170,19 @@ class RecordedResponsesTest {
         String name = "POST_webhooks.400.json";
         ApiClient client = answering(name);
         ApiException e = assertThrows(ApiException.class, () -> ERRORS.get(name).run(client));
-        assertEquals(400, e.getCode());
+        assertEquals(400, e.getStatus());
         assertEquals("Bad Request", e.getTitle());
         assertEquals("Request parameters are invalid", e.getDetail());
-        assertNull(e.getErrorCode(), "this refusal sends no code");
+        assertNull(e.getCode(), "this refusal sends no code");
         ValidationProblem problem = e.getErrorBody(ValidationProblem.class);
         assertNotNull(problem);
         assertEquals(1, problem.getErrors().size());
         ValidationProblemItem item = problem.getErrors().get(0);
         assertEquals("Invalid Parameter", item.getTitle());
         assertEquals("Must be a valid URL", item.getDetail());
-        assertEquals("/url", item.getAdditionalProperty("instance"));
+        // Read from the item's JSON: `instance` is an extra field until the spec declares it
+        // (api-spec #706), then a typed field. Either way it must survive.
+        assertEquals("/url", JsonParser.parseString(item.toJson()).getAsJsonObject().get("instance").getAsString());
     }
 
     @Test
@@ -201,15 +203,15 @@ class RecordedResponsesTest {
     @Test
     void theWebhookListHasItsItems() throws Exception {
         String name = "GET_webhooks.200.json";
-        assertFalse(((WebhookList) CALLS.get(name).run(answering(name))).getEmbedded().getItems().isEmpty());
+        assertFalse(((co.astrada.client.resources.Page<?>) CALLS.get(name).run(answering(name))).getItems().isEmpty());
     }
 
     @Test
     void errorsKeepTheirStatusAndCode() throws Exception {
         ApiClient client = answering("GET_subaccounts_id.404.json");
         ApiException notFound = assertThrows(ApiException.class, () -> ERRORS.get("GET_subaccounts_id.404.json").run(client));
-        assertEquals(404, notFound.getCode());
+        assertEquals(404, notFound.getStatus());
         ApiException refusal = new ApiException(409, null, "{\"title\":\"Conflict\",\"errorCode\":\"CARD_ENROLLMENT_OFF\"}");
-        assertEquals("CARD_ENROLLMENT_OFF", refusal.getErrorCode());
+        assertEquals("CARD_ENROLLMENT_OFF", refusal.getCode());
     }
 }

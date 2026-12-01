@@ -65,6 +65,12 @@ public class ConsentPolicy {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final AllowedChannelsEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     AllowedChannelsEnum(String value) {
@@ -111,7 +117,7 @@ public class ConsentPolicy {
   public static final String SERIALIZED_NAME_ALLOWED_CHANNELS = "allowedChannels";
   @SerializedName(SERIALIZED_NAME_ALLOWED_CHANNELS)
   @javax.annotation.Nullable
-  private Set<AllowedChannelsEnum> allowedChannels = new LinkedHashSet<>();
+  private Set<AllowedChannelsEnum> allowedChannels;
 
   /**
    * &#x60;off&#x60; records nothing, &#x60;log&#x60; records without refusing, &#x60;enforce&#x60; refuses a missing or failing consent. What each mode answers: [When consent is required](https://docs.astrada.co/docs/direct-api-card-enrollment-integration#when-consent-is-required). 
@@ -125,6 +131,12 @@ public class ConsentPolicy {
     ENFORCE("enforce"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final ModeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -204,6 +216,16 @@ public class ConsentPolicy {
   }
 
 
+  /**
+   * {@code allowedChannels} as the API sent it, every value as text in the order sent, also values this
+   * SDK does not know (those read {@code UNKNOWN} in {@link #getAllowedChannels()}). Null when absent or null.
+   */
+  @SuppressWarnings("unchecked")
+  public List<String> getAllowedChannelsRawValues() {
+    return co.astrada.client.EnumValues.raw(this.allowedChannels, AllowedChannelsEnum.UNKNOWN_DEFAULT_OPEN_API,
+        additionalProperties == null ? null : additionalProperties.get("allowedChannels"), v -> v.getValue());
+  }
+
   public ConsentPolicy mode(@javax.annotation.Nullable ModeEnum mode) {
     this.mode = mode;
     return this;
@@ -222,6 +244,21 @@ public class ConsentPolicy {
     this.mode = mode;
   }
 
+
+  /**
+   * {@code mode} as the API sent it, also a value this SDK does not know (then
+   * {@link #getMode()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getModeRawValue() {
+    if (this.mode == null) {
+      return null;
+    }
+    if (this.mode == ModeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("mode") instanceof String) {
+      return (String) additionalProperties.get("mode");
+    }
+    return String.valueOf(this.mode.getValue());
+  }
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -349,16 +386,20 @@ public class ConsentPolicy {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("allowedChannels")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("allowedChannels") != null && !jsonObj.get("allowedChannels").isJsonNull() && !jsonObj.get("allowedChannels").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `allowedChannels` to be an array in the JSON string but got `%s`", jsonObj.get("allowedChannels").toString()));
+        throw new co.astrada.client.FieldPathException("allowedChannels", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("allowedChannels").toString()));
       }
+      }
+      if (jsonObj.has("mode")) {
       if ((jsonObj.get("mode") != null && !jsonObj.get("mode").isJsonNull()) && !jsonObj.get("mode").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mode").toString()));
+        throw new co.astrada.client.FieldPathException("mode", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("mode").toString()));
       }
       // validate the optional field `mode`
       if (jsonObj.get("mode") != null && !jsonObj.get("mode").isJsonNull()) {
-        ModeEnum.validateJsonElement(jsonObj.get("mode"));
+        co.astrada.client.FieldPathException.at("mode", () -> ModeEnum.validateJsonElement(jsonObj.get("mode")));
+      }
       }
   }
 
@@ -412,6 +453,7 @@ public class ConsentPolicy {
              // serialize additional properties
              if (value.getAdditionalProperties() != null) {
                Set<String> knownEnumFields = new HashSet<String>();
+               if (value.getAllowedChannels() == null || !value.getAllowedChannels().contains(AllowedChannelsEnum.UNKNOWN_DEFAULT_OPEN_API)) knownEnumFields.add("allowedChannels");
                if (value.getMode() != ModeEnum.UNKNOWN_DEFAULT_OPEN_API) knownEnumFields.add("mode");
                for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
                  if (knownEnumFields.contains(entry.getKey()))
@@ -470,6 +512,9 @@ public class ConsentPolicy {
                      instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
                  }
                }
+             }
+             if (instance.getAllowedChannels() != null && instance.getAllowedChannels().contains(AllowedChannelsEnum.UNKNOWN_DEFAULT_OPEN_API) && jsonObj.get("allowedChannels").isJsonArray()) {
+               instance.putAdditionalProperty("allowedChannels", co.astrada.client.EnumValues.texts(jsonObj.get("allowedChannels").getAsJsonArray()));
              }
              if (instance.getMode() == ModeEnum.UNKNOWN_DEFAULT_OPEN_API && jsonObj.get("mode").isJsonPrimitive()) {
                instance.putAdditionalProperty("mode", jsonObj.get("mode").getAsString());

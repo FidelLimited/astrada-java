@@ -73,6 +73,12 @@ public class SubaccountConfigurationAMEXBulkEnrollment {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final CountriesEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     CountriesEnum(String value) {
@@ -119,7 +125,7 @@ public class SubaccountConfigurationAMEXBulkEnrollment {
   public static final String SERIALIZED_NAME_COUNTRIES = "countries";
   @SerializedName(SERIALIZED_NAME_COUNTRIES)
   @javax.annotation.Nonnull
-  private Set<CountriesEnum> countries = new LinkedHashSet<>();
+  private Set<CountriesEnum> countries;
 
   /**
    * Gets or Sets blockedCardTypes
@@ -129,6 +135,12 @@ public class SubaccountConfigurationAMEXBulkEnrollment {
     CONSUMER("CONSUMER"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final BlockedCardTypesEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -176,7 +188,7 @@ public class SubaccountConfigurationAMEXBulkEnrollment {
   public static final String SERIALIZED_NAME_BLOCKED_CARD_TYPES = "blockedCardTypes";
   @SerializedName(SERIALIZED_NAME_BLOCKED_CARD_TYPES)
   @javax.annotation.Nonnull
-  private Set<BlockedCardTypesEnum> blockedCardTypes = new LinkedHashSet<>();
+  private Set<BlockedCardTypesEnum> blockedCardTypes;
 
   /**
    * Gets or Sets blockedFundingCardTypes
@@ -186,6 +198,12 @@ public class SubaccountConfigurationAMEXBulkEnrollment {
     DEBIT("DEBIT"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final BlockedFundingCardTypesEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -233,7 +251,7 @@ public class SubaccountConfigurationAMEXBulkEnrollment {
   public static final String SERIALIZED_NAME_BLOCKED_FUNDING_CARD_TYPES = "blockedFundingCardTypes";
   @SerializedName(SERIALIZED_NAME_BLOCKED_FUNDING_CARD_TYPES)
   @javax.annotation.Nonnull
-  private Set<BlockedFundingCardTypesEnum> blockedFundingCardTypes = new LinkedHashSet<>();
+  private Set<BlockedFundingCardTypesEnum> blockedFundingCardTypes;
 
   public SubaccountConfigurationAMEXBulkEnrollment() {
   }
@@ -265,6 +283,16 @@ public class SubaccountConfigurationAMEXBulkEnrollment {
   }
 
 
+  /**
+   * {@code countries} as the API sent it, every value as text in the order sent, also values this
+   * SDK does not know (those read {@code UNKNOWN} in {@link #getCountries()}). Null when absent or null.
+   */
+  @SuppressWarnings("unchecked")
+  public List<String> getCountriesRawValues() {
+    return co.astrada.client.EnumValues.raw(this.countries, CountriesEnum.UNKNOWN_DEFAULT_OPEN_API,
+        additionalProperties == null ? null : additionalProperties.get("countries"), v -> v.getValue());
+  }
+
   public SubaccountConfigurationAMEXBulkEnrollment blockedCardTypes(@javax.annotation.Nonnull Set<BlockedCardTypesEnum> blockedCardTypes) {
     this.blockedCardTypes = blockedCardTypes;
     return this;
@@ -292,6 +320,16 @@ public class SubaccountConfigurationAMEXBulkEnrollment {
   }
 
 
+  /**
+   * {@code blockedCardTypes} as the API sent it, every value as text in the order sent, also values this
+   * SDK does not know (those read {@code UNKNOWN} in {@link #getBlockedCardTypes()}). Null when absent or null.
+   */
+  @SuppressWarnings("unchecked")
+  public List<String> getBlockedCardTypesRawValues() {
+    return co.astrada.client.EnumValues.raw(this.blockedCardTypes, BlockedCardTypesEnum.UNKNOWN_DEFAULT_OPEN_API,
+        additionalProperties == null ? null : additionalProperties.get("blockedCardTypes"), v -> v.getValue());
+  }
+
   public SubaccountConfigurationAMEXBulkEnrollment blockedFundingCardTypes(@javax.annotation.Nonnull Set<BlockedFundingCardTypesEnum> blockedFundingCardTypes) {
     this.blockedFundingCardTypes = blockedFundingCardTypes;
     return this;
@@ -318,6 +356,16 @@ public class SubaccountConfigurationAMEXBulkEnrollment {
     this.blockedFundingCardTypes = blockedFundingCardTypes;
   }
 
+
+  /**
+   * {@code blockedFundingCardTypes} as the API sent it, every value as text in the order sent, also values this
+   * SDK does not know (those read {@code UNKNOWN} in {@link #getBlockedFundingCardTypes()}). Null when absent or null.
+   */
+  @SuppressWarnings("unchecked")
+  public List<String> getBlockedFundingCardTypesRawValues() {
+    return co.astrada.client.EnumValues.raw(this.blockedFundingCardTypes, BlockedFundingCardTypesEnum.UNKNOWN_DEFAULT_OPEN_API,
+        additionalProperties == null ? null : additionalProperties.get("blockedFundingCardTypes"), v -> v.getValue());
+  }
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -449,28 +497,34 @@ public class SubaccountConfigurationAMEXBulkEnrollment {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : SubaccountConfigurationAMEXBulkEnrollment.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("countries")) {
       // ensure the required json array is present
       if (jsonObj.get("countries") == null) {
-        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+        throw new IllegalArgumentException("The required field `countries` is missing (expected an array)");
       } else if (!jsonObj.get("countries").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `countries` to be an array in the JSON string but got `%s`", jsonObj.get("countries").toString()));
+        throw new co.astrada.client.FieldPathException("countries", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("countries").toString()));
       }
+      }
+      if (jsonObj.has("blockedCardTypes")) {
       // ensure the required json array is present
       if (jsonObj.get("blockedCardTypes") == null) {
-        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+        throw new IllegalArgumentException("The required field `blockedCardTypes` is missing (expected an array)");
       } else if (!jsonObj.get("blockedCardTypes").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `blockedCardTypes` to be an array in the JSON string but got `%s`", jsonObj.get("blockedCardTypes").toString()));
+        throw new co.astrada.client.FieldPathException("blockedCardTypes", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("blockedCardTypes").toString()));
       }
+      }
+      if (jsonObj.has("blockedFundingCardTypes")) {
       // ensure the required json array is present
       if (jsonObj.get("blockedFundingCardTypes") == null) {
-        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+        throw new IllegalArgumentException("The required field `blockedFundingCardTypes` is missing (expected an array)");
       } else if (!jsonObj.get("blockedFundingCardTypes").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `blockedFundingCardTypes` to be an array in the JSON string but got `%s`", jsonObj.get("blockedFundingCardTypes").toString()));
+        throw new co.astrada.client.FieldPathException("blockedFundingCardTypes", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("blockedFundingCardTypes").toString()));
+      }
       }
   }
 
@@ -524,6 +578,9 @@ public class SubaccountConfigurationAMEXBulkEnrollment {
              // serialize additional properties
              if (value.getAdditionalProperties() != null) {
                Set<String> knownEnumFields = new HashSet<String>();
+               if (value.getCountries() == null || !value.getCountries().contains(CountriesEnum.UNKNOWN_DEFAULT_OPEN_API)) knownEnumFields.add("countries");
+               if (value.getBlockedCardTypes() == null || !value.getBlockedCardTypes().contains(BlockedCardTypesEnum.UNKNOWN_DEFAULT_OPEN_API)) knownEnumFields.add("blockedCardTypes");
+               if (value.getBlockedFundingCardTypes() == null || !value.getBlockedFundingCardTypes().contains(BlockedFundingCardTypesEnum.UNKNOWN_DEFAULT_OPEN_API)) knownEnumFields.add("blockedFundingCardTypes");
                for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
                  if (knownEnumFields.contains(entry.getKey()))
                    continue;
@@ -581,6 +638,15 @@ public class SubaccountConfigurationAMEXBulkEnrollment {
                      instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
                  }
                }
+             }
+             if (instance.getCountries() != null && instance.getCountries().contains(CountriesEnum.UNKNOWN_DEFAULT_OPEN_API) && jsonObj.get("countries").isJsonArray()) {
+               instance.putAdditionalProperty("countries", co.astrada.client.EnumValues.texts(jsonObj.get("countries").getAsJsonArray()));
+             }
+             if (instance.getBlockedCardTypes() != null && instance.getBlockedCardTypes().contains(BlockedCardTypesEnum.UNKNOWN_DEFAULT_OPEN_API) && jsonObj.get("blockedCardTypes").isJsonArray()) {
+               instance.putAdditionalProperty("blockedCardTypes", co.astrada.client.EnumValues.texts(jsonObj.get("blockedCardTypes").getAsJsonArray()));
+             }
+             if (instance.getBlockedFundingCardTypes() != null && instance.getBlockedFundingCardTypes().contains(BlockedFundingCardTypesEnum.UNKNOWN_DEFAULT_OPEN_API) && jsonObj.get("blockedFundingCardTypes").isJsonArray()) {
+               instance.putAdditionalProperty("blockedFundingCardTypes", co.astrada.client.EnumValues.texts(jsonObj.get("blockedFundingCardTypes").getAsJsonArray()));
              }
              return instance;
            }

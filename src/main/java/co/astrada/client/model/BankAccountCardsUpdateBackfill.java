@@ -228,6 +228,10 @@ public class BankAccountCardsUpdateBackfill {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("startDate")) {
+      }
+      if (jsonObj.has("endDate")) {
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

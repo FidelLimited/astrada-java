@@ -282,20 +282,28 @@ public class SubaccountUpdateParams {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("configurations")) {
       // validate the optional field `configurations`
       if (jsonObj.get("configurations") != null && !jsonObj.get("configurations").isJsonNull()) {
-        CreateSubaccountConfigurations.validateJsonElement(jsonObj.get("configurations"));
+        co.astrada.client.FieldPathException.at("configurations", () -> CreateSubaccountConfigurations.validateJsonElement(jsonObj.get("configurations")));
       }
+      }
+      if (jsonObj.has("name")) {
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+        throw new co.astrada.client.FieldPathException("name", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("name").toString()));
       }
+      }
+      if (jsonObj.has("verificationPolicy")) {
       // validate the optional field `verificationPolicy`
       if (jsonObj.get("verificationPolicy") != null && !jsonObj.get("verificationPolicy").isJsonNull()) {
-        VerificationPolicy.validateJsonElement(jsonObj.get("verificationPolicy"));
+        co.astrada.client.FieldPathException.at("verificationPolicy", () -> VerificationPolicy.validateJsonElement(jsonObj.get("verificationPolicy")));
       }
+      }
+      if (jsonObj.has("enrollmentPolicy")) {
       // validate the optional field `enrollmentPolicy`
       if (jsonObj.get("enrollmentPolicy") != null && !jsonObj.get("enrollmentPolicy").isJsonNull()) {
-        CustomerEnrollmentPolicy.validateJsonElement(jsonObj.get("enrollmentPolicy"));
+        co.astrada.client.FieldPathException.at("enrollmentPolicy", () -> CustomerEnrollmentPolicy.validateJsonElement(jsonObj.get("enrollmentPolicy")));
+      }
       }
   }
 

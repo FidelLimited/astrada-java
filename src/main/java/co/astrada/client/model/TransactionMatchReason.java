@@ -47,7 +47,7 @@ import java.util.Set;
 import co.astrada.client.JSON;
 
 /**
- * One scoring factor of a match and what it added to the score.
+ * One scoring factor of a match and what it added to the score. &#x60;cardValue&#x60; and &#x60;bankValue&#x60; are the values compared, from the card transaction and from the bank transaction.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
 public class TransactionMatchReason {
@@ -67,6 +67,12 @@ public class TransactionMatchReason {
     PRE_AUTH("PreAuth"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final TypeEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -124,12 +130,12 @@ public class TransactionMatchReason {
   public static final String SERIALIZED_NAME_CARD_VALUE = "cardValue";
   @SerializedName(SERIALIZED_NAME_CARD_VALUE)
   @javax.annotation.Nullable
-  private String cardValue;
+  private Object cardValue = null;
 
   public static final String SERIALIZED_NAME_BANK_VALUE = "bankValue";
   @SerializedName(SERIALIZED_NAME_BANK_VALUE)
   @javax.annotation.Nullable
-  private String bankValue;
+  private Object bankValue = null;
 
   public static final String SERIALIZED_NAME_DIFF = "diff";
   @SerializedName(SERIALIZED_NAME_DIFF)
@@ -163,6 +169,21 @@ public class TransactionMatchReason {
   }
 
 
+  /**
+   * {@code type} as the API sent it, also a value this SDK does not know (then
+   * {@link #getType()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getTypeRawValue() {
+    if (this.type == null) {
+      return null;
+    }
+    if (this.type == TypeEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("type") instanceof String) {
+      return (String) additionalProperties.get("type");
+    }
+    return String.valueOf(this.type.getValue());
+  }
+
   public TransactionMatchReason score(@javax.annotation.Nullable BigDecimal score) {
     this.score = score;
     return this;
@@ -182,40 +203,40 @@ public class TransactionMatchReason {
   }
 
 
-  public TransactionMatchReason cardValue(@javax.annotation.Nullable String cardValue) {
+  public TransactionMatchReason cardValue(@javax.annotation.Nullable Object cardValue) {
     this.cardValue = cardValue;
     return this;
   }
 
   /**
-   * The value from the card transaction used for comparison. May be a string or numeric value.
+   * A number for &#x60;Amount&#x60; and &#x60;PreAuth&#x60; (the absolute amount), a string for &#x60;Date&#x60;, &#x60;Merchant&#x60; and &#x60;ReferenceId&#x60;; null when that side had no value.
    * @return cardValue
    */
   @javax.annotation.Nullable
-  public String getCardValue() {
+  public Object getCardValue() {
     return cardValue;
   }
 
-  public void setCardValue(@javax.annotation.Nullable String cardValue) {
+  public void setCardValue(@javax.annotation.Nullable Object cardValue) {
     this.cardValue = cardValue;
   }
 
 
-  public TransactionMatchReason bankValue(@javax.annotation.Nullable String bankValue) {
+  public TransactionMatchReason bankValue(@javax.annotation.Nullable Object bankValue) {
     this.bankValue = bankValue;
     return this;
   }
 
   /**
-   * The value from the bank transaction used for comparison. May be a string or numeric value.
+   * A number for &#x60;Amount&#x60; and &#x60;PreAuth&#x60; (the absolute amount), a string for &#x60;Date&#x60;, &#x60;Merchant&#x60; and &#x60;ReferenceId&#x60;; null when that side had no value.
    * @return bankValue
    */
   @javax.annotation.Nullable
-  public String getBankValue() {
+  public Object getBankValue() {
     return bankValue;
   }
 
-  public void setBankValue(@javax.annotation.Nullable String bankValue) {
+  public void setBankValue(@javax.annotation.Nullable Object bankValue) {
     this.bankValue = bankValue;
   }
 
@@ -392,21 +413,27 @@ public class TransactionMatchReason {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("type")) {
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+        throw new co.astrada.client.FieldPathException("type", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("type").toString()));
       }
       // validate the optional field `type`
       if (jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) {
-        TypeEnum.validateJsonElement(jsonObj.get("type"));
+        co.astrada.client.FieldPathException.at("type", () -> TypeEnum.validateJsonElement(jsonObj.get("type")));
       }
-      if ((jsonObj.get("cardValue") != null && !jsonObj.get("cardValue").isJsonNull()) && !jsonObj.get("cardValue").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cardValue` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cardValue").toString()));
       }
-      if ((jsonObj.get("bankValue") != null && !jsonObj.get("bankValue").isJsonNull()) && !jsonObj.get("bankValue").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bankValue` to be a primitive type in the JSON string but got `%s`", jsonObj.get("bankValue").toString()));
+      if (jsonObj.has("score")) {
       }
+      if (jsonObj.has("cardValue")) {
+      }
+      if (jsonObj.has("bankValue")) {
+      }
+      if (jsonObj.has("diff")) {
+      }
+      if (jsonObj.has("message")) {
       if ((jsonObj.get("message") != null && !jsonObj.get("message").isJsonNull()) && !jsonObj.get("message").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
+        throw new co.astrada.client.FieldPathException("message", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("message").toString()));
+      }
       }
   }
 

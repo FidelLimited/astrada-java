@@ -1,5 +1,31 @@
 # Changelog
 
+## 3.0.2 (2026-12-01)
+
+First public 3.x release (earlier 3.x versions were not published).
+
+- fix: first-release changelog note, Central re-check, caller ids
+
+### Breaking changes
+
+What to change is in [Upgrading from 2.x](https://github.com/FidelLimited/astrada-java/blob/v3.0.2/README.md#upgrading-from-2x). In short:
+
+- One client with namespaces
+- Request builders, no positional nulls
+- One page shape
+- Errors by class
+- Required values are checked before sending
+- The 2.x classes check too
+- Money is `BigDecimal`
+- Lists the API left out stay null
+- A missing required field reads as null
+- Retries
+- Changed model types
+- The 2.x webhook check refuses more
+- Webhooks
+- Webhook listeners throw no checked exceptions
+- A new User-Agent
+
 ## 2.0.1 (2026-11-30)
 
 **Breaking:** `Astrada.builder().build()` now throws `IllegalStateException` unless you call `environment(...)` or

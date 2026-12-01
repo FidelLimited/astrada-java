@@ -257,15 +257,21 @@ public class NetworkBulkFeedList implements co.astrada.client.pagination.LinkedP
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : NetworkBulkFeedList.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("_links")) {
       // validate the required field `_links`
-      OffsetPageLinks.validateJsonElement(jsonObj.get("_links"));
+      co.astrada.client.FieldPathException.at("_links", () -> OffsetPageLinks.validateJsonElement(jsonObj.get("_links")));
+      }
+      if (jsonObj.has("_embedded")) {
       // validate the required field `_embedded`
-      NetworkBulkFeedListEmbedded.validateJsonElement(jsonObj.get("_embedded"));
+      co.astrada.client.FieldPathException.at("_embedded", () -> NetworkBulkFeedListEmbedded.validateJsonElement(jsonObj.get("_embedded")));
+      }
+      if (jsonObj.has("totalItems")) {
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

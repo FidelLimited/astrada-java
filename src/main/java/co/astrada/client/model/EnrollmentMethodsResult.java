@@ -65,6 +65,12 @@ public class EnrollmentMethodsResult {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final AvailableEnrollmentMethodsEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     AvailableEnrollmentMethodsEnum(String value) {
@@ -111,7 +117,7 @@ public class EnrollmentMethodsResult {
   public static final String SERIALIZED_NAME_AVAILABLE_ENROLLMENT_METHODS = "availableEnrollmentMethods";
   @SerializedName(SERIALIZED_NAME_AVAILABLE_ENROLLMENT_METHODS)
   @javax.annotation.Nonnull
-  private List<AvailableEnrollmentMethodsEnum> availableEnrollmentMethods = new ArrayList<>();
+  private List<AvailableEnrollmentMethodsEnum> availableEnrollmentMethods;
 
   /**
    * Graded likelihood that network-bulk enrollment will succeed for this BIN. A country-coverage veto forces &#x60;none&#x60;. Omitted when it could not be determined for this request; &#x60;unavailable&#x60; then lists it. &#x60;none&#x60; is only returned when it was established, never because the data was unavailable. Whether &#x60;network-bulk&#x60; is offered is in &#x60;availableEnrollmentMethods&#x60;: for Visa and Mastercard cards it needs &#x60;high&#x60; or &#x60;proven&#x60;.
@@ -129,6 +135,12 @@ public class EnrollmentMethodsResult {
     NONE("none"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final BulkLikelihoodEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
 
     private String value;
 
@@ -202,6 +214,12 @@ public class EnrollmentMethodsResult {
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final UnavailableEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
     private String value;
 
     UnavailableEnum(String value) {
@@ -248,7 +266,7 @@ public class EnrollmentMethodsResult {
   public static final String SERIALIZED_NAME_UNAVAILABLE = "unavailable";
   @SerializedName(SERIALIZED_NAME_UNAVAILABLE)
   @javax.annotation.Nullable
-  private List<UnavailableEnum> unavailable = new ArrayList<>();
+  private List<UnavailableEnum> unavailable;
 
   public EnrollmentMethodsResult() {
   }
@@ -280,6 +298,16 @@ public class EnrollmentMethodsResult {
   }
 
 
+  /**
+   * {@code availableEnrollmentMethods} as the API sent it, every value as text in the order sent, also values this
+   * SDK does not know (those read {@code UNKNOWN} in {@link #getAvailableEnrollmentMethods()}). Null when absent or null.
+   */
+  @SuppressWarnings("unchecked")
+  public List<String> getAvailableEnrollmentMethodsRawValues() {
+    return co.astrada.client.EnumValues.raw(this.availableEnrollmentMethods, AvailableEnrollmentMethodsEnum.UNKNOWN_DEFAULT_OPEN_API,
+        additionalProperties == null ? null : additionalProperties.get("availableEnrollmentMethods"), v -> v.getValue());
+  }
+
   public EnrollmentMethodsResult bulkLikelihood(@javax.annotation.Nullable BulkLikelihoodEnum bulkLikelihood) {
     this.bulkLikelihood = bulkLikelihood;
     return this;
@@ -298,6 +326,21 @@ public class EnrollmentMethodsResult {
     this.bulkLikelihood = bulkLikelihood;
   }
 
+
+  /**
+   * {@code bulkLikelihood} as the API sent it, also a value this SDK does not know (then
+   * {@link #getBulkLikelihood()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getBulkLikelihoodRawValue() {
+    if (this.bulkLikelihood == null) {
+      return null;
+    }
+    if (this.bulkLikelihood == BulkLikelihoodEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("bulkLikelihood") instanceof String) {
+      return (String) additionalProperties.get("bulkLikelihood");
+    }
+    return String.valueOf(this.bulkLikelihood.getValue());
+  }
 
   public EnrollmentMethodsResult singleEligible(@javax.annotation.Nullable Boolean singleEligible) {
     this.singleEligible = singleEligible;
@@ -382,6 +425,16 @@ public class EnrollmentMethodsResult {
     this.unavailable = unavailable;
   }
 
+
+  /**
+   * {@code unavailable} as the API sent it, every value as text in the order sent, also values this
+   * SDK does not know (those read {@code UNKNOWN} in {@link #getUnavailable()}). Null when absent or null.
+   */
+  @SuppressWarnings("unchecked")
+  public List<String> getUnavailableRawValues() {
+    return co.astrada.client.EnumValues.raw(this.unavailable, UnavailableEnum.UNKNOWN_DEFAULT_OPEN_API,
+        additionalProperties == null ? null : additionalProperties.get("unavailable"), v -> v.getValue());
+  }
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -519,35 +572,47 @@ public class EnrollmentMethodsResult {
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : EnrollmentMethodsResult.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (jsonElement.getAsJsonObject().get(requiredField) == null && co.astrada.client.Strictness.isStrict()) {
+          throw new co.astrada.client.FieldPathException(requiredField, "required, but missing from the body");
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.has("availableEnrollmentMethods")) {
       // ensure the required json array is present
       if (jsonObj.get("availableEnrollmentMethods") == null) {
-        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+        throw new IllegalArgumentException("The required field `availableEnrollmentMethods` is missing (expected an array)");
       } else if (!jsonObj.get("availableEnrollmentMethods").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `availableEnrollmentMethods` to be an array in the JSON string but got `%s`", jsonObj.get("availableEnrollmentMethods").toString()));
+        throw new co.astrada.client.FieldPathException("availableEnrollmentMethods", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("availableEnrollmentMethods").toString()));
       }
+      }
+      if (jsonObj.has("bulkLikelihood")) {
       if ((jsonObj.get("bulkLikelihood") != null && !jsonObj.get("bulkLikelihood").isJsonNull()) && !jsonObj.get("bulkLikelihood").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bulkLikelihood` to be a primitive type in the JSON string but got `%s`", jsonObj.get("bulkLikelihood").toString()));
+        throw new co.astrada.client.FieldPathException("bulkLikelihood", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("bulkLikelihood").toString()));
       }
       // validate the optional field `bulkLikelihood`
       if (jsonObj.get("bulkLikelihood") != null && !jsonObj.get("bulkLikelihood").isJsonNull()) {
-        BulkLikelihoodEnum.validateJsonElement(jsonObj.get("bulkLikelihood"));
+        co.astrada.client.FieldPathException.at("bulkLikelihood", () -> BulkLikelihoodEnum.validateJsonElement(jsonObj.get("bulkLikelihood")));
       }
+      }
+      if (jsonObj.has("singleEligible")) {
+      }
+      if (jsonObj.has("singleDecision")) {
       // validate the optional field `singleDecision`
       if (jsonObj.get("singleDecision") != null && !jsonObj.get("singleDecision").isJsonNull()) {
-        EnrollmentMethodsResultSingleDecision.validateJsonElement(jsonObj.get("singleDecision"));
+        co.astrada.client.FieldPathException.at("singleDecision", () -> EnrollmentMethodsResultSingleDecision.validateJsonElement(jsonObj.get("singleDecision")));
       }
+      }
+      if (jsonObj.has("binInfo")) {
       // validate the optional field `binInfo`
       if (jsonObj.get("binInfo") != null && !jsonObj.get("binInfo").isJsonNull()) {
-        EnrollmentMethodsResultBinInfo.validateJsonElement(jsonObj.get("binInfo"));
+        co.astrada.client.FieldPathException.at("binInfo", () -> EnrollmentMethodsResultBinInfo.validateJsonElement(jsonObj.get("binInfo")));
       }
+      }
+      if (jsonObj.has("unavailable")) {
       // ensure the optional json data is an array if present
       if (jsonObj.get("unavailable") != null && !jsonObj.get("unavailable").isJsonNull() && !jsonObj.get("unavailable").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `unavailable` to be an array in the JSON string but got `%s`", jsonObj.get("unavailable").toString()));
+        throw new co.astrada.client.FieldPathException("unavailable", String.format(java.util.Locale.ROOT, "expected an array, got `%s`", jsonObj.get("unavailable").toString()));
+      }
       }
   }
 
@@ -601,7 +666,9 @@ public class EnrollmentMethodsResult {
              // serialize additional properties
              if (value.getAdditionalProperties() != null) {
                Set<String> knownEnumFields = new HashSet<String>();
+               if (value.getAvailableEnrollmentMethods() == null || !value.getAvailableEnrollmentMethods().contains(AvailableEnrollmentMethodsEnum.UNKNOWN_DEFAULT_OPEN_API)) knownEnumFields.add("availableEnrollmentMethods");
                if (value.getBulkLikelihood() != BulkLikelihoodEnum.UNKNOWN_DEFAULT_OPEN_API) knownEnumFields.add("bulkLikelihood");
+               if (value.getUnavailable() == null || !value.getUnavailable().contains(UnavailableEnum.UNKNOWN_DEFAULT_OPEN_API)) knownEnumFields.add("unavailable");
                for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
                  if (knownEnumFields.contains(entry.getKey()))
                    continue;
@@ -660,8 +727,14 @@ public class EnrollmentMethodsResult {
                  }
                }
              }
+             if (instance.getAvailableEnrollmentMethods() != null && instance.getAvailableEnrollmentMethods().contains(AvailableEnrollmentMethodsEnum.UNKNOWN_DEFAULT_OPEN_API) && jsonObj.get("availableEnrollmentMethods").isJsonArray()) {
+               instance.putAdditionalProperty("availableEnrollmentMethods", co.astrada.client.EnumValues.texts(jsonObj.get("availableEnrollmentMethods").getAsJsonArray()));
+             }
              if (instance.getBulkLikelihood() == BulkLikelihoodEnum.UNKNOWN_DEFAULT_OPEN_API && jsonObj.get("bulkLikelihood").isJsonPrimitive()) {
                instance.putAdditionalProperty("bulkLikelihood", jsonObj.get("bulkLikelihood").getAsString());
+             }
+             if (instance.getUnavailable() != null && instance.getUnavailable().contains(UnavailableEnum.UNKNOWN_DEFAULT_OPEN_API) && jsonObj.get("unavailable").isJsonArray()) {
+               instance.putAdditionalProperty("unavailable", co.astrada.client.EnumValues.texts(jsonObj.get("unavailable").getAsJsonArray()));
              }
              return instance;
            }
