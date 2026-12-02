@@ -736,11 +736,13 @@
             "description": "Optional filter to retrieve only verifications in the given state.",
             "schema": {
               "type": "string",
+              "x-sdk-enum-type": "CardVerificationState",
               "enum": [
                 "completed",
                 "failed",
                 "in-progress"
-              ]
+              ],
+              "x-sdk-enum-bridge": "CardVerificationState"
             }
           }
         ],
@@ -1430,11 +1432,11 @@
             }
           },
           "400": {
-            "description": "The request failed validation, for example a `bin` that is not 6 to 11 digits or a `subaccountId` that is not a UUID. A `subaccountId` that is not one of your account's subaccounts also gets `400`, with the detail `Given subaccount is not valid`.",
+            "description": "The request failed validation, for example a `bin` that is not 6 to 11 digits, a `bin` that starts with `0`, or a `subaccountId` that is not a UUID. A `subaccountId` that is not one of your account's subaccounts also gets `400`, with the detail `Given subaccount is not valid`. A `bin` whose card network is not Visa, Mastercard or American Express gets `400` with `errorCode` `card_subscription.card_network_not_supported`, with or without `subaccountId`.",
             "content": {
               "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/validation-problem"
+                  "$ref": "#/components/schemas/enrollment-methods-problem"
                 },
                 "examples": {
                   "Example Generic Bad Request Payload Response": {
@@ -1448,6 +1450,9 @@
                       "title": "Bad Request",
                       "detail": "Given subaccount is not valid"
                     }
+                  },
+                  "Card Network Not Supported": {
+                    "$ref": "#/components/examples/card_network_not_supported"
                   }
                 }
               }
@@ -1592,12 +1597,14 @@
             "description": "Only links in this state. `active` and `expired` are told apart by `expiresAt`.",
             "schema": {
               "type": "string",
+              "x-sdk-enum-type": "EnrollmentLinkState",
               "enum": [
                 "active",
                 "used",
                 "revoked",
                 "expired"
-              ]
+              ],
+              "x-sdk-enum-bridge": "EnrollmentLinkState"
             },
             "example": "active"
           },
@@ -2319,11 +2326,13 @@
             "description": "The card's network.",
             "schema": {
               "type": "string",
+              "x-sdk-enum-type": "NetworkCode",
               "enum": [
                 "AMEX",
                 "MASTERCARD",
                 "VISA"
-              ]
+              ],
+              "x-sdk-enum-bridge": "NetworkCode"
             }
           },
           {
@@ -2842,6 +2851,7 @@
                             "name": "Subaccount A",
                             "createdAt": "2024-05-01T17:08:43.810Z",
                             "updatedAt": "2024-05-01T17:08:43.810Z",
+                            "merchantEnrichmentEnabled": false,
                             "configurations": {
                               "VISA": {
                                 "countries": [
@@ -2905,6 +2915,7 @@
                             "name": "Subaccount B",
                             "createdAt": "2024-05-01T17:08:43.810Z",
                             "updatedAt": "2024-05-01T17:08:43.810Z",
+                            "merchantEnrichmentEnabled": false,
                             "configurations": {
                               "VISA": {
                                 "countries": [
@@ -2998,6 +3009,7 @@
         "description": "Creates a new subaccount, allowing you to set network and regional configurations.\n\nEach network's `countries` can be set to either an array of specific ISO 3166 alpha-3 country codes, or the string `\"*\"` to inherit all countries from the parent account's capabilities for that network.\n\nWhen using `\"*\"`, the subaccount will automatically reflect the parent account's current country list. If the parent account's capabilities change, subaccounts configured with `\"*\"` will inherit the updated countries.\n\nThe single and bulk enrollment configurations are optional. Countries are set per network: each one's country list is the network's `countries`, limited to the countries the account allows for that way of enrolling.\nThe supported card types for single and bulk enrollment is CONSUMER, while the supported funding card types is DEBIT. If not provided, the block rules for both card types will default to the parent account's default block rule for that network and enrollment level. A list you send is combined with the account's defaults, so it can add blocks but never remove one of the account's defaults. Visa consumer debit and prepaid cards are blocked at the network level regardless of these settings; see `networkBlockedCards` on the subaccount.\n\nTo set the default rule on the parent account, please reach out to your account manager or support.\n",
         "operationId": "CreateSubaccount",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -3643,16 +3655,34 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/bad-request"
+            "description": "The request body is invalid, or `subaccountId` is not one of your subaccounts.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/validation-problem"
+                },
+                "examples": {
+                  "Unknown subaccount": {
+                    "value": {
+                      "title": "Bad Request",
+                      "detail": "Request parameters are invalid",
+                      "errors": [
+                        {
+                          "title": "Invalid Parameter",
+                          "detail": "Given subaccount does not exist"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/unauthorized"
           },
           "403": {
             "$ref": "#/components/responses/forbidden"
-          },
-          "404": {
-            "$ref": "#/components/responses/not-found"
           },
           "500": {
             "$ref": "#/components/responses/server-error"
@@ -4647,12 +4677,14 @@
             "required": false,
             "schema": {
               "type": "string",
+              "x-sdk-enum-type": "BankTransactionSource",
               "enum": [
                 "PLAID",
                 "UPLOAD",
                 "MASTERCARD_US",
                 "MASTERCARD_EU"
-              ]
+              ],
+              "x-sdk-enum-bridge": "BankTransactionSource"
             }
           },
           {
@@ -5829,12 +5861,14 @@
             "required": false,
             "schema": {
               "type": "string",
+              "x-sdk-enum-type": "BankSubscriptionState",
               "enum": [
                 "active",
                 "error",
                 "auth_required",
                 "disconnected"
-              ]
+              ],
+              "x-sdk-enum-bridge": "BankSubscriptionState"
             }
           },
           {
@@ -6159,7 +6193,7 @@
           "sandbox"
         ],
         "summary": "Simulate a transaction scenario (sandbox only)",
-        "description": "Works in the sandbox only (`https://api.sandbox.astrada.co`). Production\nhas no such call.\n\nRuns a predefined transaction scenario, such as a purchase followed by a\nrefund, on an enrolled card. The call publishes every transaction message\nof the scenario as if a card network had sent them and returns `202\nAccepted` with their ids. The transactions arrive asynchronously through\nthe `transaction.created` and `transaction.updated` webhooks.\n\nThe call does not look the card up first: well-formed ids return `202`\neven when they do not name an enrolled card of your account. If no\ntransaction appears, check that `cardId` is enrolled in `subaccountId`.\n",
+        "description": "Works in the sandbox only (`https://api.sandbox.astrada.co`). Production\nhas no such call.\n\nRuns a predefined transaction scenario, such as a purchase followed by a\nrefund, on an enrolled card. The call publishes every transaction message\nof the scenario as if a card network had sent them and returns `202\nAccepted` with their ids. The transactions arrive asynchronously through\nthe `transaction.created` and `transaction.updated` webhooks.\n\nThe call uses `cards:read`, if your access token has it, to read the\ncard. When the request has no `network`, the scenario then runs on the\ncard's own network, so message times look the way production sends\nthem for that network. The response says which network was used in\n`network`, and where it came from in `networkSource`.\n\nA card that is read but belongs to another subaccount than\n`subaccountId` is refused with `422`, and nothing is published. When\nthe card cannot be read (the token lacks `cards:read`, the card is not\nfound, or the read fails), the call still returns `202` and runs on\nthe scenario's own default network, with `networkSource` set to\n`scenarioDefault`. If no transaction appears, check that `cardId` is\nenrolled in `subaccountId`.\n",
         "operationId": "SimulateTransactionScenario",
         "requestBody": {
           "required": true,
@@ -6200,7 +6234,23 @@
                             "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
                           ]
                         }
-                      ]
+                      ],
+                      "network": "MASTERCARD",
+                      "networkSource": "card"
+                    }
+                  },
+                  "Example Response When The Card Cannot Be Read": {
+                    "value": {
+                      "transactions": [
+                        {
+                          "messageIds": [
+                            "3c7d9e1f-2a4b-4c6d-8e0f-1a2b3c4d5e6f",
+                            "7f8e9d0c-1b2a-4394-8576-a5b4c3d2e1f0"
+                          ]
+                        }
+                      ],
+                      "network": "VISA",
+                      "networkSource": "scenarioDefault"
                     }
                   }
                 }
@@ -6215,6 +6265,9 @@
           },
           "403": {
             "$ref": "#/components/responses/forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessable-entity"
           },
           "500": {
             "$ref": "#/components/responses/server-error"
@@ -6438,6 +6491,7 @@
         "required": false,
         "schema": {
           "type": "string",
+          "x-sdk-enum-type": "CardSubscriptionState",
           "enum": [
             "pending",
             "active",
@@ -6445,7 +6499,8 @@
             "expired",
             "reqSCA",
             "failed-to-create"
-          ]
+          ],
+          "x-sdk-enum-bridge": "CardSubscriptionState"
         },
         "example": "active"
       },
@@ -6529,10 +6584,12 @@
           "type": "array",
           "items": {
             "type": "string",
+            "x-sdk-enum-type": "CardSubscriptionExpand",
             "enum": [
               "card",
               "cardholder"
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardSubscriptionExpand"
           }
         },
         "style": "form",
@@ -6577,7 +6634,7 @@
       "country": {
         "in": "query",
         "name": "country",
-        "description": "The card country of issuance following ISO 3166 alpha-3",
+        "description": "Only return cards issued in this country, as an upper-case ISO 3166-1 alpha-3 code (for\nexample `USA` or `DNK`). The match is exact, and a code no card has returns an empty page.\n",
         "required": false,
         "schema": {
           "type": "string",
@@ -6589,7 +6646,8 @@
             "PRT",
             "BEL",
             "SGP"
-          ]
+          ],
+          "x-sdk-compat-deprecated": "The API takes any value here now; this enum keeps the values the SDK released, until the next major version."
         },
         "example": "USA"
       },
@@ -6624,9 +6682,11 @@
           "type": "array",
           "items": {
             "type": "string",
+            "x-sdk-enum-type": "CardExpand",
             "enum": [
               "cardholder"
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardExpand"
           }
         },
         "style": "form",
@@ -6771,11 +6831,13 @@
         "required": false,
         "schema": {
           "type": "string",
+          "x-sdk-enum-type": "SortOrder",
           "enum": [
             "asc",
             "desc"
           ],
-          "default": "desc"
+          "default": "desc",
+          "x-sdk-enum-bridge": "SortOrder"
         },
         "example": "desc"
       },
@@ -6788,11 +6850,13 @@
           "type": "array",
           "items": {
             "type": "string",
+            "x-sdk-enum-type": "TransactionExpand",
             "enum": [
               "cardSubscription",
               "card",
               "cardholder"
-            ]
+            ],
+            "x-sdk-enum-bridge": "TransactionExpand"
           }
         },
         "style": "form",
@@ -6905,11 +6969,13 @@
         "required": false,
         "schema": {
           "type": "string",
+          "x-sdk-enum-type": "BankLinkState",
           "enum": [
             "pending",
             "completed",
             "expired"
-          ]
+          ],
+          "x-sdk-enum-bridge": "BankLinkState"
         },
         "example": "completed"
       },
@@ -6933,11 +6999,13 @@
         "required": false,
         "schema": {
           "type": "string",
+          "x-sdk-enum-type": "BankAccountState",
           "enum": [
             "active",
             "auth_required",
             "disconnected"
-          ]
+          ],
+          "x-sdk-enum-bridge": "BankAccountState"
         },
         "example": "active"
       },
@@ -7021,10 +7089,12 @@
         "required": false,
         "schema": {
           "type": "string",
+          "x-sdk-enum-type": "BankTransactionType",
           "enum": [
             "debit",
             "credit"
-          ]
+          ],
+          "x-sdk-enum-bridge": "BankTransactionType"
         },
         "example": "debit"
       },
@@ -7056,7 +7126,7 @@
       "card-transaction-id": {
         "in": "query",
         "name": "cardTransactionId",
-        "description": "Filter by card transaction identifier",
+        "description": "Filter by the matched card transaction message's id, the `cardTransactionId` of a match. It is the `id` carried by `transactionmessage.created` and appears in `_embedded.messages[].id` on a transaction; it is not the transaction's own `id`.",
         "required": false,
         "schema": {
           "type": "string",
@@ -7071,12 +7141,14 @@
         "required": false,
         "schema": {
           "type": "string",
+          "x-sdk-enum-type": "TransactionMatchConfidence",
           "enum": [
             "HIGH",
             "MEDIUM",
             "LOW"
           ],
-          "default": "MEDIUM"
+          "default": "MEDIUM",
+          "x-sdk-enum-bridge": "TransactionMatchConfidence"
         },
         "example": "MEDIUM"
       }
@@ -7356,15 +7428,20 @@
           "network": {
             "type": "string",
             "nullable": true,
+            "x-sdk-enum-type": "Network",
             "enum": [
               "visa",
               "mastercard",
-              "amex"
+              "amex",
+              null
             ],
-            "description": "The card network that processes payments for this card. `null` occurs only on\nbank-derived cards whose institution cannot reveal the network from bank data, until\nthe card is PAN-enrolled (upgrade-in-place).\n"
+            "description": "The card network that processes payments for this card. `null` occurs only on\nbank-derived cards whose institution cannot reveal the network from bank data, until\nthe card is PAN-enrolled (upgrade-in-place).\n",
+            "x-sdk-enum-bridge": "Network"
           },
           "country": {
             "type": "string",
+            "description": "The country of issuance for this card, as an ISO 3166-1 alpha-3 code. Any valid code can\nappear, so read this as an open string and accept codes your integration does not know.\n",
+            "example": "USA",
             "enum": [
               "USA",
               "CAN",
@@ -7377,7 +7454,7 @@
               "BEL",
               "SGP"
             ],
-            "description": "The country of issuance for this card following ISO 3166 alpha-3."
+            "x-sdk-compat-deprecated": "The API takes any value here now; this enum keeps the values the SDK released, until the next major version; read the value as text with getCountryRawValue()"
           },
           "createdAt": {
             "description": "Date and time when this resource was created, in UTC, following ISO 8601 format.",
@@ -7417,6 +7494,7 @@
       "card-subscription-deactivation-reason": {
         "type": "string",
         "description": "Why a card subscription was deactivated, as given by the customer in the deactivation request.\n\n- `card_lost`: the cardholder lost the card.\n- `card_stolen`: the card was stolen.\n- `card_replaced`: the card was reissued or replaced with a new card number.\n- `card_closed`: the issuer or bank closed the card or its account.\n- `cardholder_offboarded`: the cardholder no longer works for the business.\n- `organization_offboarded`: the business no longer uses your platform.\n- `suspected_fraud`: the card is suspected of fraudulent use.\n- `duplicate_enrollment`: the card was enrolled more than once.\n- `no_longer_needed`: the card no longer needs to share data.\n- `other`: any other reason.\n\nNew values may be added later. Handle a value you don't recognize as `other`.\n",
+        "x-sdk-enum-type": "CardSubscriptionDeactivationReason",
         "enum": [
           "card_lost",
           "card_stolen",
@@ -7480,6 +7558,7 @@
           "state": {
             "type": "string",
             "description": "State of the subscription. `active` and `pending` subscriptions are both considered enrolled in Astrada's\nplatform. A `pending` subscription is enrolled from a network roster while the card is still inactive at the\nnetwork (e.g. Mastercard Smart Data `I` status): it is customer-visible but has not yet received a\ntransaction. It exits only by promotion to `active` (a later roster `active` record or the card's first\nclearing transaction), explicit deactivation, or expiry. Virtual cards are excluded from `pending` enrollment.\n\n`creating` and `deactivating` are short-lived. `creating` appears while a `cardholder-single` subscription is\nbeing set up with the network; it then becomes `reqSCA` or `failed-to-create`. `deactivating` appears while\na `network-bulk` subscription is being ended with the network; it then becomes `deactivated`. When you read\neither one, read the subscription again later. Neither can be used as a `state` filter.\n",
+            "x-sdk-enum-type": "CardSubscriptionState",
             "enum": [
               "creating",
               "pending",
@@ -7489,7 +7568,8 @@
               "expired",
               "reqSCA",
               "failed-to-create"
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardSubscriptionState"
           },
           "deactivationReason": {
             "allOf": [
@@ -7524,11 +7604,13 @@
           "enrollmentType": {
             "type": "string",
             "description": "The flow that led to the creation of the card subscription. `cardholder-single` refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. `network-bulk` refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. `bank-feed` refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of `network-bulk`, with `bankAccountId` as the back-reference. A `cardholder-single` Visa or Mastercard subscription becomes `network-bulk`, keeping its id, when the same card later arrives in a network bulk feed on its subaccount; it can then no longer be deactivated with `PATCH`.",
+            "x-sdk-enum-type": "EnrollmentType",
             "enum": [
               "cardholder-single",
               "network-bulk",
               "bank-feed"
-            ]
+            ],
+            "x-sdk-enum-bridge": "EnrollmentType"
           },
           "createdAt": {
             "description": "Date and time when this resource was created, in UTC, following ISO 8601 format.",
@@ -7660,9 +7742,11 @@
         "properties": {
           "state": {
             "type": "string",
+            "x-sdk-enum-type": "CardSubscriptionState",
             "enum": [
               "deactivated"
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardSubscriptionState"
           },
           "deactivationReason": {
             "allOf": [
@@ -7685,6 +7769,10 @@
             "enum": [
               "Conflict"
             ]
+          },
+          "status": {
+            "type": "integer",
+            "description": "The HTTP status code of the response, repeated in the body."
           },
           "currentValue": {
             "type": "string",
@@ -7710,6 +7798,10 @@
             "enum": [
               "Unprocessable Entity"
             ]
+          },
+          "status": {
+            "type": "integer",
+            "description": "The HTTP status code of the response, repeated in the body."
           }
         },
         "required": [
@@ -7772,6 +7864,7 @@
           "category": {
             "description": "Stable, provider-agnostic failure category an integrator can branch on without\nenumerating raw issuer codes.\n",
             "type": "string",
+            "x-sdk-enum-type": "FailureReasonCategory",
             "enum": [
               "authentication_declined",
               "authentication_canceled",
@@ -7783,7 +7876,8 @@
               "not_supported",
               "temporary_issue",
               "processing_error"
-            ]
+            ],
+            "x-sdk-enum-bridge": "FailureReasonCategory"
           },
           "description": {
             "description": "Human-readable explanation of the failure, safe to relay to the cardholder.",
@@ -7843,6 +7937,7 @@
           "type": {
             "description": "How the card was verified. `3DS`: the cardholder went through 3-D Secure. The other values\nmean no 3-D Secure was done: the issuer or our provider did not ask for it, or your risk tier\nlet the card through (`AUTOMATIC_BYPASS`), Astrada staff verified it (`MANUAL_BYPASS`), or it\nis a published test card (`TEST_CARD_BYPASS`).\n",
             "type": "string",
+            "x-sdk-enum-type": "CardVerificationType",
             "enum": [
               "3DS",
               "AUTOMATIC_BYPASS",
@@ -7855,12 +7950,14 @@
               "MANUAL_BYPASS",
               "TEST_CARD_BYPASS",
               "UNKNOWN_DEFAULT_OPEN_API"
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardVerificationType"
           },
           "currentStepId": {
             "description": "The identifier of the next step the client should execute. `null` when\nthe verification has no follow-up step; typically because the issuer\nsupports frictionless authentication, or because the card did not\nrequire interactive 3DS. When `null`, `state` will be `completed` on the\ncreation response and clients should not call any `/steps/...` endpoint.\n\nOn retrieved/listed verifications, `currentStepId` is also `null` with\n`state: failed` when the card was declined synchronously at creation\n(the creation call returned `400`, and the attempt is persisted as a\nfailed verification with its `failureReason`).\n\nFor the HIGHEST tier, a frictionless 3DS outcome does NOT complete the\nverification: it returns `stripe-holds-pending` (the cardholder must\ninitiate two small verification holds via `/steps/place-holds`), which\nthen advances to `stripe-amount-confirm` (the cardholder reads the two\namounts back via `/steps/amount-confirm`).\n",
             "type": "string",
             "nullable": true,
+            "x-sdk-enum-type": "CardVerificationStepId",
             "enum": [
               "fingerprint",
               "challenge",
@@ -7868,16 +7965,19 @@
               "stripe-holds-pending",
               "stripe-amount-confirm",
               null
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardVerificationStepId"
           },
           "state": {
             "description": "Current Verification state",
             "type": "string",
+            "x-sdk-enum-type": "CardVerificationState",
             "enum": [
               "completed",
               "failed",
               "in-progress"
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardVerificationState"
           },
           "clientSecret": {
             "description": "Stripe SetupIntent or PaymentIntent client secret, used by the client to run `stripe.handleNextAction`. Returned whenever the verification is on the Stripe 3DS step; on the creation response (`POST /card-verifications/3ds`) and on the retrieve response (`GET /card-verifications/3ds/{verificationId}`) while `currentStepId` is `stripe-3ds`.",
@@ -7891,11 +7991,13 @@
             "description": "The 3DS authentication flow attested by the issuer, surfaced at the terminal state.\n`challenge` = the cardholder actively authenticated; `frictionless` = the issuer approved\nwithout interaction; `null` = 3DS was not engaged (e.g. a low-risk automatic skip).\n",
             "type": "string",
             "nullable": true,
+            "x-sdk-enum-type": "CardVerificationAuthenticationFlow",
             "enum": [
               "challenge",
               "frictionless",
               null
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardVerificationAuthenticationFlow"
           },
           "failureReason": {
             "allOf": [
@@ -8089,9 +8191,9 @@
         ],
         "properties": {
           "bin": {
-            "description": "The card's Bank Identification Number (BIN), consisting of the first 6 to 11 digits of the card number. Providing more digits yields more precise results: for example, two cards that share the same 6-digit BIN may support different enrollment methods. Send as many digits as you have, up to 11. For Mastercard, 8 digits or fewer can match several card ranges; when those ranges disagree, `bulkLikelihood` is capped at `medium` (a `proven` BIN keeps `proven`), and at `medium` a Mastercard card is not offered `network-bulk`.",
+            "description": "The card's Bank Identification Number (BIN), consisting of the first 6 to 11 digits of the card number. Providing more digits yields more precise results: for example, two cards that share the same 6-digit BIN may support different enrollment methods. Send as many digits as you have, up to 11. For Mastercard, 8 digits or fewer can match several card ranges; when those ranges disagree, `bulkLikelihood` is capped at `medium` (a `proven` BIN keeps `proven`), and at `medium` a Mastercard card is not offered `network-bulk`. No card number starts with `0`, so a `bin` that starts with `0` gets `400`.",
             "type": "string",
-            "pattern": "^\\d{6,11}$"
+            "pattern": "^[1-9]\\d{5,10}$"
           },
           "subaccountId": {
             "description": "The subaccount the card would enroll under. With it, the response adds `singleDecision` when the subaccount's controls can be run. It must be one of your account's subaccounts, otherwise the request gets `400`. With an enrollment link session's token it must be the session's own subaccount, otherwise the request gets `403`.",
@@ -8114,6 +8216,7 @@
           "reason": {
             "type": "string",
             "description": "Why single enrollment is refused. Present only when `allowed` is `false`. A control's refusal is named before `coverage`. Each control's reason stands for the refusal that control gives on `POST /card-subscriptions`, shown in parentheses. `bank-enrollment-required`: the subaccount's `enrollmentPolicy.bankEnrollment` is `amex-visa` and this Visa card is not classified as business (`card_subscription.subaccount_blocking_card_type` with `reasonCode` `card_subscription.bank_enrollment_required`). `card-type`: the subaccount's single-enrollment `blockedCardTypes` holds the card's type (`card_subscription.subaccount_blocking_card_type`). `funding-type`: its `blockedFundingCardTypes` holds the card's funding type (`card_subscription.subaccount_blocking_card_funding_type`). `issuer-country`: `enforceIssuerCountry` is on and the card's issuing country is unknown or not one of the subaccount's single-enrollment countries (`card_subscription.subaccount_blocking_card_country`). `network-rule`: a rule in the subaccount's `networkBlockedCards` matches the card (`card_subscription.network_blocking_card`). `coverage`: every control passes, but the card's own `singleEligible` is `false`, for example for any American Express card.",
+            "x-sdk-enum-type": "EnrollmentMethodsResultSingleDecisionReason",
             "enum": [
               "bank-enrollment-required",
               "card-type",
@@ -8121,7 +8224,8 @@
               "issuer-country",
               "network-rule",
               "coverage"
-            ]
+            ],
+            "x-sdk-enum-bridge": "EnrollmentMethodsResultSingleDecisionReason"
           }
         }
       },
@@ -8143,25 +8247,30 @@
           "type": {
             "type": "string",
             "description": "The card type (e.g., COMMERCIAL, CORPORATE, CONSUMER, SMALL_BUSINESS). Omitted when the reference data does not classify the BIN.",
+            "x-sdk-enum-type": "CardType",
             "enum": [
               "COMMERCIAL",
               "CORPORATE",
               "CONSUMER",
               "SMALL_BUSINESS"
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardType"
           },
           "fundingType": {
             "type": "string",
             "description": "The card funding type (e.g., prepaid, debit, credit). Omitted when the reference data does not classify the BIN.",
+            "x-sdk-enum-type": "FundingType",
             "enum": [
               "CREDIT",
               "DEBIT",
               "PREPAID"
-            ]
+            ],
+            "x-sdk-enum-bridge": "FundingType"
           },
           "cardCategory": {
             "type": "string",
             "description": "The card's classification, with the values of `cardCategory` on `GET /bin-lookup`. More specific than `type`, and set for many BINs where `type` is omitted. `UNKNOWN` means the card data does not classify the BIN. Omitted when there is no value. For Mastercard it is present only when the response falls back to stored card data.",
+            "x-sdk-enum-type": "CardCategory",
             "enum": [
               "CONSUMER",
               "BUSINESS",
@@ -8172,7 +8281,8 @@
               "PREPAID",
               "SPECIALTY",
               "UNKNOWN"
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardCategory"
           }
         }
       },
@@ -8187,22 +8297,26 @@
             "type": "array",
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "EnrollmentType",
               "enum": [
                 "network-bulk",
                 "cardholder-single"
-              ]
+              ],
+              "x-sdk-enum-bridge": "EnrollmentType"
             }
           },
           "bulkLikelihood": {
             "description": "Graded likelihood that network-bulk enrollment will succeed for this BIN. A country-coverage veto forces `none`. Omitted when it could not be determined for this request; `unavailable` then lists it. `none` is only returned when it was established, never because the data was unavailable. Whether `network-bulk` is offered is in `availableEnrollmentMethods`: for Visa and Mastercard cards it needs `high` or `proven`.",
             "type": "string",
+            "x-sdk-enum-type": "BulkLikelihood",
             "enum": [
               "proven",
               "high",
               "medium",
               "low",
               "none"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BulkLikelihood"
           },
           "singleEligible": {
             "description": "Whether cardholder-single enrollment is supported for this BIN. When the response has `singleDecision`, it equals `singleDecision.allowed`.",
@@ -8226,6 +8340,40 @@
           }
         }
       },
+      "fine-grained-error": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "errorCode": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail",
+          "title",
+          "type",
+          "errorCode"
+        ]
+      },
+      "enrollment-methods-problem": {
+        "description": "A `400 Bad Request` body from `POST /enrollment-methods`: a validation problem, or a problem with\n`errorCode` `card_subscription.card_network_not_supported` when the BIN's card network is not\nsupported.\n",
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/validation-problem"
+          },
+          {
+            "$ref": "#/components/schemas/fine-grained-error"
+          }
+        ]
+      },
       "enrollment-link-createdBy": {
         "type": "object",
         "required": [
@@ -8234,12 +8382,14 @@
         "properties": {
           "via": {
             "type": "string",
+            "x-sdk-enum-type": "EnrollmentLinkCreatedVia",
             "enum": [
               "api",
               "sdk",
               "staff"
             ],
-            "description": "- `api`: `POST /enrollment-links` with `subaccounts:write`.\n- `staff`: `POST /enrollment-links` with Astrada's `accounts:write`.\n- `sdk`: `POST /subaccounts/{subaccountId}/team-link`, the route for the SDK's\n  \"Invite your team\" ending.\n"
+            "description": "- `api`: `POST /enrollment-links` with `subaccounts:write`.\n- `staff`: `POST /enrollment-links` with Astrada's `accounts:write`.\n- `sdk`: `POST /subaccounts/{subaccountId}/team-link`, the route for the SDK's\n  \"Invite your team\" ending.\n",
+            "x-sdk-enum-bridge": "EnrollmentLinkCreatedVia"
           },
           "clientId": {
             "type": "string",
@@ -8276,11 +8426,13 @@
           },
           "kind": {
             "type": "string",
+            "x-sdk-enum-type": "EnrollmentLinkKind",
             "enum": [
               "cardholder",
               "team"
             ],
-            "description": "- `cardholder`: a personal link for one employee. It allows up to 5 session starts and\n  is used up by the first session that completes something.\n- `team`: a link to share with a team. Every session start counts as a use, up to\n  `maxUses`.\n"
+            "description": "- `cardholder`: a personal link for one employee. It allows up to 5 session starts and\n  is used up by the first session that completes something.\n- `team`: a link to share with a team. Every session start counts as a use, up to\n  `maxUses`.\n",
+            "x-sdk-enum-bridge": "EnrollmentLinkKind"
           },
           "subaccountId": {
             "type": "string",
@@ -8296,13 +8448,15 @@
           },
           "state": {
             "type": "string",
+            "x-sdk-enum-type": "EnrollmentLinkState",
             "enum": [
               "active",
               "used",
               "revoked",
               "expired"
             ],
-            "description": "- `active`: sessions can start.\n- `used`: a personal link whose session completed something.\n- `revoked`: revoked with `POST /enrollment-links/{linkId}/revoke` or by deleting its\n  subaccount. Team links revoked by the former five-active-link limit on\n  `POST /subaccounts/{subaccountId}/team-link` stay revoked.\n- `expired`: an active link past `expiresAt`.\n"
+            "description": "- `active`: sessions can start.\n- `used`: a personal link whose session completed something.\n- `revoked`: revoked with `POST /enrollment-links/{linkId}/revoke` or by deleting its\n  subaccount. Team links revoked by the former five-active-link limit on\n  `POST /subaccounts/{subaccountId}/team-link` stay revoked.\n- `expired`: an active link past `expiresAt`.\n",
+            "x-sdk-enum-bridge": "EnrollmentLinkState"
           },
           "expiresAt": {
             "type": "string",
@@ -8474,11 +8628,13 @@
           },
           "kind": {
             "type": "string",
+            "x-sdk-enum-type": "EnrollmentLinkKind",
             "enum": [
               "cardholder",
               "team"
             ],
-            "description": "`cardholder` for a personal link, `team` for a team link."
+            "description": "`cardholder` for a personal link, `team` for a team link.",
+            "x-sdk-enum-bridge": "EnrollmentLinkKind"
           },
           "customerReferenceId": {
             "type": "string",
@@ -8608,10 +8764,12 @@
           },
           "code": {
             "type": "string",
+            "x-sdk-enum-type": "EnrollmentLinkConflictCode",
             "enum": [
               "ENROLLMENT_LINKS_NOT_ENABLED",
               "CARD_ENROLLMENT_OFF"
-            ]
+            ],
+            "x-sdk-enum-bridge": "EnrollmentLinkConflictCode"
           }
         },
         "required": [
@@ -8705,12 +8863,14 @@
           },
           "state": {
             "type": "string",
+            "x-sdk-enum-type": "EnrollmentLinkSessionState",
             "enum": [
               "open",
               "completed",
               "expired"
             ],
-            "description": "- `open`: started and not yet completed.\n- `completed`: the page reported the session's outcome.\n- `expired`: an open session past `expiresAt`. It can no longer complete.\n"
+            "description": "- `open`: started and not yet completed.\n- `completed`: the page reported the session's outcome.\n- `expired`: an open session past `expiresAt`. It can no longer complete.\n",
+            "x-sdk-enum-bridge": "EnrollmentLinkSessionState"
           },
           "startedAt": {
             "type": "string",
@@ -8812,44 +8972,54 @@
           },
           "network": {
             "type": "string",
+            "x-sdk-enum-type": "NetworkCode",
+            "x-sdk-enum-description": "A card network as an upper-case code, the form that network bulk feeds, bulk enrollments, bulk confirmations and sandbox simulations use.",
             "enum": [
               "AMEX",
               "MASTERCARD",
               "VISA"
             ],
-            "description": "The network where the feed belongs."
+            "description": "The network where the feed belongs.",
+            "x-sdk-enum-bridge": "NetworkCode"
           },
           "networkReference": {
             "$ref": "#/components/schemas/network-reference"
           },
           "state": {
             "type": "string",
+            "x-sdk-enum-type": "NetworkBulkFeedState",
             "enum": [
               "submitted",
               "active",
               "deactivated",
               "failed"
             ],
-            "description": "The state of the network bulk feed entity.\n\n> **Note**: The `failed` state is currently only applicable to VISA bulk feeds.\n"
+            "description": "The state of the network bulk feed entity.\n\n> **Note**: The `failed` state is currently only applicable to VISA bulk feeds.\n",
+            "x-sdk-enum-bridge": "NetworkBulkFeedState"
           },
           "type": {
             "type": "string",
             "nullable": true,
+            "x-sdk-enum-type": "NetworkBulkFeedType",
             "enum": [
               "GL",
               "SMARTDATA",
               "VBDS",
-              "VCF"
+              "VCF",
+              null
             ],
-            "description": "The feed's delivery rail. Always set for `AMEX` (`GL`) and `MASTERCARD`\n(`SMARTDATA`), and for a `VISA` feed created with an explicit type.\n\n`null` while a `VISA` feed created without a type is still discovering\nits rail: it stays `submitted` and becomes `VBDS` or `VCF` (and\n`active`) as soon as a VBDS connection or a VCF file confirms the rail.\nThe `networkbulkfeed.statechanged` webhook for that transition carries\nthe resolved value.\n"
+            "description": "The feed's delivery rail. Always set for `AMEX` (`GL`) and `MASTERCARD`\n(`SMARTDATA`), and for a `VISA` feed created with an explicit type.\n\n`null` while a `VISA` feed created without a type is still discovering\nits rail: it stays `submitted` and becomes `VBDS` or `VCF` (and\n`active`) as soon as a VBDS connection or a VCF file confirms the rail.\nThe `networkbulkfeed.statechanged` webhook for that transition carries\nthe resolved value.\n",
+            "x-sdk-enum-bridge": "NetworkBulkFeedType"
           },
           "panFormat": {
             "type": "string",
+            "x-sdk-enum-type": "PanFormat",
             "enum": [
               "encrypted",
               "tokenized"
             ],
-            "description": "The PAN format of the feed's card data: `encrypted` (raw PAN) or\n`tokenized` (Amex network token / `tokenizedId`).\n\nOutside the sandbox environment this is derived internally at feed\ncreation (determined by Astrada from the network/file signals, never\naccepted on the create request) and defaults to `encrypted`. In the\nsandbox environment it may be set explicitly on the create request for\n`type: GL` (AMEX) feeds only, so the Simulate flow can register a\ntokenized feed (see `panFormat` on `POST /network-bulk-feeds`). It is\nalways returned on the feed representation.\n"
+            "description": "The PAN format of the feed's card data: `encrypted` (raw PAN) or\n`tokenized` (Amex network token / `tokenizedId`).\n\nOutside the sandbox environment this is derived internally at feed\ncreation (determined by Astrada from the network/file signals, never\naccepted on the create request) and defaults to `encrypted`. In the\nsandbox environment it may be set explicitly on the create request for\n`type: GL` (AMEX) feeds only, so the Simulate flow can register a\ntokenized feed (see `panFormat` on `POST /network-bulk-feeds`). It is\nalways returned on the feed representation.\n",
+            "x-sdk-enum-bridge": "PanFormat"
           },
           "errorReason": {
             "type": "string",
@@ -8960,10 +9130,12 @@
           "panFormat": {
             "description": "Sandbox only. Selects how card numbers arrive for this feed:\n`encrypted` (raw PAN) or `tokenized` (Amex network token /\n`tokenizedId`). Only valid for `type: GL` (AMEX) feeds.\nRequests containing this field outside the sandbox\nenvironment, or for any non-GL feed type, are rejected with\na 400. When omitted, the feed defaults to `encrypted`.\n",
             "type": "string",
+            "x-sdk-enum-type": "PanFormat",
             "enum": [
               "encrypted",
               "tokenized"
-            ]
+            ],
+            "x-sdk-enum-bridge": "PanFormat"
           }
         },
         "required": [
@@ -8983,17 +9155,21 @@
               "network": {
                 "description": "The network that the feed belongs",
                 "type": "string",
+                "x-sdk-enum-type": "NetworkCode",
                 "enum": [
                   "AMEX"
-                ]
+                ],
+                "x-sdk-enum-bridge": "NetworkCode"
               },
               "type": {
                 "description": "The type of card network's bulk enrollment feed",
                 "type": "string",
+                "x-sdk-enum-type": "NetworkBulkFeedType",
                 "enum": [
                   "GL"
                 ],
-                "default": "GL"
+                "default": "GL",
+                "x-sdk-enum-bridge": "NetworkBulkFeedType"
               }
             },
             "required": [
@@ -9014,17 +9190,21 @@
               "network": {
                 "description": "The network that the feed belongs",
                 "type": "string",
+                "x-sdk-enum-type": "NetworkCode",
                 "enum": [
                   "MASTERCARD"
-                ]
+                ],
+                "x-sdk-enum-bridge": "NetworkCode"
               },
               "type": {
                 "description": "The type of card network's bulk enrollment feed",
                 "type": "string",
+                "x-sdk-enum-type": "NetworkBulkFeedType",
                 "enum": [
                   "SMARTDATA"
                 ],
-                "default": "SMARTDATA"
+                "default": "SMARTDATA",
+                "x-sdk-enum-bridge": "NetworkBulkFeedType"
               }
             },
             "required": [
@@ -9045,17 +9225,21 @@
               "network": {
                 "description": "The network that the feed belongs",
                 "type": "string",
+                "x-sdk-enum-type": "NetworkCode",
                 "enum": [
                   "VISA"
-                ]
+                ],
+                "x-sdk-enum-bridge": "NetworkCode"
               },
               "type": {
                 "description": "Optional. The Visa rail this feed is delivered on. Omit it and\nAstrada discovers the rail: the feed is registered on both VBDS\nand VCF, `type` is `null` while the feed is `submitted`, and it\nbecomes `VBDS` or `VCF` when the first delivery (a VBDS\nconnection or a VCF file) confirms the rail. Pass `VBDS` or `VCF`\nto pin the feed to one rail instead. Without a type the\n`networkReference` must be the full RPIC\n(`RegionId_ProcessorId_IssuerId_CompanyId`).\n",
                 "type": "string",
+                "x-sdk-enum-type": "NetworkBulkFeedType",
                 "enum": [
                   "VBDS",
                   "VCF"
-                ]
+                ],
+                "x-sdk-enum-bridge": "NetworkBulkFeedType"
               }
             },
             "required": [
@@ -9231,11 +9415,13 @@
           "network": {
             "description": "The network of the card program.",
             "type": "string",
+            "x-sdk-enum-type": "NetworkCode",
             "enum": [
               "AMEX",
               "MASTERCARD",
               "VISA"
-            ]
+            ],
+            "x-sdk-enum-bridge": "NetworkCode"
           },
           "bin": {
             "description": "The leading 6 to 11 digits of the card that opened the kickoff.",
@@ -9257,6 +9443,7 @@
           "cardCountBand": {
             "description": "Optional. The estimated number of cards in the program, as a band. An estimate helps the bank size the file.",
             "type": "string",
+            "x-sdk-enum-type": "CardCountBand",
             "enum": [
               "1-50",
               "51-250",
@@ -9273,7 +9460,8 @@
               "BAND_5001_25000",
               "BAND_25000_PLUS",
               "UNKNOWN_DEFAULT_OPEN_API"
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardCountBand"
           },
           "cardCount": {
             "description": "Optional. The estimated number of cards in the program. When sent, it decides the stored `cardCountBand`, even if `cardCountBand` is also sent.",
@@ -9284,10 +9472,12 @@
           "outreach": {
             "description": "Who contacts the bank. `astrada`: Astrada reaches out to the bank, copying the\ncompany and the card admin. `self`: the company emails the bank itself and\ncopies onboarding@astrada.co so Astrada can guide the setup.\n",
             "type": "string",
+            "x-sdk-enum-type": "NetworkBulkEnrollmentOutreach",
             "enum": [
               "astrada",
               "self"
-            ]
+            ],
+            "x-sdk-enum-bridge": "NetworkBulkEnrollmentOutreach"
           },
           "consent": {
             "$ref": "#/components/schemas/network-bulk-enrollment-create-params-consent"
@@ -9448,12 +9638,14 @@
           },
           "network": {
             "type": "string",
+            "x-sdk-enum-type": "NetworkCode",
             "enum": [
               "AMEX",
               "MASTERCARD",
               "VISA"
             ],
-            "description": "The network of the card program."
+            "description": "The network of the card program.",
+            "x-sdk-enum-bridge": "NetworkCode"
           },
           "bin": {
             "type": "string",
@@ -9475,6 +9667,7 @@
           "cardCountBand": {
             "type": "string",
             "nullable": true,
+            "x-sdk-enum-type": "CardCountBand",
             "enum": [
               "1-50",
               "51-250",
@@ -9493,27 +9686,32 @@
               "BAND_25000_PLUS",
               "UNKNOWN_DEFAULT_OPEN_API"
             ],
-            "description": "The estimated number of cards in the program, as a band. `null` when not provided."
+            "description": "The estimated number of cards in the program, as a band. `null` when not provided.",
+            "x-sdk-enum-bridge": "CardCountBand"
           },
           "outreach": {
             "type": "string",
+            "x-sdk-enum-type": "NetworkBulkEnrollmentOutreach",
             "enum": [
               "astrada",
               "self"
             ],
-            "description": "Who contacts the bank. `astrada`: Astrada reaches out to the bank, copying the\ncompany and the card admin. `self`: the company emails the bank itself and copies\nonboarding@astrada.co so Astrada can guide the setup.\n"
+            "description": "Who contacts the bank. `astrada`: Astrada reaches out to the bank, copying the\ncompany and the card admin. `self`: the company emails the bank itself and copies\nonboarding@astrada.co so Astrada can guide the setup.\n",
+            "x-sdk-enum-bridge": "NetworkBulkEnrollmentOutreach"
           },
           "consent": {
             "$ref": "#/components/schemas/network-bulk-enrollment-consent"
           },
           "state": {
             "type": "string",
+            "x-sdk-enum-type": "NetworkBulkEnrollmentState",
             "enum": [
               "requested",
               "feed-created",
               "cancelled"
             ],
-            "description": "`requested` until a network bulk feed is registered with this enrollment's id,\nthen `feed-created`. Astrada does not set `cancelled` today. A kickoff that is never\nfollowed by a feed keeps `requested`, also after its 90 days (see\n`POST /network-bulk-enrollments`).\n"
+            "description": "`requested` until a network bulk feed is registered with this enrollment's id,\nthen `feed-created`. Astrada does not set `cancelled` today. A kickoff that is never\nfollowed by a feed keeps `requested`, also after its 90 days (see\n`POST /network-bulk-enrollments`).\n",
+            "x-sdk-enum-bridge": "NetworkBulkEnrollmentState"
           },
           "networkBulkFeedId": {
             "type": "string",
@@ -9591,20 +9789,24 @@
           },
           "network": {
             "type": "string",
+            "x-sdk-enum-type": "NetworkCode",
             "enum": [
               "AMEX",
               "MASTERCARD",
               "VISA"
             ],
-            "description": "The network of the open kickoff, the same as the request's."
+            "description": "The network of the open kickoff, the same as the request's.",
+            "x-sdk-enum-bridge": "NetworkCode"
           },
           "state": {
             "type": "string",
+            "x-sdk-enum-type": "NetworkBulkEnrollmentState",
             "enum": [
               "requested",
               "feed-created"
             ],
-            "description": "The open kickoff's state. `requested`: it was created less than 90 days ago and no\nfeed has been registered against it yet. `feed-created`: a feed was registered against\nit and that feed is live.\n"
+            "description": "The open kickoff's state. `requested`: it was created less than 90 days ago and no\nfeed has been registered against it yet. `feed-created`: a feed was registered against\nit and that feed is live.\n",
+            "x-sdk-enum-bridge": "NetworkBulkEnrollmentState"
           },
           "networkBulkFeedId": {
             "type": "string",
@@ -9653,11 +9855,13 @@
           },
           "state": {
             "type": "string",
+            "x-sdk-enum-type": "NetworkBulkEnrollmentState",
             "enum": [
               "requested",
               "feed-created"
             ],
-            "description": "The open kickoff's state. `requested`: it was created less than 90 days ago and no feed\nis registered yet. `feed-created`: its feed is registered and live. Present only when\n`open` is `true`.\n"
+            "description": "The open kickoff's state. `requested`: it was created less than 90 days ago and no feed\nis registered yet. `feed-created`: its feed is registered and live. Present only when\n`open` is `true`.\n",
+            "x-sdk-enum-bridge": "NetworkBulkEnrollmentState"
           },
           "requestedAt": {
             "type": "string",
@@ -9735,11 +9939,13 @@
           "network": {
             "description": "The network of the card program.",
             "type": "string",
+            "x-sdk-enum-type": "NetworkCode",
             "enum": [
               "AMEX",
               "MASTERCARD",
               "VISA"
-            ]
+            ],
+            "x-sdk-enum-bridge": "NetworkCode"
           },
           "bin": {
             "description": "Exactly the first 8 digits of the card number. Never send the full card number.",
@@ -9749,6 +9955,7 @@
           "grade": {
             "description": "The bulk likelihood grade your client saw for this BIN, as returned in `bulkLikelihood` by `POST /enrollment-methods`. Send it whenever that response had one. Leave it out (or send `unchecked`) only when the response had no `bulkLikelihood` because it could not be determined; the request is then stored as `unchecked`.",
             "type": "string",
+            "x-sdk-enum-type": "BulkLikelihood",
             "enum": [
               "proven",
               "high",
@@ -9756,7 +9963,8 @@
               "low",
               "none",
               "unchecked"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BulkLikelihood"
           },
           "binInfo": {
             "$ref": "#/components/schemas/network-bulk-confirmation-create-params-binInfo"
@@ -9869,12 +10077,14 @@
           },
           "network": {
             "type": "string",
+            "x-sdk-enum-type": "NetworkCode",
             "enum": [
               "AMEX",
               "MASTERCARD",
               "VISA"
             ],
-            "description": "The network of the card program."
+            "description": "The network of the card program.",
+            "x-sdk-enum-bridge": "NetworkCode"
           },
           "bin": {
             "type": "string",
@@ -9883,6 +10093,7 @@
           },
           "grade": {
             "type": "string",
+            "x-sdk-enum-type": "BulkLikelihood",
             "enum": [
               "proven",
               "high",
@@ -9891,7 +10102,8 @@
               "none",
               "unchecked"
             ],
-            "description": "The bulk likelihood grade the client saw for this BIN, as sent on the create request. `unchecked` when the request had no grade because it could not be determined."
+            "description": "The bulk likelihood grade the client saw for this BIN, as sent on the create request. `unchecked` when the request had no grade because it could not be determined.",
+            "x-sdk-enum-bridge": "BulkLikelihood"
           },
           "binInfo": {
             "$ref": "#/components/schemas/network-bulk-confirmation-binInfo"
@@ -9961,12 +10173,14 @@
           },
           "network": {
             "type": "string",
+            "x-sdk-enum-type": "NetworkCode",
             "enum": [
               "AMEX",
               "MASTERCARD",
               "VISA"
             ],
-            "description": "The network of the open request, the same as the request's."
+            "description": "The network of the open request, the same as the request's.",
+            "x-sdk-enum-bridge": "NetworkCode"
           },
           "state": {
             "type": "string",
@@ -10020,6 +10234,8 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "description": "Country code following ISO 3166-1 alpha-3. The set of codes grows as Astrada adds\ncoverage, so read this as an open string and accept codes your integration does not know.\n",
+              "example": "GBR",
               "enum": [
                 "USA",
                 "CAN",
@@ -10057,7 +10273,7 @@
                 "PRT",
                 "BEL"
               ],
-              "description": "Country Code following ISO 3166 alpha-3"
+              "x-sdk-compat-deprecated": "The API takes any value here now; this enum keeps the values the SDK released, until the next major version; read the values as text with getCountriesRawValues()"
             }
           },
           "blockedCardTypes": {
@@ -10066,9 +10282,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "CardType",
               "enum": [
                 "CONSUMER"
-              ]
+              ],
+              "x-sdk-enum-bridge": "CardType"
             }
           },
           "blockedFundingCardTypes": {
@@ -10077,9 +10295,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "FundingType",
               "enum": [
                 "DEBIT"
-              ]
+              ],
+              "x-sdk-enum-bridge": "FundingType"
             }
           }
         },
@@ -10098,6 +10318,8 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "description": "Country code following ISO 3166-1 alpha-3. The set of codes grows as Astrada adds\ncoverage, so read this as an open string and accept codes your integration does not know.\n",
+              "example": "GBR",
               "enum": [
                 "USA",
                 "CAN",
@@ -10128,7 +10350,7 @@
                 "BEL",
                 "SGP"
               ],
-              "description": "Country Code following ISO 3166 alpha-3"
+              "x-sdk-compat-deprecated": "The API takes any value here now; this enum keeps the values the SDK released, until the next major version; read the values as text with getCountriesRawValues()"
             }
           },
           "blockedCardTypes": {
@@ -10137,9 +10359,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "CardType",
               "enum": [
                 "CONSUMER"
-              ]
+              ],
+              "x-sdk-enum-bridge": "CardType"
             }
           },
           "blockedFundingCardTypes": {
@@ -10148,9 +10372,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "FundingType",
               "enum": [
                 "DEBIT"
-              ]
+              ],
+              "x-sdk-enum-bridge": "FundingType"
             }
           }
         },
@@ -10169,6 +10395,8 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "description": "Country code following ISO 3166-1 alpha-3. The set of codes grows as Astrada adds\ncoverage, so read this as an open string and accept codes your integration does not know.\n",
+              "example": "GBR",
               "enum": [
                 "USA",
                 "CAN",
@@ -10209,7 +10437,7 @@
                 "BEL",
                 "SGP"
               ],
-              "description": "Country Code following ISO 3166 alpha-3"
+              "x-sdk-compat-deprecated": "The API takes any value here now; this enum keeps the values the SDK released, until the next major version; read the values as text with getCountriesRawValues()"
             }
           },
           "single-enrollment": {
@@ -10234,6 +10462,8 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "description": "Country code following ISO 3166-1 alpha-3. The set of codes grows as Astrada adds\ncoverage, so read this as an open string and accept codes your integration does not know.\n",
+              "example": "GBR",
               "enum": [
                 "USA",
                 "CAN",
@@ -10259,7 +10489,7 @@
                 "AUS",
                 "NZL"
               ],
-              "description": "Country Code following ISO 3166 alpha-3"
+              "x-sdk-compat-deprecated": "The API takes any value here now; this enum keeps the values the SDK released, until the next major version; read the values as text with getCountriesRawValues()"
             }
           },
           "blockedCardTypes": {
@@ -10268,9 +10498,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "CardType",
               "enum": [
                 "CONSUMER"
-              ]
+              ],
+              "x-sdk-enum-bridge": "CardType"
             }
           },
           "blockedFundingCardTypes": {
@@ -10279,9 +10511,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "FundingType",
               "enum": [
                 "DEBIT"
-              ]
+              ],
+              "x-sdk-enum-bridge": "FundingType"
             }
           }
         },
@@ -10300,6 +10534,8 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "description": "Country code following ISO 3166-1 alpha-3. The set of codes grows as Astrada adds\ncoverage, so read this as an open string and accept codes your integration does not know.\n",
+              "example": "GBR",
               "enum": [
                 "USA",
                 "CAN",
@@ -10323,7 +10559,7 @@
                 "NZL",
                 "SGP"
               ],
-              "description": "Country Code following ISO 3166 alpha-3"
+              "x-sdk-compat-deprecated": "The API takes any value here now; this enum keeps the values the SDK released, until the next major version; read the values as text with getCountriesRawValues()"
             }
           },
           "blockedCardTypes": {
@@ -10332,9 +10568,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "CardType",
               "enum": [
                 "CONSUMER"
-              ]
+              ],
+              "x-sdk-enum-bridge": "CardType"
             }
           },
           "blockedFundingCardTypes": {
@@ -10343,9 +10581,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "FundingType",
               "enum": [
                 "DEBIT"
-              ]
+              ],
+              "x-sdk-enum-bridge": "FundingType"
             }
           }
         },
@@ -10364,6 +10604,8 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "description": "Country code following ISO 3166-1 alpha-3. The set of codes grows as Astrada adds\ncoverage, so read this as an open string and accept codes your integration does not know.\n",
+              "example": "GBR",
               "enum": [
                 "USA",
                 "CAN",
@@ -10390,7 +10632,7 @@
                 "NZL",
                 "SGP"
               ],
-              "description": "Country Code following ISO 3166 alpha-3"
+              "x-sdk-compat-deprecated": "The API takes any value here now; this enum keeps the values the SDK released, until the next major version; read the values as text with getCountriesRawValues()"
             }
           },
           "single-enrollment": {
@@ -10415,6 +10657,8 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "description": "Country code following ISO 3166-1 alpha-3. The set of codes grows as Astrada adds\ncoverage, so read this as an open string and accept codes your integration does not know.\n",
+              "example": "GBR",
               "enum": [
                 "USA",
                 "CAN",
@@ -10422,7 +10666,7 @@
                 "ITA",
                 "SWE"
               ],
-              "description": "Country Code following ISO 3166 alpha-3"
+              "x-sdk-compat-deprecated": "The API takes any value here now; this enum keeps the values the SDK released, until the next major version; read the values as text with getCountriesRawValues()"
             }
           },
           "blockedCardTypes": {
@@ -10431,9 +10675,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "CardType",
               "enum": [
                 "CONSUMER"
-              ]
+              ],
+              "x-sdk-enum-bridge": "CardType"
             }
           },
           "blockedFundingCardTypes": {
@@ -10442,9 +10688,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "FundingType",
               "enum": [
                 "DEBIT"
-              ]
+              ],
+              "x-sdk-enum-bridge": "FundingType"
             }
           }
         },
@@ -10463,6 +10711,8 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "description": "Country code following ISO 3166-1 alpha-3. The set of codes grows as Astrada adds\ncoverage, so read this as an open string and accept codes your integration does not know.\n",
+              "example": "GBR",
               "enum": [
                 "USA",
                 "CAN",
@@ -10472,7 +10722,7 @@
                 "AUS",
                 "NZL"
               ],
-              "description": "Country Code following ISO 3166 alpha-3"
+              "x-sdk-compat-deprecated": "The API takes any value here now; this enum keeps the values the SDK released, until the next major version; read the values as text with getCountriesRawValues()"
             }
           },
           "blockedCardTypes": {
@@ -10481,9 +10731,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "CardType",
               "enum": [
                 "CONSUMER"
-              ]
+              ],
+              "x-sdk-enum-bridge": "CardType"
             }
           },
           "blockedFundingCardTypes": {
@@ -10492,9 +10744,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "FundingType",
               "enum": [
                 "DEBIT"
-              ]
+              ],
+              "x-sdk-enum-bridge": "FundingType"
             }
           }
         },
@@ -10513,6 +10767,8 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "description": "Country code following ISO 3166-1 alpha-3. The set of codes grows as Astrada adds\ncoverage, so read this as an open string and accept codes your integration does not know.\n",
+              "example": "GBR",
               "enum": [
                 "USA",
                 "CAN",
@@ -10522,7 +10778,7 @@
                 "AUS",
                 "NZL"
               ],
-              "description": "Country Code following ISO 3166 alpha-3"
+              "x-sdk-compat-deprecated": "The API takes any value here now; this enum keeps the values the SDK released, until the next major version; read the values as text with getCountriesRawValues()"
             }
           },
           "single-enrollment": {
@@ -10644,13 +10900,16 @@
           "stripeValidationLevel": {
             "type": "string",
             "nullable": true,
+            "x-sdk-enum-type": "VerificationPolicyStripeValidationLevel",
             "enum": [
               "HIGHEST",
               "HIGH",
               "MEDIUM",
-              "LOW"
+              "LOW",
+              null
             ],
-            "description": "Routes card verifications through Stripe at the specified risk tier when set.\n`null` (or absent) routes through Astrada's default card check for the network.\n\nTiers (increasing strictness):\n  * `LOW`: internal-only; 3DS engaged only when risk/regulation requires it; issuer-unsupported\n    soft declines are tolerated. Cannot be self-assigned via this endpoint.\n  * `MEDIUM`: 3DS when the card provider's checks or regulation call for it; the standard tier\n    to opt into.\n  * `HIGH`: 3DS plus a transient authorization hold (no settled charge) and added fraud signals.\n  * `HIGHEST`: 3DS challenge; if the issuer approves frictionlessly, a two-hold confirmation\n    becomes a mandatory second factor. See the \"HIGHEST Verification\" guide.\n\nNetwork note: Visa uses Stripe at every set tier; Mastercard uses its network 3DS at all tiers and\nengages Stripe only at `HIGHEST` (for the two-hold second factor).\n\nResolution: the subaccount value is operative at request time; the account-level value is the\ninheritance source applied when a subaccount is created, not a live fallback.\n"
+            "description": "Routes card verifications through Stripe at the specified risk tier when set.\n`null` (or absent) routes through Astrada's default card check for the network.\n\nTiers (increasing strictness):\n  * `LOW`: internal-only; 3DS engaged only when risk/regulation requires it; issuer-unsupported\n    soft declines are tolerated. Cannot be self-assigned via this endpoint.\n  * `MEDIUM`: 3DS when the card provider's checks or regulation call for it; the standard tier\n    to opt into.\n  * `HIGH`: 3DS plus a transient authorization hold (no settled charge) and added fraud signals.\n  * `HIGHEST`: 3DS challenge; if the issuer approves frictionlessly, a two-hold confirmation\n    becomes a mandatory second factor. See the \"HIGHEST Verification\" guide.\n\nNetwork note: Visa uses Stripe at every set tier; Mastercard uses its network 3DS at all tiers and\nengages Stripe only at `HIGHEST` (for the two-hold second factor).\n\nResolution: the subaccount value is operative at request time; the account-level value is the\ninheritance source applied when a subaccount is created, not a live fallback.\n",
+            "x-sdk-enum-bridge": "VerificationPolicyStripeValidationLevel"
           },
           "sandbox": {
             "type": "boolean",
@@ -10674,12 +10933,14 @@
           "cardType": {
             "type": "string",
             "description": "The BIN `type` this rule blocks.",
+            "x-sdk-enum-type": "CardType",
             "enum": [
               "COMMERCIAL",
               "CORPORATE",
               "CONSUMER",
               "SMALL_BUSINESS"
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardType"
           },
           "fundingTypes": {
             "type": "array",
@@ -10687,11 +10948,13 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "FundingType",
               "enum": [
                 "CREDIT",
                 "DEBIT",
                 "PREPAID"
-              ]
+              ],
+              "x-sdk-enum-bridge": "FundingType"
             }
           }
         }
@@ -10776,13 +11039,16 @@
           "bankEnrollment": {
             "type": "string",
             "nullable": true,
+            "x-sdk-enum-type": "EnrollmentPolicyBankEnrollment",
             "enum": [
               "off",
               "amex-only",
               "amex-visa",
-              "on"
+              "on",
+              null
             ],
-            "description": "Unified-SDK rail: offer bank linking. `on` = offered for every network that can link a bank (a route after the card number in SDK v2, a chooser tile in SDK v1); `amex-only` = reachable only via the American Express card number; `amex-visa` = the American Express route plus the Visa rule below (an interim mode while a program's Visa approval is pending; still reachable only through the card number; expected to be retired once approval lands: do not build long-lived integrations on it); `off` = disabled. Resolution: live per-field override-fallback, except for the two account settings at the end of this description.\n\nUnder `amex-visa`, `POST /card-subscriptions` single-enrolls a Visa card only when its BIN is classified as business: a `cardCategory` of `BUSINESS`, `CORPORATE`, `FLEET` or `PURCHASING`, or, when `cardCategory` is absent or `UNKNOWN`, a `type` of `COMMERCIAL`, `CORPORATE` or `SMALL_BUSINESS` (the fields `GET /bin-lookup` returns). It refuses every other Visa card with `403`. Unless another enrollment control refuses the card first, the code is `card_subscription.subaccount_blocking_card_type` and the body adds `reasonCode: card_subscription.bank_enrollment_required` and `cardClass`, the class the rule read (`CONSUMER`, `PREPAID`, `GIFT`, `SPECIALTY`, or `UNCLASSIFIED` when the BIN has no class). A refused credit card can enroll through bank linking (`POST /bank-links`) instead, and the unified SDK sends it there itself; the SDK offers no bank route to a debit or prepaid Visa card. `POST /enrollment-methods` with a `subaccountId` names this refusal `bank-enrollment-required` in `singleDecision.reason`. Bulk enrollment is not affected.\n\nRollout note for `amex-visa`: SDK bundles released before this value treat it as\n`off` (lenient parsing turns an unknown rail value into the safest mode), and\n`off` disables bank linking ENTIRELY: a program sitting on `amex-only` that is\nflipped early does not merely miss the new Visa pivot, it loses its existing\nAmerican Express pivot and Amex cards cannot enroll at all. The SDK deploy must\nprecede flipping any account or subaccount to this value, and rolling the SDK\nbundle back while accounts still carry `amex-visa` re-opens the same hazard in\nreverse.\n\nAstrada can lock the account's value: while `bankEnrollmentLocked` is `true`, the\naccount's `bankEnrollment` applies to every subaccount.\n\nAn `amex-visa` set on the account applies to every subaccount too, with or without the lock: subaccount reads return `amex-visa` whatever the subaccount stores. Stored subaccount values are kept.\n"
+            "description": "Unified-SDK rail: offer bank linking. `on` = offered for every network that can link a bank (a route after the card number in SDK v2, a chooser tile in SDK v1); `amex-only` = reachable only via the American Express card number; `amex-visa` = the American Express route plus the Visa rule below (an interim mode while a program's Visa approval is pending; still reachable only through the card number; expected to be retired once approval lands: do not build long-lived integrations on it); `off` = disabled. Resolution: live per-field override-fallback, except for the two account settings at the end of this description.\n\nUnder `amex-visa`, `POST /card-subscriptions` single-enrolls a Visa card only when its BIN is classified as business: a `cardCategory` of `BUSINESS`, `CORPORATE`, `FLEET` or `PURCHASING`, or, when `cardCategory` is absent or `UNKNOWN`, a `type` of `COMMERCIAL`, `CORPORATE` or `SMALL_BUSINESS` (the fields `GET /bin-lookup` returns). It refuses every other Visa card with `403`. Unless another enrollment control refuses the card first, the code is `card_subscription.subaccount_blocking_card_type` and the body adds `reasonCode: card_subscription.bank_enrollment_required` and `cardClass`, the class the rule read (`CONSUMER`, `PREPAID`, `GIFT`, `SPECIALTY`, or `UNCLASSIFIED` when the BIN has no class). A refused credit card can enroll through bank linking (`POST /bank-links`) instead, and the unified SDK sends it there itself; the SDK offers no bank route to a debit or prepaid Visa card. `POST /enrollment-methods` with a `subaccountId` names this refusal `bank-enrollment-required` in `singleDecision.reason`. Bulk enrollment is not affected.\n\nRollout note for `amex-visa`: SDK bundles released before this value treat it as\n`off` (lenient parsing turns an unknown rail value into the safest mode), and\n`off` disables bank linking ENTIRELY: a program sitting on `amex-only` that is\nflipped early does not merely miss the new Visa pivot, it loses its existing\nAmerican Express pivot and Amex cards cannot enroll at all. The SDK deploy must\nprecede flipping any account or subaccount to this value, and rolling the SDK\nbundle back while accounts still carry `amex-visa` re-opens the same hazard in\nreverse.\n\nAstrada can lock the account's value: while `bankEnrollmentLocked` is `true`, the\naccount's `bankEnrollment` applies to every subaccount.\n\nAn `amex-visa` set on the account applies to every subaccount too, with or without the lock: subaccount reads return `amex-visa` whatever the subaccount stores. Stored subaccount values are kept.\n",
+            "x-sdk-enum-bridge": "EnrollmentPolicyBankEnrollment"
           },
           "bankEnrollmentLocked": {
             "type": "boolean",
@@ -10792,12 +11058,15 @@
           "bulkEnrollment": {
             "type": "string",
             "nullable": true,
+            "x-sdk-enum-type": "EnrollmentPolicyBulkEnrollment",
             "enum": [
               "off",
               "suggested",
-              "forced"
+              "forced",
+              null
             ],
-            "description": "Unified-SDK rail: offer network bulk-feed enrollment for bulk-capable programs.\n`suggested` = the bulk flow (the kickoff form in SDK v2, a wizard in SDK v1) offered\nnext to a connect-this-card-now option; `forced` = the bulk flow\nis the only path for bulk-capable cards; `off` = no bulk routing (direct card\nform). Supersedes the deprecated `bulkEnrollmentEnabled` boolean; when both are\nset, the SDK prefers this field. Resolution: live per-field override-fallback.\n"
+            "description": "Unified-SDK rail: offer network bulk-feed enrollment for bulk-capable programs.\n`suggested` = the bulk flow (the kickoff form in SDK v2, a wizard in SDK v1) offered\nnext to a connect-this-card-now option; `forced` = the bulk flow\nis the only path for bulk-capable cards; `off` = no bulk routing (direct card\nform). Supersedes the deprecated `bulkEnrollmentEnabled` boolean; when both are\nset, the SDK prefers this field. Resolution: live per-field override-fallback.\n",
+            "x-sdk-enum-bridge": "EnrollmentPolicyBulkEnrollment"
           }
         }
       },
@@ -10840,11 +11109,13 @@
             "minItems": 1,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "BankLinkAccountType",
               "enum": [
                 "checking",
                 "savings",
                 "credit"
-              ]
+              ],
+              "x-sdk-enum-bridge": "BankLinkAccountType"
             },
             "description": "Account types selectable during bank linking. Enforced by the provider at link-token\ncreation (Plaid account_filters: checking/savings → depository subtypes, credit →\ncredit card); institutions offering none of the allowed types are hidden from\ninstitution search. Default: `[credit]`.\n"
           },
@@ -10866,21 +11137,26 @@
             "minItems": 1,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "BankLinkProvider",
               "enum": [
                 "plaid",
                 "mastercard"
-              ]
+              ],
+              "x-sdk-enum-bridge": "BankLinkProvider"
             },
             "description": "Open-banking provider allowlist for bank-link creation. Unset/`null` = unrestricted:\nthe client's requested `provider` governs, bounded only by which providers are\nenabled on the platform. Set: a `POST /bank-links` requesting a provider outside the\nlist is rejected with `400`.\n\nThe `mastercard` provider is not yet available in every environment. In an environment\nwithout it, a `mastercard` link is refused with `400` `PROVIDER_NOT_SUPPORTED_FOR_COUNTRY`.\n"
           },
           "defaultProvider": {
             "type": "string",
             "nullable": true,
+            "x-sdk-enum-type": "BankLinkProvider",
             "enum": [
               "plaid",
-              "mastercard"
+              "mastercard",
+              null
             ],
-            "description": "Provider used when `POST /bank-links` doesn't name one. Unset/`null` = the system\ndefault (`plaid`).\n"
+            "description": "Provider used when `POST /bank-links` doesn't name one. Unset/`null` = the system\ndefault (`plaid`).\n",
+            "x-sdk-enum-bridge": "BankLinkProvider"
           },
           "defaultCountryCode": {
             "type": "string",
@@ -10902,21 +11178,25 @@
             "description": "The channels a consent may come from. A consent from any other channel fails with `consent_channel_not_allowed`.",
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "ConsentChannel",
               "enum": [
                 "sdk-unified",
                 "sdk-legacy",
                 "api"
-              ]
+              ],
+              "x-sdk-enum-bridge": "ConsentChannel"
             }
           },
           "mode": {
             "type": "string",
+            "x-sdk-enum-type": "ConsentPolicyMode",
             "enum": [
               "off",
               "log",
               "enforce"
             ],
-            "description": "`off` records nothing, `log` records without refusing, `enforce` refuses a missing or\nfailing consent. What each mode answers: [When consent is required](https://docs.astrada.co/docs/direct-api-card-enrollment-integration#when-consent-is-required).\n"
+            "description": "`off` records nothing, `log` records without refusing, `enforce` refuses a missing or\nfailing consent. What each mode answers: [When consent is required](https://docs.astrada.co/docs/direct-api-card-enrollment-integration#when-consent-is-required).\n",
+            "x-sdk-enum-bridge": "ConsentPolicyMode"
           }
         },
         "example": {
@@ -10974,6 +11254,11 @@
           "enforceIssuerCountry": {
             "type": "boolean",
             "description": "Whether card enrollment is restricted to issuer countries within the account's\ncapabilities. Account-level setting, resolved onto the subaccount at read time;\nthere is no subaccount-level override, so the subaccount never stores its own\nvalue. Absent on the subaccount list; `false` when the account has not enabled it.\n"
+          },
+          "merchantEnrichmentEnabled": {
+            "type": "boolean",
+            "description": "Whether merchant enrichment is on for this subaccount. Off by default. Astrada turns it\non for an account on request; a subaccount created after that starts with the account's\nvalue. A subaccount can't have it on while its account has it off. Sent on every\nsubaccount read, including the list; set it through the create and update requests.\n",
+            "example": false
           },
           "networkBlockedCards": {
             "type": "object",
@@ -11063,6 +11348,7 @@
         "uniqueItems": true,
         "items": {
           "type": "string",
+          "x-sdk-enum-type": "Country",
           "enum": [
             "USA",
             "CAN",
@@ -11102,7 +11388,8 @@
             "PRT",
             "BEL",
             "SGP"
-          ]
+          ],
+          "x-sdk-enum-bridge": "Country"
         }
       },
       "countries-wildcard": {
@@ -11126,9 +11413,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "CardType",
               "enum": [
                 "CONSUMER"
-              ]
+              ],
+              "x-sdk-enum-bridge": "CardType"
             }
           },
           "blockedFundingCardTypes": {
@@ -11137,9 +11426,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "FundingType",
               "enum": [
                 "DEBIT"
-              ]
+              ],
+              "x-sdk-enum-bridge": "FundingType"
             }
           }
         }
@@ -11153,9 +11444,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "CardType",
               "enum": [
                 "CONSUMER"
-              ]
+              ],
+              "x-sdk-enum-bridge": "CardType"
             }
           },
           "blockedFundingCardTypes": {
@@ -11164,9 +11457,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "FundingType",
               "enum": [
                 "DEBIT"
-              ]
+              ],
+              "x-sdk-enum-bridge": "FundingType"
             }
           }
         }
@@ -11194,6 +11489,7 @@
         "uniqueItems": true,
         "items": {
           "type": "string",
+          "x-sdk-enum-type": "Country",
           "enum": [
             "USA",
             "CAN",
@@ -11219,7 +11515,8 @@
             "AUS",
             "NZL",
             "SGP"
-          ]
+          ],
+          "x-sdk-enum-bridge": "Country"
         }
       },
       "mastercard-countries-or-wildcard": {
@@ -11238,9 +11535,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "CardType",
               "enum": [
                 "CONSUMER"
-              ]
+              ],
+              "x-sdk-enum-bridge": "CardType"
             }
           },
           "blockedFundingCardTypes": {
@@ -11249,9 +11548,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "FundingType",
               "enum": [
                 "DEBIT"
-              ]
+              ],
+              "x-sdk-enum-bridge": "FundingType"
             }
           }
         }
@@ -11265,9 +11566,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "CardType",
               "enum": [
                 "CONSUMER"
-              ]
+              ],
+              "x-sdk-enum-bridge": "CardType"
             }
           },
           "blockedFundingCardTypes": {
@@ -11276,9 +11579,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "FundingType",
               "enum": [
                 "DEBIT"
-              ]
+              ],
+              "x-sdk-enum-bridge": "FundingType"
             }
           }
         }
@@ -11306,6 +11611,7 @@
         "uniqueItems": true,
         "items": {
           "type": "string",
+          "x-sdk-enum-type": "Country",
           "enum": [
             "USA",
             "CAN",
@@ -11314,7 +11620,8 @@
             "SWE",
             "AUS",
             "NZL"
-          ]
+          ],
+          "x-sdk-enum-bridge": "Country"
         }
       },
       "amex-countries-or-wildcard": {
@@ -11333,9 +11640,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "CardType",
               "enum": [
                 "CONSUMER"
-              ]
+              ],
+              "x-sdk-enum-bridge": "CardType"
             }
           },
           "blockedFundingCardTypes": {
@@ -11344,9 +11653,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "FundingType",
               "enum": [
                 "DEBIT"
-              ]
+              ],
+              "x-sdk-enum-bridge": "FundingType"
             }
           }
         }
@@ -11360,9 +11671,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "CardType",
               "enum": [
                 "CONSUMER"
-              ]
+              ],
+              "x-sdk-enum-bridge": "CardType"
             }
           },
           "blockedFundingCardTypes": {
@@ -11371,9 +11684,11 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "FundingType",
               "enum": [
                 "DEBIT"
-              ]
+              ],
+              "x-sdk-enum-bridge": "FundingType"
             }
           }
         }
@@ -11488,23 +11803,29 @@
           "bankEnrollment": {
             "type": "string",
             "nullable": true,
+            "x-sdk-enum-type": "EnrollmentPolicyBankEnrollment",
             "enum": [
               "off",
               "amex-only",
               "amex-visa",
-              "on"
+              "on",
+              null
             ],
-            "description": "Whether the unified SDK offers bank linking. In SDK v2 the bank link is a route after the card number, not a separate tile: `on` offers it for every network that can link a bank (SDK v1 shows a chooser tile instead); `amex-only` keeps it reachable only via the American Express card number; `amex-visa` is the American Express route plus a Visa rule: a Visa card enrolls through `POST /card-subscriptions` only when it is classified as business, and the SDK sends every other Visa card to the bank route, except a debit or prepaid one (a temporary mode for programs whose Visa approval is pending: expect it to be retired once approval lands; do not build long-lived integrations on it); `off` disables it (American Express cards then can't enroll unless a bulk program qualifies).\n\nBefore setting `amex-visa`, confirm with your Astrada contact that the\nSDK release supporting it is live: older SDK bundles treat unknown rail\nvalues as `off`, which disables bank linking entirely, the existing\nAmerican Express pivot included.\n\nAstrada can lock the account's `bankEnrollment`: the subaccount's\n`enrollmentPolicy` then returns `bankEnrollmentLocked: true`. While it is\nlocked, the account's value applies. The value you set here is kept, and\nhas no effect until the lock is removed.\n\nAn `amex-visa` set on the account applies to every subaccount in the same way, without a lock: the subaccount's `enrollmentPolicy` returns `amex-visa` whatever value you set here. The value you set is kept, and has no effect while the account's value is `amex-visa`.\n"
+            "description": "Whether the unified SDK offers bank linking. In SDK v2 the bank link is a route after the card number, not a separate tile: `on` offers it for every network that can link a bank (SDK v1 shows a chooser tile instead); `amex-only` keeps it reachable only via the American Express card number; `amex-visa` is the American Express route plus a Visa rule: a Visa card enrolls through `POST /card-subscriptions` only when it is classified as business, and the SDK sends every other Visa card to the bank route, except a debit or prepaid one (a temporary mode for programs whose Visa approval is pending: expect it to be retired once approval lands; do not build long-lived integrations on it); `off` disables it (American Express cards then can't enroll unless a bulk program qualifies).\n\nBefore setting `amex-visa`, confirm with your Astrada contact that the\nSDK release supporting it is live: older SDK bundles treat unknown rail\nvalues as `off`, which disables bank linking entirely, the existing\nAmerican Express pivot included.\n\nAstrada can lock the account's `bankEnrollment`: the subaccount's\n`enrollmentPolicy` then returns `bankEnrollmentLocked: true`. While it is\nlocked, the account's value applies. The value you set here is kept, and\nhas no effect until the lock is removed.\n\nAn `amex-visa` set on the account applies to every subaccount in the same way, without a lock: the subaccount's `enrollmentPolicy` returns `amex-visa` whatever value you set here. The value you set is kept, and has no effect while the account's value is `amex-visa`.\n",
+            "x-sdk-enum-bridge": "EnrollmentPolicyBankEnrollment"
           },
           "bulkEnrollment": {
             "type": "string",
             "nullable": true,
+            "x-sdk-enum-type": "EnrollmentPolicyBulkEnrollment",
             "enum": [
               "off",
               "suggested",
-              "forced"
+              "forced",
+              null
             ],
-            "description": "Whether the unified SDK offers network bulk-feed enrollment for\nbulk-capable programs. In SDK v2 the bulk flow is the kickoff form, reached\nfrom the program screen or the callout after the card number (SDK v1 shows a\nbulk wizard). `suggested` offers it next to a connect-this-card-now option;\n`forced` makes it the only path for bulk-capable cards; `off` skips bulk\nrouting entirely (direct card form).\n"
+            "description": "Whether the unified SDK offers network bulk-feed enrollment for\nbulk-capable programs. In SDK v2 the bulk flow is the kickoff form, reached\nfrom the program screen or the callout after the card number (SDK v1 shows a\nbulk wizard). `suggested` offers it next to a connect-this-card-now option;\n`forced` makes it the only path for bulk-capable cards; `off` skips bulk\nrouting entirely (direct card form).\n",
+            "x-sdk-enum-bridge": "EnrollmentPolicyBulkEnrollment"
           }
         }
       },
@@ -11527,6 +11848,10 @@
           },
           "enrollmentPolicy": {
             "$ref": "#/components/schemas/customer-enrollment-policy"
+          },
+          "merchantEnrichmentEnabled": {
+            "type": "boolean",
+            "description": "Turn merchant enrichment on or off for this subaccount. Turning it on works only when\nAstrada has turned it on for your account (on request); otherwise the request is refused.\nTurning it off always works. Leave it out to keep the current value.\n"
           }
         }
       },
@@ -11620,6 +11945,10 @@
           },
           "configurations": {
             "$ref": "#/components/schemas/create-subaccount-configurations"
+          },
+          "merchantEnrichmentEnabled": {
+            "type": "boolean",
+            "description": "Turn merchant enrichment on or off for this subaccount. Turning it on works only when\nAstrada has turned it on for your account (on request); otherwise the request is refused.\nTurning it off always works. Leave it out to take the account's value.\n"
           }
         },
         "required": [
@@ -11766,12 +12095,14 @@
           "status": {
             "type": "string",
             "description": "A semantic understanding of the state of the transaction within the transaction lifecycle. `VOIDED` is not final: a clearing can still arrive after a full reversal, and the transaction then moves to `SETTLED` at the cleared amount. [Learn More](https://docs.astrada.co/docs/transaction)",
+            "x-sdk-enum-type": "TransactionStatus",
             "enum": [
               "PENDING",
               "VOIDED",
               "DECLINED",
               "SETTLED"
-            ]
+            ],
+            "x-sdk-enum-bridge": "TransactionStatus"
           },
           "transactionCurrency": {
             "type": "string",
@@ -11794,6 +12125,7 @@
           "transactionType": {
             "type": "string",
             "description": "The `transactionType` of the transaction's first message (see the transaction message). Absent when that message had none.",
+            "x-sdk-enum-type": "TransactionType",
             "enum": [
               "DEBIT_01",
               "DEBIT_02",
@@ -11805,7 +12137,8 @@
               "TRANSFER_01",
               "ADMIN_01",
               "ADMIN_02"
-            ]
+            ],
+            "x-sdk-enum-bridge": "TransactionType"
           },
           "createdAt": {
             "description": "Date and time when this resource was created, in UTC, following ISO 8601 format.",
@@ -11956,11 +12289,13 @@
         "properties": {
           "provider": {
             "type": "string",
+            "x-sdk-enum-type": "TransactionMessageBankDataProvider",
             "enum": [
               "plaid",
               "mastercard-open-finance"
             ],
-            "description": "Open banking provider that observed the bank transaction. `mastercard-open-finance` appears once the Mastercard rail is enabled for the subaccount; the payload shape is identical across providers."
+            "description": "Open banking provider that observed the bank transaction. `mastercard-open-finance` appears once the Mastercard rail is enabled for the subaccount; the payload shape is identical across providers.",
+            "x-sdk-enum-bridge": "TransactionMessageBankDataProvider"
           },
           "bankTransactionId": {
             "type": "string",
@@ -12010,7 +12345,7 @@
             "type": "number",
             "nullable": true,
             "example": 0.64,
-            "description": "The issuer-reported discount that the merchant netted from the settled amount. Today this is populated for Corpay fleet fuel coupons on Mastercard SmartData clearings. It is a positive amount in the message's `cardholderBillingCurrency`. The parent transaction's `cardholderBillingSettledAmount` is grossed up to the pre-discount statement figure, so `discountAmount` is informational. Use it to reconcile the settled amount against the receipt or fuel-card statement, which shows the discounted figure. Null on every other message, including authorizations and clearings with no coupon. Treat null as normal, not as an error."
+            "description": "The issuer-reported discount that the merchant netted from the settled amount. Today this is populated for Corpay fleet fuel coupons on Mastercard SmartData clearings. It is a positive decimal amount in the message's `cardholderBillingCurrency`, in its main unit, not cents. The parent transaction's `cardholderBillingSettledAmount` is grossed up to the pre-discount statement figure, so `discountAmount` is informational. Use it to reconcile the settled amount against the receipt or fuel-card statement, which shows the discounted figure. Null on every other message, including authorizations and clearings with no coupon. Treat null as normal, not as an error."
           },
           "bankData": {
             "$ref": "#/components/schemas/transaction-message-bankData"
@@ -12047,23 +12382,27 @@
           "messageType": {
             "type": "string",
             "description": "The type of operation this transaction message represents. [Learn More](https://docs.astrada.co/docs/transaction-message)",
+            "x-sdk-enum-type": "MessageType",
             "enum": [
               "AUTH_ADVC",
               "AUTH_REQU",
               "FINL_ADVC",
               "CBCK_ADVC",
               "FINL_REQU"
-            ]
+            ],
+            "x-sdk-enum-bridge": "MessageType"
           },
           "network": {
             "type": "string",
             "description": "The rail that processed this payment. `OPEN_BANKING` marks a message built from a bank posting whose card network isn't known (the concrete provider is in `bankData.provider`). Not every bank-built message carries it; see [Bank-only transactions](https://docs.astrada.co/docs/bank-linking-webhooks-and-events#bank-only-transactions).",
+            "x-sdk-enum-type": "TransactionNetwork",
             "enum": [
               "VISA",
               "MASTERCARD",
               "AMEX",
               "OPEN_BANKING"
-            ]
+            ],
+            "x-sdk-enum-bridge": "TransactionNetwork"
           },
           "subaccountId": {
             "type": "string",
@@ -12073,10 +12412,12 @@
           "result": {
             "type": "string",
             "description": "The issuer's decision on whether the transaction message is authorized.",
+            "x-sdk-enum-type": "TransactionMessageResult",
             "enum": [
               "APPROVED",
               "DECLINED"
-            ]
+            ],
+            "x-sdk-enum-bridge": "TransactionMessageResult"
           },
           "transactionAmount": {
             "type": "number",
@@ -12094,6 +12435,7 @@
             "type": "string",
             "nullable": true,
             "description": "Types provide additional information about the transaction message, describing the effect that it had on the customer account and the type of accounts affected. [Learn More](https://docs.astrada.co/docs/transaction-message)",
+            "x-sdk-enum-type": "TransactionType",
             "enum": [
               "DEBIT_01",
               "DEBIT_02",
@@ -12104,8 +12446,10 @@
               "INQUIRY_01",
               "TRANSFER_01",
               "ADMIN_01",
-              "ADMIN_02"
-            ]
+              "ADMIN_02",
+              null
+            ],
+            "x-sdk-enum-bridge": "TransactionType"
           },
           "transmissionDateTime": {
             "type": "string",
@@ -12184,6 +12528,7 @@
         "minItems": 1,
         "items": {
           "type": "string",
+          "x-sdk-enum-type": "EventType",
           "enum": [
             "cardsubscription.created",
             "cardsubscription.updated",
@@ -12199,7 +12544,24 @@
             "banktransaction.deleted",
             "transaction.match.created",
             "transaction.match.deleted"
-          ]
+          ],
+          "x-sdk-enum-varnames": [
+            "CARD_SUBSCRIPTION_CREATED",
+            "CARD_SUBSCRIPTION_UPDATED",
+            "CARDHOLDER_UPDATED",
+            "TRANSACTION_CREATED",
+            "TRANSACTION_UPDATED",
+            "TRANSACTION_MESSAGE_CREATED",
+            "NETWORK_BULK_FEED_STATE_CHANGED",
+            "ENRICHMENT_MERCHANT_CREATED",
+            "BANK_LINK_COMPLETED",
+            "BANK_ACCOUNT_STATE_CHANGED",
+            "BANK_TRANSACTION_CREATED",
+            "BANK_TRANSACTION_DELETED",
+            "TRANSACTION_MATCH_CREATED",
+            "TRANSACTION_MATCH_DELETED"
+          ],
+          "x-sdk-event-type": true
         }
       },
       "webhook": {
@@ -12390,27 +12752,32 @@
             "type": "string",
             "description": "The card type (e.g., COMMERCIAL, CORPORATE, CONSUMER, SMALL_BUSINESS )",
             "nullable": true,
+            "x-sdk-enum-type": "CardType",
             "enum": [
               "COMMERCIAL",
               "CORPORATE",
               "CONSUMER",
               "SMALL_BUSINESS",
               null
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardType"
           },
           "fundingType": {
             "type": "string",
             "description": "The card funding type (e.g., prepaid, debit, credit)",
+            "x-sdk-enum-type": "FundingType",
             "enum": [
               "CREDIT",
               "DEBIT",
               "PREPAID"
-            ]
+            ],
+            "x-sdk-enum-bridge": "FundingType"
           },
           "cardCategory": {
             "type": "string",
             "description": "The card's commercial classification, carried through from the BIN reference dataset.\nMore specific than `type`: it separates `FLEET`, `PURCHASING` and `GIFT` cards that\n`type` reports as `COMMERCIAL` or `CORPORATE`, and it is populated for many BINs where\n`type` is absent. `UNKNOWN` means the reference data does not classify the BIN; treat\nit as \"not determined\", not as \"consumer\".\n",
             "nullable": true,
+            "x-sdk-enum-type": "CardCategory",
             "enum": [
               "CONSUMER",
               "BUSINESS",
@@ -12422,12 +12789,14 @@
               "SPECIALTY",
               "UNKNOWN",
               null
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardCategory"
           },
           "cardFundingType": {
             "type": "string",
             "description": "How the card is funded, carried through from the BIN reference dataset. Broader than\n`fundingType`: it separates `CHARGE` cards (which `fundingType` reports as `CREDIT`)\nand `GIFT` cards (which `fundingType` reports as `PREPAID` or `DEBIT`). `UNKNOWN` means\nthe reference data does not classify the BIN.\n",
             "nullable": true,
+            "x-sdk-enum-type": "CardFundingType",
             "enum": [
               "CREDIT",
               "CHARGE",
@@ -12436,7 +12805,8 @@
               "GIFT",
               "UNKNOWN",
               null
-            ]
+            ],
+            "x-sdk-enum-bridge": "CardFundingType"
           },
           "issuerName": {
             "type": "string",
@@ -12475,6 +12845,7 @@
             "type": "string",
             "description": "The region of the issuing bank, derived from the issuer country. `EU` covers Europe\nand `MEA` covers the Middle East & Africa. These are separate buckets; there is no\ncombined `EMEA` value. `UNKNOWN` means the issuer country is missing or not mapped\nto a region; treat it as \"not determined\". It always matches the returned\n`issuerCountry`.\n",
             "nullable": true,
+            "x-sdk-enum-type": "IssuerRegion",
             "enum": [
               "NA",
               "LATAM",
@@ -12484,7 +12855,8 @@
               "UNKNOWN",
               null
             ],
-            "example": "NA"
+            "example": "NA",
+            "x-sdk-enum-bridge": "IssuerRegion"
           },
           "warnings": {
             "type": "array",
@@ -12590,11 +12962,13 @@
           },
           "kind": {
             "type": "string",
+            "x-sdk-enum-type": "BankLinkMintFailureKind",
             "enum": [
               "permanent",
               "transient"
             ],
-            "description": "Whether the underlying failure is expected to clear on retry."
+            "description": "Whether the underlying failure is expected to clear on retry.",
+            "x-sdk-enum-bridge": "BankLinkMintFailureKind"
           },
           "failedAccountCount": {
             "type": "integer",
@@ -12611,11 +12985,13 @@
             "description": "Account types selectable in the hosted session.",
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "BankLinkAccountType",
               "enum": [
                 "checking",
                 "savings",
                 "credit"
-              ]
+              ],
+              "x-sdk-enum-bridge": "BankLinkAccountType"
             }
           },
           "linkCustomizationName": {
@@ -12657,10 +13033,12 @@
           },
           "enrollmentType": {
             "type": "string",
+            "x-sdk-enum-type": "EnrollmentType",
             "enum": [
               "bank-feed"
             ],
-            "description": "Always `bank-feed`; the enrollment transport this card was materialized through."
+            "description": "Always `bank-feed`; the enrollment transport this card was materialized through.",
+            "x-sdk-enum-bridge": "EnrollmentType"
           }
         }
       },
@@ -12711,6 +13089,7 @@
             "type": "string",
             "nullable": true,
             "description": "Why this credit account has no card. Present on this API response; not included on the `banklink.completed` event payload. Present ONLY while the account is still cardless; once any card links, the field disappears.\n\nA credit account can legitimately finish linking with no card, and this says which case it was rather than leaving an unexplained empty `cardIds`:\n  - `bulk_card_owns_mask`: a bulk-enrolled card is the live owner of this last 4. It correctly suppresses a duplicate card, and a bulk subscription cannot take an automatic bank-account link.\n  - `mask_ambiguous_accounts`: several accounts on this link share the mask, so no automatic link is safe.\n  - `mask_ambiguous_cards`: several enrolled cards share the mask, and card-number (BIN) evidence could not narrow them to one.\n  - `card_linked_elsewhere`: the matching card is already linked to another bank account.\n  - `card_not_attachable`: the matching card has no active subscription to attach to.\n  - `no_institution_id`: the provider reported no institution, so no stable card identity can be derived.\n  - `mask_matches_no_plausible_card`: enrolled cards share the mask, but BIN evidence ruled every one of them out for the connected institution (wrong issuing bank, or debit/prepaid funding), so nothing linked rather than linking a known-wrong card.\n\nThe scheduled mask sweep and a manual `PATCH cardIds` both remain available; the field describes the state at completion, not a permanent verdict.\n",
+            "x-sdk-enum-type": "BankAccountNoLinkReason",
             "enum": [
               "bulk_card_owns_mask",
               "mask_ambiguous_accounts",
@@ -12718,8 +13097,10 @@
               "card_linked_elsewhere",
               "card_not_attachable",
               "no_institution_id",
-              "mask_matches_no_plausible_card"
-            ]
+              "mask_matches_no_plausible_card",
+              null
+            ],
+            "x-sdk-enum-bridge": "BankAccountNoLinkReason"
           }
         }
       },
@@ -12759,19 +13140,23 @@
           "state": {
             "type": "string",
             "description": "Current state of the bank link.\n- `pending`: The link has been created and is awaiting user enrollment.\n- `completed`: The user has successfully connected their bank account.\n- `expired`: The link has expired without being completed.\n",
+            "x-sdk-enum-type": "BankLinkState",
             "enum": [
               "pending",
               "completed",
               "expired"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BankLinkState"
           },
           "provider": {
             "type": "string",
             "description": "Open-banking provider this link was created on. Fixed at creation: every later operation on the link uses this value. Links created before provider selection existed are `plaid`.\n",
+            "x-sdk-enum-type": "BankLinkProvider",
             "enum": [
               "plaid",
               "mastercard"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BankLinkProvider"
           },
           "hostedLink": {
             "type": "string",
@@ -12910,11 +13295,13 @@
             "description": "Account types selectable during this hosted session.",
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "BankLinkAccountType",
               "enum": [
                 "checking",
                 "savings",
                 "credit"
-              ]
+              ],
+              "x-sdk-enum-bridge": "BankLinkAccountType"
             }
           },
           "linkCustomizationName": {
@@ -12934,10 +13321,12 @@
         "properties": {
           "channel": {
             "type": "string",
+            "x-sdk-enum-type": "ConsentChannel",
             "enum": [
               "sdk-unified"
             ],
-            "description": "Always `sdk-unified`."
+            "description": "Always `sdk-unified`.",
+            "x-sdk-enum-bridge": "ConsentChannel"
           },
           "textVersionId": {
             "type": "string",
@@ -13005,11 +13394,13 @@
           },
           "provider": {
             "type": "string",
+            "x-sdk-enum-type": "BankLinkProvider",
             "enum": [
               "plaid",
               "mastercard"
             ],
-            "description": "Open-banking provider to create the link on. Omitted, the subaccount's configured default applies (system default: `plaid`). A provider outside the subaccount's configured allowlist, or one not enabled on the platform, is rejected with `400`. The provider is fixed at creation: every later operation on the link uses the value it was created with.\n"
+            "description": "Open-banking provider to create the link on. Omitted, the subaccount's configured default applies (system default: `plaid`). A provider outside the subaccount's configured allowlist, or one not enabled on the platform, is rejected with `400`. The provider is fixed at creation: every later operation on the link uses the value it was created with.\n",
+            "x-sdk-enum-bridge": "BankLinkProvider"
           },
           "countryCode": {
             "type": "string",
@@ -13024,11 +13415,13 @@
           },
           "persona": {
             "type": "string",
+            "x-sdk-enum-type": "BankLinkPersona",
             "enum": [
               "admin",
               "cardholder"
             ],
-            "description": "Who the bank login belongs to. `cardholder`: a page for one person, such as an employee, who links their own bank login. `admin`: the company. Omitted, the link is a company link, as with `admin`, which is how every link behaved before this field existed.\n\nThe link's owner decides which cards its accounts can join: two bank accounts can count as the same card only when their links have the same owner. Cardholder links sent with the same `cardholderKey` share an owner, a cardholder link without a key is its own owner, and every company link has the company as its owner, so a cardholder link never joins a company link's card.\n"
+            "description": "Who the bank login belongs to. `cardholder`: a page for one person, such as an employee, who links their own bank login. `admin`: the company. Omitted, the link is a company link, as with `admin`, which is how every link behaved before this field existed.\n\nThe link's owner decides which cards its accounts can join: two bank accounts can count as the same card only when their links have the same owner. Cardholder links sent with the same `cardholderKey` share an owner, a cardholder link without a key is its own owner, and every company link has the company as its owner, so a cardholder link never joins a company link's card.\n",
+            "x-sdk-enum-bridge": "BankLinkPersona"
           },
           "cardholderKey": {
             "type": "string",
@@ -13051,9 +13444,11 @@
           "state": {
             "description": "The target state for the bank link. Only `completed` is accepted.",
             "type": "string",
+            "x-sdk-enum-type": "BankLinkState",
             "enum": [
               "completed"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BankLinkState"
           },
           "consent": {
             "$ref": "#/components/schemas/bank-link-consent"
@@ -13071,10 +13466,12 @@
             "type": "array",
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "EventType",
               "enum": [
                 "banktransaction.created",
                 "transaction.match.created"
-              ]
+              ],
+              "x-sdk-event-type": true
             }
           },
           "force": {
@@ -13162,12 +13559,14 @@
             "type": "string",
             "nullable": true,
             "description": "Whether the provider is refreshing this bank on schedule (`NORMAL`), late (`DELAYED`) or not at all (`STOPPED`).",
+            "x-sdk-enum-type": "InstitutionRefreshInterval",
             "enum": [
               "NORMAL",
               "DELAYED",
               "STOPPED",
               null
-            ]
+            ],
+            "x-sdk-enum-bridge": "InstitutionRefreshInterval"
           },
           "incidents": {
             "type": "array",
@@ -13241,6 +13640,7 @@
             "type": "string",
             "nullable": true,
             "description": "Why this credit account has no card. Present ONLY while the account is still cardless; once any card links, the field disappears, so it can never contradict `cardIds`. See the identically-named field on the bank link response for the full meaning of each value.\n",
+            "x-sdk-enum-type": "BankAccountNoLinkReason",
             "enum": [
               "bulk_card_owns_mask",
               "mask_ambiguous_accounts",
@@ -13248,8 +13648,10 @@
               "card_linked_elsewhere",
               "card_not_attachable",
               "no_institution_id",
-              "mask_matches_no_plausible_card"
-            ]
+              "mask_matches_no_plausible_card",
+              null
+            ],
+            "x-sdk-enum-bridge": "BankAccountNoLinkReason"
           },
           "cards": {
             "type": "array",
@@ -13279,6 +13681,7 @@
           "type": {
             "type": "string",
             "description": "The normalized type of bank account. (Correction: the service has always returned normalized values; the previous `depository`/`credit` enum understated live behavior. Codegen consumers should regenerate.)",
+            "x-sdk-enum-type": "BankAccountType",
             "enum": [
               "checking",
               "savings",
@@ -13287,7 +13690,8 @@
               "loan",
               "investment",
               "other"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BankAccountType"
           },
           "subtype": {
             "type": "string",
@@ -13303,22 +13707,27 @@
           "state": {
             "type": "string",
             "description": "Current state of the bank account.\n- `active`: The account is connected and functioning normally.\n- `auth_required`: The account requires re-authentication.\n- `disconnected`: The account has been disconnected from the provider.\n",
+            "x-sdk-enum-type": "BankAccountState",
             "enum": [
               "active",
               "auth_required",
               "disconnected"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BankAccountState"
           },
           "subscriptionState": {
             "type": "string",
             "nullable": true,
             "description": "The health of the underlying aggregator connection backing this account. The account `state` above can read `active` while the connection has errored or needs re-auth, so this field can read \"active but dead\". Null if no subscription is linked.\n",
+            "x-sdk-enum-type": "BankSubscriptionState",
             "enum": [
               "active",
               "error",
               "auth_required",
-              "disconnected"
-            ]
+              "disconnected",
+              null
+            ],
+            "x-sdk-enum-bridge": "BankSubscriptionState"
           },
           "lastSyncedAt": {
             "description": "Last successful sync of the backing connection, in UTC, following ISO 8601 format. Pairs with `subscriptionState` as the freshness signal. Null until the first sync.",
@@ -13614,8 +14023,9 @@
         ],
         "properties": {
           "cardIds": {
-            "description": "The identifiers of cards to link to this bank account for transaction matching. Send an empty array to unlink all cards. Every card must be enrolled in the bank account's subaccount; a card being added from another subaccount answers `422` and nothing is saved. Cards already linked are not checked again.",
+            "description": "The identifiers of cards to link to this bank account for transaction matching. Send an empty array to unlink all cards. Every card must be enrolled in the bank account's subaccount; a card being added from another subaccount answers `422` and nothing is saved. Cards already linked are not checked again. At most 100 ids.",
             "type": "array",
+            "maxItems": 100,
             "items": {
               "type": "string",
               "format": "uuid"
@@ -13636,9 +14046,11 @@
           "state": {
             "description": "Set to `disconnected` to stop this account's feed and remove its card links while keeping the account, its transactions and its matches readable. With `cardId`, see that field: the account can keep feeding its other cards. This endpoint cannot set it back: a new bank link to the same bank creates a new bank account, and this one stays `disconnected`. When this is the connection's last active account, the connection at the bank is ended too. Disconnecting an account that is already disconnected, or one that was deleted, answers `200` and sends no webhook (an id that never existed still answers `404`). Use `DELETE /bank-accounts/{bankAccountId}` to remove the account and its transactions.",
             "type": "string",
+            "x-sdk-enum-type": "BankAccountState",
             "enum": [
               "disconnected"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BankAccountState"
           },
           "reason": {
             "description": "Optional free-text reason recorded with the disconnect. Sent as `reason` on `bankaccount.state_changed`. Default `subscription_deactivated`.",
@@ -13818,11 +14230,13 @@
           "status": {
             "type": "string",
             "description": "The current status of the webhook configuration.\n- `pending`: The webhook URL has been set but not yet confirmed by the provider.\n- `confirmed`: The provider has acknowledged the webhook URL.\n- `none`: No webhook URL has been configured.\n",
+            "x-sdk-enum-type": "BankSubscriptionWebhookStatus",
             "enum": [
               "pending",
               "confirmed",
               "none"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BankSubscriptionWebhookStatus"
           }
         }
       },
@@ -13864,11 +14278,13 @@
           "provider": {
             "type": "string",
             "description": "The banking data provider for this subscription.\n- `PLAID`: Connected through Plaid.\n- `MASTERCARD_US`: Connected through Mastercard Open Finance US. Sandbox only.\n- `MASTERCARD_EU`: Connected through Mastercard Open Finance Europe. Sandbox only.\n",
+            "x-sdk-enum-type": "BankSubscriptionProvider",
             "enum": [
               "PLAID",
               "MASTERCARD_US",
               "MASTERCARD_EU"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BankSubscriptionProvider"
           },
           "institutionName": {
             "type": "string",
@@ -13877,12 +14293,14 @@
           "state": {
             "type": "string",
             "description": "Current state of the subscription.\n- `active`: The connection is functioning normally.\n- `error`: The connection has encountered an error.\n- `auth_required`: The connection requires user re-authentication.\n- `disconnected`: The connection has been disconnected.\n",
+            "x-sdk-enum-type": "BankSubscriptionState",
             "enum": [
               "active",
               "error",
               "auth_required",
               "disconnected"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BankSubscriptionState"
           },
           "webhook": {
             "$ref": "#/components/schemas/bank-subscription-webhook"
@@ -13987,18 +14405,22 @@
         "properties": {
           "state": {
             "type": "string",
+            "x-sdk-enum-type": "BankTransactionSettlementState",
             "enum": [
               "settled",
               "early_cleared",
               "superseded"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BankTransactionSettlementState"
           },
           "emissionType": {
             "type": "string",
+            "x-sdk-enum-type": "BankTransactionEmissionType",
             "enum": [
               "early_clearing",
               "bank_only"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BankTransactionEmissionType"
           },
           "emittedAt": {
             "type": "string",
@@ -14079,7 +14501,7 @@
           },
           "amount": {
             "type": "number",
-            "description": "The transaction amount."
+            "description": "The transaction amount, always positive (`transactionType` gives the direction). A decimal amount in the currency's main unit (for example `45.00` USD), not cents."
           },
           "currency": {
             "type": "string",
@@ -14108,31 +14530,37 @@
           "transactionType": {
             "type": "string",
             "description": "The type of transaction.\n- `debit`: Money sent (outflow).\n- `credit`: Money received (inflow).\n",
+            "x-sdk-enum-type": "BankTransactionType",
             "enum": [
               "debit",
               "credit"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BankTransactionType"
           },
           "source": {
             "type": "string",
             "description": "The source of this transaction.\n- `PLAID`: Synced from a connected financial institution via Plaid.\n- `UPLOAD`: Imported from a manually uploaded bank statement.\n- `MASTERCARD_US`: Synced from a connected financial institution via Mastercard Open Finance US. Sandbox only.\n- `MASTERCARD_EU`: Synced from a connected financial institution via Mastercard Open Finance Europe. Sandbox only.\n",
+            "x-sdk-enum-type": "BankTransactionSource",
             "enum": [
               "PLAID",
               "UPLOAD",
               "MASTERCARD_US",
               "MASTERCARD_EU"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BankTransactionSource"
           },
           "status": {
             "type": "string",
             "description": "The lifecycle stage of the bank movement, derived from its match pointer and settlement state.\n- `posted`: Synced, not yet matched.\n- `matched`: Paired to a card transaction without an early settlement of its own (e.g. connector off, or a below-HIGH match): the movement is represented by the card transaction's network settlement, and any standalone it previously emitted is netted to zero.\n- `settled`: A bank-only movement settled standalone on the unified feed.\n- `early_cleared`: A matched movement settled its card transaction early.\n- `superseded`: A previously bank-only movement was retracted or corrected.\n",
+            "x-sdk-enum-type": "BankTransactionStatus",
             "enum": [
               "posted",
               "matched",
               "settled",
               "early_cleared",
               "superseded"
-            ]
+            ],
+            "x-sdk-enum-bridge": "BankTransactionStatus"
           },
           "settlement": {
             "$ref": "#/components/schemas/bank-transaction-settlement"
@@ -14185,10 +14613,12 @@
             "type": "array",
             "items": {
               "type": "string",
+              "x-sdk-enum-type": "EventType",
               "enum": [
                 "banktransaction.created",
                 "transaction.match.created"
-              ]
+              ],
+              "x-sdk-event-type": true
             }
           },
           "forceRematch": {
@@ -14304,7 +14734,7 @@
           },
           "amount": {
             "type": "number",
-            "description": "The transaction amount."
+            "description": "The transaction amount. A decimal amount in the currency's main unit (for example `45.00` USD), not cents."
           },
           "currency": {
             "type": "string",
@@ -14326,7 +14756,7 @@
           },
           "amount": {
             "type": "number",
-            "description": "The transaction amount."
+            "description": "The transaction amount. A decimal amount in the currency's main unit (for example `45.00` USD), not cents."
           },
           "currency": {
             "type": "string",
@@ -14353,13 +14783,15 @@
           "type": {
             "type": "string",
             "description": "The matching factor type.",
+            "x-sdk-enum-type": "TransactionMatchReasonType",
             "enum": [
               "Amount",
               "Date",
               "Merchant",
               "ReferenceId",
               "PreAuth"
-            ]
+            ],
+            "x-sdk-enum-bridge": "TransactionMatchReasonType"
           },
           "score": {
             "type": "number",
@@ -14429,11 +14861,13 @@
           "confidence": {
             "type": "string",
             "description": "The confidence level of the match.\n- `HIGH`: Score >= 0.70\n- `MEDIUM`: Score >= 0.50\n- `LOW`: Score >= 0.20. Matches below `MEDIUM` have not been kept since June 2026.\n",
+            "x-sdk-enum-type": "TransactionMatchConfidence",
             "enum": [
               "HIGH",
               "MEDIUM",
               "LOW"
-            ]
+            ],
+            "x-sdk-enum-bridge": "TransactionMatchConfidence"
           },
           "score": {
             "type": "number",
@@ -14488,6 +14922,7 @@
           "scenario": {
             "description": "The predefined scenario to simulate.",
             "type": "string",
+            "x-sdk-enum-type": "SimulationScenario",
             "enum": [
               "simple_purchase",
               "split_shipment",
@@ -14510,7 +14945,8 @@
               "uber_korea_settle_at_auth",
               "uber_turkey_fx_reversal",
               "uber_india_fx_clearing"
-            ]
+            ],
+            "x-sdk-enum-bridge": "SimulationScenario"
           },
           "cardId": {
             "description": "The identifier of the enrolled card to transact against.",
@@ -14534,17 +14970,20 @@
             "maxLength": 3
           },
           "network": {
-            "description": "Optional card network override, so one scenario can be run\nagainst any network. When omitted, the scenario's own default\nnetwork is used.\n",
             "type": "string",
             "enum": [
               "VISA",
               "MASTERCARD",
               "AMEX"
-            ]
+            ],
+            "x-sdk-enum-type": "NetworkCode",
+            "description": "Optional card network to run the scenario on. When omitted, the\ncard's own network is used, read from the card with your access\ntoken. The scenario's own default network is used instead when the\ncard's network cannot be read: the token lacks `cards:read`, the\ncard is not found, the read fails, or its network is not one of\nthese values.\n\nThe network shapes message times the way production does for that\nnetwork. Visa times are in UTC and end in `Z`. Mastercard times are\nthe merchant's local time with no time zone. Settlement messages on\nboth networks carry their date at `23:59:59`.\n",
+            "x-sdk-enum-bridge": "NetworkCode"
           },
           "source": {
             "description": "Optional ingestion-source tag applied to every message the\nscenario emits, so simulated activity can be attributed to a\ngiven network feed. When omitted, defaults to the scenario's own\nsource if it sets one (the `amex_auth_*` scenarios default to\n`amexrta`), else `tns`, or `amexgl` when the resolved network is\nAMEX.\n",
             "type": "string",
+            "x-sdk-enum-type": "SimulationSource",
             "enum": [
               "amexgl",
               "amexrta",
@@ -14553,7 +14992,8 @@
               "vbds",
               "vcf",
               "vop"
-            ]
+            ],
+            "x-sdk-enum-bridge": "SimulationSource"
           }
         },
         "required": [
@@ -14592,6 +15032,28 @@
             "items": {
               "$ref": "#/components/schemas/simulate-transaction-scenario-transaction"
             }
+          },
+          "network": {
+            "type": "string",
+            "enum": [
+              "VISA",
+              "MASTERCARD",
+              "AMEX"
+            ],
+            "x-sdk-enum-type": "NetworkCode",
+            "description": "The card network the scenario ran on. Always returned by the\nsandbox API; optional here so a client keeps working against a\nserver that does not send it.\n",
+            "x-sdk-enum-bridge": "NetworkCode"
+          },
+          "networkSource": {
+            "description": "Where `network` came from. Always returned together with `network`.\n- `request`: the `network` field of the request.\n- `card`: the card's own network.\n- `scenarioDefault`: the scenario's own default network, because the\n  request had no `network` and the card's network could not be read:\n  the access token lacks `cards:read`, the card is not found, the\n  read fails, or the card's network is not one of the `network`\n  values. The message times then follow the scenario's network,\n  which may not be the card's.\n",
+            "type": "string",
+            "x-sdk-enum-type": "SimulationNetworkSource",
+            "enum": [
+              "request",
+              "card",
+              "scenarioDefault"
+            ],
+            "x-sdk-enum-bridge": "SimulationNetworkSource"
           }
         }
       },
@@ -14640,10 +15102,12 @@
           "type": {
             "description": "The first message of the new transaction.\n- `authorization`: publishes an authorization request, creating a\n  `PENDING` transaction with `amount` on hold.\n- `settlement`: publishes a clearing with no prior authorization,\n  creating a `SETTLED` transaction with `amount` settled and nothing on\n  hold. A later `authorization` step on the transaction joins it.\n",
             "type": "string",
+            "x-sdk-enum-type": "SimulationTransactionType",
             "enum": [
               "authorization",
               "settlement"
-            ]
+            ],
+            "x-sdk-enum-bridge": "SimulationTransactionType"
           },
           "amount": {
             "description": "Transaction amount in minor units of `currency`, by its ISO 4217\nexponent (for example `4500` for 45.00 USD, `450` for 450 JPY).\nDefaults to `4500`. Amounts you read back are decimals in the main unit\n(`4500` USD reads back as `45.00`).\n",
@@ -14659,11 +15123,13 @@
           "network": {
             "description": "Card network the message is published on. Defaults to the card's own\nnetwork; the request is rejected with `400` when this field is omitted\nand the card has no network or one outside this list.\n",
             "type": "string",
+            "x-sdk-enum-type": "NetworkCode",
             "enum": [
               "VISA",
               "MASTERCARD",
               "AMEX"
-            ]
+            ],
+            "x-sdk-enum-bridge": "NetworkCode"
           },
           "merchant": {
             "$ref": "#/components/schemas/simulate-transaction-request-merchant"
@@ -14698,13 +15164,15 @@
           "type": {
             "description": "The message to publish. `amount` is in minor units of the transaction's\ncurrency; whether it is required depends on the type:\n- `authorization`: an additional authorization that increases the hold.\n  `amount` is required.\n- `adjustment`: replaces the current hold with `amount` (the new total).\n  `amount` is required. Rejected with `409` when nothing is on hold.\n- `reversal`: releases `amount` from the hold. Defaults to the full\n  remaining hold. Rejected with `409` when nothing is on hold or when\n  `amount` exceeds the hold.\n- `settlement`: clears `amount`, moving it from the hold to the settled\n  amount. Defaults to the remaining hold; required when nothing is on\n  hold.\n- `refund`: negative settlement linked to this transaction. Nets into it\n  while it is still PENDING or on accounts that correlate refunds;\n  otherwise (the default for API-created accounts) a SETTLED transaction\n  gets a separate refund transaction with its own `transaction.created`.\n  Defaults to the settled amount; required when nothing has been settled.\n",
             "type": "string",
+            "x-sdk-enum-type": "SimulationMessageType",
             "enum": [
               "authorization",
               "adjustment",
               "reversal",
               "settlement",
               "refund"
-            ]
+            ],
+            "x-sdk-enum-bridge": "SimulationMessageType"
           },
           "amount": {
             "description": "Amount in minor units of the transaction's currency, by its ISO 4217\nexponent (`4500` for 45.00 USD, `450` for 450 JPY). See `type` for\nwhich types require it and what it defaults to otherwise. Amounts you\nread back are decimals in the main unit.\n",
@@ -14746,6 +15214,1287 @@
         },
         "required": [
           "networkReference"
+        ]
+      },
+      "BankAccountNoLinkReason": {
+        "type": "string",
+        "description": "Why this credit account has no card. Present ONLY while the account is still cardless; once any card links, the field disappears, so it can never contradict `cardIds`. See the identically-named field on the bank link response for the full meaning of each value.",
+        "nullable": true,
+        "enum": [
+          "bulk_card_owns_mask",
+          "mask_ambiguous_accounts",
+          "mask_ambiguous_cards",
+          "card_linked_elsewhere",
+          "card_not_attachable",
+          "no_institution_id",
+          "mask_matches_no_plausible_card"
+        ],
+        "x-enum-varnames": [
+          "BULK_CARD_OWNS_MASK",
+          "MASK_AMBIGUOUS_ACCOUNTS",
+          "MASK_AMBIGUOUS_CARDS",
+          "CARD_LINKED_ELSEWHERE",
+          "CARD_NOT_ATTACHABLE",
+          "NO_INSTITUTION_ID",
+          "MASK_MATCHES_NO_PLAUSIBLE_CARD",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankAccountState": {
+        "type": "string",
+        "description": "Current state of the bank account.\n- `active`: The account is connected and functioning normally.\n- `auth_required`: The account requires re-authentication.\n- `disconnected`: The account has been disconnected from the provider.",
+        "nullable": true,
+        "enum": [
+          "active",
+          "auth_required",
+          "disconnected"
+        ],
+        "x-enum-varnames": [
+          "ACTIVE",
+          "AUTH_REQUIRED",
+          "DISCONNECTED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankAccountType": {
+        "type": "string",
+        "description": "The normalized type of bank account. (Correction: the service has always returned normalized values; the previous `depository`/`credit` enum understated live behavior. Codegen consumers should regenerate.)",
+        "nullable": true,
+        "enum": [
+          "checking",
+          "savings",
+          "prepaid",
+          "credit",
+          "loan",
+          "investment",
+          "other"
+        ],
+        "x-enum-varnames": [
+          "CHECKING",
+          "SAVINGS",
+          "PREPAID",
+          "CREDIT",
+          "LOAN",
+          "INVESTMENT",
+          "OTHER",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankLinkAccountType": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+          "checking",
+          "savings",
+          "credit"
+        ],
+        "x-enum-varnames": [
+          "CHECKING",
+          "SAVINGS",
+          "CREDIT",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankLinkMintFailureKind": {
+        "type": "string",
+        "description": "Whether the underlying failure is expected to clear on retry.",
+        "nullable": true,
+        "enum": [
+          "permanent",
+          "transient"
+        ],
+        "x-enum-varnames": [
+          "PERMANENT",
+          "TRANSIENT",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankLinkPersona": {
+        "type": "string",
+        "description": "Who the bank login belongs to. `cardholder`: a page for one person, such as an employee, who links their own bank login. `admin`: the company. Omitted, the link is a company link, as with `admin`, which is how every link behaved before this field existed.\n\nThe link's owner decides which cards its accounts can join: two bank accounts can count as the same card only when their links have the same owner. Cardholder links sent with the same `cardholderKey` share an owner, a cardholder link without a key is its own owner, and every company link has the company as its owner, so a cardholder link never joins a company link's card.",
+        "nullable": true,
+        "enum": [
+          "admin",
+          "cardholder"
+        ],
+        "x-enum-varnames": [
+          "ADMIN",
+          "CARDHOLDER",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankLinkProvider": {
+        "type": "string",
+        "description": "Open-banking provider to create the link on. Omitted, the subaccount's configured default applies (system default: `plaid`). A provider outside the subaccount's configured allowlist, or one not enabled on the platform, is rejected with `400`. The provider is fixed at creation: every later operation on the link uses the value it was created with.",
+        "nullable": true,
+        "enum": [
+          "plaid",
+          "mastercard"
+        ],
+        "x-enum-varnames": [
+          "PLAID",
+          "MASTERCARD",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankLinkState": {
+        "type": "string",
+        "description": "Current state of the bank link.\n- `pending`: The link has been created and is awaiting user enrollment.\n- `completed`: The user has successfully connected their bank account.\n- `expired`: The link has expired without being completed.",
+        "nullable": true,
+        "enum": [
+          "pending",
+          "completed",
+          "expired"
+        ],
+        "x-enum-varnames": [
+          "PENDING",
+          "COMPLETED",
+          "EXPIRED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankSubscriptionProvider": {
+        "type": "string",
+        "description": "The banking data provider for this subscription.\n- `PLAID`: Connected through Plaid.\n- `MASTERCARD_US`: Connected through Mastercard Open Finance US. Sandbox only.\n- `MASTERCARD_EU`: Connected through Mastercard Open Finance Europe. Sandbox only.",
+        "nullable": true,
+        "enum": [
+          "PLAID",
+          "MASTERCARD_US",
+          "MASTERCARD_EU"
+        ],
+        "x-enum-varnames": [
+          "PLAID",
+          "MASTERCARD_US",
+          "MASTERCARD_EU",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankSubscriptionState": {
+        "type": "string",
+        "description": "The health of the underlying aggregator connection backing this account. The account `state` above can read `active` while the connection has errored or needs re-auth, so this field can read \"active but dead\". Null if no subscription is linked.",
+        "nullable": true,
+        "enum": [
+          "active",
+          "error",
+          "auth_required",
+          "disconnected"
+        ],
+        "x-enum-varnames": [
+          "ACTIVE",
+          "ERROR",
+          "AUTH_REQUIRED",
+          "DISCONNECTED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankSubscriptionWebhookStatus": {
+        "type": "string",
+        "description": "The current status of the webhook configuration.\n- `pending`: The webhook URL has been set but not yet confirmed by the provider.\n- `confirmed`: The provider has acknowledged the webhook URL.\n- `none`: No webhook URL has been configured.",
+        "nullable": true,
+        "enum": [
+          "pending",
+          "confirmed",
+          "none"
+        ],
+        "x-enum-varnames": [
+          "PENDING",
+          "CONFIRMED",
+          "NONE",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankTransactionEmissionType": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+          "early_clearing",
+          "bank_only"
+        ],
+        "x-enum-varnames": [
+          "EARLY_CLEARING",
+          "BANK_ONLY",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankTransactionSettlementState": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+          "settled",
+          "early_cleared",
+          "superseded"
+        ],
+        "x-enum-varnames": [
+          "SETTLED",
+          "EARLY_CLEARED",
+          "SUPERSEDED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankTransactionSource": {
+        "type": "string",
+        "description": "The source of this transaction.\n- `PLAID`: Synced from a connected financial institution via Plaid.\n- `UPLOAD`: Imported from a manually uploaded bank statement.\n- `MASTERCARD_US`: Synced from a connected financial institution via Mastercard Open Finance US. Sandbox only.\n- `MASTERCARD_EU`: Synced from a connected financial institution via Mastercard Open Finance Europe. Sandbox only.",
+        "nullable": true,
+        "enum": [
+          "PLAID",
+          "UPLOAD",
+          "MASTERCARD_US",
+          "MASTERCARD_EU"
+        ],
+        "x-enum-varnames": [
+          "PLAID",
+          "UPLOAD",
+          "MASTERCARD_US",
+          "MASTERCARD_EU",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankTransactionStatus": {
+        "type": "string",
+        "description": "The lifecycle stage of the bank movement, derived from its match pointer and settlement state.\n- `posted`: Synced, not yet matched.\n- `matched`: Paired to a card transaction without an early settlement of its own (e.g. connector off, or a below-HIGH match): the movement is represented by the card transaction's network settlement, and any standalone it previously emitted is netted to zero.\n- `settled`: A bank-only movement settled standalone on the unified feed.\n- `early_cleared`: A matched movement settled its card transaction early.\n- `superseded`: A previously bank-only movement was retracted or corrected.",
+        "nullable": true,
+        "enum": [
+          "posted",
+          "matched",
+          "settled",
+          "early_cleared",
+          "superseded"
+        ],
+        "x-enum-varnames": [
+          "POSTED",
+          "MATCHED",
+          "SETTLED",
+          "EARLY_CLEARED",
+          "SUPERSEDED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankTransactionType": {
+        "type": "string",
+        "description": "The type of transaction.\n- `debit`: Money sent (outflow).\n- `credit`: Money received (inflow).",
+        "nullable": true,
+        "enum": [
+          "debit",
+          "credit"
+        ],
+        "x-enum-varnames": [
+          "DEBIT",
+          "CREDIT",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BulkLikelihood": {
+        "type": "string",
+        "description": "The bulk likelihood grade your client saw for this BIN, as returned in `bulkLikelihood` by `POST /enrollment-methods`. Send it whenever that response had one. Leave it out (or send `unchecked`) only when the response had no `bulkLikelihood` because it could not be determined; the request is then stored as `unchecked`.",
+        "nullable": true,
+        "enum": [
+          "proven",
+          "high",
+          "medium",
+          "low",
+          "none",
+          "unchecked"
+        ],
+        "x-enum-varnames": [
+          "PROVEN",
+          "HIGH",
+          "MEDIUM",
+          "LOW",
+          "NONE",
+          "UNCHECKED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "CardCategory": {
+        "type": "string",
+        "description": "The card's commercial classification, carried through from the BIN reference dataset.\nMore specific than `type`: it separates `FLEET`, `PURCHASING` and `GIFT` cards that\n`type` reports as `COMMERCIAL` or `CORPORATE`, and it is populated for many BINs where\n`type` is absent. `UNKNOWN` means the reference data does not classify the BIN; treat\nit as \"not determined\", not as \"consumer\".",
+        "nullable": true,
+        "enum": [
+          "CONSUMER",
+          "BUSINESS",
+          "CORPORATE",
+          "FLEET",
+          "PURCHASING",
+          "GIFT",
+          "PREPAID",
+          "SPECIALTY",
+          "UNKNOWN"
+        ],
+        "x-enum-varnames": [
+          "CONSUMER",
+          "BUSINESS",
+          "CORPORATE",
+          "FLEET",
+          "PURCHASING",
+          "GIFT",
+          "PREPAID",
+          "SPECIALTY",
+          "UNKNOWN",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "CardCountBand": {
+        "type": "string",
+        "description": "Optional. The estimated number of cards in the program, as a band. An estimate helps the bank size the file.",
+        "nullable": true,
+        "enum": [
+          "1-50",
+          "51-250",
+          "251-1000",
+          "1001-5000",
+          "5001-25000",
+          "25000+"
+        ],
+        "x-enum-varnames": [
+          "BAND_1_50",
+          "BAND_51_250",
+          "BAND_251_1000",
+          "BAND_1001_5000",
+          "BAND_5001_25000",
+          "BAND_25000_PLUS",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "CardExpand": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+          "cardholder"
+        ],
+        "x-enum-varnames": [
+          "CARDHOLDER",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "CardFundingType": {
+        "type": "string",
+        "description": "How the card is funded, carried through from the BIN reference dataset. Broader than\n`fundingType`: it separates `CHARGE` cards (which `fundingType` reports as `CREDIT`)\nand `GIFT` cards (which `fundingType` reports as `PREPAID` or `DEBIT`). `UNKNOWN` means\nthe reference data does not classify the BIN.",
+        "nullable": true,
+        "enum": [
+          "CREDIT",
+          "CHARGE",
+          "DEBIT",
+          "PREPAID",
+          "GIFT",
+          "UNKNOWN"
+        ],
+        "x-enum-varnames": [
+          "CREDIT",
+          "CHARGE",
+          "DEBIT",
+          "PREPAID",
+          "GIFT",
+          "UNKNOWN",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "CardSubscriptionExpand": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+          "card",
+          "cardholder"
+        ],
+        "x-enum-varnames": [
+          "CARD",
+          "CARDHOLDER",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "CardSubscriptionState": {
+        "type": "string",
+        "description": "State of the subscription. `active` and `pending` subscriptions are both considered enrolled in Astrada's\nplatform. A `pending` subscription is enrolled from a network roster while the card is still inactive at the\nnetwork (e.g. Mastercard Smart Data `I` status): it is customer-visible but has not yet received a\ntransaction. It exits only by promotion to `active` (a later roster `active` record or the card's first\nclearing transaction), explicit deactivation, or expiry. Virtual cards are excluded from `pending` enrollment.\n\n`creating` and `deactivating` are short-lived. `creating` appears while a `cardholder-single` subscription is\nbeing set up with the network; it then becomes `reqSCA` or `failed-to-create`. `deactivating` appears while\na `network-bulk` subscription is being ended with the network; it then becomes `deactivated`. When you read\neither one, read the subscription again later. Neither can be used as a `state` filter.",
+        "nullable": true,
+        "enum": [
+          "creating",
+          "pending",
+          "active",
+          "deactivating",
+          "deactivated",
+          "expired",
+          "reqSCA",
+          "failed-to-create"
+        ],
+        "x-enum-varnames": [
+          "CREATING",
+          "PENDING",
+          "ACTIVE",
+          "DEACTIVATING",
+          "DEACTIVATED",
+          "EXPIRED",
+          "REQ_SCA",
+          "FAILED_TO_CREATE",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "CardType": {
+        "type": "string",
+        "description": "The card type (e.g., COMMERCIAL, CORPORATE, CONSUMER, SMALL_BUSINESS )",
+        "nullable": true,
+        "enum": [
+          "COMMERCIAL",
+          "CORPORATE",
+          "CONSUMER",
+          "SMALL_BUSINESS"
+        ],
+        "x-enum-varnames": [
+          "COMMERCIAL",
+          "CORPORATE",
+          "CONSUMER",
+          "SMALL_BUSINESS",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "CardVerificationAuthenticationFlow": {
+        "type": "string",
+        "description": "The 3DS authentication flow attested by the issuer, surfaced at the terminal state.\n`challenge` = the cardholder actively authenticated; `frictionless` = the issuer approved\nwithout interaction; `null` = 3DS was not engaged (e.g. a low-risk automatic skip).",
+        "nullable": true,
+        "enum": [
+          "challenge",
+          "frictionless"
+        ],
+        "x-enum-varnames": [
+          "CHALLENGE",
+          "FRICTIONLESS",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "CardVerificationState": {
+        "type": "string",
+        "description": "Current Verification state",
+        "nullable": true,
+        "enum": [
+          "completed",
+          "failed",
+          "in-progress"
+        ],
+        "x-enum-varnames": [
+          "COMPLETED",
+          "FAILED",
+          "IN_PROGRESS",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "CardVerificationStepId": {
+        "type": "string",
+        "description": "The identifier of the next step the client should execute. `null` when\nthe verification has no follow-up step; typically because the issuer\nsupports frictionless authentication, or because the card did not\nrequire interactive 3DS. When `null`, `state` will be `completed` on the\ncreation response and clients should not call any `/steps/...` endpoint.\n\nOn retrieved/listed verifications, `currentStepId` is also `null` with\n`state: failed` when the card was declined synchronously at creation\n(the creation call returned `400`, and the attempt is persisted as a\nfailed verification with its `failureReason`).\n\nFor the HIGHEST tier, a frictionless 3DS outcome does NOT complete the\nverification: it returns `stripe-holds-pending` (the cardholder must\ninitiate two small verification holds via `/steps/place-holds`), which\nthen advances to `stripe-amount-confirm` (the cardholder reads the two\namounts back via `/steps/amount-confirm`).",
+        "nullable": true,
+        "enum": [
+          "fingerprint",
+          "challenge",
+          "stripe-3ds",
+          "stripe-holds-pending",
+          "stripe-amount-confirm"
+        ],
+        "x-enum-varnames": [
+          "FINGERPRINT",
+          "CHALLENGE",
+          "STRIPE_3DS",
+          "STRIPE_HOLDS_PENDING",
+          "STRIPE_AMOUNT_CONFIRM",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "CardVerificationType": {
+        "type": "string",
+        "description": "How the card was verified. `3DS`: the cardholder went through 3-D Secure. The other values\nmean no 3-D Secure was done: the issuer or our provider did not ask for it, or your risk tier\nlet the card through (`AUTOMATIC_BYPASS`), Astrada staff verified it (`MANUAL_BYPASS`), or it\nis a published test card (`TEST_CARD_BYPASS`).",
+        "nullable": true,
+        "enum": [
+          "3DS",
+          "AUTOMATIC_BYPASS",
+          "MANUAL_BYPASS",
+          "TEST_CARD_BYPASS"
+        ],
+        "x-enum-varnames": [
+          "THREE_DS",
+          "AUTOMATIC_BYPASS",
+          "MANUAL_BYPASS",
+          "TEST_CARD_BYPASS",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "ConsentChannel": {
+        "type": "string",
+        "description": "Always `sdk-unified`.",
+        "nullable": true,
+        "enum": [
+          "sdk-unified",
+          "sdk-legacy",
+          "api"
+        ],
+        "x-enum-varnames": [
+          "SDK_UNIFIED",
+          "SDK_LEGACY",
+          "API",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "ConsentPolicyMode": {
+        "type": "string",
+        "description": "`off` records nothing, `log` records without refusing, `enforce` refuses a missing or\nfailing consent. What each mode answers: [When consent is required](https://docs.astrada.co/docs/direct-api-card-enrollment-integration#when-consent-is-required).",
+        "nullable": true,
+        "enum": [
+          "off",
+          "log",
+          "enforce"
+        ],
+        "x-enum-varnames": [
+          "OFF",
+          "LOG",
+          "ENFORCE",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "Country": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+          "USA",
+          "CAN",
+          "IRL",
+          "DEU",
+          "CZE",
+          "SWE",
+          "NLD",
+          "LTU",
+          "GBR",
+          "SVN",
+          "LUX",
+          "POL",
+          "SVK",
+          "HUN",
+          "ITA",
+          "ROU",
+          "FIN",
+          "DNK",
+          "MLT",
+          "LVA",
+          "GRC",
+          "AUT",
+          "HRV",
+          "CHE",
+          "NOR",
+          "ISL",
+          "FRA",
+          "ESP",
+          "ISR",
+          "SMR",
+          "VAT",
+          "AND",
+          "GIB",
+          "AUS",
+          "NZL",
+          "PRT",
+          "BEL",
+          "SGP"
+        ],
+        "x-enum-varnames": [
+          "USA",
+          "CAN",
+          "IRL",
+          "DEU",
+          "CZE",
+          "SWE",
+          "NLD",
+          "LTU",
+          "GBR",
+          "SVN",
+          "LUX",
+          "POL",
+          "SVK",
+          "HUN",
+          "ITA",
+          "ROU",
+          "FIN",
+          "DNK",
+          "MLT",
+          "LVA",
+          "GRC",
+          "AUT",
+          "HRV",
+          "CHE",
+          "NOR",
+          "ISL",
+          "FRA",
+          "ESP",
+          "ISR",
+          "SMR",
+          "VAT",
+          "AND",
+          "GIB",
+          "AUS",
+          "NZL",
+          "PRT",
+          "BEL",
+          "SGP",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "EnrollmentLinkConflictCode": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+          "ENROLLMENT_LINKS_NOT_ENABLED",
+          "CARD_ENROLLMENT_OFF"
+        ],
+        "x-enum-varnames": [
+          "ENROLLMENT_LINKS_NOT_ENABLED",
+          "CARD_ENROLLMENT_OFF",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "EnrollmentLinkCreatedVia": {
+        "type": "string",
+        "description": "- `api`: `POST /enrollment-links` with `subaccounts:write`.\n- `staff`: `POST /enrollment-links` with Astrada's `accounts:write`.\n- `sdk`: `POST /subaccounts/{subaccountId}/team-link`, the route for the SDK's\n  \"Invite your team\" ending.",
+        "nullable": true,
+        "enum": [
+          "api",
+          "sdk",
+          "staff"
+        ],
+        "x-enum-varnames": [
+          "API",
+          "SDK",
+          "STAFF",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "EnrollmentLinkKind": {
+        "type": "string",
+        "description": "`cardholder` for a personal link, `team` for a team link.",
+        "nullable": true,
+        "enum": [
+          "cardholder",
+          "team"
+        ],
+        "x-enum-varnames": [
+          "CARDHOLDER",
+          "TEAM",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "EnrollmentLinkSessionState": {
+        "type": "string",
+        "description": "- `open`: started and not yet completed.\n- `completed`: the page reported the session's outcome.\n- `expired`: an open session past `expiresAt`. It can no longer complete.",
+        "nullable": true,
+        "enum": [
+          "open",
+          "completed",
+          "expired"
+        ],
+        "x-enum-varnames": [
+          "OPEN",
+          "COMPLETED",
+          "EXPIRED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "EnrollmentLinkState": {
+        "type": "string",
+        "description": "- `active`: sessions can start.\n- `used`: a personal link whose session completed something.\n- `revoked`: revoked with `POST /enrollment-links/{linkId}/revoke` or by deleting its\n  subaccount. Team links revoked by the former five-active-link limit on\n  `POST /subaccounts/{subaccountId}/team-link` stay revoked.\n- `expired`: an active link past `expiresAt`.",
+        "nullable": true,
+        "enum": [
+          "active",
+          "used",
+          "revoked",
+          "expired"
+        ],
+        "x-enum-varnames": [
+          "ACTIVE",
+          "USED",
+          "REVOKED",
+          "EXPIRED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "EnrollmentMethodsResultSingleDecisionReason": {
+        "type": "string",
+        "description": "Why single enrollment is refused. Present only when `allowed` is `false`. A control's refusal is named before `coverage`. Each control's reason stands for the refusal that control gives on `POST /card-subscriptions`, shown in parentheses. `bank-enrollment-required`: the subaccount's `enrollmentPolicy.bankEnrollment` is `amex-visa` and this Visa card is not classified as business (`card_subscription.subaccount_blocking_card_type` with `reasonCode` `card_subscription.bank_enrollment_required`). `card-type`: the subaccount's single-enrollment `blockedCardTypes` holds the card's type (`card_subscription.subaccount_blocking_card_type`). `funding-type`: its `blockedFundingCardTypes` holds the card's funding type (`card_subscription.subaccount_blocking_card_funding_type`). `issuer-country`: `enforceIssuerCountry` is on and the card's issuing country is unknown or not one of the subaccount's single-enrollment countries (`card_subscription.subaccount_blocking_card_country`). `network-rule`: a rule in the subaccount's `networkBlockedCards` matches the card (`card_subscription.network_blocking_card`). `coverage`: every control passes, but the card's own `singleEligible` is `false`, for example for any American Express card.",
+        "nullable": true,
+        "enum": [
+          "bank-enrollment-required",
+          "card-type",
+          "funding-type",
+          "issuer-country",
+          "network-rule",
+          "coverage"
+        ],
+        "x-enum-varnames": [
+          "BANK_ENROLLMENT_REQUIRED",
+          "CARD_TYPE",
+          "FUNDING_TYPE",
+          "ISSUER_COUNTRY",
+          "NETWORK_RULE",
+          "COVERAGE",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "EnrollmentPolicyBankEnrollment": {
+        "type": "string",
+        "description": "Whether the unified SDK offers bank linking. In SDK v2 the bank link is a route after the card number, not a separate tile: `on` offers it for every network that can link a bank (SDK v1 shows a chooser tile instead); `amex-only` keeps it reachable only via the American Express card number; `amex-visa` is the American Express route plus a Visa rule: a Visa card enrolls through `POST /card-subscriptions` only when it is classified as business, and the SDK sends every other Visa card to the bank route, except a debit or prepaid one (a temporary mode for programs whose Visa approval is pending: expect it to be retired once approval lands; do not build long-lived integrations on it); `off` disables it (American Express cards then can't enroll unless a bulk program qualifies).\n\nBefore setting `amex-visa`, confirm with your Astrada contact that the\nSDK release supporting it is live: older SDK bundles treat unknown rail\nvalues as `off`, which disables bank linking entirely, the existing\nAmerican Express pivot included.\n\nAstrada can lock the account's `bankEnrollment`: the subaccount's\n`enrollmentPolicy` then returns `bankEnrollmentLocked: true`. While it is\nlocked, the account's value applies. The value you set here is kept, and\nhas no effect until the lock is removed.\n\nAn `amex-visa` set on the account applies to every subaccount in the same way, without a lock: the subaccount's `enrollmentPolicy` returns `amex-visa` whatever value you set here. The value you set is kept, and has no effect while the account's value is `amex-visa`.",
+        "nullable": true,
+        "enum": [
+          "off",
+          "amex-only",
+          "amex-visa",
+          "on"
+        ],
+        "x-enum-varnames": [
+          "OFF",
+          "AMEX_ONLY",
+          "AMEX_VISA",
+          "ON",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "EnrollmentPolicyBulkEnrollment": {
+        "type": "string",
+        "description": "Whether the unified SDK offers network bulk-feed enrollment for\nbulk-capable programs. In SDK v2 the bulk flow is the kickoff form, reached\nfrom the program screen or the callout after the card number (SDK v1 shows a\nbulk wizard). `suggested` offers it next to a connect-this-card-now option;\n`forced` makes it the only path for bulk-capable cards; `off` skips bulk\nrouting entirely (direct card form).",
+        "nullable": true,
+        "enum": [
+          "off",
+          "suggested",
+          "forced"
+        ],
+        "x-enum-varnames": [
+          "OFF",
+          "SUGGESTED",
+          "FORCED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "EnrollmentType": {
+        "type": "string",
+        "description": "The flow that led to the creation of the card subscription. `cardholder-single` refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. `network-bulk` refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. `bank-feed` refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of `network-bulk`, with `bankAccountId` as the back-reference. A `cardholder-single` Visa or Mastercard subscription becomes `network-bulk`, keeping its id, when the same card later arrives in a network bulk feed on its subaccount; it can then no longer be deactivated with `PATCH`.",
+        "nullable": true,
+        "enum": [
+          "cardholder-single",
+          "network-bulk",
+          "bank-feed"
+        ],
+        "x-enum-varnames": [
+          "CARDHOLDER_SINGLE",
+          "NETWORK_BULK",
+          "BANK_FEED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "FailureReasonCategory": {
+        "type": "string",
+        "description": "Stable, provider-agnostic failure category an integrator can branch on without\nenumerating raw issuer codes.",
+        "nullable": true,
+        "enum": [
+          "authentication_declined",
+          "authentication_canceled",
+          "cvc_check_failed",
+          "card_declined",
+          "contact_issuer",
+          "card_blocked",
+          "too_many_attempts",
+          "not_supported",
+          "temporary_issue",
+          "processing_error"
+        ],
+        "x-enum-varnames": [
+          "AUTHENTICATION_DECLINED",
+          "AUTHENTICATION_CANCELED",
+          "CVC_CHECK_FAILED",
+          "CARD_DECLINED",
+          "CONTACT_ISSUER",
+          "CARD_BLOCKED",
+          "TOO_MANY_ATTEMPTS",
+          "NOT_SUPPORTED",
+          "TEMPORARY_ISSUE",
+          "PROCESSING_ERROR",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "FundingType": {
+        "type": "string",
+        "description": "The card funding type (e.g., prepaid, debit, credit)",
+        "nullable": true,
+        "enum": [
+          "CREDIT",
+          "DEBIT",
+          "PREPAID"
+        ],
+        "x-enum-varnames": [
+          "CREDIT",
+          "DEBIT",
+          "PREPAID",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "InstitutionRefreshInterval": {
+        "type": "string",
+        "description": "Whether the provider is refreshing this bank on schedule (`NORMAL`), late (`DELAYED`) or not at all (`STOPPED`).",
+        "nullable": true,
+        "enum": [
+          "NORMAL",
+          "DELAYED",
+          "STOPPED"
+        ],
+        "x-enum-varnames": [
+          "NORMAL",
+          "DELAYED",
+          "STOPPED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "IssuerRegion": {
+        "type": "string",
+        "description": "The region of the issuing bank, derived from the issuer country. `EU` covers Europe\nand `MEA` covers the Middle East & Africa. These are separate buckets; there is no\ncombined `EMEA` value. `UNKNOWN` means the issuer country is missing or not mapped\nto a region; treat it as \"not determined\". It always matches the returned\n`issuerCountry`.",
+        "nullable": true,
+        "enum": [
+          "NA",
+          "LATAM",
+          "EU",
+          "APAC",
+          "MEA",
+          "UNKNOWN"
+        ],
+        "x-enum-varnames": [
+          "NA",
+          "LATAM",
+          "EU",
+          "APAC",
+          "MEA",
+          "UNKNOWN",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "MessageType": {
+        "type": "string",
+        "description": "The type of operation this transaction message represents. [Learn More](https://docs.astrada.co/docs/transaction-message)",
+        "nullable": true,
+        "enum": [
+          "AUTH_ADVC",
+          "AUTH_REQU",
+          "FINL_ADVC",
+          "CBCK_ADVC",
+          "FINL_REQU"
+        ],
+        "x-enum-varnames": [
+          "AUTH_ADVC",
+          "AUTH_REQU",
+          "FINL_ADVC",
+          "CBCK_ADVC",
+          "FINL_REQU",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "Network": {
+        "type": "string",
+        "description": "The card network that processes payments for this card. `null` occurs only on\nbank-derived cards whose institution cannot reveal the network from bank data, until\nthe card is PAN-enrolled (upgrade-in-place).",
+        "nullable": true,
+        "enum": [
+          "visa",
+          "mastercard",
+          "amex"
+        ],
+        "x-enum-varnames": [
+          "VISA",
+          "MASTERCARD",
+          "AMEX",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "NetworkBulkEnrollmentOutreach": {
+        "type": "string",
+        "description": "Who contacts the bank. `astrada`: Astrada reaches out to the bank, copying the\ncompany and the card admin. `self`: the company emails the bank itself and\ncopies onboarding@astrada.co so Astrada can guide the setup.",
+        "nullable": true,
+        "enum": [
+          "astrada",
+          "self"
+        ],
+        "x-enum-varnames": [
+          "ASTRADA",
+          "SELF",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "NetworkBulkEnrollmentState": {
+        "type": "string",
+        "description": "`requested` until a network bulk feed is registered with this enrollment's id,\nthen `feed-created`. Astrada does not set `cancelled` today. A kickoff that is never\nfollowed by a feed keeps `requested`, also after its 90 days (see\n`POST /network-bulk-enrollments`).",
+        "nullable": true,
+        "enum": [
+          "requested",
+          "feed-created",
+          "cancelled"
+        ],
+        "x-enum-varnames": [
+          "REQUESTED",
+          "FEED_CREATED",
+          "CANCELLED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "NetworkBulkFeedState": {
+        "type": "string",
+        "description": "The state of the network bulk feed entity.\n\n> **Note**: The `failed` state is currently only applicable to VISA bulk feeds.",
+        "nullable": true,
+        "enum": [
+          "submitted",
+          "active",
+          "deactivated",
+          "failed"
+        ],
+        "x-enum-varnames": [
+          "SUBMITTED",
+          "ACTIVE",
+          "DEACTIVATED",
+          "FAILED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "NetworkBulkFeedType": {
+        "type": "string",
+        "description": "The feed's delivery rail. Always set for `AMEX` (`GL`) and `MASTERCARD`\n(`SMARTDATA`), and for a `VISA` feed created with an explicit type.\n\n`null` while a `VISA` feed created without a type is still discovering\nits rail: it stays `submitted` and becomes `VBDS` or `VCF` (and\n`active`) as soon as a VBDS connection or a VCF file confirms the rail.\nThe `networkbulkfeed.statechanged` webhook for that transition carries\nthe resolved value.",
+        "nullable": true,
+        "enum": [
+          "GL",
+          "SMARTDATA",
+          "VBDS",
+          "VCF"
+        ],
+        "x-enum-varnames": [
+          "GL",
+          "SMARTDATA",
+          "VBDS",
+          "VCF",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "NetworkCode": {
+        "type": "string",
+        "description": "A card network as an upper-case code, the form that network bulk feeds, bulk enrollments, bulk confirmations and sandbox simulations use.",
+        "nullable": true,
+        "enum": [
+          "VISA",
+          "MASTERCARD",
+          "AMEX"
+        ],
+        "x-enum-varnames": [
+          "VISA",
+          "MASTERCARD",
+          "AMEX",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "PanFormat": {
+        "type": "string",
+        "description": "Sandbox only. Selects how card numbers arrive for this feed:\n`encrypted` (raw PAN) or `tokenized` (Amex network token /\n`tokenizedId`). Only valid for `type: GL` (AMEX) feeds.\nRequests containing this field outside the sandbox\nenvironment, or for any non-GL feed type, are rejected with\na 400. When omitted, the feed defaults to `encrypted`.",
+        "nullable": true,
+        "enum": [
+          "encrypted",
+          "tokenized"
+        ],
+        "x-enum-varnames": [
+          "ENCRYPTED",
+          "TOKENIZED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "SimulationMessageType": {
+        "type": "string",
+        "description": "The message to publish. `amount` is in minor units of the transaction's\ncurrency; whether it is required depends on the type:\n- `authorization`: an additional authorization that increases the hold.\n  `amount` is required.\n- `adjustment`: replaces the current hold with `amount` (the new total).\n  `amount` is required. Rejected with `409` when nothing is on hold.\n- `reversal`: releases `amount` from the hold. Defaults to the full\n  remaining hold. Rejected with `409` when nothing is on hold or when\n  `amount` exceeds the hold.\n- `settlement`: clears `amount`, moving it from the hold to the settled\n  amount. Defaults to the remaining hold; required when nothing is on\n  hold.\n- `refund`: negative settlement linked to this transaction. Nets into it\n  while it is still PENDING or on accounts that correlate refunds;\n  otherwise (the default for API-created accounts) a SETTLED transaction\n  gets a separate refund transaction with its own `transaction.created`.\n  Defaults to the settled amount; required when nothing has been settled.",
+        "nullable": true,
+        "enum": [
+          "authorization",
+          "adjustment",
+          "reversal",
+          "settlement",
+          "refund"
+        ],
+        "x-enum-varnames": [
+          "AUTHORIZATION",
+          "ADJUSTMENT",
+          "REVERSAL",
+          "SETTLEMENT",
+          "REFUND",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "SimulationNetworkSource": {
+        "type": "string",
+        "description": "Where `network` came from. Always returned together with `network`.\n- `request`: the `network` field of the request.\n- `card`: the card's own network.\n- `scenarioDefault`: the scenario's own default network, because the\n  request had no `network` and the card's network could not be read:\n  the access token lacks `cards:read`, the card is not found, the\n  read fails, or the card's network is not one of the `network`\n  values. The message times then follow the scenario's network,\n  which may not be the card's.",
+        "nullable": true,
+        "enum": [
+          "request",
+          "card",
+          "scenarioDefault"
+        ],
+        "x-enum-varnames": [
+          "REQUEST",
+          "CARD",
+          "SCENARIO_DEFAULT",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "SimulationScenario": {
+        "type": "string",
+        "description": "The predefined scenario to simulate.",
+        "nullable": true,
+        "enum": [
+          "simple_purchase",
+          "split_shipment",
+          "tip_adjustment",
+          "expired_auth",
+          "refund",
+          "hotel_preauth",
+          "car_rental",
+          "gas_pump",
+          "partial_clearing",
+          "recurring_subscription",
+          "fx_conversion",
+          "amex_auth_baseline",
+          "amex_auth_adjustment",
+          "amex_auth_reversal",
+          "uber_canada_reversal",
+          "uber_netherlands_positive_advice",
+          "uber_turkey_dual_auth",
+          "uber_brazil_cancelled",
+          "uber_korea_settle_at_auth",
+          "uber_turkey_fx_reversal",
+          "uber_india_fx_clearing"
+        ],
+        "x-enum-varnames": [
+          "SIMPLE_PURCHASE",
+          "SPLIT_SHIPMENT",
+          "TIP_ADJUSTMENT",
+          "EXPIRED_AUTH",
+          "REFUND",
+          "HOTEL_PREAUTH",
+          "CAR_RENTAL",
+          "GAS_PUMP",
+          "PARTIAL_CLEARING",
+          "RECURRING_SUBSCRIPTION",
+          "FX_CONVERSION",
+          "AMEX_AUTH_BASELINE",
+          "AMEX_AUTH_ADJUSTMENT",
+          "AMEX_AUTH_REVERSAL",
+          "UBER_CANADA_REVERSAL",
+          "UBER_NETHERLANDS_POSITIVE_ADVICE",
+          "UBER_TURKEY_DUAL_AUTH",
+          "UBER_BRAZIL_CANCELLED",
+          "UBER_KOREA_SETTLE_AT_AUTH",
+          "UBER_TURKEY_FX_REVERSAL",
+          "UBER_INDIA_FX_CLEARING",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "SimulationSource": {
+        "type": "string",
+        "description": "Optional ingestion-source tag applied to every message the\nscenario emits, so simulated activity can be attributed to a\ngiven network feed. When omitted, defaults to the scenario's own\nsource if it sets one (the `amex_auth_*` scenarios default to\n`amexrta`), else `tns`, or `amexgl` when the resolved network is\nAMEX.",
+        "nullable": true,
+        "enum": [
+          "amexgl",
+          "amexrta",
+          "smartdata",
+          "tns",
+          "vbds",
+          "vcf",
+          "vop"
+        ],
+        "x-enum-varnames": [
+          "AMEXGL",
+          "AMEXRTA",
+          "SMARTDATA",
+          "TNS",
+          "VBDS",
+          "VCF",
+          "VOP",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "SimulationTransactionType": {
+        "type": "string",
+        "description": "The first message of the new transaction.\n- `authorization`: publishes an authorization request, creating a\n  `PENDING` transaction with `amount` on hold.\n- `settlement`: publishes a clearing with no prior authorization,\n  creating a `SETTLED` transaction with `amount` settled and nothing on\n  hold. A later `authorization` step on the transaction joins it.",
+        "nullable": true,
+        "enum": [
+          "authorization",
+          "settlement"
+        ],
+        "x-enum-varnames": [
+          "AUTHORIZATION",
+          "SETTLEMENT",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "SortOrder": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "x-enum-varnames": [
+          "ASC",
+          "DESC",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "TransactionExpand": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+          "cardSubscription",
+          "card",
+          "cardholder"
+        ],
+        "x-enum-varnames": [
+          "CARD_SUBSCRIPTION",
+          "CARD",
+          "CARDHOLDER",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "TransactionMatchConfidence": {
+        "type": "string",
+        "description": "The confidence level of the match.\n- `HIGH`: Score >= 0.70\n- `MEDIUM`: Score >= 0.50\n- `LOW`: Score >= 0.20. Matches below `MEDIUM` have not been kept since June 2026.",
+        "nullable": true,
+        "enum": [
+          "HIGH",
+          "MEDIUM",
+          "LOW"
+        ],
+        "x-enum-varnames": [
+          "HIGH",
+          "MEDIUM",
+          "LOW",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "TransactionMatchReasonType": {
+        "type": "string",
+        "description": "The matching factor type.",
+        "nullable": true,
+        "enum": [
+          "Amount",
+          "Date",
+          "Merchant",
+          "ReferenceId",
+          "PreAuth"
+        ],
+        "x-enum-varnames": [
+          "AMOUNT",
+          "DATE",
+          "MERCHANT",
+          "REFERENCE_ID",
+          "PRE_AUTH",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "TransactionMessageBankDataProvider": {
+        "type": "string",
+        "description": "Open banking provider that observed the bank transaction. `mastercard-open-finance` appears once the Mastercard rail is enabled for the subaccount; the payload shape is identical across providers.",
+        "nullable": true,
+        "enum": [
+          "plaid",
+          "mastercard-open-finance"
+        ],
+        "x-enum-varnames": [
+          "PLAID",
+          "MASTERCARD_OPEN_FINANCE",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "TransactionMessageResult": {
+        "type": "string",
+        "description": "The issuer's decision on whether the transaction message is authorized.",
+        "nullable": true,
+        "enum": [
+          "APPROVED",
+          "DECLINED"
+        ],
+        "x-enum-varnames": [
+          "APPROVED",
+          "DECLINED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "TransactionNetwork": {
+        "type": "string",
+        "description": "The rail that processed this payment. `OPEN_BANKING` marks a message built from a bank posting whose card network isn't known (the concrete provider is in `bankData.provider`). Not every bank-built message carries it; see [Bank-only transactions](https://docs.astrada.co/docs/bank-linking-webhooks-and-events#bank-only-transactions).",
+        "nullable": true,
+        "enum": [
+          "VISA",
+          "MASTERCARD",
+          "AMEX",
+          "OPEN_BANKING"
+        ],
+        "x-enum-varnames": [
+          "VISA",
+          "MASTERCARD",
+          "AMEX",
+          "OPEN_BANKING",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "TransactionStatus": {
+        "type": "string",
+        "description": "A semantic understanding of the state of the transaction within the transaction lifecycle. `VOIDED` is not final: a clearing can still arrive after a full reversal, and the transaction then moves to `SETTLED` at the cleared amount. [Learn More](https://docs.astrada.co/docs/transaction)",
+        "nullable": true,
+        "enum": [
+          "PENDING",
+          "VOIDED",
+          "DECLINED",
+          "SETTLED"
+        ],
+        "x-enum-varnames": [
+          "PENDING",
+          "VOIDED",
+          "DECLINED",
+          "SETTLED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "TransactionType": {
+        "type": "string",
+        "description": "Types provide additional information about the transaction message, describing the effect that it had on the customer account and the type of accounts affected. [Learn More](https://docs.astrada.co/docs/transaction-message)",
+        "nullable": true,
+        "enum": [
+          "DEBIT_01",
+          "DEBIT_02",
+          "DEBIT_19",
+          "CREDIT_01",
+          "CREDIT_02",
+          "CREDIT_08",
+          "INQUIRY_01",
+          "TRANSFER_01",
+          "ADMIN_01",
+          "ADMIN_02"
+        ],
+        "x-enum-varnames": [
+          "DEBIT_01",
+          "DEBIT_02",
+          "DEBIT_19",
+          "CREDIT_01",
+          "CREDIT_02",
+          "CREDIT_08",
+          "INQUIRY_01",
+          "TRANSFER_01",
+          "ADMIN_01",
+          "ADMIN_02",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "VerificationPolicyStripeValidationLevel": {
+        "type": "string",
+        "description": "Routes card verifications through Stripe at the specified risk tier when set.\n`null` (or absent) routes through Astrada's default card check for the network.\n\nTiers (increasing strictness):\n  * `LOW`: internal-only; 3DS engaged only when risk/regulation requires it; issuer-unsupported\n    soft declines are tolerated. Cannot be self-assigned via this endpoint.\n  * `MEDIUM`: 3DS when the card provider's checks or regulation call for it; the standard tier\n    to opt into.\n  * `HIGH`: 3DS plus a transient authorization hold (no settled charge) and added fraud signals.\n  * `HIGHEST`: 3DS challenge; if the issuer approves frictionlessly, a two-hold confirmation\n    becomes a mandatory second factor. See the \"HIGHEST Verification\" guide.\n\nNetwork note: Visa uses Stripe at every set tier; Mastercard uses its network 3DS at all tiers and\nengages Stripe only at `HIGHEST` (for the two-hold second factor).\n\nResolution: the subaccount value is operative at request time; the account-level value is the\ninheritance source applied when a subaccount is created, not a live fallback.",
+        "nullable": true,
+        "enum": [
+          "HIGHEST",
+          "HIGH",
+          "MEDIUM",
+          "LOW"
+        ],
+        "x-enum-varnames": [
+          "HIGHEST",
+          "HIGH",
+          "MEDIUM",
+          "LOW",
+          "UNKNOWN_DEFAULT_OPEN_API"
         ]
       }
     },
@@ -15586,6 +17335,15 @@
           "updatedAt": "2024-02-04T18:41:16.142Z"
         }
       },
+      "card_network_not_supported": {
+        "description": "POST /enrollment-methods only. The BIN's card network is not Visa, Mastercard or American Express, so Astrada cannot enroll the card. Remediation: use a card on a supported network.",
+        "value": {
+          "detail": "The card network of this BIN is not supported",
+          "title": "Bad Request",
+          "type": "https://docs.astrada.co/reference/errors-card_network_not_supported",
+          "errorCode": "card_subscription.card_network_not_supported"
+        }
+      },
       "enrollment-links-page": {
         "description": "A page of two links with more to follow: a team link made from the SDK and a used\npersonal link.\n",
         "value": {
@@ -16018,6 +17776,7 @@
           "name": "Subaccount A",
           "createdAt": "2024-05-01T17:08:43.810Z",
           "updatedAt": "2024-05-01T17:08:43.810Z",
+          "merchantEnrichmentEnabled": false,
           "configurations": {
             "VISA": {
               "countries": [
@@ -16126,6 +17885,7 @@
           "name": "Vertex Industries",
           "createdAt": "2026-10-01T12:00:00.000Z",
           "updatedAt": "2026-10-20T08:30:00.000Z",
+          "merchantEnrichmentEnabled": false,
           "configurations": {
             "VISA": {
               "countries": [
@@ -16170,6 +17930,7 @@
           "name": "Subaccount A",
           "createdAt": "2024-05-01T17:08:43.810Z",
           "updatedAt": "2026-11-03T18:20:11.402Z",
+          "merchantEnrichmentEnabled": false,
           "configurations": {
             "VISA": {
               "countries": [

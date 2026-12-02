@@ -42,7 +42,7 @@ public class Example {
             System.getenv("ASTRADA_CLIENT_SECRET"))
         .build();
     SubaccountsApi api = new SubaccountsApi(client);
-    SubaccountCreateParams subaccountCreateParams = new SubaccountCreateParams(); // optional
+    SubaccountCreateParams subaccountCreateParams = new SubaccountCreateParams();
     try {
       Subaccount result = api.createSubaccount(subaccountCreateParams);
       System.out.println(result);
@@ -59,7 +59,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **subaccountCreateParams** | [**SubaccountCreateParams**](SubaccountCreateParams.md)|  | [optional] |
+| **subaccountCreateParams** | [**SubaccountCreateParams**](SubaccountCreateParams.md)|  | |
 
 ### Return type
 

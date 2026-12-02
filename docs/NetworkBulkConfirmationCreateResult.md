@@ -10,9 +10,9 @@
 |**id** | **UUID** | The unique identifier of the open confirmation request. |  |
 |**requestId** | **UUID** | The &#x60;requestId&#x60; this request sent. It is never the &#x60;requestId&#x60; the open request was stored under. |  |
 |**subaccountId** | **UUID** | The subaccount of the open request, the same as the request&#39;s. |  |
-|**network** | [**NetworkEnum**](#NetworkEnum) | The network of the open request, the same as the request&#39;s. |  |
+|**network** | [**NetworkEnum**](#NetworkEnum) (as [**NetworkCode**](NetworkCode.md): `network()`) | The network of the open request, the same as the request&#39;s. |  |
 |**bin** | **String** | The first 8 digits of the card, exactly as submitted. |  |
-|**grade** | [**GradeEnum**](#GradeEnum) | The bulk likelihood grade the client saw for this BIN, as sent on the create request. &#x60;unchecked&#x60; when the request had no grade because it could not be determined. |  |
+|**grade** | [**GradeEnum**](#GradeEnum) (as [**BulkLikelihood**](BulkLikelihood.md): `grade()`) | The bulk likelihood grade the client saw for this BIN, as sent on the create request. &#x60;unchecked&#x60; when the request had no grade because it could not be determined. |  |
 |**binInfo** | [**NetworkBulkConfirmationBinInfo**](NetworkBulkConfirmationBinInfo.md) |  |  |
 |**company** | [**NetworkBulkConfirmationCompany**](NetworkBulkConfirmationCompany.md) |  |  |
 |**cardAdmin** | [**NetworkBulkConfirmationCardAdmin**](NetworkBulkConfirmationCardAdmin.md) |  |  |

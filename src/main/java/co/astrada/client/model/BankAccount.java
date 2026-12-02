@@ -146,6 +146,15 @@ public class BankAccount {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link BankAccountNoLinkReason}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankAccountNoLinkReason.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankAccountNoLinkReason toBankAccountNoLinkReason() {
+      return co.astrada.client.model.BankAccountNoLinkReason.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<NoLinkReasonEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final NoLinkReasonEnum enumeration) throws IOException {
@@ -246,6 +255,15 @@ public class BankAccount {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link BankAccountType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankAccountType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankAccountType toBankAccountType() {
+      return co.astrada.client.model.BankAccountType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<TypeEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
@@ -323,6 +341,15 @@ public class BankAccount {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link BankAccountState}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankAccountState.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankAccountState toBankAccountState() {
+      return co.astrada.client.model.BankAccountState.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<StateEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final StateEnum enumeration) throws IOException {
@@ -393,6 +420,15 @@ public class BankAccount {
         return null;
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link BankSubscriptionState}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankSubscriptionState.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankSubscriptionState toBankSubscriptionState() {
+      return co.astrada.client.model.BankSubscriptionState.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<SubscriptionStateEnum> {
@@ -627,6 +663,15 @@ public class BankAccount {
     return String.valueOf(this.noLinkReason.getValue());
   }
 
+  /**
+   * {@code noLinkReason} as {@link BankAccountNoLinkReason}, the type every field with these values shares: the same constant names and values as {@link #getNoLinkReason()}, and
+   * {@code BankAccountNoLinkReason.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getNoLinkReasonRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankAccountNoLinkReason noLinkReason() {
+    return this.noLinkReason == null ? null : this.noLinkReason.toBankAccountNoLinkReason();
+  }
+
   public BankAccount cards(@javax.annotation.Nonnull List<BankFeedCard> cards) {
     this.cards = cards;
     return this;
@@ -764,6 +809,15 @@ public class BankAccount {
     return String.valueOf(this.type.getValue());
   }
 
+  /**
+   * {@code type} as {@link BankAccountType}, the type every field with these values shares: the same constant names and values as {@link #getType()}, and
+   * {@code BankAccountType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankAccountType type() {
+    return this.type == null ? null : this.type.toBankAccountType();
+  }
+
   public BankAccount subtype(@javax.annotation.Nullable String subtype) {
     this.subtype = subtype;
     return this;
@@ -836,6 +890,15 @@ public class BankAccount {
     return String.valueOf(this.state.getValue());
   }
 
+  /**
+   * {@code state} as {@link BankAccountState}, the type every field with these values shares: the same constant names and values as {@link #getState()}, and
+   * {@code BankAccountState.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStateRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankAccountState state() {
+    return this.state == null ? null : this.state.toBankAccountState();
+  }
+
   public BankAccount subscriptionState(@javax.annotation.Nullable SubscriptionStateEnum subscriptionState) {
     this.subscriptionState = subscriptionState;
     return this;
@@ -868,6 +931,15 @@ public class BankAccount {
       return (String) additionalProperties.get("subscriptionState");
     }
     return String.valueOf(this.subscriptionState.getValue());
+  }
+
+  /**
+   * {@code subscriptionState} as {@link BankSubscriptionState}, the type every field with these values shares: the same constant names and values as {@link #getSubscriptionState()}, and
+   * {@code BankSubscriptionState.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getSubscriptionStateRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankSubscriptionState subscriptionState() {
+    return this.subscriptionState == null ? null : this.subscriptionState.toBankSubscriptionState();
   }
 
   public BankAccount lastSyncedAt(@javax.annotation.Nullable OffsetDateTime lastSyncedAt) {

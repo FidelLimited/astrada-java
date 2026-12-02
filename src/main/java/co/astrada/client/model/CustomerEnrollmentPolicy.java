@@ -103,6 +103,15 @@ public class CustomerEnrollmentPolicy {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link EnrollmentPolicyBankEnrollment}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code EnrollmentPolicyBankEnrollment.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.EnrollmentPolicyBankEnrollment toEnrollmentPolicyBankEnrollment() {
+      return co.astrada.client.model.EnrollmentPolicyBankEnrollment.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<BankEnrollmentEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final BankEnrollmentEnum enumeration) throws IOException {
@@ -171,6 +180,15 @@ public class CustomerEnrollmentPolicy {
         return null;
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link EnrollmentPolicyBulkEnrollment}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code EnrollmentPolicyBulkEnrollment.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.EnrollmentPolicyBulkEnrollment toEnrollmentPolicyBulkEnrollment() {
+      return co.astrada.client.model.EnrollmentPolicyBulkEnrollment.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<BulkEnrollmentEnum> {
@@ -253,6 +271,15 @@ public class CustomerEnrollmentPolicy {
     return String.valueOf(this.bankEnrollment.getValue());
   }
 
+  /**
+   * {@code bankEnrollment} as {@link EnrollmentPolicyBankEnrollment}, the type every field with these values shares: the same constant names and values as {@link #getBankEnrollment()}, and
+   * {@code EnrollmentPolicyBankEnrollment.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getBankEnrollmentRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.EnrollmentPolicyBankEnrollment bankEnrollment() {
+    return this.bankEnrollment == null ? null : this.bankEnrollment.toEnrollmentPolicyBankEnrollment();
+  }
+
   public CustomerEnrollmentPolicy bulkEnrollment(@javax.annotation.Nullable BulkEnrollmentEnum bulkEnrollment) {
     this.bulkEnrollment = bulkEnrollment;
     return this;
@@ -285,6 +312,15 @@ public class CustomerEnrollmentPolicy {
       return (String) additionalProperties.get("bulkEnrollment");
     }
     return String.valueOf(this.bulkEnrollment.getValue());
+  }
+
+  /**
+   * {@code bulkEnrollment} as {@link EnrollmentPolicyBulkEnrollment}, the type every field with these values shares: the same constant names and values as {@link #getBulkEnrollment()}, and
+   * {@code EnrollmentPolicyBulkEnrollment.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getBulkEnrollmentRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.EnrollmentPolicyBulkEnrollment bulkEnrollment() {
+    return this.bulkEnrollment == null ? null : this.bulkEnrollment.toEnrollmentPolicyBulkEnrollment();
   }
   /**
    * A container for additional, undeclared properties.

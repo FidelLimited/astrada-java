@@ -90,6 +90,15 @@ public class CardSubscriptionUpdateParams {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link CardSubscriptionState}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code CardSubscriptionState.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.CardSubscriptionState toCardSubscriptionState() {
+      return co.astrada.client.model.CardSubscriptionState.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<StateEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final StateEnum enumeration) throws IOException {
@@ -154,6 +163,15 @@ public class CardSubscriptionUpdateParams {
       return (String) additionalProperties.get("state");
     }
     return String.valueOf(this.state.getValue());
+  }
+
+  /**
+   * {@code state} as {@link CardSubscriptionState}, the type every field with these values shares: the same constant names and values as {@link #getState()}, and
+   * {@code CardSubscriptionState.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStateRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.CardSubscriptionState state() {
+    return this.state == null ? null : this.state.toCardSubscriptionState();
   }
 
   public CardSubscriptionUpdateParams deactivationReason(@javax.annotation.Nullable CardSubscriptionDeactivationReason deactivationReason) {

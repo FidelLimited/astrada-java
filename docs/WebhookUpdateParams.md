@@ -9,7 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**url** | **URI** |  |  [optional] |
 |**description** | **String** |  |  [optional] |
-|**eventTypes** | [**List&lt;EventTypesEnum&gt;**](#List&lt;EventTypesEnum&gt;) |  |  [optional] |
+|**eventTypes** | [**List&lt;EventTypesEnum&gt;**](#List&lt;EventTypesEnum&gt;) (as a list of `EventType`: `eventTypes()`) |  |  [optional] |
 |**enabled** | **Boolean** |  |  [optional] |
 
 

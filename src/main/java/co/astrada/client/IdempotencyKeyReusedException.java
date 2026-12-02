@@ -3,6 +3,8 @@ package co.astrada.client;
 import java.util.List;
 import java.util.Map;
 
+// scripts/idempotency-docs.mjs rewrites the Idempotency-Key sentence of the Javadoc below on
+// every generation; change its words there, not here.
 /**
  * A 422 with code {@code IDEMPOTENCY_KEY_REUSED}: the {@code Idempotency-Key} was already used
  * for a request with a different body. Never retried; send the new request with a new key.

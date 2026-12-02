@@ -114,6 +114,15 @@ public class BankLinkCreateParams {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link BankLinkProvider}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankLinkProvider.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankLinkProvider toBankLinkProvider() {
+      return co.astrada.client.model.BankLinkProvider.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<ProviderEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final ProviderEnum enumeration) throws IOException {
@@ -187,6 +196,15 @@ public class BankLinkCreateParams {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link BankLinkPersona}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankLinkPersona.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankLinkPersona toBankLinkPersona() {
+      return co.astrada.client.model.BankLinkPersona.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<PersonaEnum> {
@@ -336,6 +354,15 @@ public class BankLinkCreateParams {
     return String.valueOf(this.provider.getValue());
   }
 
+  /**
+   * {@code provider} as {@link BankLinkProvider}, the type every field with these values shares: the same constant names and values as {@link #getProvider()}, and
+   * {@code BankLinkProvider.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getProviderRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankLinkProvider provider() {
+    return this.provider == null ? null : this.provider.toBankLinkProvider();
+  }
+
   public BankLinkCreateParams countryCode(@javax.annotation.Nullable String countryCode) {
     this.countryCode = countryCode;
     return this;
@@ -406,6 +433,15 @@ public class BankLinkCreateParams {
       return (String) additionalProperties.get("persona");
     }
     return String.valueOf(this.persona.getValue());
+  }
+
+  /**
+   * {@code persona} as {@link BankLinkPersona}, the type every field with these values shares: the same constant names and values as {@link #getPersona()}, and
+   * {@code BankLinkPersona.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getPersonaRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankLinkPersona persona() {
+    return this.persona == null ? null : this.persona.toBankLinkPersona();
   }
 
   public BankLinkCreateParams cardholderKey(@javax.annotation.Nullable String cardholderKey) {

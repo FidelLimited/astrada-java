@@ -8,7 +8,7 @@ Normalized, customer-facing reason a card verification failed. Present only when
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**category** | [**CategoryEnum**](#CategoryEnum) | Stable, provider-agnostic failure category an integrator can branch on without enumerating raw issuer codes.  |  |
+|**category** | [**CategoryEnum**](#CategoryEnum) (as [**FailureReasonCategory**](FailureReasonCategory.md): `category()`) | Stable, provider-agnostic failure category an integrator can branch on without enumerating raw issuer codes.  |  |
 |**description** | **String** | Human-readable explanation of the failure, safe to relay to the cardholder. |  |
 |**retryable** | **Boolean** | Whether the cardholder can retry now and plausibly succeed. |  |
 |**issuerMessage** | **String** | The issuer&#39;s own cardholder-facing message, when provided (frictionless declines only). |  [optional] |

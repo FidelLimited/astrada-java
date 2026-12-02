@@ -98,10 +98,9 @@ public class WebhooksApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Successful operation </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request body is invalid, or &#x60;subaccountId&#x60; is not one of your subaccounts. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -175,10 +174,9 @@ public class WebhooksApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Successful operation </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request body is invalid, or &#x60;subaccountId&#x60; is not one of your subaccounts. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -198,10 +196,9 @@ public class WebhooksApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Successful operation </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request body is invalid, or &#x60;subaccountId&#x60; is not one of your subaccounts. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -223,10 +220,9 @@ public class WebhooksApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Successful operation </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request body is invalid, or &#x60;subaccountId&#x60; is not one of your subaccounts. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> The requested resource was not found on the server </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */

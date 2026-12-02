@@ -118,6 +118,11 @@ public class Conflict {
   @javax.annotation.Nullable
   private TitleEnum title;
 
+  public static final String SERIALIZED_NAME_STATUS = "status";
+  @SerializedName(SERIALIZED_NAME_STATUS)
+  @javax.annotation.Nullable
+  private Integer status;
+
   public static final String SERIALIZED_NAME_CURRENT_VALUE = "currentValue";
   @SerializedName(SERIALIZED_NAME_CURRENT_VALUE)
   @javax.annotation.Nullable
@@ -183,6 +188,25 @@ public class Conflict {
     }
     return String.valueOf(this.title.getValue());
   }
+
+  public Conflict status(@javax.annotation.Nullable Integer status) {
+    this.status = status;
+    return this;
+  }
+
+  /**
+   * The HTTP status code of the response, repeated in the body.
+   * @return status
+   */
+  @javax.annotation.Nullable
+  public Integer getStatus() {
+    return status;
+  }
+
+  public void setStatus(@javax.annotation.Nullable Integer status) {
+    this.status = status;
+  }
+
 
   public Conflict currentValue(@javax.annotation.Nullable String currentValue) {
     this.currentValue = currentValue;
@@ -280,6 +304,7 @@ public class Conflict {
     Conflict conflict = (Conflict) o;
     return Objects.equals(this.detail, conflict.detail) &&
         Objects.equals(this.title, conflict.title) &&
+        Objects.equals(this.status, conflict.status) &&
         Objects.equals(this.currentValue, conflict.currentValue) &&
         Objects.equals(this.requestedValue, conflict.requestedValue)&&
         Objects.equals(this.additionalProperties, conflict.additionalProperties);
@@ -287,7 +312,7 @@ public class Conflict {
 
   @Override
   public int hashCode() {
-    return Objects.hash(detail, title, currentValue, requestedValue, additionalProperties);
+    return Objects.hash(detail, title, status, currentValue, requestedValue, additionalProperties);
   }
 
   @Override
@@ -296,6 +321,7 @@ public class Conflict {
     sb.append("class Conflict {\n");
     sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    currentValue: ").append(toIndentedString(currentValue)).append("\n");
     sb.append("    requestedValue: ").append(toIndentedString(requestedValue)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -320,7 +346,7 @@ public class Conflict {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("detail", "title", "currentValue", "requestedValue"));
+    openapiFields = new HashSet<String>(Arrays.asList("detail", "title", "status", "currentValue", "requestedValue"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("detail"));
@@ -372,6 +398,8 @@ public class Conflict {
       if (jsonObj.get("title") != null && !jsonObj.get("title").isJsonNull()) {
         co.astrada.client.FieldPathException.at("title", () -> TitleEnum.validateJsonElement(jsonObj.get("title")));
       }
+      }
+      if (jsonObj.has("status")) {
       }
       if (jsonObj.has("currentValue")) {
       if ((jsonObj.get("currentValue") != null && !jsonObj.get("currentValue").isJsonNull()) && !jsonObj.get("currentValue").isJsonPrimitive()) {

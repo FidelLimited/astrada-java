@@ -58,6 +58,158 @@ public class SimulateTransactionScenarioAccepted {
   @javax.annotation.Nonnull
   private List<SimulateTransactionScenarioTransaction> transactions;
 
+  /**
+   * The card network the scenario ran on. Always returned by the sandbox API; optional here so a client keeps working against a server that does not send it. 
+   */
+  @JsonAdapter(NetworkEnum.Adapter.class)
+  public enum NetworkEnum {
+    VISA("VISA"),
+    
+    MASTERCARD("MASTERCARD"),
+    
+    AMEX("AMEX"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final NetworkEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
+    private String value;
+
+    NetworkEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static NetworkEnum fromValue(String value) {
+      for (NetworkEnum b : NetworkEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link NetworkCode}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.NetworkCode toNetworkCode() {
+      return co.astrada.client.model.NetworkCode.fromValue(value);
+    }
+
+    public static class Adapter extends TypeAdapter<NetworkEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final NetworkEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public NetworkEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return NetworkEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      NetworkEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_NETWORK = "network";
+  @SerializedName(SERIALIZED_NAME_NETWORK)
+  @javax.annotation.Nullable
+  private NetworkEnum network;
+
+  /**
+   * Where &#x60;network&#x60; came from. Always returned together with &#x60;network&#x60;. - &#x60;request&#x60;: the &#x60;network&#x60; field of the request. - &#x60;card&#x60;: the card&#39;s own network. - &#x60;scenarioDefault&#x60;: the scenario&#39;s own default network, because the   request had no &#x60;network&#x60; and the card&#39;s network could not be read:   the access token lacks &#x60;cards:read&#x60;, the card is not found, the   read fails, or the card&#39;s network is not one of the &#x60;network&#x60;   values. The message times then follow the scenario&#39;s network,   which may not be the card&#39;s. 
+   */
+  @JsonAdapter(NetworkSourceEnum.Adapter.class)
+  public enum NetworkSourceEnum {
+    REQUEST("request"),
+    
+    CARD("card"),
+    
+    SCENARIO_DEFAULT("scenarioDefault"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    /**
+     * A value this SDK does not know yet (the same constant as UNKNOWN_DEFAULT_OPEN_API). The model
+     * keeps the text as sent: read it with the field's {@code get...RawValue()} getter.
+     */
+    public static final NetworkSourceEnum UNKNOWN = UNKNOWN_DEFAULT_OPEN_API;
+
+    private String value;
+
+    NetworkSourceEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static NetworkSourceEnum fromValue(String value) {
+      for (NetworkSourceEnum b : NetworkSourceEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link SimulationNetworkSource}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code SimulationNetworkSource.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.SimulationNetworkSource toSimulationNetworkSource() {
+      return co.astrada.client.model.SimulationNetworkSource.fromValue(value);
+    }
+
+    public static class Adapter extends TypeAdapter<NetworkSourceEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final NetworkSourceEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public NetworkSourceEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return NetworkSourceEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      NetworkSourceEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_NETWORK_SOURCE = "networkSource";
+  @SerializedName(SERIALIZED_NAME_NETWORK_SOURCE)
+  @javax.annotation.Nullable
+  private NetworkSourceEnum networkSource;
+
   public SimulateTransactionScenarioAccepted() {
   }
 
@@ -87,6 +239,92 @@ public class SimulateTransactionScenarioAccepted {
     this.transactions = transactions;
   }
 
+
+  public SimulateTransactionScenarioAccepted network(@javax.annotation.Nullable NetworkEnum network) {
+    this.network = network;
+    return this;
+  }
+
+  /**
+   * The card network the scenario ran on. Always returned by the sandbox API; optional here so a client keeps working against a server that does not send it. 
+   * @return network
+   */
+  @javax.annotation.Nullable
+  public NetworkEnum getNetwork() {
+    return network;
+  }
+
+  public void setNetwork(@javax.annotation.Nullable NetworkEnum network) {
+    this.network = network;
+  }
+
+
+  /**
+   * {@code network} as the API sent it, also a value this SDK does not know (then
+   * {@link #getNetwork()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getNetworkRawValue() {
+    if (this.network == null) {
+      return null;
+    }
+    if (this.network == NetworkEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("network") instanceof String) {
+      return (String) additionalProperties.get("network");
+    }
+    return String.valueOf(this.network.getValue());
+  }
+
+  /**
+   * {@code network} as {@link NetworkCode}, the type every field with these values shares: the same constant names and values as {@link #getNetwork()}, and
+   * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getNetworkRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.NetworkCode network() {
+    return this.network == null ? null : this.network.toNetworkCode();
+  }
+
+  public SimulateTransactionScenarioAccepted networkSource(@javax.annotation.Nullable NetworkSourceEnum networkSource) {
+    this.networkSource = networkSource;
+    return this;
+  }
+
+  /**
+   * Where &#x60;network&#x60; came from. Always returned together with &#x60;network&#x60;. - &#x60;request&#x60;: the &#x60;network&#x60; field of the request. - &#x60;card&#x60;: the card&#39;s own network. - &#x60;scenarioDefault&#x60;: the scenario&#39;s own default network, because the   request had no &#x60;network&#x60; and the card&#39;s network could not be read:   the access token lacks &#x60;cards:read&#x60;, the card is not found, the   read fails, or the card&#39;s network is not one of the &#x60;network&#x60;   values. The message times then follow the scenario&#39;s network,   which may not be the card&#39;s. 
+   * @return networkSource
+   */
+  @javax.annotation.Nullable
+  public NetworkSourceEnum getNetworkSource() {
+    return networkSource;
+  }
+
+  public void setNetworkSource(@javax.annotation.Nullable NetworkSourceEnum networkSource) {
+    this.networkSource = networkSource;
+  }
+
+
+  /**
+   * {@code networkSource} as the API sent it, also a value this SDK does not know (then
+   * {@link #getNetworkSource()} is {@code UNKNOWN}). Null when absent or null.
+   */
+  public String getNetworkSourceRawValue() {
+    if (this.networkSource == null) {
+      return null;
+    }
+    if (this.networkSource == NetworkSourceEnum.UNKNOWN_DEFAULT_OPEN_API && additionalProperties != null
+        && additionalProperties.get("networkSource") instanceof String) {
+      return (String) additionalProperties.get("networkSource");
+    }
+    return String.valueOf(this.networkSource.getValue());
+  }
+
+  /**
+   * {@code networkSource} as {@link SimulationNetworkSource}, the type every field with these values shares: the same constant names and values as {@link #getNetworkSource()}, and
+   * {@code SimulationNetworkSource.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getNetworkSourceRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.SimulationNetworkSource networkSource() {
+    return this.networkSource == null ? null : this.networkSource.toSimulationNetworkSource();
+  }
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -144,13 +382,15 @@ public class SimulateTransactionScenarioAccepted {
       return false;
     }
     SimulateTransactionScenarioAccepted simulateTransactionScenarioAccepted = (SimulateTransactionScenarioAccepted) o;
-    return Objects.equals(this.transactions, simulateTransactionScenarioAccepted.transactions)&&
+    return Objects.equals(this.transactions, simulateTransactionScenarioAccepted.transactions) &&
+        Objects.equals(this.network, simulateTransactionScenarioAccepted.network) &&
+        Objects.equals(this.networkSource, simulateTransactionScenarioAccepted.networkSource)&&
         Objects.equals(this.additionalProperties, simulateTransactionScenarioAccepted.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactions, additionalProperties);
+    return Objects.hash(transactions, network, networkSource, additionalProperties);
   }
 
   @Override
@@ -158,6 +398,8 @@ public class SimulateTransactionScenarioAccepted {
     StringBuilder sb = new StringBuilder();
     sb.append("class SimulateTransactionScenarioAccepted {\n");
     sb.append("    transactions: ").append(toIndentedString(transactions)).append("\n");
+    sb.append("    network: ").append(toIndentedString(network)).append("\n");
+    sb.append("    networkSource: ").append(toIndentedString(networkSource)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -180,7 +422,7 @@ public class SimulateTransactionScenarioAccepted {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("transactions"));
+    openapiFields = new HashSet<String>(Arrays.asList("transactions", "network", "networkSource"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("transactions"));
@@ -230,6 +472,24 @@ public class SimulateTransactionScenarioAccepted {
           final int attransactions = i;
           co.astrada.client.FieldPathException.at("transactions[" + attransactions + "]", () -> SimulateTransactionScenarioTransaction.validateJsonElement(jsonArraytransactions.get(attransactions)));
         }
+      }
+      }
+      if (jsonObj.has("network")) {
+      if ((jsonObj.get("network") != null && !jsonObj.get("network").isJsonNull()) && !jsonObj.get("network").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("network", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("network").toString()));
+      }
+      // validate the optional field `network`
+      if (jsonObj.get("network") != null && !jsonObj.get("network").isJsonNull()) {
+        co.astrada.client.FieldPathException.at("network", () -> NetworkEnum.validateJsonElement(jsonObj.get("network")));
+      }
+      }
+      if (jsonObj.has("networkSource")) {
+      if ((jsonObj.get("networkSource") != null && !jsonObj.get("networkSource").isJsonNull()) && !jsonObj.get("networkSource").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("networkSource", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("networkSource").toString()));
+      }
+      // validate the optional field `networkSource`
+      if (jsonObj.get("networkSource") != null && !jsonObj.get("networkSource").isJsonNull()) {
+        co.astrada.client.FieldPathException.at("networkSource", () -> NetworkSourceEnum.validateJsonElement(jsonObj.get("networkSource")));
       }
       }
   }
@@ -284,6 +544,8 @@ public class SimulateTransactionScenarioAccepted {
              // serialize additional properties
              if (value.getAdditionalProperties() != null) {
                Set<String> knownEnumFields = new HashSet<String>();
+               if (value.getNetwork() != NetworkEnum.UNKNOWN_DEFAULT_OPEN_API) knownEnumFields.add("network");
+               if (value.getNetworkSource() != NetworkSourceEnum.UNKNOWN_DEFAULT_OPEN_API) knownEnumFields.add("networkSource");
                for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
                  if (knownEnumFields.contains(entry.getKey()))
                    continue;
@@ -341,6 +603,12 @@ public class SimulateTransactionScenarioAccepted {
                      instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
                  }
                }
+             }
+             if (instance.getNetwork() == NetworkEnum.UNKNOWN_DEFAULT_OPEN_API && jsonObj.get("network").isJsonPrimitive()) {
+               instance.putAdditionalProperty("network", jsonObj.get("network").getAsString());
+             }
+             if (instance.getNetworkSource() == NetworkSourceEnum.UNKNOWN_DEFAULT_OPEN_API && jsonObj.get("networkSource").isJsonPrimitive()) {
+               instance.putAdditionalProperty("networkSource", jsonObj.get("networkSource").getAsString());
              }
              return instance;
            }

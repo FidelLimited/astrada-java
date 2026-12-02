@@ -94,6 +94,15 @@ public class BankTransactionSettlement {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link BankTransactionSettlementState}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankTransactionSettlementState.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankTransactionSettlementState toBankTransactionSettlementState() {
+      return co.astrada.client.model.BankTransactionSettlementState.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<StateEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final StateEnum enumeration) throws IOException {
@@ -157,6 +166,15 @@ public class BankTransactionSettlement {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link BankTransactionEmissionType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankTransactionEmissionType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankTransactionEmissionType toBankTransactionEmissionType() {
+      return co.astrada.client.model.BankTransactionEmissionType.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<EmissionTypeEnum> {
@@ -230,6 +248,15 @@ public class BankTransactionSettlement {
     return String.valueOf(this.state.getValue());
   }
 
+  /**
+   * {@code state} as {@link BankTransactionSettlementState}, the type every field with these values shares: the same constant names and values as {@link #getState()}, and
+   * {@code BankTransactionSettlementState.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStateRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankTransactionSettlementState state() {
+    return this.state == null ? null : this.state.toBankTransactionSettlementState();
+  }
+
   public BankTransactionSettlement emissionType(@javax.annotation.Nonnull EmissionTypeEnum emissionType) {
     this.emissionType = emissionType;
     return this;
@@ -262,6 +289,15 @@ public class BankTransactionSettlement {
       return (String) additionalProperties.get("emissionType");
     }
     return String.valueOf(this.emissionType.getValue());
+  }
+
+  /**
+   * {@code emissionType} as {@link BankTransactionEmissionType}, the type every field with these values shares: the same constant names and values as {@link #getEmissionType()}, and
+   * {@code BankTransactionEmissionType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getEmissionTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankTransactionEmissionType emissionType() {
+    return this.emissionType == null ? null : this.emissionType.toBankTransactionEmissionType();
   }
 
   public BankTransactionSettlement emittedAt(@javax.annotation.Nullable OffsetDateTime emittedAt) {

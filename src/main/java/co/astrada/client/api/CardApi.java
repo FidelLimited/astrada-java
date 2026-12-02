@@ -393,7 +393,7 @@ public class CardApi {
     }
     /**
      * Build call for listCards
-     * @param country The card country of issuance following ISO 3166 alpha-3 (optional)
+     * @param country Only return cards issued in this country, as an upper-case ISO 3166-1 alpha-3 code (for example &#x60;USA&#x60; or &#x60;DNK&#x60;). The match is exact, and a code no card has returns an empty page.  (optional)
      * @param expiryMonth The card expiration month (optional)
      * @param expiryYear The card expiration year (optional)
      * @param subaccountId  (optional)
@@ -501,7 +501,7 @@ public class CardApi {
     /**
      * List cards
      * Returns a list of all cards linked to the account.  By default, &#x60;GET /cards&#x60; returns cards ordered by the latest updatedAt. You can combine the different filters as documented.  Use &#x60;networkBulkFeedId&#x60; to filter the list to cards enrolled through a given network bulk feed. An unknown feed id returns an empty page. It combines with &#x60;expand&#x3D;cardholder&#x60;.  Use &#x60;expand&#x3D;cardholder&#x60; to embed each card&#39;s cardholder under &#x60;_embedded&#x60; in the same response instead of calling &#x60;GET /cards/{cardId}/cardholder&#x60; per item. The embedded body is the exact body that endpoint serves and requires its &#x60;cardholder:read&#x60; scope. Pagination links preserve &#x60;expand&#x60; like any other parameter.  This endpoint supports [offset-based pagination](https://docs.astrada.co/reference/pagination). 
-     * @param country The card country of issuance following ISO 3166 alpha-3 (optional)
+     * @param country Only return cards issued in this country, as an upper-case ISO 3166-1 alpha-3 code (for example &#x60;USA&#x60; or &#x60;DNK&#x60;). The match is exact, and a code no card has returns an empty page.  (optional)
      * @param expiryMonth The card expiration month (optional)
      * @param expiryYear The card expiration year (optional)
      * @param subaccountId  (optional)
@@ -530,7 +530,7 @@ public class CardApi {
     /**
      * List cards
      * Returns a list of all cards linked to the account.  By default, &#x60;GET /cards&#x60; returns cards ordered by the latest updatedAt. You can combine the different filters as documented.  Use &#x60;networkBulkFeedId&#x60; to filter the list to cards enrolled through a given network bulk feed. An unknown feed id returns an empty page. It combines with &#x60;expand&#x3D;cardholder&#x60;.  Use &#x60;expand&#x3D;cardholder&#x60; to embed each card&#39;s cardholder under &#x60;_embedded&#x60; in the same response instead of calling &#x60;GET /cards/{cardId}/cardholder&#x60; per item. The embedded body is the exact body that endpoint serves and requires its &#x60;cardholder:read&#x60; scope. Pagination links preserve &#x60;expand&#x60; like any other parameter.  This endpoint supports [offset-based pagination](https://docs.astrada.co/reference/pagination). 
-     * @param country The card country of issuance following ISO 3166 alpha-3 (optional)
+     * @param country Only return cards issued in this country, as an upper-case ISO 3166-1 alpha-3 code (for example &#x60;USA&#x60; or &#x60;DNK&#x60;). The match is exact, and a code no card has returns an empty page.  (optional)
      * @param expiryMonth The card expiration month (optional)
      * @param expiryYear The card expiration year (optional)
      * @param subaccountId  (optional)
@@ -560,7 +560,7 @@ public class CardApi {
     /**
      * List cards (asynchronously)
      * Returns a list of all cards linked to the account.  By default, &#x60;GET /cards&#x60; returns cards ordered by the latest updatedAt. You can combine the different filters as documented.  Use &#x60;networkBulkFeedId&#x60; to filter the list to cards enrolled through a given network bulk feed. An unknown feed id returns an empty page. It combines with &#x60;expand&#x3D;cardholder&#x60;.  Use &#x60;expand&#x3D;cardholder&#x60; to embed each card&#39;s cardholder under &#x60;_embedded&#x60; in the same response instead of calling &#x60;GET /cards/{cardId}/cardholder&#x60; per item. The embedded body is the exact body that endpoint serves and requires its &#x60;cardholder:read&#x60; scope. Pagination links preserve &#x60;expand&#x60; like any other parameter.  This endpoint supports [offset-based pagination](https://docs.astrada.co/reference/pagination). 
-     * @param country The card country of issuance following ISO 3166 alpha-3 (optional)
+     * @param country Only return cards issued in this country, as an upper-case ISO 3166-1 alpha-3 code (for example &#x60;USA&#x60; or &#x60;DNK&#x60;). The match is exact, and a code no card has returns an empty page.  (optional)
      * @param expiryMonth The card expiration month (optional)
      * @param expiryYear The card expiration year (optional)
      * @param subaccountId  (optional)

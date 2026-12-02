@@ -16,8 +16,8 @@
 |**expiryYear** | **Integer** | The year the card expires, in YYYY format. See &#x60;expiryMonth&#x60; for the values that stand in for a missing expiry. |  |
 |**first6digits** | **String** | The first 6 digits of the card number (PAN). Nullable for bank-derived cards (created from a bank connection, where the full PAN is never seen); populated when known (e.g. the SDK captured the BIN before pivoting to the bank flow) and attached when the card is later PAN-enrolled (upgrade-in-place keeps the same card id).  |  [optional] |
 |**last4digits** | **String** | The last 4 digits of the card number (PAN). |  |
-|**network** | [**NetworkEnum**](#NetworkEnum) | The card network that processes payments for this card. &#x60;null&#x60; occurs only on bank-derived cards whose institution cannot reveal the network from bank data, until the card is PAN-enrolled (upgrade-in-place).  |  [optional] |
-|**country** | [**CountryEnum**](#CountryEnum) | The country of issuance for this card following ISO 3166 alpha-3. |  |
+|**network** | [**NetworkEnum**](#NetworkEnum) (as [**Network**](Network.md): `network()`) | The card network that processes payments for this card. &#x60;null&#x60; occurs only on bank-derived cards whose institution cannot reveal the network from bank data, until the card is PAN-enrolled (upgrade-in-place).  |  [optional] |
+|**country** | [**CountryEnum**](#CountryEnum) (deprecated: The API takes any value here now; this enum keeps the values the SDK released, until the next major version; read the value as text with getCountryRawValue()) | The country of issuance for this card, as an ISO 3166-1 alpha-3 code. Any valid code can appear, so read this as an open string and accept codes your integration does not know.  |  |
 |**createdAt** | **OffsetDateTime** | Date and time when this resource was created, in UTC, following ISO 8601 format. |  |
 |**updatedAt** | **OffsetDateTime** | Date and time when this resource was last updated, in UTC, following ISO 8601 format. |  |
 

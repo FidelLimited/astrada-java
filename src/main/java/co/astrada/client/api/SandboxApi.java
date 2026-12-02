@@ -36,6 +36,7 @@ import co.astrada.client.model.SimulateTransactionRequest;
 import co.astrada.client.model.SimulateTransactionScenarioAccepted;
 import co.astrada.client.model.SimulateTransactionScenarioRequest;
 import java.util.UUID;
+import co.astrada.client.model.UnprocessableEntity;
 import co.astrada.client.model.ValidationProblem;
 
 import java.lang.reflect.Type;
@@ -1479,6 +1480,7 @@ public class SandboxApi {
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> The request is well formatted but it fails some business logic validation </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -1546,7 +1548,7 @@ public class SandboxApi {
 
     /**
      * Simulate a transaction scenario (sandbox only)
-     * Works in the sandbox only (&#x60;https://api.sandbox.astrada.co&#x60;). Production has no such call.  Runs a predefined transaction scenario, such as a purchase followed by a refund, on an enrolled card. The call publishes every transaction message of the scenario as if a card network had sent them and returns &#x60;202 Accepted&#x60; with their ids. The transactions arrive asynchronously through the &#x60;transaction.created&#x60; and &#x60;transaction.updated&#x60; webhooks.  The call does not look the card up first: well-formed ids return &#x60;202&#x60; even when they do not name an enrolled card of your account. If no transaction appears, check that &#x60;cardId&#x60; is enrolled in &#x60;subaccountId&#x60;. 
+     * Works in the sandbox only (&#x60;https://api.sandbox.astrada.co&#x60;). Production has no such call.  Runs a predefined transaction scenario, such as a purchase followed by a refund, on an enrolled card. The call publishes every transaction message of the scenario as if a card network had sent them and returns &#x60;202 Accepted&#x60; with their ids. The transactions arrive asynchronously through the &#x60;transaction.created&#x60; and &#x60;transaction.updated&#x60; webhooks.  The call uses &#x60;cards:read&#x60;, if your access token has it, to read the card. When the request has no &#x60;network&#x60;, the scenario then runs on the card&#39;s own network, so message times look the way production sends them for that network. The response says which network was used in &#x60;network&#x60;, and where it came from in &#x60;networkSource&#x60;.  A card that is read but belongs to another subaccount than &#x60;subaccountId&#x60; is refused with &#x60;422&#x60;, and nothing is published. When the card cannot be read (the token lacks &#x60;cards:read&#x60;, the card is not found, or the read fails), the call still returns &#x60;202&#x60; and runs on the scenario&#39;s own default network, with &#x60;networkSource&#x60; set to &#x60;scenarioDefault&#x60;. If no transaction appears, check that &#x60;cardId&#x60; is enrolled in &#x60;subaccountId&#x60;. 
      * @param simulateTransactionScenarioRequest  (required)
      * @return SimulateTransactionScenarioAccepted
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1558,6 +1560,7 @@ public class SandboxApi {
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> The request is well formatted but it fails some business logic validation </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -1568,7 +1571,7 @@ public class SandboxApi {
 
     /**
      * Simulate a transaction scenario (sandbox only)
-     * Works in the sandbox only (&#x60;https://api.sandbox.astrada.co&#x60;). Production has no such call.  Runs a predefined transaction scenario, such as a purchase followed by a refund, on an enrolled card. The call publishes every transaction message of the scenario as if a card network had sent them and returns &#x60;202 Accepted&#x60; with their ids. The transactions arrive asynchronously through the &#x60;transaction.created&#x60; and &#x60;transaction.updated&#x60; webhooks.  The call does not look the card up first: well-formed ids return &#x60;202&#x60; even when they do not name an enrolled card of your account. If no transaction appears, check that &#x60;cardId&#x60; is enrolled in &#x60;subaccountId&#x60;. 
+     * Works in the sandbox only (&#x60;https://api.sandbox.astrada.co&#x60;). Production has no such call.  Runs a predefined transaction scenario, such as a purchase followed by a refund, on an enrolled card. The call publishes every transaction message of the scenario as if a card network had sent them and returns &#x60;202 Accepted&#x60; with their ids. The transactions arrive asynchronously through the &#x60;transaction.created&#x60; and &#x60;transaction.updated&#x60; webhooks.  The call uses &#x60;cards:read&#x60;, if your access token has it, to read the card. When the request has no &#x60;network&#x60;, the scenario then runs on the card&#39;s own network, so message times look the way production sends them for that network. The response says which network was used in &#x60;network&#x60;, and where it came from in &#x60;networkSource&#x60;.  A card that is read but belongs to another subaccount than &#x60;subaccountId&#x60; is refused with &#x60;422&#x60;, and nothing is published. When the card cannot be read (the token lacks &#x60;cards:read&#x60;, the card is not found, or the read fails), the call still returns &#x60;202&#x60; and runs on the scenario&#39;s own default network, with &#x60;networkSource&#x60; set to &#x60;scenarioDefault&#x60;. If no transaction appears, check that &#x60;cardId&#x60; is enrolled in &#x60;subaccountId&#x60;. 
      * @param simulateTransactionScenarioRequest  (required)
      * @return ApiResponse&lt;SimulateTransactionScenarioAccepted&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1580,6 +1583,7 @@ public class SandboxApi {
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> The request is well formatted but it fails some business logic validation </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
@@ -1591,7 +1595,7 @@ public class SandboxApi {
 
     /**
      * Simulate a transaction scenario (sandbox only) (asynchronously)
-     * Works in the sandbox only (&#x60;https://api.sandbox.astrada.co&#x60;). Production has no such call.  Runs a predefined transaction scenario, such as a purchase followed by a refund, on an enrolled card. The call publishes every transaction message of the scenario as if a card network had sent them and returns &#x60;202 Accepted&#x60; with their ids. The transactions arrive asynchronously through the &#x60;transaction.created&#x60; and &#x60;transaction.updated&#x60; webhooks.  The call does not look the card up first: well-formed ids return &#x60;202&#x60; even when they do not name an enrolled card of your account. If no transaction appears, check that &#x60;cardId&#x60; is enrolled in &#x60;subaccountId&#x60;. 
+     * Works in the sandbox only (&#x60;https://api.sandbox.astrada.co&#x60;). Production has no such call.  Runs a predefined transaction scenario, such as a purchase followed by a refund, on an enrolled card. The call publishes every transaction message of the scenario as if a card network had sent them and returns &#x60;202 Accepted&#x60; with their ids. The transactions arrive asynchronously through the &#x60;transaction.created&#x60; and &#x60;transaction.updated&#x60; webhooks.  The call uses &#x60;cards:read&#x60;, if your access token has it, to read the card. When the request has no &#x60;network&#x60;, the scenario then runs on the card&#39;s own network, so message times look the way production sends them for that network. The response says which network was used in &#x60;network&#x60;, and where it came from in &#x60;networkSource&#x60;.  A card that is read but belongs to another subaccount than &#x60;subaccountId&#x60; is refused with &#x60;422&#x60;, and nothing is published. When the card cannot be read (the token lacks &#x60;cards:read&#x60;, the card is not found, or the read fails), the call still returns &#x60;202&#x60; and runs on the scenario&#39;s own default network, with &#x60;networkSource&#x60; set to &#x60;scenarioDefault&#x60;. If no transaction appears, check that &#x60;cardId&#x60; is enrolled in &#x60;subaccountId&#x60;. 
      * @param simulateTransactionScenarioRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1604,6 +1608,7 @@ public class SandboxApi {
         <tr><td> 400 </td><td> The server cannot or will not process the request due to something that is perceived to be a client error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials were either missing or incorrect </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> The request is well formatted but it fails some business logic validation </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */

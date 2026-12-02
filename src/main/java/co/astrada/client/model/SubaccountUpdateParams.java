@@ -73,6 +73,11 @@ public class SubaccountUpdateParams {
   @javax.annotation.Nullable
   private CustomerEnrollmentPolicy enrollmentPolicy;
 
+  public static final String SERIALIZED_NAME_MERCHANT_ENRICHMENT_ENABLED = "merchantEnrichmentEnabled";
+  @SerializedName(SERIALIZED_NAME_MERCHANT_ENRICHMENT_ENABLED)
+  @javax.annotation.Nullable
+  private Boolean merchantEnrichmentEnabled;
+
   public SubaccountUpdateParams() {
   }
 
@@ -151,6 +156,25 @@ public class SubaccountUpdateParams {
     this.enrollmentPolicy = enrollmentPolicy;
   }
 
+
+  public SubaccountUpdateParams merchantEnrichmentEnabled(@javax.annotation.Nullable Boolean merchantEnrichmentEnabled) {
+    this.merchantEnrichmentEnabled = merchantEnrichmentEnabled;
+    return this;
+  }
+
+  /**
+   * Turn merchant enrichment on or off for this subaccount. Turning it on works only when Astrada has turned it on for your account (on request); otherwise the request is refused. Turning it off always works. Leave it out to keep the current value. 
+   * @return merchantEnrichmentEnabled
+   */
+  @javax.annotation.Nullable
+  public Boolean getMerchantEnrichmentEnabled() {
+    return merchantEnrichmentEnabled;
+  }
+
+  public void setMerchantEnrichmentEnabled(@javax.annotation.Nullable Boolean merchantEnrichmentEnabled) {
+    this.merchantEnrichmentEnabled = merchantEnrichmentEnabled;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -211,13 +235,14 @@ public class SubaccountUpdateParams {
     return Objects.equals(this.configurations, subaccountUpdateParams.configurations) &&
         Objects.equals(this.name, subaccountUpdateParams.name) &&
         Objects.equals(this.verificationPolicy, subaccountUpdateParams.verificationPolicy) &&
-        Objects.equals(this.enrollmentPolicy, subaccountUpdateParams.enrollmentPolicy)&&
+        Objects.equals(this.enrollmentPolicy, subaccountUpdateParams.enrollmentPolicy) &&
+        Objects.equals(this.merchantEnrichmentEnabled, subaccountUpdateParams.merchantEnrichmentEnabled)&&
         Objects.equals(this.additionalProperties, subaccountUpdateParams.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(configurations, name, verificationPolicy, enrollmentPolicy, additionalProperties);
+    return Objects.hash(configurations, name, verificationPolicy, enrollmentPolicy, merchantEnrichmentEnabled, additionalProperties);
   }
 
   @Override
@@ -228,6 +253,7 @@ public class SubaccountUpdateParams {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    verificationPolicy: ").append(toIndentedString(verificationPolicy)).append("\n");
     sb.append("    enrollmentPolicy: ").append(toIndentedString(enrollmentPolicy)).append("\n");
+    sb.append("    merchantEnrichmentEnabled: ").append(toIndentedString(merchantEnrichmentEnabled)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -250,7 +276,7 @@ public class SubaccountUpdateParams {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("configurations", "name", "verificationPolicy", "enrollmentPolicy"));
+    openapiFields = new HashSet<String>(Arrays.asList("configurations", "name", "verificationPolicy", "enrollmentPolicy", "merchantEnrichmentEnabled"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -304,6 +330,8 @@ public class SubaccountUpdateParams {
       if (jsonObj.get("enrollmentPolicy") != null && !jsonObj.get("enrollmentPolicy").isJsonNull()) {
         co.astrada.client.FieldPathException.at("enrollmentPolicy", () -> CustomerEnrollmentPolicy.validateJsonElement(jsonObj.get("enrollmentPolicy")));
       }
+      }
+      if (jsonObj.has("merchantEnrichmentEnabled")) {
       }
   }
 

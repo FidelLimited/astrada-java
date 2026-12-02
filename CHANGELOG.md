@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.0 (2026-12-02)
+
+- feat: shared enum types, idempotency keys (3.1.0)
+
 ## 3.0.4 (2026-12-01)
 
 - fix: carry 3.0.3 into 3.0.4; a malformed stored id is a payload error

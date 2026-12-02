@@ -123,6 +123,8 @@ public final class Astrada {
             return this;
         }
 
+        // scripts/idempotency-docs.mjs rewrites the Idempotency-Key sentence of the Javadoc below on
+        // every generation; change its words there, not here.
         /**
          * How many times to retry a GET, HEAD, PUT, DELETE or OPTIONS request that got a 408, a 429
          * or a 5xx response or failed to connect (default 2; 0 turns retries off). A POST or PATCH

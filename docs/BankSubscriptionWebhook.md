@@ -9,7 +9,7 @@ Webhook configuration for this subscription.
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**url** | **String** | The URL where webhook events will be delivered. |  |
-|**status** | [**StatusEnum**](#StatusEnum) | The current status of the webhook configuration. - &#x60;pending&#x60;: The webhook URL has been set but not yet confirmed by the provider. - &#x60;confirmed&#x60;: The provider has acknowledged the webhook URL. - &#x60;none&#x60;: No webhook URL has been configured.  |  |
+|**status** | [**StatusEnum**](#StatusEnum) (as [**BankSubscriptionWebhookStatus**](BankSubscriptionWebhookStatus.md): `status()`) | The current status of the webhook configuration. - &#x60;pending&#x60;: The webhook URL has been set but not yet confirmed by the provider. - &#x60;confirmed&#x60;: The provider has acknowledged the webhook URL. - &#x60;none&#x60;: No webhook URL has been configured.  |  |
 
 
 

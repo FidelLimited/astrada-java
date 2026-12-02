@@ -9,7 +9,7 @@ Present once a completion attempt was aborted because card creation (the `bank-f
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**at** | **OffsetDateTime** | When the failed completion attempt happened, in UTC, following ISO 8601 format. |  [optional] |
-|**kind** | [**KindEnum**](#KindEnum) | Whether the underlying failure is expected to clear on retry. |  [optional] |
+|**kind** | [**KindEnum**](#KindEnum) (as [**BankLinkMintFailureKind**](BankLinkMintFailureKind.md): `kind()`) | Whether the underlying failure is expected to clear on retry. |  [optional] |
 |**failedAccountCount** | **Integer** | How many discovered credit accounts failed to mint on the attempt. |  [optional] |
 
 

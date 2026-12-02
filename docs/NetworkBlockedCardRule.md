@@ -8,8 +8,8 @@ A platform rule that blocks enrollment of matching cards on one network.
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**cardType** | [**CardTypeEnum**](#CardTypeEnum) | The BIN &#x60;type&#x60; this rule blocks. |  |
-|**fundingTypes** | [**Set&lt;FundingTypesEnum&gt;**](#Set&lt;FundingTypesEnum&gt;) | The BIN &#x60;fundingType&#x60; values this rule blocks. Omitted or empty means every funding type. |  [optional] |
+|**cardType** | [**CardTypeEnum**](#CardTypeEnum) (as [**CardType**](CardType.md): `cardType()`) | The BIN &#x60;type&#x60; this rule blocks. |  |
+|**fundingTypes** | [**Set&lt;FundingTypesEnum&gt;**](#Set&lt;FundingTypesEnum&gt;) (as a set of [**FundingType**](FundingType.md): `fundingTypes()`) | The BIN &#x60;fundingType&#x60; values this rule blocks. Omitted or empty means every funding type. |  [optional] |
 
 
 

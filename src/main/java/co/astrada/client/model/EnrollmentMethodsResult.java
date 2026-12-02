@@ -95,6 +95,15 @@ public class EnrollmentMethodsResult {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link EnrollmentType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code EnrollmentType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.EnrollmentType toEnrollmentType() {
+      return co.astrada.client.model.EnrollmentType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<AvailableEnrollmentMethodsEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final AvailableEnrollmentMethodsEnum enumeration) throws IOException {
@@ -164,6 +173,15 @@ public class EnrollmentMethodsResult {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link BulkLikelihood}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BulkLikelihood.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BulkLikelihood toBulkLikelihood() {
+      return co.astrada.client.model.BulkLikelihood.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<BulkLikelihoodEnum> {
@@ -308,6 +326,23 @@ public class EnrollmentMethodsResult {
         additionalProperties == null ? null : additionalProperties.get("availableEnrollmentMethods"), v -> v.getValue());
   }
 
+  /**
+   * {@code availableEnrollmentMethods} as a new list of {@link EnrollmentType}, the type every field with these
+   * values shares: the same constant names and values as {@link #getAvailableEnrollmentMethods()}, and
+   * {@code EnrollmentType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (the text is in
+   * {@link #getAvailableEnrollmentMethodsRawValues()}). Null when absent or null.
+   */
+  public java.util.List<co.astrada.client.model.EnrollmentType> availableEnrollmentMethods() {
+    if (this.availableEnrollmentMethods == null) {
+      return null;
+    }
+    java.util.List<co.astrada.client.model.EnrollmentType> out = new java.util.ArrayList<>();
+    for (AvailableEnrollmentMethodsEnum v : this.availableEnrollmentMethods) {
+      out.add(v == null ? null : v.toEnrollmentType());
+    }
+    return out;
+  }
+
   public EnrollmentMethodsResult bulkLikelihood(@javax.annotation.Nullable BulkLikelihoodEnum bulkLikelihood) {
     this.bulkLikelihood = bulkLikelihood;
     return this;
@@ -340,6 +375,15 @@ public class EnrollmentMethodsResult {
       return (String) additionalProperties.get("bulkLikelihood");
     }
     return String.valueOf(this.bulkLikelihood.getValue());
+  }
+
+  /**
+   * {@code bulkLikelihood} as {@link BulkLikelihood}, the type every field with these values shares: the same constant names and values as {@link #getBulkLikelihood()}, and
+   * {@code BulkLikelihood.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getBulkLikelihoodRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BulkLikelihood bulkLikelihood() {
+    return this.bulkLikelihood == null ? null : this.bulkLikelihood.toBulkLikelihood();
   }
 
   public EnrollmentMethodsResult singleEligible(@javax.annotation.Nullable Boolean singleEligible) {

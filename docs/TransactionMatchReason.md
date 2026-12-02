@@ -8,7 +8,7 @@ One scoring factor of a match and what it added to the score. `cardValue` and `b
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**type** | [**TypeEnum**](#TypeEnum) | The matching factor type. |  [optional] |
+|**type** | [**TypeEnum**](#TypeEnum) (as [**TransactionMatchReasonType**](TransactionMatchReasonType.md): `type()`) | The matching factor type. |  [optional] |
 |**score** | **BigDecimal** | The individual score for this factor. |  [optional] |
 |**cardValue** | **Object** | A number for &#x60;Amount&#x60; and &#x60;PreAuth&#x60; (the absolute amount), a string for &#x60;Date&#x60;, &#x60;Merchant&#x60; and &#x60;ReferenceId&#x60;; null when that side had no value. |  [optional] |
 |**bankValue** | **Object** | A number for &#x60;Amount&#x60; and &#x60;PreAuth&#x60; (the absolute amount), a string for &#x60;Date&#x60;, &#x60;Merchant&#x60; and &#x60;ReferenceId&#x60;; null when that side had no value. |  [optional] |

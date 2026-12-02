@@ -21,7 +21,6 @@ content:
 | banktransaction.created      | Whenever a bank transaction is synced from a linked bank account       | The created bank transaction                                          | [See here](#banktransactioncreated)                   |    |
 | banktransaction.deleted      | Whenever a previously announced bank transaction is removed            | The removed bank transaction's id and the reason                      | [See here](#banktransactiondeleted)                   |    |
 | transaction.match.created    | Whenever a bank transaction is matched to a card transaction           | The match with its confidence, scoring reasons, and both matched sides | [See here](#transactionmatchcreated)                 |    |
-| transaction.match.deleted    | Whenever a previously announced match is retracted                     | The retracted match and its bank and card transaction ids             | [See here](#transactionmatchdeleted)                  |    |
 | cardsubscription.created     | Whenever a Card Subscription is created in the Astrada system          | Reference to the created card subscription                            | [See here](#cardsubscriptioncreated)                  |    |
 | cardsubscription.updated     | Whenever a Card Subscription is updated in the Astrada system          | Reference to the updated card subscription                            | [See here](#cardsubscriptionupdated)                  |    |
 | cardholder.updated           | Whenever a card's cardholder details change (from the card network or via the API) | The card's current cardholder details, plus links to the cardholder and the card | [See here](#cardholderupdated)                        |    |
@@ -32,11 +31,47 @@ content:
 
 # Sample Payloads
 
-Alongside the payload that is sent in HTTP request body (in JSON format), an HTTP header (`webhook-event-type`) is also present that allows to infer the event type.
+Alongside the payload that is sent in HTTP request body (in JSON format), an HTTP header (`webhook-event-type`) is also present that allows to infer the event type. The payload carries the same value as a top-level `eventType` field, which the signature covers (the `webhook-event-type` header is not signed).
 
 ## transactionmessage.created
 
-Payload is identical to the [GET Transaction Message](https://docs.astrada.co/reference/gettransactionmessage) endpoint
+Payload carries the same fields as the [GET Transaction Message](https://docs.astrada.co/reference/gettransactionmessage) endpoint, without `_links`: the webhook body has no `_links` key. To read the message later, call `GET /transaction-messages/{id}` with its `id`.
+
+```json
+{
+  "acceptor": {
+    "acquirerId": null,
+    "city": "SEATTLE",
+    "country": "USA",
+    "id": "95259461",
+    "mcc": "5814",
+    "name": "NORTHWIND CAFE",
+    "state": ""
+  },
+  "accountId": "11111111-1111-4111-8111-111111111111",
+  "approvalCode": "GCQGOA",
+  "bankData": null,
+  "cardId": "00000000-0000-4000-8000-000000000000",
+  "cardType": null,
+  "cardholderBillingAmount": 45,
+  "cardholderBillingCurrency": "USD",
+  "createdDateTime": "2026-12-01T10:47:57.107Z",
+  "dateTime": "2026-12-01T10:47:54.000Z",
+  "discountAmount": null,
+  "id": "00000000-0000-4000-8000-000000000008",
+  "messageType": "AUTH_REQU",
+  "network": "VISA",
+  "result": "APPROVED",
+  "subaccountId": "11111111-1111-4111-8111-111111111111",
+  "traceId": null,
+  "transactionAmount": 45,
+  "transactionCurrency": "USD",
+  "transactionReference": "078525630743913",
+  "transactionType": "DEBIT_01",
+  "transmissionDateTime": "2026-12-01T10:47:54.973Z",
+  "eventType": "transactionmessage.created"
+}
+```
 
 ### Amex reconciliation — `traceId`
 
@@ -60,11 +95,6 @@ The example below is **abridged**: it shows only the fields relevant to Amex rec
 
 ```json
 {
-  "_links": {
-    "self": {
-      "href": "/transaction-messages/9c1f4b8e-2d63-4a17-b5c0-7e83a2f6d411"
-    }
-  },
   "accountId": "a49fdf13-62ce-4704-80bf-82f317cc215e",
   "approvalCode": null,
   "cardId": "bf4d1e23-0f5a-42a7-81f2-bc66f392a98c",
@@ -75,7 +105,8 @@ The example below is **abridged**: it shows only the fields relevant to Amex rec
   "subaccountId": "cb4d801e-a10a-4f42-b9de-1c51685ffd8a",
   "traceId": "000123456789",
   "transactionAmount": 42.5,
-  "transactionCurrency": "USD"
+  "transactionCurrency": "USD",
+  "eventType": "transactionmessage.created"
 }
 ```
 
@@ -148,7 +179,8 @@ Payload consists of the created transaction aggregate, links to its related enti
   "transactionOccurrenceDate": "2024-04-25",
   "transactionSettledAmount": 1,
   "transactionType": "DEBIT_01",
-  "updatedAt": "2024-05-02T08:41:43.810Z"
+  "updatedAt": "2024-05-02T08:41:43.810Z",
+  "eventType": "transaction.created"
 }
 ```
 
@@ -247,7 +279,8 @@ Payload consists of the updated transaction aggregate, links to its related enti
   "transactionOccurrenceDate": "2024-04-25",
   "transactionSettledAmount": 1,
   "transactionType": "DEBIT_01",
-  "updatedAt": "2024-05-02T08:41:43.810Z"
+  "updatedAt": "2024-05-02T08:41:43.810Z",
+  "eventType": "transaction.updated"
 }
 ```
 
@@ -391,9 +424,9 @@ Two fields make that visible:
 - `supersededMessageIds` on the transaction payload (and on `GET /transactions/{transactionId}`): the ids whose amounts do **not** count toward the settled totals. Always a subset of `_links.messages`. Every event carries the full current set (a snapshot, not a delta), so mirroring it is an idempotent replace, and the same `transaction.updated` that announces a duplicate message also marks it superseded; there is no window where it looks like real spend.
 - `superseded` (boolean) on each `_embedded.messages[]` item: the same fact, precomputed per message for renderers.
 
-**If you derive amounts from individual messages, exclude the superseded ones.** Two clearings of 99.00 (one a duplicate feed delivery) plus a refund of −108.16 sum to 89.84 if you count everything, but the transaction's true `transactionSettledAmount` is −9.16, which is exactly what the active messages (99.00 − 108.16) sum to:
+**If you derive amounts from individual messages, exclude the superseded ones.** Two clearings of 99.00 (one a duplicate feed delivery) plus a refund of −108.16 sum to 89.84 if you count everything, but the transaction's true `transactionSettledAmount` is −9.16, which is exactly what the active messages (99.00 − 108.16) sum to. The transaction below is abridged to the fields this example needs:
 
-```json
+```json Transaction (abridged)
 {
   "id": "884820d4-1b11-4dfd-ab83-988f754712da",
   "transactionSettledAmount": -9.16,
@@ -451,7 +484,7 @@ A bank-sourced embedded message carries the join key in its `bankData` block:
 
 That `bankTransactionId` is the `id` of the corresponding `banktransaction.created` event (and `matches[].id` on `transaction.match.created`), so you can stitch the bank-feed events and this unified transaction into one record with no extra call.
 
-**Dedicated bank events.** Beyond the `transaction.*` feed above, the banking service emits the six events below directly, and they can be subscribed to independently: the bank-linking lifecycle (`banklink.completed`, `bankaccount.state_changed`) and the bank-side records (`banktransaction.created`, `banktransaction.deleted`, `transaction.match.created`, `transaction.match.deleted`). They share the bank-transaction id join key described above.
+**Dedicated bank events.** Beyond the `transaction.*` feed above, the banking service emits the five events below directly, and they can be subscribed to independently: the bank-linking lifecycle (`banklink.completed`, `bankaccount.state_changed`) and the bank-side records (`banktransaction.created`, `banktransaction.deleted`, `transaction.match.created`). They share the bank-transaction id join key described above.
 
 ## banklink.completed
 
@@ -479,7 +512,8 @@ Each account row carries its `mask` (for `credit` accounts: the card number's la
         }
       ]
     }
-  ]
+  ],
+  "eventType": "banklink.completed"
 }
 ```
 
@@ -493,7 +527,8 @@ Sent whenever a linked bank account's connection state actually changes: to `aut
   "state": "auth_required",
   "previousState": "active",
   "reason": "consent_expiring",
-  "expiresAt": "2026-07-09T00:00:00.000Z"
+  "expiresAt": "2026-07-09T00:00:00.000Z",
+  "eventType": "bankaccount.state_changed"
 }
 ```
 
@@ -513,7 +548,8 @@ Sent when a bank transaction is synced from a linked account (whichever open-ban
   "merchantName": "Uber",
   "category": "Travel",
   "pending": false,
-  "transactionType": "debit"
+  "transactionType": "debit",
+  "eventType": "banktransaction.created"
 }
 ```
 
@@ -526,11 +562,12 @@ Sent when a previously announced bank transaction is removed: the provider retra
   "id": "7f2a9c4e-3b1d-4e8f-a5c7-6d0e2f9b8a3c",
   "bankAccountId": "3a8f2c1d-5e7b-4d9a-b6c8-9f0e1d2a3b4c",
   "deletedAt": "2026-07-11T04:52:10.000Z",
-  "reason": "provider_removed"
+  "reason": "provider_removed",
+  "eventType": "banktransaction.deleted"
 }
 ```
 
-`reason` is one of `provider_removed`, `duplicate_retired`. If the transaction had a match, a `transaction.match.deleted` follows with reason `bank_transaction_retired`.
+`reason` is one of `provider_removed`, `duplicate_retired`.
 
 ## transaction.match.created
 
@@ -595,24 +632,10 @@ A purchase that cleared in parts can produce one match event per clearing leg (e
       "source": "Plaid",
       "description": "UBER TRIP"
     }
-  ]
+  ],
+  "eventType": "transaction.match.created"
 }
 ```
-
-## transaction.match.deleted
-
-Sent when a previously announced match is removed: its bank transaction was retired, or a forced re-match superseded it with a different pairing (recreated pairings get NEW match ids, so the old id genuinely dies and is announced). Matches removed before this event existed were not announced. Reconcile older state via `GET /transaction-matches`.
-
-```json
-{
-  "matchId": "b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e",
-  "bankTransactionId": "7f2a9c4e-3b1d-4e8f-a5c7-6d0e2f9b8a3c",
-  "cardTransactionId": "9c8b7a6d-5e4f-3c2b-1a0d-9e8f7c6b5a4d",
-  "reason": "rematch_superseded"
-}
-```
-
-`reason` is one of `bank_transaction_retired`, `rematch_superseded`. A deletion may be followed by a fresh `transaction.match.created` when a better pairing was persisted in the same pass.
 
 ## cardsubscription.created
 
@@ -630,6 +653,7 @@ For `cardholder-single` enrollments, `networkBulkFeedId` is `null` and the `netw
       "href": "/card-subscriptions/aadf6c89-0356-4d94-8fa8-b5465077a0fb"
     }
   },
+  "bankAccountId": null,
   "cardId": "94b9b0ce-5775-470d-855e-0c0d0e72b0ea",
   "createdAt": "2024-09-02T09:42:39.678Z",
   "customerReferenceId": null,
@@ -640,7 +664,8 @@ For `cardholder-single` enrollments, `networkBulkFeedId` is `null` and the `netw
   "networkBulkFeedId": null,
   "state": "reqSCA",
   "subaccountId": "6103874b-248d-4825-af88-a0d24dd9b123",
-  "updatedAt": "2024-09-02T09:42:43.576Z"
+  "updatedAt": "2024-09-02T09:42:43.576Z",
+  "eventType": "cardsubscription.created"
 }
 ```
 
@@ -659,6 +684,7 @@ For `network-bulk` enrollments, `networkBulkFeedId` and the `networkBulkFeed` li
       "href": "/card-subscriptions/aadf6c89-0356-4d94-8fa8-b5465077a0fb"
     }
   },
+  "bankAccountId": null,
   "cardId": "94b9b0ce-5775-470d-855e-0c0d0e72b0ea",
   "createdAt": "2024-09-02T09:42:39.678Z",
   "customerReferenceId": null,
@@ -669,7 +695,8 @@ For `network-bulk` enrollments, `networkBulkFeedId` and the `networkBulkFeed` li
   "networkBulkFeedId": "5ccc9922-e763-4492-b693-b6a922d96049",
   "state": "active",
   "subaccountId": "6103874b-248d-4825-af88-a0d24dd9b123",
-  "updatedAt": "2024-09-02T09:42:43.576Z"
+  "updatedAt": "2024-09-02T09:42:43.576Z",
+  "eventType": "cardsubscription.created"
 }
 ```
 
@@ -699,7 +726,8 @@ For `bank-feed` enrollments (a card created from a connected bank account at ban
   "bankAccountId": "059d5e6a-cfb1-46e6-ab84-6586582b6b58",
   "state": "active",
   "subaccountId": "6103874b-248d-4825-af88-a0d24dd9b123",
-  "updatedAt": "2026-07-14T12:00:00.000Z"
+  "updatedAt": "2026-07-14T12:00:00.000Z",
+  "eventType": "cardsubscription.created"
 }
 ```
 
@@ -736,6 +764,7 @@ For `cardholder-single` enrollments:
       "href": "/card-subscriptions/aadf6c89-0356-4d94-8fa8-b5465077a0fb"
     }
   },
+  "bankAccountId": null,
   "cardId": "94b9b0ce-5775-470d-855e-0c0d0e72b0ea",
   "createdAt": "2024-09-02T09:42:39.678Z",
   "customerReferenceId": null,
@@ -746,13 +775,12 @@ For `cardholder-single` enrollments:
   "networkBulkFeedId": null,
   "state": "active",
   "subaccountId": "6103874b-248d-4825-af88-a0d24dd9b123",
-  "updatedAt": "2024-09-02T10:01:44.176Z"
+  "updatedAt": "2024-09-02T10:01:44.176Z",
+  "eventType": "cardsubscription.updated"
 }
 ```
 
-When a `cardholder-single` subscription has been linked to a bank account
-(card-then-bank), the payload additionally carries `bankAccountId` and a
-`bankAccount` link — the same shape as the `bank-feed` payload below.
+When a `cardholder-single` subscription has been linked to a bank account (card-then-bank), the payload additionally carries `bankAccountId` and a `bankAccount` link, the same shape as the `bank-feed` payload below.
 
 For `network-bulk` enrollments:
 
@@ -769,6 +797,7 @@ For `network-bulk` enrollments:
       "href": "/card-subscriptions/aadf6c89-0356-4d94-8fa8-b5465077a0fb"
     }
   },
+  "bankAccountId": null,
   "cardId": "94b9b0ce-5775-470d-855e-0c0d0e72b0ea",
   "createdAt": "2024-09-02T09:42:39.678Z",
   "customerReferenceId": null,
@@ -779,34 +808,22 @@ For `network-bulk` enrollments:
   "networkBulkFeedId": "5ccc9922-e763-4492-b693-b6a922d96049",
   "state": "active",
   "subaccountId": "6103874b-248d-4825-af88-a0d24dd9b123",
-  "updatedAt": "2024-09-02T10:01:44.176Z"
+  "updatedAt": "2024-09-02T10:01:44.176Z",
+  "eventType": "cardsubscription.updated"
 }
 ```
 
-For `bank-feed` enrollments, the payload mirrors the `bank-feed` `cardsubscription.created` shape shown above: `bankAccountId` is populated and the `bankAccount` link is present. When the cardholder later enrolls that card's real PAN (bank-then-card), the subscription is upgraded in place and this event fires with `enrollmentType` transitioned to `cardholder-single` — `bankAccountId` and the `bankAccount` link are retained, and no second `cardsubscription.created` is emitted.
+For `bank-feed` enrollments, the payload mirrors the `bank-feed` `cardsubscription.created` shape shown above: `bankAccountId` is populated and the `bankAccount` link is present. When the cardholder later enrolls that card's real PAN (bank-then-card), the subscription is upgraded in place and this event fires with `enrollmentType` transitioned to `cardholder-single`; `bankAccountId` and the `bankAccount` link are retained, and no second `cardsubscription.created` is emitted.
 
 ## cardholder.updated
 
-Sent when a card's cardholder details change — either because the card network delivered updated
-details, or because you updated them through the API. The payload carries the card's current
-cardholder details together with the `accountId`, `subaccountId` and `cardId` they belong to, and
-links to the cardholder resource and the card.
+Sent when a card's cardholder details change, either because the card network delivered updated details, or because you updated them through the API. The payload carries the card's current cardholder details together with the `accountId`, `subaccountId` and `cardId` they belong to, and links to the cardholder resource and the card.
 
-The event does **not** fire when a card's cardholder is first created, and it does **not** fire when
-an update leaves the details unchanged (for example, a card network re-sending the same data). It is
-opt-in: you receive it only on webhooks subscribed to `cardholder.updated`, and delivery is
-best-effort. To read the full cardholder resource at any time, call
-[GET /cards/{cardId}/cardholder](https://docs.astrada.co/reference/getcardholder).
+The event does **not** fire when a card's cardholder is first created, and it does **not** fire when an update leaves the details unchanged (for example, a card network re-sending the same data). It is opt-in: you receive it only on webhooks subscribed to `cardholder.updated`, and delivery is best-effort. To read the full cardholder resource at any time, call [GET /cards/{cardId}/cardholder](https://docs.astrada.co/reference/getcardholder).
 
-The cardholder's details (`firstName`, `lastName`, `email`, `postalCode`, and the `corporate`
-identifiers `id`, `employeeId` and `alternativeEmployeeId`) may be `null` when the card network has
-not provided a value, so parse them defensively. `accountId`, `subaccountId`, `cardId`, `corporate`,
-`createdAt`, `updatedAt` and `_links` are always present.
+The cardholder's details (`firstName`, `lastName`, `email`, `postalCode`, and the `corporate` identifiers `id`, `employeeId` and `alternativeEmployeeId`) may be `null` when the card network has not provided a value, so parse them defensively. `accountId`, `subaccountId`, `cardId`, `corporate`, `createdAt`, `updatedAt` and `_links` are always present.
 
-For tokenized American Express cards, `corporate` also carries `networkToken`, the same network token
-that [GET /cards/{cardId}/cardholder](https://docs.astrada.co/reference/getcardholder) returns, so you
-can match the cardholder to your own records without a follow-up call. For other cards the field is
-absent rather than `null`.
+For tokenized American Express cards, `corporate` also carries `networkToken`, the same network token that [GET /cards/{cardId}/cardholder](https://docs.astrada.co/reference/getcardholder) returns, so you can match the cardholder to your own records without a follow-up call. For other cards the field is absent rather than `null`.
 
 ```json
 {
@@ -832,14 +849,15 @@ absent rather than `null`.
     "card": {
       "href": "/cards/bf4d1e23-0f5a-42a7-81f2-bc66f392a98c"
     }
-  }
+  },
+  "eventType": "cardholder.updated"
 }
 ```
 
 ## networkbulkfeed.statechanged
 <br />
 
-Webhook payload consists of a link to the related entity and the new and old states.
+Webhook payload consists of a link to the related entity and the new and old states. `type` is the feed's rail (`SMARTDATA`, `GL`, `VBDS` or `VCF`), or `null` while a Visa feed created without a type is still finding its rail.
 
 ```json
 {
@@ -855,7 +873,9 @@ Webhook payload consists of a link to the related entity and the new and old sta
   "newState": "active",
   "oldState": "submitted",
   "subaccountId": "c6d5e036-361e-4773-a514-b9496cf2d2b5",
-  "updatedAt": "2024-05-02T08:41:43.810Z"
+  "type": "SMARTDATA",
+  "updatedAt": "2024-05-02T08:41:43.810Z",
+  "eventType": "networkbulkfeed.statechanged"
 }
 ```
 
@@ -876,7 +896,9 @@ When a bulk feed transitions to the `failed` state, an `errorReason` field is in
   "newState": "failed",
   "oldState": "submitted",
   "subaccountId": "2f394ae7-5eef-4dfa-b3c3-0e973ae2ec51",
-  "updatedAt": "2026-04-08T22:54:32.111Z"
+  "type": "VBDS",
+  "updatedAt": "2026-04-08T22:54:32.111Z",
+  "eventType": "networkbulkfeed.statechanged"
 }
 ```
 
@@ -897,7 +919,9 @@ When a bulk feed was created with `expectedCardCount`, the value is included on 
   "expectedCardCount": 5000,
   "oldState": "submitted",
   "subaccountId": "c6d5e036-361e-4773-a514-b9496cf2d2b5",
-  "updatedAt": "2024-05-02T08:41:43.810Z"
+  "type": "SMARTDATA",
+  "updatedAt": "2024-05-02T08:41:43.810Z",
+  "eventType": "networkbulkfeed.statechanged"
 }
 ```
 
@@ -920,7 +944,7 @@ When a bulk feed was created with `expectedCardCount`, the value is included on 
     }
   },
   "id": "6fb8303a-3a91-41d1-a56d-5056cc7e84a9",
-  "createdAt": "2025-10-20T17:38:317Z",
+  "createdAt": "2025-10-20T17:38:31.700Z",
   "merchant": {
     "name": "Amazon",
     "category": "Online Marketplace"
@@ -932,6 +956,7 @@ When a bulk feed was created with `expectedCardCount`, the value is included on 
     "country": "USA",
     "postalCode": "10001",
     "phoneNumber": "+18664862360"
-  }
+  },
+  "eventType": "enrichment.merchant.created"
 }
 ```

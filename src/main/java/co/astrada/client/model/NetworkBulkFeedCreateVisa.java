@@ -129,6 +129,15 @@ public class NetworkBulkFeedCreateVisa {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link PanFormat}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code PanFormat.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.PanFormat toPanFormat() {
+      return co.astrada.client.model.PanFormat.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<PanFormatEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final PanFormatEnum enumeration) throws IOException {
@@ -190,6 +199,15 @@ public class NetworkBulkFeedCreateVisa {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link NetworkCode}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.NetworkCode toNetworkCode() {
+      return co.astrada.client.model.NetworkCode.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<NetworkEnum> {
@@ -255,6 +273,15 @@ public class NetworkBulkFeedCreateVisa {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link NetworkBulkFeedType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code NetworkBulkFeedType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.NetworkBulkFeedType toNetworkBulkFeedType() {
+      return co.astrada.client.model.NetworkBulkFeedType.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<TypeEnum> {
@@ -461,6 +488,15 @@ public class NetworkBulkFeedCreateVisa {
     return String.valueOf(this.panFormat.getValue());
   }
 
+  /**
+   * {@code panFormat} as {@link PanFormat}, the type every field with these values shares: the same constant names and values as {@link #getPanFormat()}, and
+   * {@code PanFormat.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getPanFormatRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.PanFormat panFormat() {
+    return this.panFormat == null ? null : this.panFormat.toPanFormat();
+  }
+
   public NetworkBulkFeedCreateVisa network(@javax.annotation.Nonnull NetworkEnum network) {
     this.network = network;
     return this;
@@ -495,6 +531,15 @@ public class NetworkBulkFeedCreateVisa {
     return String.valueOf(this.network.getValue());
   }
 
+  /**
+   * {@code network} as {@link NetworkCode}, the type every field with these values shares: the same constant names and values as {@link #getNetwork()}, and
+   * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getNetworkRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.NetworkCode network() {
+    return this.network == null ? null : this.network.toNetworkCode();
+  }
+
   public NetworkBulkFeedCreateVisa type(@javax.annotation.Nullable TypeEnum type) {
     this.type = type;
     return this;
@@ -527,6 +572,15 @@ public class NetworkBulkFeedCreateVisa {
       return (String) additionalProperties.get("type");
     }
     return String.valueOf(this.type.getValue());
+  }
+
+  /**
+   * {@code type} as {@link NetworkBulkFeedType}, the type every field with these values shares: the same constant names and values as {@link #getType()}, and
+   * {@code NetworkBulkFeedType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.NetworkBulkFeedType type() {
+    return this.type == null ? null : this.type.toNetworkBulkFeedType();
   }
   /**
    * A container for additional, undeclared properties.

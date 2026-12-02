@@ -11,7 +11,7 @@
 |**id** | **UUID** |  |  |
 |**url** | **URI** |  |  |
 |**description** | **String** |  |  |
-|**eventTypes** | [**List&lt;EventTypesEnum&gt;**](#List&lt;EventTypesEnum&gt;) |  |  |
+|**eventTypes** | [**List&lt;EventTypesEnum&gt;**](#List&lt;EventTypesEnum&gt;) (as a list of `EventType`: `eventTypes()`) |  |  |
 |**subaccountId** | **UUID** |  |  |
 |**createdAt** | **OffsetDateTime** | Date and time when this resource was created, in UTC, following ISO 8601 format. |  |
 |**updatedAt** | **OffsetDateTime** | Date and time when this resource was last updated, in UTC, following ISO 8601 format. |  |

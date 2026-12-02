@@ -104,7 +104,7 @@ public class TransactionMatchBankTransaction {
   }
 
   /**
-   * The transaction amount.
+   * The transaction amount. A decimal amount in the currency&#39;s main unit (for example &#x60;45.00&#x60; USD), not cents.
    * @return amount
    */
   @javax.annotation.Nullable

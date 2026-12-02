@@ -8,8 +8,8 @@ Which consent records `POST /card-subscriptions` accepts for this subaccount. As
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**allowedChannels** | [**Set&lt;AllowedChannelsEnum&gt;**](#Set&lt;AllowedChannelsEnum&gt;) | The channels a consent may come from. A consent from any other channel fails with &#x60;consent_channel_not_allowed&#x60;. |  [optional] |
-|**mode** | [**ModeEnum**](#ModeEnum) | &#x60;off&#x60; records nothing, &#x60;log&#x60; records without refusing, &#x60;enforce&#x60; refuses a missing or failing consent. What each mode answers: [When consent is required](https://docs.astrada.co/docs/direct-api-card-enrollment-integration#when-consent-is-required).  |  [optional] |
+|**allowedChannels** | [**Set&lt;AllowedChannelsEnum&gt;**](#Set&lt;AllowedChannelsEnum&gt;) (as a set of [**ConsentChannel**](ConsentChannel.md): `allowedChannels()`) | The channels a consent may come from. A consent from any other channel fails with &#x60;consent_channel_not_allowed&#x60;. |  [optional] |
+|**mode** | [**ModeEnum**](#ModeEnum) (as [**ConsentPolicyMode**](ConsentPolicyMode.md): `mode()`) | &#x60;off&#x60; records nothing, &#x60;log&#x60; records without refusing, &#x60;enforce&#x60; refuses a missing or failing consent. What each mode answers: [When consent is required](https://docs.astrada.co/docs/direct-api-card-enrollment-integration#when-consent-is-required).  |  [optional] |
 
 
 

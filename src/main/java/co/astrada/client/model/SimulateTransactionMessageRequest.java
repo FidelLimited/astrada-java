@@ -98,6 +98,15 @@ public class SimulateTransactionMessageRequest {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link SimulationMessageType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code SimulationMessageType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.SimulationMessageType toSimulationMessageType() {
+      return co.astrada.client.model.SimulationMessageType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<TypeEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
@@ -167,6 +176,15 @@ public class SimulateTransactionMessageRequest {
       return (String) additionalProperties.get("type");
     }
     return String.valueOf(this.type.getValue());
+  }
+
+  /**
+   * {@code type} as {@link SimulationMessageType}, the type every field with these values shares: the same constant names and values as {@link #getType()}, and
+   * {@code SimulationMessageType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.SimulationMessageType type() {
+    return this.type == null ? null : this.type.toSimulationMessageType();
   }
 
   public SimulateTransactionMessageRequest amount(@javax.annotation.Nullable Integer amount) {

@@ -108,6 +108,15 @@ public class FailureReason {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link FailureReasonCategory}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code FailureReasonCategory.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.FailureReasonCategory toFailureReasonCategory() {
+      return co.astrada.client.model.FailureReasonCategory.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<CategoryEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final CategoryEnum enumeration) throws IOException {
@@ -202,6 +211,15 @@ public class FailureReason {
       return (String) additionalProperties.get("category");
     }
     return String.valueOf(this.category.getValue());
+  }
+
+  /**
+   * {@code category} as {@link FailureReasonCategory}, the type every field with these values shares: the same constant names and values as {@link #getCategory()}, and
+   * {@code FailureReasonCategory.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getCategoryRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.FailureReasonCategory category() {
+    return this.category == null ? null : this.category.toFailureReasonCategory();
   }
 
   public FailureReason description(@javax.annotation.Nonnull String description) {

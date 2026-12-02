@@ -128,6 +128,15 @@ public class WebhookUpdateParams {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as a {@link co.astrada.client.webhooks.EventType}, the SDK's event type (null for
+     * {@code UNKNOWN_DEFAULT_OPEN_API}: the model's raw-value getter has the name as sent, and
+     * {@code EventType.of(name)} takes it).
+     */
+    public co.astrada.client.webhooks.EventType<?> toEventType() {
+      return this == UNKNOWN_DEFAULT_OPEN_API ? null : co.astrada.client.webhooks.EventType.of(value);
+    }
+
     public static class Adapter extends TypeAdapter<EventTypesEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final EventTypesEnum enumeration) throws IOException {
@@ -233,6 +242,23 @@ public class WebhookUpdateParams {
   public List<String> getEventTypesRawValues() {
     return co.astrada.client.EnumValues.raw(this.eventTypes, EventTypesEnum.UNKNOWN_DEFAULT_OPEN_API,
         additionalProperties == null ? null : additionalProperties.get("eventTypes"), v -> v.getValue());
+  }
+
+  /**
+   * {@code eventTypes} as a new list of {@link co.astrada.client.webhooks.EventType}, in the order
+   * sent, also types this SDK does not know (from {@link #getEventTypesRawValues()}). Null when absent
+   * or null.
+   */
+  public java.util.List<co.astrada.client.webhooks.EventType<?>> eventTypes() {
+    java.util.List<String> raw = getEventTypesRawValues();
+    if (raw == null) {
+      return null;
+    }
+    java.util.List<co.astrada.client.webhooks.EventType<?>> out = new java.util.ArrayList<>();
+    for (String name : raw) {
+      out.add(name == null ? null : co.astrada.client.webhooks.EventType.of(name));
+    }
+    return out;
   }
 
   public WebhookUpdateParams enabled(@javax.annotation.Nullable Boolean enabled) {

@@ -9,7 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**url** | **URI** |  |  |
 |**description** | **String** |  |  [optional] |
-|**eventTypes** | [**List&lt;EventTypesEnum&gt;**](#List&lt;EventTypesEnum&gt;) |  |  |
+|**eventTypes** | [**List&lt;EventTypesEnum&gt;**](#List&lt;EventTypesEnum&gt;) (as a list of `EventType`: `eventTypes()`) |  |  |
 |**subaccountId** | **UUID** |  |  |
 |**enabled** | **Boolean** |  |  [optional] |
 

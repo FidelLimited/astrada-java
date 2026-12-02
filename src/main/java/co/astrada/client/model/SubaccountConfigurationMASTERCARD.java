@@ -55,8 +55,10 @@ import co.astrada.client.JSON;
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
 public class SubaccountConfigurationMASTERCARD {
   /**
-   * Country Code following ISO 3166 alpha-3
+   * Country code following ISO 3166-1 alpha-3. The set of codes grows as Astrada adds coverage, so read this as an open string and accept codes your integration does not know. 
+   * @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version; read the values as text with getCountriesRawValues()
    */
+  @Deprecated
   @JsonAdapter(CountriesEnum.Adapter.class)
   public enum CountriesEnum {
     USA("USA"),

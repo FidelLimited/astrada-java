@@ -98,6 +98,15 @@ public class VerificationPolicy {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link VerificationPolicyStripeValidationLevel}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code VerificationPolicyStripeValidationLevel.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.VerificationPolicyStripeValidationLevel toVerificationPolicyStripeValidationLevel() {
+      return co.astrada.client.model.VerificationPolicyStripeValidationLevel.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<StripeValidationLevelEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final StripeValidationLevelEnum enumeration) throws IOException {
@@ -167,6 +176,15 @@ public class VerificationPolicy {
       return (String) additionalProperties.get("stripeValidationLevel");
     }
     return String.valueOf(this.stripeValidationLevel.getValue());
+  }
+
+  /**
+   * {@code stripeValidationLevel} as {@link VerificationPolicyStripeValidationLevel}, the type every field with these values shares: the same constant names and values as {@link #getStripeValidationLevel()}, and
+   * {@code VerificationPolicyStripeValidationLevel.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStripeValidationLevelRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.VerificationPolicyStripeValidationLevel stripeValidationLevel() {
+    return this.stripeValidationLevel == null ? null : this.stripeValidationLevel.toVerificationPolicyStripeValidationLevel();
   }
 
   public VerificationPolicy sandbox(@javax.annotation.Nullable Boolean sandbox) {

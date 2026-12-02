@@ -61,6 +61,11 @@ public class SubaccountCreateParams {
   @javax.annotation.Nonnull
   private CreateSubaccountConfigurations configurations;
 
+  public static final String SERIALIZED_NAME_MERCHANT_ENRICHMENT_ENABLED = "merchantEnrichmentEnabled";
+  @SerializedName(SERIALIZED_NAME_MERCHANT_ENRICHMENT_ENABLED)
+  @javax.annotation.Nullable
+  private Boolean merchantEnrichmentEnabled;
+
   public SubaccountCreateParams() {
   }
 
@@ -99,6 +104,25 @@ public class SubaccountCreateParams {
 
   public void setConfigurations(@javax.annotation.Nonnull CreateSubaccountConfigurations configurations) {
     this.configurations = configurations;
+  }
+
+
+  public SubaccountCreateParams merchantEnrichmentEnabled(@javax.annotation.Nullable Boolean merchantEnrichmentEnabled) {
+    this.merchantEnrichmentEnabled = merchantEnrichmentEnabled;
+    return this;
+  }
+
+  /**
+   * Turn merchant enrichment on or off for this subaccount. Turning it on works only when Astrada has turned it on for your account (on request); otherwise the request is refused. Turning it off always works. Leave it out to take the account&#39;s value. 
+   * @return merchantEnrichmentEnabled
+   */
+  @javax.annotation.Nullable
+  public Boolean getMerchantEnrichmentEnabled() {
+    return merchantEnrichmentEnabled;
+  }
+
+  public void setMerchantEnrichmentEnabled(@javax.annotation.Nullable Boolean merchantEnrichmentEnabled) {
+    this.merchantEnrichmentEnabled = merchantEnrichmentEnabled;
   }
 
   /**
@@ -159,13 +183,14 @@ public class SubaccountCreateParams {
     }
     SubaccountCreateParams subaccountCreateParams = (SubaccountCreateParams) o;
     return Objects.equals(this.name, subaccountCreateParams.name) &&
-        Objects.equals(this.configurations, subaccountCreateParams.configurations)&&
+        Objects.equals(this.configurations, subaccountCreateParams.configurations) &&
+        Objects.equals(this.merchantEnrichmentEnabled, subaccountCreateParams.merchantEnrichmentEnabled)&&
         Objects.equals(this.additionalProperties, subaccountCreateParams.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, configurations, additionalProperties);
+    return Objects.hash(name, configurations, merchantEnrichmentEnabled, additionalProperties);
   }
 
   @Override
@@ -174,6 +199,7 @@ public class SubaccountCreateParams {
     sb.append("class SubaccountCreateParams {\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    configurations: ").append(toIndentedString(configurations)).append("\n");
+    sb.append("    merchantEnrichmentEnabled: ").append(toIndentedString(merchantEnrichmentEnabled)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -196,7 +222,7 @@ public class SubaccountCreateParams {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("name", "configurations"));
+    openapiFields = new HashSet<String>(Arrays.asList("name", "configurations", "merchantEnrichmentEnabled"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "configurations"));
@@ -243,6 +269,8 @@ public class SubaccountCreateParams {
       if (jsonObj.has("configurations")) {
       // validate the required field `configurations`
       co.astrada.client.FieldPathException.at("configurations", () -> CreateSubaccountConfigurations.validateJsonElement(jsonObj.get("configurations")));
+      }
+      if (jsonObj.has("merchantEnrichmentEnabled")) {
       }
   }
 

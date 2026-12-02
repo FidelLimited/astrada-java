@@ -143,6 +143,15 @@ public class BankLinkBankAccount {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link BankAccountNoLinkReason}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankAccountNoLinkReason.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankAccountNoLinkReason toBankAccountNoLinkReason() {
+      return co.astrada.client.model.BankAccountNoLinkReason.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<NoLinkReasonEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final NoLinkReasonEnum enumeration) throws IOException {
@@ -351,6 +360,15 @@ public class BankLinkBankAccount {
       return (String) additionalProperties.get("noLinkReason");
     }
     return String.valueOf(this.noLinkReason.getValue());
+  }
+
+  /**
+   * {@code noLinkReason} as {@link BankAccountNoLinkReason}, the type every field with these values shares: the same constant names and values as {@link #getNoLinkReason()}, and
+   * {@code BankAccountNoLinkReason.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getNoLinkReasonRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankAccountNoLinkReason noLinkReason() {
+    return this.noLinkReason == null ? null : this.noLinkReason.toBankAccountNoLinkReason();
   }
   /**
    * A container for additional, undeclared properties.

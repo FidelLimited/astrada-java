@@ -210,7 +210,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **country** | **String**| The card country of issuance following ISO 3166 alpha-3 | [optional] [enum: USA, CAN, AUS, NZL, PRT, BEL, SGP] |
+| **country** | **String**| Only return cards issued in this country, as an upper-case ISO 3166-1 alpha-3 code (for example &#x60;USA&#x60; or &#x60;DNK&#x60;). The match is exact, and a code no card has returns an empty page.  | [optional] [enum: USA, CAN, AUS, NZL, PRT, BEL, SGP] |
 | **expiryMonth** | **Integer**| The card expiration month | [optional] |
 | **expiryYear** | **Integer**| The card expiration year | [optional] |
 | **subaccountId** | **UUID**|  | [optional] |

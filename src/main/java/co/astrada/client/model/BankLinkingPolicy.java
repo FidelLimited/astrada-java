@@ -95,6 +95,15 @@ public class BankLinkingPolicy {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link BankLinkAccountType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankLinkAccountType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankLinkAccountType toBankLinkAccountType() {
+      return co.astrada.client.model.BankLinkAccountType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<AccountTypesEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final AccountTypesEnum enumeration) throws IOException {
@@ -170,6 +179,15 @@ public class BankLinkingPolicy {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link BankLinkProvider}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankLinkProvider.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankLinkProvider toBankLinkProvider() {
+      return co.astrada.client.model.BankLinkProvider.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<ProvidersEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final ProvidersEnum enumeration) throws IOException {
@@ -236,6 +254,15 @@ public class BankLinkingPolicy {
         return null;
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link BankLinkProvider}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankLinkProvider.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankLinkProvider toBankLinkProvider() {
+      return co.astrada.client.model.BankLinkProvider.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<DefaultProviderEnum> {
@@ -305,6 +332,23 @@ public class BankLinkingPolicy {
   public List<String> getAccountTypesRawValues() {
     return co.astrada.client.EnumValues.raw(this.accountTypes, AccountTypesEnum.UNKNOWN_DEFAULT_OPEN_API,
         additionalProperties == null ? null : additionalProperties.get("accountTypes"), v -> v.getValue());
+  }
+
+  /**
+   * {@code accountTypes} as a new list of {@link BankLinkAccountType}, the type every field with these
+   * values shares: the same constant names and values as {@link #getAccountTypes()}, and
+   * {@code BankLinkAccountType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (the text is in
+   * {@link #getAccountTypesRawValues()}). Null when absent or null.
+   */
+  public java.util.List<co.astrada.client.model.BankLinkAccountType> accountTypes() {
+    if (this.accountTypes == null) {
+      return null;
+    }
+    java.util.List<co.astrada.client.model.BankLinkAccountType> out = new java.util.ArrayList<>();
+    for (AccountTypesEnum v : this.accountTypes) {
+      out.add(v == null ? null : v.toBankLinkAccountType());
+    }
+    return out;
   }
 
   public BankLinkingPolicy pinnedInstitutionId(@javax.annotation.Nullable String pinnedInstitutionId) {
@@ -382,6 +426,23 @@ public class BankLinkingPolicy {
         additionalProperties == null ? null : additionalProperties.get("providers"), v -> v.getValue());
   }
 
+  /**
+   * {@code providers} as a new list of {@link BankLinkProvider}, the type every field with these
+   * values shares: the same constant names and values as {@link #getProviders()}, and
+   * {@code BankLinkProvider.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (the text is in
+   * {@link #getProvidersRawValues()}). Null when absent or null.
+   */
+  public java.util.List<co.astrada.client.model.BankLinkProvider> providers() {
+    if (this.providers == null) {
+      return null;
+    }
+    java.util.List<co.astrada.client.model.BankLinkProvider> out = new java.util.ArrayList<>();
+    for (ProvidersEnum v : this.providers) {
+      out.add(v == null ? null : v.toBankLinkProvider());
+    }
+    return out;
+  }
+
   public BankLinkingPolicy defaultProvider(@javax.annotation.Nullable DefaultProviderEnum defaultProvider) {
     this.defaultProvider = defaultProvider;
     return this;
@@ -414,6 +475,15 @@ public class BankLinkingPolicy {
       return (String) additionalProperties.get("defaultProvider");
     }
     return String.valueOf(this.defaultProvider.getValue());
+  }
+
+  /**
+   * {@code defaultProvider} as {@link BankLinkProvider}, the type every field with these values shares: the same constant names and values as {@link #getDefaultProvider()}, and
+   * {@code BankLinkProvider.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getDefaultProviderRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankLinkProvider defaultProvider() {
+    return this.defaultProvider == null ? null : this.defaultProvider.toBankLinkProvider();
   }
 
   public BankLinkingPolicy defaultCountryCode(@javax.annotation.Nullable String defaultCountryCode) {

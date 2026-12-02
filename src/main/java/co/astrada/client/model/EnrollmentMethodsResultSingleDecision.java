@@ -104,6 +104,15 @@ public class EnrollmentMethodsResultSingleDecision {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link EnrollmentMethodsResultSingleDecisionReason}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code EnrollmentMethodsResultSingleDecisionReason.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.EnrollmentMethodsResultSingleDecisionReason toEnrollmentMethodsResultSingleDecisionReason() {
+      return co.astrada.client.model.EnrollmentMethodsResultSingleDecisionReason.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<ReasonEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final ReasonEnum enumeration) throws IOException {
@@ -182,6 +191,15 @@ public class EnrollmentMethodsResultSingleDecision {
       return (String) additionalProperties.get("reason");
     }
     return String.valueOf(this.reason.getValue());
+  }
+
+  /**
+   * {@code reason} as {@link EnrollmentMethodsResultSingleDecisionReason}, the type every field with these values shares: the same constant names and values as {@link #getReason()}, and
+   * {@code EnrollmentMethodsResultSingleDecisionReason.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getReasonRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.EnrollmentMethodsResultSingleDecisionReason reason() {
+    return this.reason == null ? null : this.reason.toEnrollmentMethodsResultSingleDecisionReason();
   }
   /**
    * A container for additional, undeclared properties.

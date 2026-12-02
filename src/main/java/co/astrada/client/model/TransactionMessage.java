@@ -173,6 +173,15 @@ public class TransactionMessage {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link MessageType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code MessageType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.MessageType toMessageType() {
+      return co.astrada.client.model.MessageType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<MessageTypeEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final MessageTypeEnum enumeration) throws IOException {
@@ -240,6 +249,15 @@ public class TransactionMessage {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link TransactionNetwork}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code TransactionNetwork.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.TransactionNetwork toTransactionNetwork() {
+      return co.astrada.client.model.TransactionNetwork.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<NetworkEnum> {
@@ -310,6 +328,15 @@ public class TransactionMessage {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link TransactionMessageResult}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code TransactionMessageResult.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.TransactionMessageResult toTransactionMessageResult() {
+      return co.astrada.client.model.TransactionMessageResult.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<ResultEnum> {
@@ -409,6 +436,15 @@ public class TransactionMessage {
         return null;
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link TransactionType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code TransactionType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.TransactionType toTransactionType() {
+      return co.astrada.client.model.TransactionType.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<TransactionTypeEnum> {
@@ -563,7 +599,7 @@ public class TransactionMessage {
   }
 
   /**
-   * The issuer-reported discount that the merchant netted from the settled amount. Today this is populated for Corpay fleet fuel coupons on Mastercard SmartData clearings. It is a positive amount in the message&#39;s &#x60;cardholderBillingCurrency&#x60;. The parent transaction&#39;s &#x60;cardholderBillingSettledAmount&#x60; is grossed up to the pre-discount statement figure, so &#x60;discountAmount&#x60; is informational. Use it to reconcile the settled amount against the receipt or fuel-card statement, which shows the discounted figure. Null on every other message, including authorizations and clearings with no coupon. Treat null as normal, not as an error.
+   * The issuer-reported discount that the merchant netted from the settled amount. Today this is populated for Corpay fleet fuel coupons on Mastercard SmartData clearings. It is a positive decimal amount in the message&#39;s &#x60;cardholderBillingCurrency&#x60;, in its main unit, not cents. The parent transaction&#39;s &#x60;cardholderBillingSettledAmount&#x60; is grossed up to the pre-discount statement figure, so &#x60;discountAmount&#x60; is informational. Use it to reconcile the settled amount against the receipt or fuel-card statement, which shows the discounted figure. Null on every other message, including authorizations and clearings with no coupon. Treat null as normal, not as an error.
    * @return discountAmount
    */
   @javax.annotation.Nullable
@@ -743,6 +779,15 @@ public class TransactionMessage {
     return String.valueOf(this.messageType.getValue());
   }
 
+  /**
+   * {@code messageType} as {@link MessageType}, the type every field with these values shares: the same constant names and values as {@link #getMessageType()}, and
+   * {@code MessageType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getMessageTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.MessageType messageType() {
+    return this.messageType == null ? null : this.messageType.toMessageType();
+  }
+
   public TransactionMessage network(@javax.annotation.Nonnull NetworkEnum network) {
     this.network = network;
     return this;
@@ -775,6 +820,15 @@ public class TransactionMessage {
       return (String) additionalProperties.get("network");
     }
     return String.valueOf(this.network.getValue());
+  }
+
+  /**
+   * {@code network} as {@link TransactionNetwork}, the type every field with these values shares: the same constant names and values as {@link #getNetwork()}, and
+   * {@code TransactionNetwork.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getNetworkRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.TransactionNetwork network() {
+    return this.network == null ? null : this.network.toTransactionNetwork();
   }
 
   public TransactionMessage subaccountId(@javax.annotation.Nonnull UUID subaccountId) {
@@ -828,6 +882,15 @@ public class TransactionMessage {
       return (String) additionalProperties.get("result");
     }
     return String.valueOf(this.result.getValue());
+  }
+
+  /**
+   * {@code result} as {@link TransactionMessageResult}, the type every field with these values shares: the same constant names and values as {@link #getResult()}, and
+   * {@code TransactionMessageResult.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getResultRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.TransactionMessageResult result() {
+    return this.result == null ? null : this.result.toTransactionMessageResult();
   }
 
   public TransactionMessage transactionAmount(@javax.annotation.Nonnull BigDecimal transactionAmount) {
@@ -919,6 +982,15 @@ public class TransactionMessage {
       return (String) additionalProperties.get("transactionType");
     }
     return String.valueOf(this.transactionType.getValue());
+  }
+
+  /**
+   * {@code transactionType} as {@link TransactionType}, the type every field with these values shares: the same constant names and values as {@link #getTransactionType()}, and
+   * {@code TransactionType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getTransactionTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.TransactionType transactionType() {
+    return this.transactionType == null ? null : this.transactionType.toTransactionType();
   }
 
   public TransactionMessage transmissionDateTime(@javax.annotation.Nullable OffsetDateTime transmissionDateTime) {

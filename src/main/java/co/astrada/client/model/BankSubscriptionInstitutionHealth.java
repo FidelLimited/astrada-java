@@ -116,6 +116,15 @@ public class BankSubscriptionInstitutionHealth {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link InstitutionRefreshInterval}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code InstitutionRefreshInterval.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.InstitutionRefreshInterval toInstitutionRefreshInterval() {
+      return co.astrada.client.model.InstitutionRefreshInterval.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<RefreshIntervalEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final RefreshIntervalEnum enumeration) throws IOException {
@@ -242,6 +251,15 @@ public class BankSubscriptionInstitutionHealth {
       return (String) additionalProperties.get("refreshInterval");
     }
     return String.valueOf(this.refreshInterval.getValue());
+  }
+
+  /**
+   * {@code refreshInterval} as {@link InstitutionRefreshInterval}, the type every field with these values shares: the same constant names and values as {@link #getRefreshInterval()}, and
+   * {@code InstitutionRefreshInterval.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getRefreshIntervalRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.InstitutionRefreshInterval refreshInterval() {
+    return this.refreshInterval == null ? null : this.refreshInterval.toInstitutionRefreshInterval();
   }
 
   public BankSubscriptionInstitutionHealth incidents(@javax.annotation.Nullable List<BankInstitutionIncident> incidents) {

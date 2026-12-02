@@ -8,7 +8,7 @@ Bank-side provenance, present only on bank-sourced messages (null otherwise). De
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**provider** | [**ProviderEnum**](#ProviderEnum) | Open banking provider that observed the bank transaction. &#x60;mastercard-open-finance&#x60; appears once the Mastercard rail is enabled for the subaccount; the payload shape is identical across providers. |  |
+|**provider** | [**ProviderEnum**](#ProviderEnum) (as [**TransactionMessageBankDataProvider**](TransactionMessageBankDataProvider.md): `provider()`) | Open banking provider that observed the bank transaction. &#x60;mastercard-open-finance&#x60; appears once the Mastercard rail is enabled for the subaccount; the payload shape is identical across providers. |  |
 |**bankTransactionId** | **UUID** | The bank transaction entity id; the canonical, lifecycle-stable join key across every bank-data surface. |  |
 |**personalFinanceCategory** | [**TransactionMessageBankDataPersonalFinanceCategory**](TransactionMessageBankDataPersonalFinanceCategory.md) |  |  [optional] |
 

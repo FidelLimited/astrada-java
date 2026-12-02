@@ -91,6 +91,15 @@ public class BankLinkConsent {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link ConsentChannel}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code ConsentChannel.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.ConsentChannel toConsentChannel() {
+      return co.astrada.client.model.ConsentChannel.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<ChannelEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final ChannelEnum enumeration) throws IOException {
@@ -180,6 +189,15 @@ public class BankLinkConsent {
       return (String) additionalProperties.get("channel");
     }
     return String.valueOf(this.channel.getValue());
+  }
+
+  /**
+   * {@code channel} as {@link ConsentChannel}, the type every field with these values shares: the same constant names and values as {@link #getChannel()}, and
+   * {@code ConsentChannel.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getChannelRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.ConsentChannel channel() {
+    return this.channel == null ? null : this.channel.toConsentChannel();
   }
 
   public BankLinkConsent textVersionId(@javax.annotation.Nullable String textVersionId) {

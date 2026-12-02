@@ -129,6 +129,15 @@ public class NetworkBulkFeedCreateCommon {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link PanFormat}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code PanFormat.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.PanFormat toPanFormat() {
+      return co.astrada.client.model.PanFormat.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<PanFormatEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final PanFormatEnum enumeration) throws IOException {
@@ -331,6 +340,15 @@ public class NetworkBulkFeedCreateCommon {
       return (String) additionalProperties.get("panFormat");
     }
     return String.valueOf(this.panFormat.getValue());
+  }
+
+  /**
+   * {@code panFormat} as {@link PanFormat}, the type every field with these values shares: the same constant names and values as {@link #getPanFormat()}, and
+   * {@code PanFormat.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getPanFormatRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.PanFormat panFormat() {
+    return this.panFormat == null ? null : this.panFormat.toPanFormat();
   }
   /**
    * A container for additional, undeclared properties.

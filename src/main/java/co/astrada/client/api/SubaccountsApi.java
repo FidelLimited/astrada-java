@@ -89,7 +89,7 @@ public class SubaccountsApi {
 
     /**
      * Build call for createSubaccount
-     * @param subaccountCreateParams  (optional)
+     * @param subaccountCreateParams  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -104,7 +104,7 @@ public class SubaccountsApi {
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSubaccountCall(@javax.annotation.Nullable SubaccountCreateParams subaccountCreateParams, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call createSubaccountCall(@javax.annotation.Nonnull SubaccountCreateParams subaccountCreateParams, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -151,7 +151,12 @@ public class SubaccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSubaccountValidateBeforeCall(@javax.annotation.Nullable SubaccountCreateParams subaccountCreateParams, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSubaccountValidateBeforeCall(@javax.annotation.Nonnull SubaccountCreateParams subaccountCreateParams, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'subaccountCreateParams' is set
+        if (subaccountCreateParams == null) {
+            throw new ApiException("Missing the required parameter 'subaccountCreateParams' when calling createSubaccount(Async)");
+        }
+
         // Astrada: the body's required top-level fields, before anything is sent.
         co.astrada.client.RequiredFields.check("CreateSubaccount", subaccountCreateParams, null);
         return createSubaccountCall(subaccountCreateParams, _callback);
@@ -161,7 +166,7 @@ public class SubaccountsApi {
     /**
      * Create subaccount
      * Creates a new subaccount, allowing you to set network and regional configurations.  Each network&#39;s &#x60;countries&#x60; can be set to either an array of specific ISO 3166 alpha-3 country codes, or the string &#x60;\&quot;*\&quot;&#x60; to inherit all countries from the parent account&#39;s capabilities for that network.  When using &#x60;\&quot;*\&quot;&#x60;, the subaccount will automatically reflect the parent account&#39;s current country list. If the parent account&#39;s capabilities change, subaccounts configured with &#x60;\&quot;*\&quot;&#x60; will inherit the updated countries.  The single and bulk enrollment configurations are optional. Countries are set per network: each one&#39;s country list is the network&#39;s &#x60;countries&#x60;, limited to the countries the account allows for that way of enrolling. The supported card types for single and bulk enrollment is CONSUMER, while the supported funding card types is DEBIT. If not provided, the block rules for both card types will default to the parent account&#39;s default block rule for that network and enrollment level. A list you send is combined with the account&#39;s defaults, so it can add blocks but never remove one of the account&#39;s defaults. Visa consumer debit and prepaid cards are blocked at the network level regardless of these settings; see &#x60;networkBlockedCards&#x60; on the subaccount.  To set the default rule on the parent account, please reach out to your account manager or support. 
-     * @param subaccountCreateParams  (optional)
+     * @param subaccountCreateParams  (required)
      * @return Subaccount
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -175,7 +180,7 @@ public class SubaccountsApi {
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
-    public Subaccount createSubaccount(@javax.annotation.Nullable SubaccountCreateParams subaccountCreateParams) throws ApiException {
+    public Subaccount createSubaccount(@javax.annotation.Nonnull SubaccountCreateParams subaccountCreateParams) throws ApiException {
         ApiResponse<Subaccount> localVarResp = createSubaccountWithHttpInfo(subaccountCreateParams);
         return localVarResp.getData();
     }
@@ -183,7 +188,7 @@ public class SubaccountsApi {
     /**
      * Create subaccount
      * Creates a new subaccount, allowing you to set network and regional configurations.  Each network&#39;s &#x60;countries&#x60; can be set to either an array of specific ISO 3166 alpha-3 country codes, or the string &#x60;\&quot;*\&quot;&#x60; to inherit all countries from the parent account&#39;s capabilities for that network.  When using &#x60;\&quot;*\&quot;&#x60;, the subaccount will automatically reflect the parent account&#39;s current country list. If the parent account&#39;s capabilities change, subaccounts configured with &#x60;\&quot;*\&quot;&#x60; will inherit the updated countries.  The single and bulk enrollment configurations are optional. Countries are set per network: each one&#39;s country list is the network&#39;s &#x60;countries&#x60;, limited to the countries the account allows for that way of enrolling. The supported card types for single and bulk enrollment is CONSUMER, while the supported funding card types is DEBIT. If not provided, the block rules for both card types will default to the parent account&#39;s default block rule for that network and enrollment level. A list you send is combined with the account&#39;s defaults, so it can add blocks but never remove one of the account&#39;s defaults. Visa consumer debit and prepaid cards are blocked at the network level regardless of these settings; see &#x60;networkBlockedCards&#x60; on the subaccount.  To set the default rule on the parent account, please reach out to your account manager or support. 
-     * @param subaccountCreateParams  (optional)
+     * @param subaccountCreateParams  (required)
      * @return ApiResponse&lt;Subaccount&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -197,7 +202,7 @@ public class SubaccountsApi {
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Subaccount> createSubaccountWithHttpInfo(@javax.annotation.Nullable SubaccountCreateParams subaccountCreateParams) throws ApiException {
+    public ApiResponse<Subaccount> createSubaccountWithHttpInfo(@javax.annotation.Nonnull SubaccountCreateParams subaccountCreateParams) throws ApiException {
         okhttp3.Call localVarCall = createSubaccountValidateBeforeCall(subaccountCreateParams, null);
         Type localVarReturnType = new TypeToken<Subaccount>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -206,7 +211,7 @@ public class SubaccountsApi {
     /**
      * Create subaccount (asynchronously)
      * Creates a new subaccount, allowing you to set network and regional configurations.  Each network&#39;s &#x60;countries&#x60; can be set to either an array of specific ISO 3166 alpha-3 country codes, or the string &#x60;\&quot;*\&quot;&#x60; to inherit all countries from the parent account&#39;s capabilities for that network.  When using &#x60;\&quot;*\&quot;&#x60;, the subaccount will automatically reflect the parent account&#39;s current country list. If the parent account&#39;s capabilities change, subaccounts configured with &#x60;\&quot;*\&quot;&#x60; will inherit the updated countries.  The single and bulk enrollment configurations are optional. Countries are set per network: each one&#39;s country list is the network&#39;s &#x60;countries&#x60;, limited to the countries the account allows for that way of enrolling. The supported card types for single and bulk enrollment is CONSUMER, while the supported funding card types is DEBIT. If not provided, the block rules for both card types will default to the parent account&#39;s default block rule for that network and enrollment level. A list you send is combined with the account&#39;s defaults, so it can add blocks but never remove one of the account&#39;s defaults. Visa consumer debit and prepaid cards are blocked at the network level regardless of these settings; see &#x60;networkBlockedCards&#x60; on the subaccount.  To set the default rule on the parent account, please reach out to your account manager or support. 
-     * @param subaccountCreateParams  (optional)
+     * @param subaccountCreateParams  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -221,7 +226,7 @@ public class SubaccountsApi {
         <tr><td> 500 </td><td> The server encountered an unexpected condition that prevented it from fulfilling the request </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSubaccountAsync(@javax.annotation.Nullable SubaccountCreateParams subaccountCreateParams, final ApiCallback<Subaccount> _callback) throws ApiException {
+    public okhttp3.Call createSubaccountAsync(@javax.annotation.Nonnull SubaccountCreateParams subaccountCreateParams, final ApiCallback<Subaccount> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createSubaccountValidateBeforeCall(subaccountCreateParams, _callback);
         Type localVarReturnType = new TypeToken<Subaccount>(){}.getType();

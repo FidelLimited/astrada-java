@@ -111,6 +111,15 @@ public class BinLookup {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link CardType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code CardType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.CardType toCardType() {
+      return co.astrada.client.model.CardType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<TypeEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
@@ -176,6 +185,15 @@ public class BinLookup {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link FundingType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code FundingType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.FundingType toFundingType() {
+      return co.astrada.client.model.FundingType.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<FundingTypeEnum> {
@@ -255,6 +273,15 @@ public class BinLookup {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link CardCategory}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code CardCategory.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.CardCategory toCardCategory() {
+      return co.astrada.client.model.CardCategory.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<CardCategoryEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final CardCategoryEnum enumeration) throws IOException {
@@ -324,6 +351,15 @@ public class BinLookup {
         return null;
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link CardFundingType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code CardFundingType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.CardFundingType toCardFundingType() {
+      return co.astrada.client.model.CardFundingType.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<CardFundingTypeEnum> {
@@ -415,6 +451,15 @@ public class BinLookup {
         return null;
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link IssuerRegion}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code IssuerRegion.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.IssuerRegion toIssuerRegion() {
+      return co.astrada.client.model.IssuerRegion.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<IssuerRegionEnum> {
@@ -521,6 +566,15 @@ public class BinLookup {
     return String.valueOf(this.type.getValue());
   }
 
+  /**
+   * {@code type} as {@link CardType}, the type every field with these values shares: the same constant names and values as {@link #getType()}, and
+   * {@code CardType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.CardType type() {
+    return this.type == null ? null : this.type.toCardType();
+  }
+
   public BinLookup fundingType(@javax.annotation.Nonnull FundingTypeEnum fundingType) {
     this.fundingType = fundingType;
     return this;
@@ -553,6 +607,15 @@ public class BinLookup {
       return (String) additionalProperties.get("fundingType");
     }
     return String.valueOf(this.fundingType.getValue());
+  }
+
+  /**
+   * {@code fundingType} as {@link FundingType}, the type every field with these values shares: the same constant names and values as {@link #getFundingType()}, and
+   * {@code FundingType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getFundingTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.FundingType fundingType() {
+    return this.fundingType == null ? null : this.fundingType.toFundingType();
   }
 
   public BinLookup cardCategory(@javax.annotation.Nullable CardCategoryEnum cardCategory) {
@@ -589,6 +652,15 @@ public class BinLookup {
     return String.valueOf(this.cardCategory.getValue());
   }
 
+  /**
+   * {@code cardCategory} as {@link CardCategory}, the type every field with these values shares: the same constant names and values as {@link #getCardCategory()}, and
+   * {@code CardCategory.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getCardCategoryRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.CardCategory cardCategory() {
+    return this.cardCategory == null ? null : this.cardCategory.toCardCategory();
+  }
+
   public BinLookup cardFundingType(@javax.annotation.Nullable CardFundingTypeEnum cardFundingType) {
     this.cardFundingType = cardFundingType;
     return this;
@@ -621,6 +693,15 @@ public class BinLookup {
       return (String) additionalProperties.get("cardFundingType");
     }
     return String.valueOf(this.cardFundingType.getValue());
+  }
+
+  /**
+   * {@code cardFundingType} as {@link CardFundingType}, the type every field with these values shares: the same constant names and values as {@link #getCardFundingType()}, and
+   * {@code CardFundingType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getCardFundingTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.CardFundingType cardFundingType() {
+    return this.cardFundingType == null ? null : this.cardFundingType.toCardFundingType();
   }
 
   public BinLookup issuerName(@javax.annotation.Nullable String issuerName) {
@@ -739,6 +820,15 @@ public class BinLookup {
       return (String) additionalProperties.get("issuerRegion");
     }
     return String.valueOf(this.issuerRegion.getValue());
+  }
+
+  /**
+   * {@code issuerRegion} as {@link IssuerRegion}, the type every field with these values shares: the same constant names and values as {@link #getIssuerRegion()}, and
+   * {@code IssuerRegion.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getIssuerRegionRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.IssuerRegion issuerRegion() {
+    return this.issuerRegion == null ? null : this.issuerRegion.toIssuerRegion();
   }
 
   public BinLookup warnings(@javax.annotation.Nullable List<BinLookupWarning> warnings) {

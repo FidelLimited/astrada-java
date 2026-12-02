@@ -97,6 +97,15 @@ public class BankLinkLastMintFailure {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link BankLinkMintFailureKind}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankLinkMintFailureKind.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankLinkMintFailureKind toBankLinkMintFailureKind() {
+      return co.astrada.client.model.BankLinkMintFailureKind.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<KindEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final KindEnum enumeration) throws IOException {
@@ -180,6 +189,15 @@ public class BankLinkLastMintFailure {
       return (String) additionalProperties.get("kind");
     }
     return String.valueOf(this.kind.getValue());
+  }
+
+  /**
+   * {@code kind} as {@link BankLinkMintFailureKind}, the type every field with these values shares: the same constant names and values as {@link #getKind()}, and
+   * {@code BankLinkMintFailureKind.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getKindRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankLinkMintFailureKind kind() {
+    return this.kind == null ? null : this.kind.toBankLinkMintFailureKind();
   }
 
   public BankLinkLastMintFailure failedAccountCount(@javax.annotation.Nullable Integer failedAccountCount) {

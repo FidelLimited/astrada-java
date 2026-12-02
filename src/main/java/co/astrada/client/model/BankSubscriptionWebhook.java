@@ -98,6 +98,15 @@ public class BankSubscriptionWebhook {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link BankSubscriptionWebhookStatus}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankSubscriptionWebhookStatus.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankSubscriptionWebhookStatus toBankSubscriptionWebhookStatus() {
+      return co.astrada.client.model.BankSubscriptionWebhookStatus.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<StatusEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final StatusEnum enumeration) throws IOException {
@@ -176,6 +185,15 @@ public class BankSubscriptionWebhook {
       return (String) additionalProperties.get("status");
     }
     return String.valueOf(this.status.getValue());
+  }
+
+  /**
+   * {@code status} as {@link BankSubscriptionWebhookStatus}, the type every field with these values shares: the same constant names and values as {@link #getStatus()}, and
+   * {@code BankSubscriptionWebhookStatus.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStatusRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankSubscriptionWebhookStatus status() {
+    return this.status == null ? null : this.status.toBankSubscriptionWebhookStatus();
   }
   /**
    * A container for additional, undeclared properties.

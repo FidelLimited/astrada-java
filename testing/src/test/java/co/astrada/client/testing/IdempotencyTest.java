@@ -116,6 +116,24 @@ class IdempotencyTest {
     }
 
     @Test
+    void aDeclaredCreateIsRetriedAfterA408() {
+        stubSequence("/things", "408", "{}", "201", "{\"id\":\"t-1\"}");
+        assertEquals(201, createThing(null).getStatusCode());
+        assertEquals(2, server.findAll(postRequestedFor(urlEqualTo("/things"))).size());
+    }
+
+    @Test
+    void aKeyStillInFlightAfterTheRetriesIsAConflictWithItsCode() {
+        // The retry check reads the 409 body with peekBody, so the body is still there for the error
+        // the caller gets once the retries (two by default) are used up.
+        String inFlight = "{\"code\":\"IDEMPOTENCY_KEY_IN_FLIGHT\"}";
+        stubSequence("/things", "409", inFlight, "409", inFlight, "409", inFlight, "201", "{}");
+        ConflictException e = assertThrows(ConflictException.class, () -> createThing(null));
+        assertEquals("IDEMPOTENCY_KEY_IN_FLIGHT", e.getCode());
+        assertEquals(3, server.findAll(postRequestedFor(urlEqualTo("/things"))).size());
+    }
+
+    @Test
     void aKeyAddedByHandToAnUndeclaredCallIsNotRetried() {
         stubSequence("/things", "503", "{}", "201", "{\"id\":\"t-1\"}");
         assertThrows(ServerException.class, () -> sendThing("order-42"));

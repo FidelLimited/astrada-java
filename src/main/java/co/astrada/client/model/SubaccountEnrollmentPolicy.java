@@ -114,6 +114,15 @@ public class SubaccountEnrollmentPolicy {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link EnrollmentPolicyBankEnrollment}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code EnrollmentPolicyBankEnrollment.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.EnrollmentPolicyBankEnrollment toEnrollmentPolicyBankEnrollment() {
+      return co.astrada.client.model.EnrollmentPolicyBankEnrollment.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<BankEnrollmentEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final BankEnrollmentEnum enumeration) throws IOException {
@@ -187,6 +196,15 @@ public class SubaccountEnrollmentPolicy {
         return null;
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link EnrollmentPolicyBulkEnrollment}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code EnrollmentPolicyBulkEnrollment.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.EnrollmentPolicyBulkEnrollment toEnrollmentPolicyBulkEnrollment() {
+      return co.astrada.client.model.EnrollmentPolicyBulkEnrollment.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<BulkEnrollmentEnum> {
@@ -319,6 +337,15 @@ public class SubaccountEnrollmentPolicy {
   }
 
   /**
+   * {@code bankEnrollment} as {@link EnrollmentPolicyBankEnrollment}, the type every field with these values shares: the same constant names and values as {@link #getBankEnrollment()}, and
+   * {@code EnrollmentPolicyBankEnrollment.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getBankEnrollmentRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.EnrollmentPolicyBankEnrollment bankEnrollment() {
+    return this.bankEnrollment == null ? null : this.bankEnrollment.toEnrollmentPolicyBankEnrollment();
+  }
+
+  /**
    * Read-only. &#x60;true&#x60; while the account has locked &#x60;bankEnrollment&#x60;, and the account&#39;s &#x60;bankEnrollment&#x60; then applies whatever value the subaccount stores. Absent otherwise. A subaccount accepts no value for it: the lock is set on the account only. 
    * @return bankEnrollmentLocked
    */
@@ -361,6 +388,15 @@ public class SubaccountEnrollmentPolicy {
       return (String) additionalProperties.get("bulkEnrollment");
     }
     return String.valueOf(this.bulkEnrollment.getValue());
+  }
+
+  /**
+   * {@code bulkEnrollment} as {@link EnrollmentPolicyBulkEnrollment}, the type every field with these values shares: the same constant names and values as {@link #getBulkEnrollment()}, and
+   * {@code EnrollmentPolicyBulkEnrollment.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getBulkEnrollmentRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.EnrollmentPolicyBulkEnrollment bulkEnrollment() {
+    return this.bulkEnrollment == null ? null : this.bulkEnrollment.toEnrollmentPolicyBulkEnrollment();
   }
   /**
    * A container for additional, undeclared properties.

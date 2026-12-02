@@ -164,6 +164,15 @@ public class BankTransaction {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link BankTransactionType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankTransactionType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankTransactionType toBankTransactionType() {
+      return co.astrada.client.model.BankTransactionType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<TransactionTypeEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final TransactionTypeEnum enumeration) throws IOException {
@@ -231,6 +240,15 @@ public class BankTransaction {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link BankTransactionSource}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankTransactionSource.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankTransactionSource toBankTransactionSource() {
+      return co.astrada.client.model.BankTransactionSource.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<SourceEnum> {
@@ -302,6 +320,15 @@ public class BankTransaction {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link BankTransactionStatus}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankTransactionStatus.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankTransactionStatus toBankTransactionStatus() {
+      return co.astrada.client.model.BankTransactionStatus.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<StatusEnum> {
@@ -499,7 +526,7 @@ public class BankTransaction {
   }
 
   /**
-   * The transaction amount.
+   * The transaction amount, always positive (&#x60;transactionType&#x60; gives the direction). A decimal amount in the currency&#39;s main unit (for example &#x60;45.00&#x60; USD), not cents.
    * @return amount
    */
   @javax.annotation.Nonnull
@@ -630,6 +657,15 @@ public class BankTransaction {
     return String.valueOf(this.transactionType.getValue());
   }
 
+  /**
+   * {@code transactionType} as {@link BankTransactionType}, the type every field with these values shares: the same constant names and values as {@link #getTransactionType()}, and
+   * {@code BankTransactionType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getTransactionTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankTransactionType transactionType() {
+    return this.transactionType == null ? null : this.transactionType.toBankTransactionType();
+  }
+
   public BankTransaction source(@javax.annotation.Nonnull SourceEnum source) {
     this.source = source;
     return this;
@@ -664,6 +700,15 @@ public class BankTransaction {
     return String.valueOf(this.source.getValue());
   }
 
+  /**
+   * {@code source} as {@link BankTransactionSource}, the type every field with these values shares: the same constant names and values as {@link #getSource()}, and
+   * {@code BankTransactionSource.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getSourceRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankTransactionSource source() {
+    return this.source == null ? null : this.source.toBankTransactionSource();
+  }
+
   public BankTransaction status(@javax.annotation.Nonnull StatusEnum status) {
     this.status = status;
     return this;
@@ -696,6 +741,15 @@ public class BankTransaction {
       return (String) additionalProperties.get("status");
     }
     return String.valueOf(this.status.getValue());
+  }
+
+  /**
+   * {@code status} as {@link BankTransactionStatus}, the type every field with these values shares: the same constant names and values as {@link #getStatus()}, and
+   * {@code BankTransactionStatus.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStatusRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankTransactionStatus status() {
+    return this.status == null ? null : this.status.toBankTransactionStatus();
   }
 
   public BankTransaction settlement(@javax.annotation.Nullable BankTransactionSettlement settlement) {

@@ -19,9 +19,13 @@ import org.junit.jupiter.api.Test;
  * header. That is safe only while no resource sent as a webhook body has an {@code eventType} field
  * of its own (it would then be the resource's value, not the delivery's type). This fails when a
  * model of a webhook body gains one, or when a body sample on the public Event types page
- * (src/test/resources/docs/event-types.md, api-spec's copy) has a top-level eventType, so the rule
- * is looked at again first. The page covers every event type, the ones read as JsonObject (bank
- * linking, match, bulk feed and enrichment) included, which have no model or schema to check.
+ * (src/test/resources/docs/event-types.md, api-spec's copy) has a top-level eventType other than
+ * the delivery's own type, so the rule is looked at again first. Since api-spec #715 the page shows
+ * the delivery's type as a top-level eventType on the bodies, which is the meaning the rule
+ * assumes. The page covers every event type, the ones read as JsonObject (bank linking, match,
+ * bulk feed and enrichment) included, which have no model or schema to check;
+ * transaction.match.deleted, which the page leaves out on purpose, comes from
+ * src/test/resources/webhooks/undocumented-events.md.
  */
 class WebhookTypeTrustTest {
     @Test
@@ -38,7 +42,7 @@ class WebhookTypeTrustTest {
     }
 
     @Test
-    void noEventTypesPageSampleHasATopLevelEventType() throws Exception {
+    void anEventTypesPageSamplesTopLevelEventTypeIsItsOwnType() throws Exception {
         List<WebhookHandlerTest.Sample> samples = WebhookHandlerTest.samples().stream()
                 .filter(sample -> sample.event != null).collect(Collectors.toList());
         // Every event type this SDK knows has a body sample on the page, so none goes unchecked.
@@ -48,8 +52,12 @@ class WebhookTypeTrustTest {
         }
         for (WebhookHandlerTest.Sample sample : samples) {
             com.google.gson.JsonElement body = JsonParser.parseString(sample.json);
-            assertFalse(body.isJsonObject() && body.getAsJsonObject().has("eventType"),
-                    sample.event + ": a body sample has a top-level eventType; revisit WebhookVerifier.eventType");
+            if (body.isJsonObject() && body.getAsJsonObject().has("eventType")) {
+                com.google.gson.JsonElement type = body.getAsJsonObject().get("eventType");
+                assertTrue(type.isJsonPrimitive() && sample.event.equals(type.getAsString()),
+                        sample.event + ": a body sample's top-level eventType is not the delivery's type; "
+                        + "revisit WebhookVerifier.eventType");
+            }
         }
     }
 }

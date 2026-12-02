@@ -110,6 +110,15 @@ public class BankFeedCard {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link EnrollmentType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code EnrollmentType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.EnrollmentType toEnrollmentType() {
+      return co.astrada.client.model.EnrollmentType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<EnrollmentTypeEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final EnrollmentTypeEnum enumeration) throws IOException {
@@ -245,6 +254,15 @@ public class BankFeedCard {
       return (String) additionalProperties.get("enrollmentType");
     }
     return String.valueOf(this.enrollmentType.getValue());
+  }
+
+  /**
+   * {@code enrollmentType} as {@link EnrollmentType}, the type every field with these values shares: the same constant names and values as {@link #getEnrollmentType()}, and
+   * {@code EnrollmentType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getEnrollmentTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.EnrollmentType enrollmentType() {
+    return this.enrollmentType == null ? null : this.enrollmentType.toEnrollmentType();
   }
   /**
    * A container for additional, undeclared properties.

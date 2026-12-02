@@ -127,4 +127,25 @@ class VocabularyTest {
         type("co.astrada.client.model.SubaccountConfigurationVISABulkEnrollment")
                 .getMethod(u.get("rawValues").getAsString().replace("<Field>", "BlockedCardTypes"));
     }
+
+    // SDK 3.1: the enum types of the shared naming table (vocabulary.json `enums`, written from
+    // api-spec's SDK enum table at generation) are the SDK's classes.
+    @Test
+    void enumTypesAreTheTablesClasses() throws Exception {
+        List<String> missing = new ArrayList<>();
+        int count = 0;
+        for (JsonElement e : vocabulary().getAsJsonArray("enums")) {
+            count++;
+            try {
+                Class<?> c = type(e.getAsString());
+                if (!c.isEnum() && !c.getName().equals("co.astrada.client.webhooks.EventType")) {
+                    missing.add(e.getAsString() + " (not an enum)");
+                }
+            } catch (ClassNotFoundException ex) {
+                missing.add(e.getAsString());
+            }
+        }
+        assertEquals(new ArrayList<String>(), missing);
+        assertTrue(count > 60, "enums: " + count);
+    }
 }

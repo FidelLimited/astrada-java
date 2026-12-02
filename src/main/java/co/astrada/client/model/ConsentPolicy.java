@@ -95,6 +95,15 @@ public class ConsentPolicy {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link ConsentChannel}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code ConsentChannel.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.ConsentChannel toConsentChannel() {
+      return co.astrada.client.model.ConsentChannel.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<AllowedChannelsEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final AllowedChannelsEnum enumeration) throws IOException {
@@ -162,6 +171,15 @@ public class ConsentPolicy {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link ConsentPolicyMode}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code ConsentPolicyMode.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.ConsentPolicyMode toConsentPolicyMode() {
+      return co.astrada.client.model.ConsentPolicyMode.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<ModeEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final ModeEnum enumeration) throws IOException {
@@ -226,6 +244,23 @@ public class ConsentPolicy {
         additionalProperties == null ? null : additionalProperties.get("allowedChannels"), v -> v.getValue());
   }
 
+  /**
+   * {@code allowedChannels} as a new set of {@link ConsentChannel}, the type every field with these
+   * values shares: the same constant names and values as {@link #getAllowedChannels()}, and
+   * {@code ConsentChannel.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (the text is in
+   * {@link #getAllowedChannelsRawValues()}). Null when absent or null.
+   */
+  public java.util.Set<co.astrada.client.model.ConsentChannel> allowedChannels() {
+    if (this.allowedChannels == null) {
+      return null;
+    }
+    java.util.Set<co.astrada.client.model.ConsentChannel> out = new java.util.LinkedHashSet<>();
+    for (AllowedChannelsEnum v : this.allowedChannels) {
+      out.add(v == null ? null : v.toConsentChannel());
+    }
+    return out;
+  }
+
   public ConsentPolicy mode(@javax.annotation.Nullable ModeEnum mode) {
     this.mode = mode;
     return this;
@@ -258,6 +293,15 @@ public class ConsentPolicy {
       return (String) additionalProperties.get("mode");
     }
     return String.valueOf(this.mode.getValue());
+  }
+
+  /**
+   * {@code mode} as {@link ConsentPolicyMode}, the type every field with these values shares: the same constant names and values as {@link #getMode()}, and
+   * {@code ConsentPolicyMode.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getModeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.ConsentPolicyMode mode() {
+    return this.mode == null ? null : this.mode.toConsentPolicyMode();
   }
   /**
    * A container for additional, undeclared properties.

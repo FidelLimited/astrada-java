@@ -9,7 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**title** | [**TitleEnum**](#TitleEnum) |  |  |
 |**detail** | **String** |  |  |
-|**code** | [**CodeEnum**](#CodeEnum) |  |  |
+|**code** | [**CodeEnum**](#CodeEnum) (as [**EnrollmentLinkConflictCode**](EnrollmentLinkConflictCode.md): `code()`) |  |  |
 
 
 
