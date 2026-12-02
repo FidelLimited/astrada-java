@@ -108,6 +108,11 @@ public class Subaccount {
   @javax.annotation.Nullable
   private Boolean enforceIssuerCountry;
 
+  public static final String SERIALIZED_NAME_MERCHANT_ENRICHMENT_ENABLED = "merchantEnrichmentEnabled";
+  @SerializedName(SERIALIZED_NAME_MERCHANT_ENRICHMENT_ENABLED)
+  @javax.annotation.Nullable
+  private Boolean merchantEnrichmentEnabled;
+
   public static final String SERIALIZED_NAME_NETWORK_BLOCKED_CARDS = "networkBlockedCards";
   @SerializedName(SERIALIZED_NAME_NETWORK_BLOCKED_CARDS)
   @javax.annotation.Nullable
@@ -319,6 +324,25 @@ public class Subaccount {
   }
 
 
+  public Subaccount merchantEnrichmentEnabled(@javax.annotation.Nullable Boolean merchantEnrichmentEnabled) {
+    this.merchantEnrichmentEnabled = merchantEnrichmentEnabled;
+    return this;
+  }
+
+  /**
+   * Whether merchant enrichment is on for this subaccount. Off by default. Astrada turns it on for an account on request; a subaccount created after that starts with the account&#39;s value. A subaccount can&#39;t have it on while its account has it off. Sent on every subaccount read, including the list; set it through the create and update requests. 
+   * @return merchantEnrichmentEnabled
+   */
+  @javax.annotation.Nullable
+  public Boolean getMerchantEnrichmentEnabled() {
+    return merchantEnrichmentEnabled;
+  }
+
+  public void setMerchantEnrichmentEnabled(@javax.annotation.Nullable Boolean merchantEnrichmentEnabled) {
+    this.merchantEnrichmentEnabled = merchantEnrichmentEnabled;
+  }
+
+
   /**
    * Platform-level enrollment rules resolved from the network configuration at read time. Applied before the subaccount&#39;s own block lists and not configurable per account or subaccount. Keyed by network (&#x60;VISA&#x60;, &#x60;MASTERCARD&#x60;, &#x60;AMEX&#x60;); a network with no rules is omitted. A rule matches a card when &#x60;cardType&#x60; equals the BIN&#39;s &#x60;type&#x60; and &#x60;fundingTypes&#x60; contains the BIN&#39;s &#x60;fundingType&#x60;. An omitted or empty &#x60;fundingTypes&#x60; matches every funding type. Enrolling a matching card fails with &#x60;card_subscription.network_blocking_card&#x60;. 
    * @return networkBlockedCards
@@ -490,6 +514,7 @@ public class Subaccount {
         Objects.equals(this.configurations, subaccount.configurations) &&
         Objects.equals(this.verificationPolicy, subaccount.verificationPolicy) &&
         Objects.equals(this.enforceIssuerCountry, subaccount.enforceIssuerCountry) &&
+        Objects.equals(this.merchantEnrichmentEnabled, subaccount.merchantEnrichmentEnabled) &&
         Objects.equals(this.networkBlockedCards, subaccount.networkBlockedCards) &&
         Objects.equals(this.amexProduct, subaccount.amexProduct) &&
         Objects.equals(this.enrollmentPolicy, subaccount.enrollmentPolicy) &&
@@ -501,7 +526,7 @@ public class Subaccount {
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, accountId, id, name, createdAt, updatedAt, configurations, verificationPolicy, enforceIssuerCountry, networkBlockedCards, amexProduct, enrollmentPolicy, plaidEndCustomer, bankLinkingPolicy, consentPolicy, additionalProperties);
+    return Objects.hash(links, accountId, id, name, createdAt, updatedAt, configurations, verificationPolicy, enforceIssuerCountry, merchantEnrichmentEnabled, networkBlockedCards, amexProduct, enrollmentPolicy, plaidEndCustomer, bankLinkingPolicy, consentPolicy, additionalProperties);
   }
 
   @Override
@@ -517,6 +542,7 @@ public class Subaccount {
     sb.append("    configurations: ").append(toIndentedString(configurations)).append("\n");
     sb.append("    verificationPolicy: ").append(toIndentedString(verificationPolicy)).append("\n");
     sb.append("    enforceIssuerCountry: ").append(toIndentedString(enforceIssuerCountry)).append("\n");
+    sb.append("    merchantEnrichmentEnabled: ").append(toIndentedString(merchantEnrichmentEnabled)).append("\n");
     sb.append("    networkBlockedCards: ").append(toIndentedString(networkBlockedCards)).append("\n");
     sb.append("    amexProduct: ").append(toIndentedString(amexProduct)).append("\n");
     sb.append("    enrollmentPolicy: ").append(toIndentedString(enrollmentPolicy)).append("\n");
@@ -545,7 +571,7 @@ public class Subaccount {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("_links", "accountId", "id", "name", "createdAt", "updatedAt", "configurations", "verificationPolicy", "enforceIssuerCountry", "networkBlockedCards", "amexProduct", "enrollmentPolicy", "plaidEndCustomer", "bankLinkingPolicy", "consentPolicy"));
+    openapiFields = new HashSet<String>(Arrays.asList("_links", "accountId", "id", "name", "createdAt", "updatedAt", "configurations", "verificationPolicy", "enforceIssuerCountry", "merchantEnrichmentEnabled", "networkBlockedCards", "amexProduct", "enrollmentPolicy", "plaidEndCustomer", "bankLinkingPolicy", "consentPolicy"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("_links", "accountId", "id", "name", "createdAt", "updatedAt", "configurations"));
@@ -620,6 +646,8 @@ public class Subaccount {
       }
       }
       if (jsonObj.has("enforceIssuerCountry")) {
+      }
+      if (jsonObj.has("merchantEnrichmentEnabled")) {
       }
       if (jsonObj.has("networkBlockedCards")) {
       }

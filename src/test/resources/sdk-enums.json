@@ -1,0 +1,4073 @@
+{
+  "types": [
+    {
+      "name": "BankAccountNoLinkReason",
+      "description": "Why this credit account has no card. Present ONLY while the account is still cardless; once any card links, the field disappears, so it can never contradict `cardIds`. See the identically-named field on the bank link response for the full meaning of each value.",
+      "nullable": true,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "bulk_card_owns_mask",
+        "mask_ambiguous_accounts",
+        "mask_ambiguous_cards",
+        "card_linked_elsewhere",
+        "card_not_attachable",
+        "no_institution_id",
+        "mask_matches_no_plausible_card"
+      ],
+      "members": [
+        {
+          "name": "BULK_CARD_OWNS_MASK",
+          "value": "bulk_card_owns_mask"
+        },
+        {
+          "name": "MASK_AMBIGUOUS_ACCOUNTS",
+          "value": "mask_ambiguous_accounts"
+        },
+        {
+          "name": "MASK_AMBIGUOUS_CARDS",
+          "value": "mask_ambiguous_cards"
+        },
+        {
+          "name": "CARD_LINKED_ELSEWHERE",
+          "value": "card_linked_elsewhere"
+        },
+        {
+          "name": "CARD_NOT_ATTACHABLE",
+          "value": "card_not_attachable"
+        },
+        {
+          "name": "NO_INSTITUTION_ID",
+          "value": "no_institution_id"
+        },
+        {
+          "name": "MASK_MATCHES_NO_PLAUSIBLE_CARD",
+          "value": "mask_matches_no_plausible_card"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-account/properties/noLinkReason",
+          "bundles": [
+            "banking"
+          ],
+          "nullable": true
+        },
+        {
+          "pointer": "#/components/schemas/bank-link-bank-account/properties/noLinkReason",
+          "bundles": [
+            "banking"
+          ],
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "BankAccountState",
+      "description": "Current state of the bank account.\n- `active`: The account is connected and functioning normally.\n- `auth_required`: The account requires re-authentication.\n- `disconnected`: The account has been disconnected from the provider.",
+      "nullable": false,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "active",
+        "auth_required",
+        "disconnected"
+      ],
+      "members": [
+        {
+          "name": "ACTIVE",
+          "value": "active"
+        },
+        {
+          "name": "AUTH_REQUIRED",
+          "value": "auth_required"
+        },
+        {
+          "name": "DISCONNECTED",
+          "value": "disconnected"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/parameters/bank-account-state/schema",
+          "bundles": [
+            "banking"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/bank-account-disconnect/properties/state",
+          "bundles": [
+            "banking"
+          ],
+          "values": [
+            "disconnected"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/bank-account/properties/state",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BankAccountType",
+      "description": "The normalized type of bank account. (Correction: the service has always returned normalized values; the previous `depository`/`credit` enum understated live behavior. Codegen consumers should regenerate.)",
+      "nullable": false,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "checking",
+        "savings",
+        "prepaid",
+        "credit",
+        "loan",
+        "investment",
+        "other"
+      ],
+      "members": [
+        {
+          "name": "CHECKING",
+          "value": "checking"
+        },
+        {
+          "name": "SAVINGS",
+          "value": "savings"
+        },
+        {
+          "name": "PREPAID",
+          "value": "prepaid"
+        },
+        {
+          "name": "CREDIT",
+          "value": "credit"
+        },
+        {
+          "name": "LOAN",
+          "value": "loan"
+        },
+        {
+          "name": "INVESTMENT",
+          "value": "investment"
+        },
+        {
+          "name": "OTHER",
+          "value": "other"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-account/properties/type",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BankLinkAccountType",
+      "nullable": false,
+      "bundles": [
+        "public",
+        "banking"
+      ],
+      "values": [
+        "checking",
+        "savings",
+        "credit"
+      ],
+      "members": [
+        {
+          "name": "CHECKING",
+          "value": "checking"
+        },
+        {
+          "name": "SAVINGS",
+          "value": "savings"
+        },
+        {
+          "name": "CREDIT",
+          "value": "credit"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-link-create-params-filters/properties/accountTypes/items",
+          "bundles": [
+            "banking"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/bank-link-filters/properties/accountTypes/items",
+          "bundles": [
+            "banking"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/bank-linking-policy/properties/accountTypes/items",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BankLinkMintFailureKind",
+      "description": "Whether the underlying failure is expected to clear on retry.",
+      "nullable": false,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "permanent",
+        "transient"
+      ],
+      "members": [
+        {
+          "name": "PERMANENT",
+          "value": "permanent"
+        },
+        {
+          "name": "TRANSIENT",
+          "value": "transient"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-link-lastMintFailure/properties/kind",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BankLinkPersona",
+      "description": "Who the bank login belongs to. `cardholder`: a page for one person, such as an employee, who links their own bank login. `admin`: the company. Omitted, the link is a company link, as with `admin`, which is how every link behaved before this field existed.\n\nThe link's owner decides which cards its accounts can join: two bank accounts can count as the same card only when their links have the same owner. Cardholder links sent with the same `cardholderKey` share an owner, a cardholder link without a key is its own owner, and every company link has the company as its owner, so a cardholder link never joins a company link's card.",
+      "nullable": false,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "admin",
+        "cardholder"
+      ],
+      "members": [
+        {
+          "name": "ADMIN",
+          "value": "admin"
+        },
+        {
+          "name": "CARDHOLDER",
+          "value": "cardholder"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-link-create-params/properties/persona",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BankLinkProvider",
+      "description": "Open-banking provider to create the link on. Omitted, the subaccount's configured default applies (system default: `plaid`). A provider outside the subaccount's configured allowlist, or one not enabled on the platform, is rejected with `400`. The provider is fixed at creation: every later operation on the link uses the value it was created with.",
+      "nullable": true,
+      "bundles": [
+        "public",
+        "banking"
+      ],
+      "values": [
+        "plaid",
+        "mastercard"
+      ],
+      "members": [
+        {
+          "name": "PLAID",
+          "value": "plaid"
+        },
+        {
+          "name": "MASTERCARD",
+          "value": "mastercard"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-link-create-params/properties/provider",
+          "bundles": [
+            "banking"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/bank-link/properties/provider",
+          "bundles": [
+            "banking"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/bank-linking-policy/properties/defaultProvider",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        },
+        {
+          "pointer": "#/components/schemas/bank-linking-policy/properties/providers/items",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BankLinkState",
+      "description": "Current state of the bank link.\n- `pending`: The link has been created and is awaiting user enrollment.\n- `completed`: The user has successfully connected their bank account.\n- `expired`: The link has expired without being completed.",
+      "nullable": false,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "pending",
+        "completed",
+        "expired"
+      ],
+      "members": [
+        {
+          "name": "PENDING",
+          "value": "pending"
+        },
+        {
+          "name": "COMPLETED",
+          "value": "completed"
+        },
+        {
+          "name": "EXPIRED",
+          "value": "expired"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/parameters/bank-link-state/schema",
+          "bundles": [
+            "banking"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/bank-link-update-params/properties/state",
+          "bundles": [
+            "banking"
+          ],
+          "values": [
+            "completed"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/bank-link/properties/state",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BankSubscriptionProvider",
+      "description": "The banking data provider for this subscription.\n- `PLAID`: Connected through Plaid.\n- `MASTERCARD_US`: Connected through Mastercard Open Finance US. Sandbox only.\n- `MASTERCARD_EU`: Connected through Mastercard Open Finance Europe. Sandbox only.",
+      "nullable": false,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "PLAID",
+        "MASTERCARD_US",
+        "MASTERCARD_EU"
+      ],
+      "members": [
+        {
+          "name": "PLAID",
+          "value": "PLAID"
+        },
+        {
+          "name": "MASTERCARD_US",
+          "value": "MASTERCARD_US"
+        },
+        {
+          "name": "MASTERCARD_EU",
+          "value": "MASTERCARD_EU"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-subscription/properties/provider",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BankSubscriptionState",
+      "description": "The health of the underlying aggregator connection backing this account. The account `state` above can read `active` while the connection has errored or needs re-auth, so this field can read \"active but dead\". Null if no subscription is linked.",
+      "nullable": true,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "active",
+        "error",
+        "auth_required",
+        "disconnected"
+      ],
+      "members": [
+        {
+          "name": "ACTIVE",
+          "value": "active"
+        },
+        {
+          "name": "ERROR",
+          "value": "error"
+        },
+        {
+          "name": "AUTH_REQUIRED",
+          "value": "auth_required"
+        },
+        {
+          "name": "DISCONNECTED",
+          "value": "disconnected"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-account/properties/subscriptionState",
+          "bundles": [
+            "banking"
+          ],
+          "nullable": true
+        },
+        {
+          "pointer": "#/components/schemas/bank-subscription/properties/state",
+          "bundles": [
+            "banking"
+          ]
+        },
+        {
+          "pointer": "#/paths/~1bank-subscriptions/get/parameters/1/schema",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BankSubscriptionWebhookStatus",
+      "description": "The current status of the webhook configuration.\n- `pending`: The webhook URL has been set but not yet confirmed by the provider.\n- `confirmed`: The provider has acknowledged the webhook URL.\n- `none`: No webhook URL has been configured.",
+      "nullable": false,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "pending",
+        "confirmed",
+        "none"
+      ],
+      "members": [
+        {
+          "name": "PENDING",
+          "value": "pending"
+        },
+        {
+          "name": "CONFIRMED",
+          "value": "confirmed"
+        },
+        {
+          "name": "NONE",
+          "value": "none"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-subscription-webhook/properties/status",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BankTransactionEmissionType",
+      "nullable": false,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "early_clearing",
+        "bank_only"
+      ],
+      "members": [
+        {
+          "name": "EARLY_CLEARING",
+          "value": "early_clearing"
+        },
+        {
+          "name": "BANK_ONLY",
+          "value": "bank_only"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-transaction-settlement/properties/emissionType",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BankTransactionSettlementState",
+      "nullable": false,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "settled",
+        "early_cleared",
+        "superseded"
+      ],
+      "members": [
+        {
+          "name": "SETTLED",
+          "value": "settled"
+        },
+        {
+          "name": "EARLY_CLEARED",
+          "value": "early_cleared"
+        },
+        {
+          "name": "SUPERSEDED",
+          "value": "superseded"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-transaction-settlement/properties/state",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BankTransactionSource",
+      "description": "The source of this transaction.\n- `PLAID`: Synced from a connected financial institution via Plaid.\n- `UPLOAD`: Imported from a manually uploaded bank statement.\n- `MASTERCARD_US`: Synced from a connected financial institution via Mastercard Open Finance US. Sandbox only.\n- `MASTERCARD_EU`: Synced from a connected financial institution via Mastercard Open Finance Europe. Sandbox only.",
+      "nullable": false,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "PLAID",
+        "UPLOAD",
+        "MASTERCARD_US",
+        "MASTERCARD_EU"
+      ],
+      "members": [
+        {
+          "name": "PLAID",
+          "value": "PLAID"
+        },
+        {
+          "name": "UPLOAD",
+          "value": "UPLOAD"
+        },
+        {
+          "name": "MASTERCARD_US",
+          "value": "MASTERCARD_US"
+        },
+        {
+          "name": "MASTERCARD_EU",
+          "value": "MASTERCARD_EU"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-transaction/properties/source",
+          "bundles": [
+            "banking"
+          ]
+        },
+        {
+          "pointer": "#/paths/~1bank-transactions~1{subaccountId}/get/parameters/8/schema",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BankTransactionStatus",
+      "description": "The lifecycle stage of the bank movement, derived from its match pointer and settlement state.\n- `posted`: Synced, not yet matched.\n- `matched`: Paired to a card transaction without an early settlement of its own (e.g. connector off, or a below-HIGH match): the movement is represented by the card transaction's network settlement, and any standalone it previously emitted is netted to zero.\n- `settled`: A bank-only movement settled standalone on the unified feed.\n- `early_cleared`: A matched movement settled its card transaction early.\n- `superseded`: A previously bank-only movement was retracted or corrected.",
+      "nullable": false,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "posted",
+        "matched",
+        "settled",
+        "early_cleared",
+        "superseded"
+      ],
+      "members": [
+        {
+          "name": "POSTED",
+          "value": "posted"
+        },
+        {
+          "name": "MATCHED",
+          "value": "matched"
+        },
+        {
+          "name": "SETTLED",
+          "value": "settled"
+        },
+        {
+          "name": "EARLY_CLEARED",
+          "value": "early_cleared"
+        },
+        {
+          "name": "SUPERSEDED",
+          "value": "superseded"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-transaction/properties/status",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BankTransactionType",
+      "description": "The type of transaction.\n- `debit`: Money sent (outflow).\n- `credit`: Money received (inflow).",
+      "nullable": false,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "debit",
+        "credit"
+      ],
+      "members": [
+        {
+          "name": "DEBIT",
+          "value": "debit"
+        },
+        {
+          "name": "CREDIT",
+          "value": "credit"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/parameters/transaction-type/schema",
+          "bundles": [
+            "banking"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/bank-transaction/properties/transactionType",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BulkLikelihood",
+      "description": "The bulk likelihood grade your client saw for this BIN, as returned in `bulkLikelihood` by `POST /enrollment-methods`. Send it whenever that response had one. Leave it out (or send `unchecked`) only when the response had no `bulkLikelihood` because it could not be determined; the request is then stored as `unchecked`.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "proven",
+        "high",
+        "medium",
+        "low",
+        "none",
+        "unchecked"
+      ],
+      "members": [
+        {
+          "name": "PROVEN",
+          "value": "proven"
+        },
+        {
+          "name": "HIGH",
+          "value": "high"
+        },
+        {
+          "name": "MEDIUM",
+          "value": "medium"
+        },
+        {
+          "name": "LOW",
+          "value": "low"
+        },
+        {
+          "name": "NONE",
+          "value": "none"
+        },
+        {
+          "name": "UNCHECKED",
+          "value": "unchecked"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/enrollment-methods-result/properties/bulkLikelihood",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "proven",
+            "high",
+            "medium",
+            "low",
+            "none"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-confirmation-create-params/properties/grade",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-confirmation/properties/grade",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CardCategory",
+      "description": "The card's commercial classification, carried through from the BIN reference dataset.\nMore specific than `type`: it separates `FLEET`, `PURCHASING` and `GIFT` cards that\n`type` reports as `COMMERCIAL` or `CORPORATE`, and it is populated for many BINs where\n`type` is absent. `UNKNOWN` means the reference data does not classify the BIN; treat\nit as \"not determined\", not as \"consumer\".",
+      "nullable": true,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "CONSUMER",
+        "BUSINESS",
+        "CORPORATE",
+        "FLEET",
+        "PURCHASING",
+        "GIFT",
+        "PREPAID",
+        "SPECIALTY",
+        "UNKNOWN"
+      ],
+      "members": [
+        {
+          "name": "CONSUMER",
+          "value": "CONSUMER"
+        },
+        {
+          "name": "BUSINESS",
+          "value": "BUSINESS"
+        },
+        {
+          "name": "CORPORATE",
+          "value": "CORPORATE"
+        },
+        {
+          "name": "FLEET",
+          "value": "FLEET"
+        },
+        {
+          "name": "PURCHASING",
+          "value": "PURCHASING"
+        },
+        {
+          "name": "GIFT",
+          "value": "GIFT"
+        },
+        {
+          "name": "PREPAID",
+          "value": "PREPAID"
+        },
+        {
+          "name": "SPECIALTY",
+          "value": "SPECIALTY"
+        },
+        {
+          "name": "UNKNOWN",
+          "value": "UNKNOWN"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bin-lookup/properties/cardCategory",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        },
+        {
+          "pointer": "#/components/schemas/enrollment-methods-result-binInfo/properties/cardCategory",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CardCountBand",
+      "description": "Optional. The estimated number of cards in the program, as a band. An estimate helps the bank size the file.",
+      "nullable": true,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "1-50",
+        "51-250",
+        "251-1000",
+        "1001-5000",
+        "5001-25000",
+        "25000+"
+      ],
+      "members": [
+        {
+          "name": "BAND_1_50",
+          "value": "1-50"
+        },
+        {
+          "name": "BAND_51_250",
+          "value": "51-250"
+        },
+        {
+          "name": "BAND_251_1000",
+          "value": "251-1000"
+        },
+        {
+          "name": "BAND_1001_5000",
+          "value": "1001-5000"
+        },
+        {
+          "name": "BAND_5001_25000",
+          "value": "5001-25000"
+        },
+        {
+          "name": "BAND_25000_PLUS",
+          "value": "25000+"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/network-bulk-enrollment-create-params/properties/cardCountBand",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-enrollment/properties/cardCountBand",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "CardExpand",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "cardholder"
+      ],
+      "members": [
+        {
+          "name": "CARDHOLDER",
+          "value": "cardholder"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/parameters/expand-card/schema/items",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CardFundingType",
+      "description": "How the card is funded, carried through from the BIN reference dataset. Broader than\n`fundingType`: it separates `CHARGE` cards (which `fundingType` reports as `CREDIT`)\nand `GIFT` cards (which `fundingType` reports as `PREPAID` or `DEBIT`). `UNKNOWN` means\nthe reference data does not classify the BIN.",
+      "nullable": true,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "CREDIT",
+        "CHARGE",
+        "DEBIT",
+        "PREPAID",
+        "GIFT",
+        "UNKNOWN"
+      ],
+      "members": [
+        {
+          "name": "CREDIT",
+          "value": "CREDIT"
+        },
+        {
+          "name": "CHARGE",
+          "value": "CHARGE"
+        },
+        {
+          "name": "DEBIT",
+          "value": "DEBIT"
+        },
+        {
+          "name": "PREPAID",
+          "value": "PREPAID"
+        },
+        {
+          "name": "GIFT",
+          "value": "GIFT"
+        },
+        {
+          "name": "UNKNOWN",
+          "value": "UNKNOWN"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bin-lookup/properties/cardFundingType",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "CardSubscriptionDeactivationReason",
+      "description": "Why a card subscription was deactivated, as given by the customer in the deactivation request.\n\n- `card_lost`: the cardholder lost the card.\n- `card_stolen`: the card was stolen.\n- `card_replaced`: the card was reissued or replaced with a new card number.\n- `card_closed`: the issuer or bank closed the card or its account.\n- `cardholder_offboarded`: the cardholder no longer works for the business.\n- `organization_offboarded`: the business no longer uses your platform.\n- `suspected_fraud`: the card is suspected of fraudulent use.\n- `duplicate_enrollment`: the card was enrolled more than once.\n- `no_longer_needed`: the card no longer needs to share data.\n- `other`: any other reason.\n\nNew values may be added later. Handle a value you don't recognize as `other`.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "card_lost",
+        "card_stolen",
+        "card_replaced",
+        "card_closed",
+        "cardholder_offboarded",
+        "organization_offboarded",
+        "suspected_fraud",
+        "duplicate_enrollment",
+        "no_longer_needed",
+        "other"
+      ],
+      "members": [
+        {
+          "name": "CARD_LOST",
+          "value": "card_lost"
+        },
+        {
+          "name": "CARD_STOLEN",
+          "value": "card_stolen"
+        },
+        {
+          "name": "CARD_REPLACED",
+          "value": "card_replaced"
+        },
+        {
+          "name": "CARD_CLOSED",
+          "value": "card_closed"
+        },
+        {
+          "name": "CARDHOLDER_OFFBOARDED",
+          "value": "cardholder_offboarded"
+        },
+        {
+          "name": "ORGANIZATION_OFFBOARDED",
+          "value": "organization_offboarded"
+        },
+        {
+          "name": "SUSPECTED_FRAUD",
+          "value": "suspected_fraud"
+        },
+        {
+          "name": "DUPLICATE_ENROLLMENT",
+          "value": "duplicate_enrollment"
+        },
+        {
+          "name": "NO_LONGER_NEEDED",
+          "value": "no_longer_needed"
+        },
+        {
+          "name": "OTHER",
+          "value": "other"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/card-subscription-deactivation-reason",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CardSubscriptionExpand",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "card",
+        "cardholder"
+      ],
+      "members": [
+        {
+          "name": "CARD",
+          "value": "card"
+        },
+        {
+          "name": "CARDHOLDER",
+          "value": "cardholder"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/parameters/expand-card-subscription/schema/items",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CardSubscriptionState",
+      "description": "State of the subscription. `active` and `pending` subscriptions are both considered enrolled in Astrada's\nplatform. A `pending` subscription is enrolled from a network roster while the card is still inactive at the\nnetwork (e.g. Mastercard Smart Data `I` status): it is customer-visible but has not yet received a\ntransaction. It exits only by promotion to `active` (a later roster `active` record or the card's first\nclearing transaction), explicit deactivation, or expiry. Virtual cards are excluded from `pending` enrollment.\n\n`creating` and `deactivating` are short-lived. `creating` appears while a `cardholder-single` subscription is\nbeing set up with the network; it then becomes `reqSCA` or `failed-to-create`. `deactivating` appears while\na `network-bulk` subscription is being ended with the network; it then becomes `deactivated`. When you read\neither one, read the subscription again later. Neither can be used as a `state` filter.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "creating",
+        "pending",
+        "active",
+        "deactivating",
+        "deactivated",
+        "expired",
+        "reqSCA",
+        "failed-to-create"
+      ],
+      "members": [
+        {
+          "name": "CREATING",
+          "value": "creating"
+        },
+        {
+          "name": "PENDING",
+          "value": "pending"
+        },
+        {
+          "name": "ACTIVE",
+          "value": "active"
+        },
+        {
+          "name": "DEACTIVATING",
+          "value": "deactivating"
+        },
+        {
+          "name": "DEACTIVATED",
+          "value": "deactivated"
+        },
+        {
+          "name": "EXPIRED",
+          "value": "expired"
+        },
+        {
+          "name": "REQ_SCA",
+          "value": "reqSCA"
+        },
+        {
+          "name": "FAILED_TO_CREATE",
+          "value": "failed-to-create"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/parameters/card-subscription-state/schema",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "pending",
+            "active",
+            "deactivated",
+            "expired",
+            "reqSCA",
+            "failed-to-create"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/card-subscription-update-params/properties/state",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "deactivated"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/card-subscription/properties/state",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CardType",
+      "description": "The card type (e.g., COMMERCIAL, CORPORATE, CONSUMER, SMALL_BUSINESS )",
+      "nullable": true,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "COMMERCIAL",
+        "CORPORATE",
+        "CONSUMER",
+        "SMALL_BUSINESS"
+      ],
+      "members": [
+        {
+          "name": "COMMERCIAL",
+          "value": "COMMERCIAL"
+        },
+        {
+          "name": "CORPORATE",
+          "value": "CORPORATE"
+        },
+        {
+          "name": "CONSUMER",
+          "value": "CONSUMER"
+        },
+        {
+          "name": "SMALL_BUSINESS",
+          "value": "SMALL_BUSINESS"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bin-lookup/properties/type",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        },
+        {
+          "pointer": "#/components/schemas/create-subaccount-configurations-AMEX-bulk-enrollment/properties/blockedCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "CONSUMER"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/create-subaccount-configurations-AMEX-single-enrollment/properties/blockedCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "CONSUMER"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/create-subaccount-configurations-MASTERCARD-bulk-enrollment/properties/blockedCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "CONSUMER"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/create-subaccount-configurations-MASTERCARD-single-enrollment/properties/blockedCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "CONSUMER"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/create-subaccount-configurations-VISA-bulk-enrollment/properties/blockedCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "CONSUMER"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/create-subaccount-configurations-VISA-single-enrollment/properties/blockedCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "CONSUMER"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/enrollment-methods-result-binInfo/properties/type",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-blocked-card-rule/properties/cardType",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/subaccount-configuration-AMEX-bulk-enrollment/properties/blockedCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "CONSUMER"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/subaccount-configuration-AMEX-single-enrollment/properties/blockedCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "CONSUMER"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/subaccount-configuration-MASTERCARD-bulk-enrollment/properties/blockedCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "CONSUMER"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/subaccount-configuration-MASTERCARD-single-enrollment/properties/blockedCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "CONSUMER"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/subaccount-configuration-VISA-bulk-enrollment/properties/blockedCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "CONSUMER"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/subaccount-configuration-VISA-single-enrollment/properties/blockedCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "CONSUMER"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CardVerificationAuthenticationFlow",
+      "description": "The 3DS authentication flow attested by the issuer, surfaced at the terminal state.\n`challenge` = the cardholder actively authenticated; `frictionless` = the issuer approved\nwithout interaction; `null` = 3DS was not engaged (e.g. a low-risk automatic skip).",
+      "nullable": true,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "challenge",
+        "frictionless"
+      ],
+      "members": [
+        {
+          "name": "CHALLENGE",
+          "value": "challenge"
+        },
+        {
+          "name": "FRICTIONLESS",
+          "value": "frictionless"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/card-verification/properties/authenticationFlow",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "CardVerificationState",
+      "description": "Current Verification state",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "completed",
+        "failed",
+        "in-progress"
+      ],
+      "members": [
+        {
+          "name": "COMPLETED",
+          "value": "completed"
+        },
+        {
+          "name": "FAILED",
+          "value": "failed"
+        },
+        {
+          "name": "IN_PROGRESS",
+          "value": "in-progress"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/card-verification/properties/state",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/paths/~1card-verifications~13ds/get/parameters/1/schema",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CardVerificationStepId",
+      "description": "The identifier of the next step the client should execute. `null` when\nthe verification has no follow-up step; typically because the issuer\nsupports frictionless authentication, or because the card did not\nrequire interactive 3DS. When `null`, `state` will be `completed` on the\ncreation response and clients should not call any `/steps/...` endpoint.\n\nOn retrieved/listed verifications, `currentStepId` is also `null` with\n`state: failed` when the card was declined synchronously at creation\n(the creation call returned `400`, and the attempt is persisted as a\nfailed verification with its `failureReason`).\n\nFor the HIGHEST tier, a frictionless 3DS outcome does NOT complete the\nverification: it returns `stripe-holds-pending` (the cardholder must\ninitiate two small verification holds via `/steps/place-holds`), which\nthen advances to `stripe-amount-confirm` (the cardholder reads the two\namounts back via `/steps/amount-confirm`).",
+      "nullable": true,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "fingerprint",
+        "challenge",
+        "stripe-3ds",
+        "stripe-holds-pending",
+        "stripe-amount-confirm"
+      ],
+      "members": [
+        {
+          "name": "FINGERPRINT",
+          "value": "fingerprint"
+        },
+        {
+          "name": "CHALLENGE",
+          "value": "challenge"
+        },
+        {
+          "name": "STRIPE_3DS",
+          "value": "stripe-3ds"
+        },
+        {
+          "name": "STRIPE_HOLDS_PENDING",
+          "value": "stripe-holds-pending"
+        },
+        {
+          "name": "STRIPE_AMOUNT_CONFIRM",
+          "value": "stripe-amount-confirm"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/card-verification/properties/currentStepId",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "CardVerificationType",
+      "description": "How the card was verified. `3DS`: the cardholder went through 3-D Secure. The other values\nmean no 3-D Secure was done: the issuer or our provider did not ask for it, or your risk tier\nlet the card through (`AUTOMATIC_BYPASS`), Astrada staff verified it (`MANUAL_BYPASS`), or it\nis a published test card (`TEST_CARD_BYPASS`).",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "3DS",
+        "AUTOMATIC_BYPASS",
+        "MANUAL_BYPASS",
+        "TEST_CARD_BYPASS"
+      ],
+      "members": [
+        {
+          "name": "THREE_DS",
+          "value": "3DS"
+        },
+        {
+          "name": "AUTOMATIC_BYPASS",
+          "value": "AUTOMATIC_BYPASS"
+        },
+        {
+          "name": "MANUAL_BYPASS",
+          "value": "MANUAL_BYPASS"
+        },
+        {
+          "name": "TEST_CARD_BYPASS",
+          "value": "TEST_CARD_BYPASS"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/card-verification/properties/type",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ConsentChannel",
+      "description": "Always `sdk-unified`.",
+      "nullable": false,
+      "bundles": [
+        "public",
+        "banking"
+      ],
+      "values": [
+        "sdk-unified",
+        "sdk-legacy",
+        "api"
+      ],
+      "members": [
+        {
+          "name": "SDK_UNIFIED",
+          "value": "sdk-unified"
+        },
+        {
+          "name": "SDK_LEGACY",
+          "value": "sdk-legacy"
+        },
+        {
+          "name": "API",
+          "value": "api"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-link-consent/properties/channel",
+          "bundles": [
+            "banking"
+          ],
+          "values": [
+            "sdk-unified"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/consent-policy/properties/allowedChannels/items",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ConsentPolicyMode",
+      "description": "`off` records nothing, `log` records without refusing, `enforce` refuses a missing or\nfailing consent. What each mode answers: [When consent is required](https://docs.astrada.co/docs/direct-api-card-enrollment-integration#when-consent-is-required).",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "off",
+        "log",
+        "enforce"
+      ],
+      "members": [
+        {
+          "name": "OFF",
+          "value": "off"
+        },
+        {
+          "name": "LOG",
+          "value": "log"
+        },
+        {
+          "name": "ENFORCE",
+          "value": "enforce"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/consent-policy/properties/mode",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Country",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "USA",
+        "CAN",
+        "IRL",
+        "DEU",
+        "CZE",
+        "SWE",
+        "NLD",
+        "LTU",
+        "GBR",
+        "SVN",
+        "LUX",
+        "POL",
+        "SVK",
+        "HUN",
+        "ITA",
+        "ROU",
+        "FIN",
+        "DNK",
+        "MLT",
+        "LVA",
+        "GRC",
+        "AUT",
+        "HRV",
+        "CHE",
+        "NOR",
+        "ISL",
+        "FRA",
+        "ESP",
+        "ISR",
+        "SMR",
+        "VAT",
+        "AND",
+        "GIB",
+        "AUS",
+        "NZL",
+        "PRT",
+        "BEL",
+        "SGP"
+      ],
+      "members": [
+        {
+          "name": "USA",
+          "value": "USA"
+        },
+        {
+          "name": "CAN",
+          "value": "CAN"
+        },
+        {
+          "name": "IRL",
+          "value": "IRL"
+        },
+        {
+          "name": "DEU",
+          "value": "DEU"
+        },
+        {
+          "name": "CZE",
+          "value": "CZE"
+        },
+        {
+          "name": "SWE",
+          "value": "SWE"
+        },
+        {
+          "name": "NLD",
+          "value": "NLD"
+        },
+        {
+          "name": "LTU",
+          "value": "LTU"
+        },
+        {
+          "name": "GBR",
+          "value": "GBR"
+        },
+        {
+          "name": "SVN",
+          "value": "SVN"
+        },
+        {
+          "name": "LUX",
+          "value": "LUX"
+        },
+        {
+          "name": "POL",
+          "value": "POL"
+        },
+        {
+          "name": "SVK",
+          "value": "SVK"
+        },
+        {
+          "name": "HUN",
+          "value": "HUN"
+        },
+        {
+          "name": "ITA",
+          "value": "ITA"
+        },
+        {
+          "name": "ROU",
+          "value": "ROU"
+        },
+        {
+          "name": "FIN",
+          "value": "FIN"
+        },
+        {
+          "name": "DNK",
+          "value": "DNK"
+        },
+        {
+          "name": "MLT",
+          "value": "MLT"
+        },
+        {
+          "name": "LVA",
+          "value": "LVA"
+        },
+        {
+          "name": "GRC",
+          "value": "GRC"
+        },
+        {
+          "name": "AUT",
+          "value": "AUT"
+        },
+        {
+          "name": "HRV",
+          "value": "HRV"
+        },
+        {
+          "name": "CHE",
+          "value": "CHE"
+        },
+        {
+          "name": "NOR",
+          "value": "NOR"
+        },
+        {
+          "name": "ISL",
+          "value": "ISL"
+        },
+        {
+          "name": "FRA",
+          "value": "FRA"
+        },
+        {
+          "name": "ESP",
+          "value": "ESP"
+        },
+        {
+          "name": "ISR",
+          "value": "ISR"
+        },
+        {
+          "name": "SMR",
+          "value": "SMR"
+        },
+        {
+          "name": "VAT",
+          "value": "VAT"
+        },
+        {
+          "name": "AND",
+          "value": "AND"
+        },
+        {
+          "name": "GIB",
+          "value": "GIB"
+        },
+        {
+          "name": "AUS",
+          "value": "AUS"
+        },
+        {
+          "name": "NZL",
+          "value": "NZL"
+        },
+        {
+          "name": "PRT",
+          "value": "PRT"
+        },
+        {
+          "name": "BEL",
+          "value": "BEL"
+        },
+        {
+          "name": "SGP",
+          "value": "SGP"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/amex-countries/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "USA",
+            "CAN",
+            "GBR",
+            "ITA",
+            "SWE",
+            "AUS",
+            "NZL"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/mastercard-countries/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "USA",
+            "CAN",
+            "GBR",
+            "IRL",
+            "SWE",
+            "DEU",
+            "NLD",
+            "DNK",
+            "ITA",
+            "POL",
+            "FIN",
+            "BEL",
+            "ESP",
+            "FRA",
+            "PRT",
+            "AUT",
+            "GRC",
+            "MLT",
+            "NOR",
+            "CHE",
+            "ISR",
+            "AUS",
+            "NZL",
+            "SGP"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/visa-countries/items",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EnrollmentLinkConflictCode",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "ENROLLMENT_LINKS_NOT_ENABLED",
+        "CARD_ENROLLMENT_OFF"
+      ],
+      "members": [
+        {
+          "name": "ENROLLMENT_LINKS_NOT_ENABLED",
+          "value": "ENROLLMENT_LINKS_NOT_ENABLED"
+        },
+        {
+          "name": "CARD_ENROLLMENT_OFF",
+          "value": "CARD_ENROLLMENT_OFF"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/enrollment-link-conflict-problem/properties/code",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EnrollmentLinkCreatedVia",
+      "description": "- `api`: `POST /enrollment-links` with `subaccounts:write`.\n- `staff`: `POST /enrollment-links` with Astrada's `accounts:write`.\n- `sdk`: `POST /subaccounts/{subaccountId}/team-link`, the route for the SDK's\n  \"Invite your team\" ending.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "api",
+        "sdk",
+        "staff"
+      ],
+      "members": [
+        {
+          "name": "API",
+          "value": "api"
+        },
+        {
+          "name": "SDK",
+          "value": "sdk"
+        },
+        {
+          "name": "STAFF",
+          "value": "staff"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/enrollment-link-createdBy/properties/via",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EnrollmentLinkKind",
+      "description": "`cardholder` for a personal link, `team` for a team link.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "cardholder",
+        "team"
+      ],
+      "members": [
+        {
+          "name": "CARDHOLDER",
+          "value": "cardholder"
+        },
+        {
+          "name": "TEAM",
+          "value": "team"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/enrollment-link-create-params/properties/kind",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/enrollment-link/properties/kind",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EnrollmentLinkSessionState",
+      "description": "- `open`: started and not yet completed.\n- `completed`: the page reported the session's outcome.\n- `expired`: an open session past `expiresAt`. It can no longer complete.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "open",
+        "completed",
+        "expired"
+      ],
+      "members": [
+        {
+          "name": "OPEN",
+          "value": "open"
+        },
+        {
+          "name": "COMPLETED",
+          "value": "completed"
+        },
+        {
+          "name": "EXPIRED",
+          "value": "expired"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/enrollment-link-session/properties/state",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EnrollmentLinkState",
+      "description": "- `active`: sessions can start.\n- `used`: a personal link whose session completed something.\n- `revoked`: revoked with `POST /enrollment-links/{linkId}/revoke` or by deleting its\n  subaccount. Team links revoked by the former five-active-link limit on\n  `POST /subaccounts/{subaccountId}/team-link` stay revoked.\n- `expired`: an active link past `expiresAt`.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "active",
+        "used",
+        "revoked",
+        "expired"
+      ],
+      "members": [
+        {
+          "name": "ACTIVE",
+          "value": "active"
+        },
+        {
+          "name": "USED",
+          "value": "used"
+        },
+        {
+          "name": "REVOKED",
+          "value": "revoked"
+        },
+        {
+          "name": "EXPIRED",
+          "value": "expired"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/enrollment-link/properties/state",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/paths/~1enrollment-links/get/parameters/1/schema",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EnrollmentMethodsResultSingleDecisionReason",
+      "description": "Why single enrollment is refused. Present only when `allowed` is `false`. A control's refusal is named before `coverage`. Each control's reason stands for the refusal that control gives on `POST /card-subscriptions`, shown in parentheses. `bank-enrollment-required`: the subaccount's `enrollmentPolicy.bankEnrollment` is `amex-visa` and this Visa card is not classified as business (`card_subscription.subaccount_blocking_card_type` with `reasonCode` `card_subscription.bank_enrollment_required`). `card-type`: the subaccount's single-enrollment `blockedCardTypes` holds the card's type (`card_subscription.subaccount_blocking_card_type`). `funding-type`: its `blockedFundingCardTypes` holds the card's funding type (`card_subscription.subaccount_blocking_card_funding_type`). `issuer-country`: `enforceIssuerCountry` is on and the card's issuing country is unknown or not one of the subaccount's single-enrollment countries (`card_subscription.subaccount_blocking_card_country`). `network-rule`: a rule in the subaccount's `networkBlockedCards` matches the card (`card_subscription.network_blocking_card`). `coverage`: every control passes, but the card's own `singleEligible` is `false`, for example for any American Express card.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "bank-enrollment-required",
+        "card-type",
+        "funding-type",
+        "issuer-country",
+        "network-rule",
+        "coverage"
+      ],
+      "members": [
+        {
+          "name": "BANK_ENROLLMENT_REQUIRED",
+          "value": "bank-enrollment-required"
+        },
+        {
+          "name": "CARD_TYPE",
+          "value": "card-type"
+        },
+        {
+          "name": "FUNDING_TYPE",
+          "value": "funding-type"
+        },
+        {
+          "name": "ISSUER_COUNTRY",
+          "value": "issuer-country"
+        },
+        {
+          "name": "NETWORK_RULE",
+          "value": "network-rule"
+        },
+        {
+          "name": "COVERAGE",
+          "value": "coverage"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/enrollment-methods-result-singleDecision/properties/reason",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EnrollmentPolicyBankEnrollment",
+      "description": "Whether the unified SDK offers bank linking. In SDK v2 the bank link is a route after the card number, not a separate tile: `on` offers it for every network that can link a bank (SDK v1 shows a chooser tile instead); `amex-only` keeps it reachable only via the American Express card number; `amex-visa` is the American Express route plus a Visa rule: a Visa card enrolls through `POST /card-subscriptions` only when it is classified as business, and the SDK sends every other Visa card to the bank route, except a debit or prepaid one (a temporary mode for programs whose Visa approval is pending: expect it to be retired once approval lands; do not build long-lived integrations on it); `off` disables it (American Express cards then can't enroll unless a bulk program qualifies).\n\nBefore setting `amex-visa`, confirm with your Astrada contact that the\nSDK release supporting it is live: older SDK bundles treat unknown rail\nvalues as `off`, which disables bank linking entirely, the existing\nAmerican Express pivot included.\n\nAstrada can lock the account's `bankEnrollment`: the subaccount's\n`enrollmentPolicy` then returns `bankEnrollmentLocked: true`. While it is\nlocked, the account's value applies. The value you set here is kept, and\nhas no effect until the lock is removed.\n\nAn `amex-visa` set on the account applies to every subaccount in the same way, without a lock: the subaccount's `enrollmentPolicy` returns `amex-visa` whatever value you set here. The value you set is kept, and has no effect while the account's value is `amex-visa`.",
+      "nullable": true,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "off",
+        "amex-only",
+        "amex-visa",
+        "on"
+      ],
+      "members": [
+        {
+          "name": "OFF",
+          "value": "off"
+        },
+        {
+          "name": "AMEX_ONLY",
+          "value": "amex-only"
+        },
+        {
+          "name": "AMEX_VISA",
+          "value": "amex-visa"
+        },
+        {
+          "name": "ON",
+          "value": "on"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/customer-enrollment-policy/properties/bankEnrollment",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        },
+        {
+          "pointer": "#/components/schemas/enrollment-policy/properties/bankEnrollment",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "EnrollmentPolicyBulkEnrollment",
+      "description": "Whether the unified SDK offers network bulk-feed enrollment for\nbulk-capable programs. In SDK v2 the bulk flow is the kickoff form, reached\nfrom the program screen or the callout after the card number (SDK v1 shows a\nbulk wizard). `suggested` offers it next to a connect-this-card-now option;\n`forced` makes it the only path for bulk-capable cards; `off` skips bulk\nrouting entirely (direct card form).",
+      "nullable": true,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "off",
+        "suggested",
+        "forced"
+      ],
+      "members": [
+        {
+          "name": "OFF",
+          "value": "off"
+        },
+        {
+          "name": "SUGGESTED",
+          "value": "suggested"
+        },
+        {
+          "name": "FORCED",
+          "value": "forced"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/customer-enrollment-policy/properties/bulkEnrollment",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        },
+        {
+          "pointer": "#/components/schemas/enrollment-policy/properties/bulkEnrollment",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "EnrollmentType",
+      "description": "The flow that led to the creation of the card subscription. `cardholder-single` refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. `network-bulk` refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. `bank-feed` refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of `network-bulk`, with `bankAccountId` as the back-reference. A `cardholder-single` Visa or Mastercard subscription becomes `network-bulk`, keeping its id, when the same card later arrives in a network bulk feed on its subaccount; it can then no longer be deactivated with `PATCH`.",
+      "nullable": false,
+      "bundles": [
+        "public",
+        "banking"
+      ],
+      "values": [
+        "cardholder-single",
+        "network-bulk",
+        "bank-feed"
+      ],
+      "members": [
+        {
+          "name": "CARDHOLDER_SINGLE",
+          "value": "cardholder-single"
+        },
+        {
+          "name": "NETWORK_BULK",
+          "value": "network-bulk"
+        },
+        {
+          "name": "BANK_FEED",
+          "value": "bank-feed"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-feed-card/properties/enrollmentType",
+          "bundles": [
+            "banking"
+          ],
+          "values": [
+            "bank-feed"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/card-subscription/properties/enrollmentType",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/enrollment-methods-result/properties/availableEnrollmentMethods/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "network-bulk",
+            "cardholder-single"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EventType",
+      "nullable": false,
+      "bundles": [
+        "public",
+        "banking"
+      ],
+      "values": [
+        "cardsubscription.created",
+        "cardsubscription.updated",
+        "cardholder.updated",
+        "transaction.created",
+        "transaction.updated",
+        "transactionmessage.created",
+        "networkbulkfeed.statechanged",
+        "enrichment.merchant.created",
+        "banklink.completed",
+        "bankaccount.state_changed",
+        "banktransaction.created",
+        "banktransaction.deleted",
+        "transaction.match.created",
+        "transaction.match.deleted"
+      ],
+      "members": [
+        {
+          "name": "CARD_SUBSCRIPTION_CREATED",
+          "value": "cardsubscription.created"
+        },
+        {
+          "name": "CARD_SUBSCRIPTION_UPDATED",
+          "value": "cardsubscription.updated"
+        },
+        {
+          "name": "CARDHOLDER_UPDATED",
+          "value": "cardholder.updated"
+        },
+        {
+          "name": "TRANSACTION_CREATED",
+          "value": "transaction.created"
+        },
+        {
+          "name": "TRANSACTION_UPDATED",
+          "value": "transaction.updated"
+        },
+        {
+          "name": "TRANSACTION_MESSAGE_CREATED",
+          "value": "transactionmessage.created"
+        },
+        {
+          "name": "NETWORK_BULK_FEED_STATE_CHANGED",
+          "value": "networkbulkfeed.statechanged"
+        },
+        {
+          "name": "ENRICHMENT_MERCHANT_CREATED",
+          "value": "enrichment.merchant.created"
+        },
+        {
+          "name": "BANK_LINK_COMPLETED",
+          "value": "banklink.completed"
+        },
+        {
+          "name": "BANK_ACCOUNT_STATE_CHANGED",
+          "value": "bankaccount.state_changed"
+        },
+        {
+          "name": "BANK_TRANSACTION_CREATED",
+          "value": "banktransaction.created"
+        },
+        {
+          "name": "BANK_TRANSACTION_DELETED",
+          "value": "banktransaction.deleted"
+        },
+        {
+          "name": "TRANSACTION_MATCH_CREATED",
+          "value": "transaction.match.created"
+        },
+        {
+          "name": "TRANSACTION_MATCH_DELETED",
+          "value": "transaction.match.deleted"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-link-sync-params/properties/webhooks/items",
+          "bundles": [
+            "banking"
+          ],
+          "values": [
+            "banktransaction.created",
+            "transaction.match.created"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/bank-transaction-webhooks-params/properties/webhooks/items",
+          "bundles": [
+            "banking"
+          ],
+          "values": [
+            "banktransaction.created",
+            "transaction.match.created"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/webhook-event-types/items",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FailureReasonCategory",
+      "description": "Stable, provider-agnostic failure category an integrator can branch on without\nenumerating raw issuer codes.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "authentication_declined",
+        "authentication_canceled",
+        "cvc_check_failed",
+        "card_declined",
+        "contact_issuer",
+        "card_blocked",
+        "too_many_attempts",
+        "not_supported",
+        "temporary_issue",
+        "processing_error"
+      ],
+      "members": [
+        {
+          "name": "AUTHENTICATION_DECLINED",
+          "value": "authentication_declined"
+        },
+        {
+          "name": "AUTHENTICATION_CANCELED",
+          "value": "authentication_canceled"
+        },
+        {
+          "name": "CVC_CHECK_FAILED",
+          "value": "cvc_check_failed"
+        },
+        {
+          "name": "CARD_DECLINED",
+          "value": "card_declined"
+        },
+        {
+          "name": "CONTACT_ISSUER",
+          "value": "contact_issuer"
+        },
+        {
+          "name": "CARD_BLOCKED",
+          "value": "card_blocked"
+        },
+        {
+          "name": "TOO_MANY_ATTEMPTS",
+          "value": "too_many_attempts"
+        },
+        {
+          "name": "NOT_SUPPORTED",
+          "value": "not_supported"
+        },
+        {
+          "name": "TEMPORARY_ISSUE",
+          "value": "temporary_issue"
+        },
+        {
+          "name": "PROCESSING_ERROR",
+          "value": "processing_error"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/failure-reason/properties/category",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FundingType",
+      "description": "The card funding type (e.g., prepaid, debit, credit)",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "CREDIT",
+        "DEBIT",
+        "PREPAID"
+      ],
+      "members": [
+        {
+          "name": "CREDIT",
+          "value": "CREDIT"
+        },
+        {
+          "name": "DEBIT",
+          "value": "DEBIT"
+        },
+        {
+          "name": "PREPAID",
+          "value": "PREPAID"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bin-lookup/properties/fundingType",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/create-subaccount-configurations-AMEX-bulk-enrollment/properties/blockedFundingCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "DEBIT"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/create-subaccount-configurations-AMEX-single-enrollment/properties/blockedFundingCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "DEBIT"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/create-subaccount-configurations-MASTERCARD-bulk-enrollment/properties/blockedFundingCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "DEBIT"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/create-subaccount-configurations-MASTERCARD-single-enrollment/properties/blockedFundingCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "DEBIT"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/create-subaccount-configurations-VISA-bulk-enrollment/properties/blockedFundingCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "DEBIT"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/create-subaccount-configurations-VISA-single-enrollment/properties/blockedFundingCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "DEBIT"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/enrollment-methods-result-binInfo/properties/fundingType",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-blocked-card-rule/properties/fundingTypes/items",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/subaccount-configuration-AMEX-bulk-enrollment/properties/blockedFundingCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "DEBIT"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/subaccount-configuration-AMEX-single-enrollment/properties/blockedFundingCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "DEBIT"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/subaccount-configuration-MASTERCARD-bulk-enrollment/properties/blockedFundingCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "DEBIT"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/subaccount-configuration-MASTERCARD-single-enrollment/properties/blockedFundingCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "DEBIT"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/subaccount-configuration-VISA-bulk-enrollment/properties/blockedFundingCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "DEBIT"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/subaccount-configuration-VISA-single-enrollment/properties/blockedFundingCardTypes/items",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "DEBIT"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "InstitutionRefreshInterval",
+      "description": "Whether the provider is refreshing this bank on schedule (`NORMAL`), late (`DELAYED`) or not at all (`STOPPED`).",
+      "nullable": true,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "NORMAL",
+        "DELAYED",
+        "STOPPED"
+      ],
+      "members": [
+        {
+          "name": "NORMAL",
+          "value": "NORMAL"
+        },
+        {
+          "name": "DELAYED",
+          "value": "DELAYED"
+        },
+        {
+          "name": "STOPPED",
+          "value": "STOPPED"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-subscription-institutionHealth/properties/refreshInterval",
+          "bundles": [
+            "banking"
+          ],
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "IssuerRegion",
+      "description": "The region of the issuing bank, derived from the issuer country. `EU` covers Europe\nand `MEA` covers the Middle East & Africa. These are separate buckets; there is no\ncombined `EMEA` value. `UNKNOWN` means the issuer country is missing or not mapped\nto a region; treat it as \"not determined\". It always matches the returned\n`issuerCountry`.",
+      "nullable": true,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "NA",
+        "LATAM",
+        "EU",
+        "APAC",
+        "MEA",
+        "UNKNOWN"
+      ],
+      "members": [
+        {
+          "name": "NA",
+          "value": "NA"
+        },
+        {
+          "name": "LATAM",
+          "value": "LATAM"
+        },
+        {
+          "name": "EU",
+          "value": "EU"
+        },
+        {
+          "name": "APAC",
+          "value": "APAC"
+        },
+        {
+          "name": "MEA",
+          "value": "MEA"
+        },
+        {
+          "name": "UNKNOWN",
+          "value": "UNKNOWN"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bin-lookup/properties/issuerRegion",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "MessageType",
+      "description": "The type of operation this transaction message represents. [Learn More](https://docs.astrada.co/docs/transaction-message)",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "AUTH_ADVC",
+        "AUTH_REQU",
+        "FINL_ADVC",
+        "CBCK_ADVC",
+        "FINL_REQU"
+      ],
+      "members": [
+        {
+          "name": "AUTH_ADVC",
+          "value": "AUTH_ADVC"
+        },
+        {
+          "name": "AUTH_REQU",
+          "value": "AUTH_REQU"
+        },
+        {
+          "name": "FINL_ADVC",
+          "value": "FINL_ADVC"
+        },
+        {
+          "name": "CBCK_ADVC",
+          "value": "CBCK_ADVC",
+          "deprecated": true,
+          "reason": "never sent: chargeback advice is acknowledged and not delivered (SHIP-1255)"
+        },
+        {
+          "name": "FINL_REQU",
+          "value": "FINL_REQU"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/transaction-message/properties/messageType",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Network",
+      "description": "The card network that processes payments for this card. `null` occurs only on\nbank-derived cards whose institution cannot reveal the network from bank data, until\nthe card is PAN-enrolled (upgrade-in-place).",
+      "nullable": true,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "visa",
+        "mastercard",
+        "amex"
+      ],
+      "members": [
+        {
+          "name": "VISA",
+          "value": "visa"
+        },
+        {
+          "name": "MASTERCARD",
+          "value": "mastercard"
+        },
+        {
+          "name": "AMEX",
+          "value": "amex"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/card/properties/network",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "NetworkBulkEnrollmentOutreach",
+      "description": "Who contacts the bank. `astrada`: Astrada reaches out to the bank, copying the\ncompany and the card admin. `self`: the company emails the bank itself and\ncopies onboarding@astrada.co so Astrada can guide the setup.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "astrada",
+        "self"
+      ],
+      "members": [
+        {
+          "name": "ASTRADA",
+          "value": "astrada"
+        },
+        {
+          "name": "SELF",
+          "value": "self"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/network-bulk-enrollment-create-params/properties/outreach",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-enrollment/properties/outreach",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NetworkBulkEnrollmentState",
+      "description": "`requested` until a network bulk feed is registered with this enrollment's id,\nthen `feed-created`. Astrada does not set `cancelled` today. A kickoff that is never\nfollowed by a feed keeps `requested`, also after its 90 days (see\n`POST /network-bulk-enrollments`).",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "requested",
+        "feed-created",
+        "cancelled"
+      ],
+      "members": [
+        {
+          "name": "REQUESTED",
+          "value": "requested"
+        },
+        {
+          "name": "FEED_CREATED",
+          "value": "feed-created"
+        },
+        {
+          "name": "CANCELLED",
+          "value": "cancelled"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/network-bulk-enrollment-open/properties/state",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "requested",
+            "feed-created"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-enrollment-summary/properties/state",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "requested",
+            "feed-created"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-enrollment/properties/state",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NetworkBulkFeedState",
+      "description": "The state of the network bulk feed entity.\n\n> **Note**: The `failed` state is currently only applicable to VISA bulk feeds.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "submitted",
+        "active",
+        "deactivated",
+        "failed"
+      ],
+      "members": [
+        {
+          "name": "SUBMITTED",
+          "value": "submitted"
+        },
+        {
+          "name": "ACTIVE",
+          "value": "active"
+        },
+        {
+          "name": "DEACTIVATED",
+          "value": "deactivated"
+        },
+        {
+          "name": "FAILED",
+          "value": "failed"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/network-bulk-feeds/properties/state",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NetworkBulkFeedType",
+      "description": "The feed's delivery rail. Always set for `AMEX` (`GL`) and `MASTERCARD`\n(`SMARTDATA`), and for a `VISA` feed created with an explicit type.\n\n`null` while a `VISA` feed created without a type is still discovering\nits rail: it stays `submitted` and becomes `VBDS` or `VCF` (and\n`active`) as soon as a VBDS connection or a VCF file confirms the rail.\nThe `networkbulkfeed.statechanged` webhook for that transition carries\nthe resolved value.",
+      "nullable": true,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "GL",
+        "SMARTDATA",
+        "VBDS",
+        "VCF"
+      ],
+      "members": [
+        {
+          "name": "GL",
+          "value": "GL"
+        },
+        {
+          "name": "SMARTDATA",
+          "value": "SMARTDATA"
+        },
+        {
+          "name": "VBDS",
+          "value": "VBDS"
+        },
+        {
+          "name": "VCF",
+          "value": "VCF"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/network-bulk-feed-create-amex/allOf/1/properties/type",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "GL"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-feed-create-mastercard/allOf/1/properties/type",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "SMARTDATA"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-feed-create-visa/allOf/1/properties/type",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "VBDS",
+            "VCF"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-feeds/properties/type",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "NetworkCode",
+      "description": "A card network as an upper-case code, the form that network bulk feeds, bulk enrollments, bulk confirmations and sandbox simulations use.",
+      "nullable": false,
+      "bundles": [
+        "public",
+        "sandbox"
+      ],
+      "values": [
+        "VISA",
+        "MASTERCARD",
+        "AMEX"
+      ],
+      "members": [
+        {
+          "name": "VISA",
+          "value": "VISA"
+        },
+        {
+          "name": "MASTERCARD",
+          "value": "MASTERCARD"
+        },
+        {
+          "name": "AMEX",
+          "value": "AMEX"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/network-bulk-confirmation-create-params/properties/network",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-confirmation-summary/properties/network",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-confirmation/properties/network",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-enrollment-create-params/properties/network",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-enrollment-summary/properties/network",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-enrollment/properties/network",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-feed-create-amex/allOf/1/properties/network",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "AMEX"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-feed-create-mastercard/allOf/1/properties/network",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "MASTERCARD"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-feed-create-visa/allOf/1/properties/network",
+          "bundles": [
+            "public"
+          ],
+          "values": [
+            "VISA"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-feeds/properties/network",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/simulate-transaction-request/properties/network",
+          "bundles": [
+            "sandbox"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/simulation-network",
+          "bundles": [
+            "sandbox"
+          ]
+        },
+        {
+          "pointer": "#/paths/~1network-bulk-enrollments~1open/get/parameters/1/schema",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PanFormat",
+      "description": "Sandbox only. Selects how card numbers arrive for this feed:\n`encrypted` (raw PAN) or `tokenized` (Amex network token /\n`tokenizedId`). Only valid for `type: GL` (AMEX) feeds.\nRequests containing this field outside the sandbox\nenvironment, or for any non-GL feed type, are rejected with\na 400. When omitted, the feed defaults to `encrypted`.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "encrypted",
+        "tokenized"
+      ],
+      "members": [
+        {
+          "name": "ENCRYPTED",
+          "value": "encrypted"
+        },
+        {
+          "name": "TOKENIZED",
+          "value": "tokenized"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/network-bulk-feed-create-common/properties/panFormat",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-feeds/properties/panFormat",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SimulationMessageType",
+      "description": "The message to publish. `amount` is in minor units of the transaction's\ncurrency; whether it is required depends on the type:\n- `authorization`: an additional authorization that increases the hold.\n  `amount` is required.\n- `adjustment`: replaces the current hold with `amount` (the new total).\n  `amount` is required. Rejected with `409` when nothing is on hold.\n- `reversal`: releases `amount` from the hold. Defaults to the full\n  remaining hold. Rejected with `409` when nothing is on hold or when\n  `amount` exceeds the hold.\n- `settlement`: clears `amount`, moving it from the hold to the settled\n  amount. Defaults to the remaining hold; required when nothing is on\n  hold.\n- `refund`: negative settlement linked to this transaction. Nets into it\n  while it is still PENDING or on accounts that correlate refunds;\n  otherwise (the default for API-created accounts) a SETTLED transaction\n  gets a separate refund transaction with its own `transaction.created`.\n  Defaults to the settled amount; required when nothing has been settled.",
+      "nullable": false,
+      "bundles": [
+        "sandbox"
+      ],
+      "values": [
+        "authorization",
+        "adjustment",
+        "reversal",
+        "settlement",
+        "refund"
+      ],
+      "members": [
+        {
+          "name": "AUTHORIZATION",
+          "value": "authorization"
+        },
+        {
+          "name": "ADJUSTMENT",
+          "value": "adjustment"
+        },
+        {
+          "name": "REVERSAL",
+          "value": "reversal"
+        },
+        {
+          "name": "SETTLEMENT",
+          "value": "settlement"
+        },
+        {
+          "name": "REFUND",
+          "value": "refund"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/simulate-transaction-message-request/properties/type",
+          "bundles": [
+            "sandbox"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SimulationNetworkSource",
+      "description": "Where `network` came from. Always returned together with `network`.\n- `request`: the `network` field of the request.\n- `card`: the card's own network.\n- `scenarioDefault`: the scenario's own default network, because the\n  request had no `network` and the card's network could not be read:\n  the access token lacks `cards:read`, the card is not found, the\n  read fails, or the card's network is not one of the `network`\n  values. The message times then follow the scenario's network,\n  which may not be the card's.",
+      "nullable": false,
+      "bundles": [
+        "sandbox"
+      ],
+      "values": [
+        "request",
+        "card",
+        "scenarioDefault"
+      ],
+      "members": [
+        {
+          "name": "REQUEST",
+          "value": "request"
+        },
+        {
+          "name": "CARD",
+          "value": "card"
+        },
+        {
+          "name": "SCENARIO_DEFAULT",
+          "value": "scenarioDefault"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/simulate-transaction-scenario-accepted/properties/networkSource",
+          "bundles": [
+            "sandbox"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SimulationScenario",
+      "description": "The predefined scenario to simulate.",
+      "nullable": false,
+      "bundles": [
+        "sandbox"
+      ],
+      "values": [
+        "simple_purchase",
+        "split_shipment",
+        "tip_adjustment",
+        "expired_auth",
+        "refund",
+        "hotel_preauth",
+        "car_rental",
+        "gas_pump",
+        "partial_clearing",
+        "recurring_subscription",
+        "fx_conversion",
+        "amex_auth_baseline",
+        "amex_auth_adjustment",
+        "amex_auth_reversal",
+        "uber_canada_reversal",
+        "uber_netherlands_positive_advice",
+        "uber_turkey_dual_auth",
+        "uber_brazil_cancelled",
+        "uber_korea_settle_at_auth",
+        "uber_turkey_fx_reversal",
+        "uber_india_fx_clearing"
+      ],
+      "members": [
+        {
+          "name": "SIMPLE_PURCHASE",
+          "value": "simple_purchase"
+        },
+        {
+          "name": "SPLIT_SHIPMENT",
+          "value": "split_shipment"
+        },
+        {
+          "name": "TIP_ADJUSTMENT",
+          "value": "tip_adjustment"
+        },
+        {
+          "name": "EXPIRED_AUTH",
+          "value": "expired_auth"
+        },
+        {
+          "name": "REFUND",
+          "value": "refund"
+        },
+        {
+          "name": "HOTEL_PREAUTH",
+          "value": "hotel_preauth"
+        },
+        {
+          "name": "CAR_RENTAL",
+          "value": "car_rental"
+        },
+        {
+          "name": "GAS_PUMP",
+          "value": "gas_pump"
+        },
+        {
+          "name": "PARTIAL_CLEARING",
+          "value": "partial_clearing"
+        },
+        {
+          "name": "RECURRING_SUBSCRIPTION",
+          "value": "recurring_subscription"
+        },
+        {
+          "name": "FX_CONVERSION",
+          "value": "fx_conversion"
+        },
+        {
+          "name": "AMEX_AUTH_BASELINE",
+          "value": "amex_auth_baseline"
+        },
+        {
+          "name": "AMEX_AUTH_ADJUSTMENT",
+          "value": "amex_auth_adjustment"
+        },
+        {
+          "name": "AMEX_AUTH_REVERSAL",
+          "value": "amex_auth_reversal"
+        },
+        {
+          "name": "UBER_CANADA_REVERSAL",
+          "value": "uber_canada_reversal"
+        },
+        {
+          "name": "UBER_NETHERLANDS_POSITIVE_ADVICE",
+          "value": "uber_netherlands_positive_advice"
+        },
+        {
+          "name": "UBER_TURKEY_DUAL_AUTH",
+          "value": "uber_turkey_dual_auth"
+        },
+        {
+          "name": "UBER_BRAZIL_CANCELLED",
+          "value": "uber_brazil_cancelled"
+        },
+        {
+          "name": "UBER_KOREA_SETTLE_AT_AUTH",
+          "value": "uber_korea_settle_at_auth"
+        },
+        {
+          "name": "UBER_TURKEY_FX_REVERSAL",
+          "value": "uber_turkey_fx_reversal"
+        },
+        {
+          "name": "UBER_INDIA_FX_CLEARING",
+          "value": "uber_india_fx_clearing"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/simulate-transaction-scenario-request/properties/scenario",
+          "bundles": [
+            "sandbox"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SimulationSource",
+      "description": "Optional ingestion-source tag applied to every message the\nscenario emits, so simulated activity can be attributed to a\ngiven network feed. When omitted, defaults to the scenario's own\nsource if it sets one (the `amex_auth_*` scenarios default to\n`amexrta`), else `tns`, or `amexgl` when the resolved network is\nAMEX.",
+      "nullable": false,
+      "bundles": [
+        "sandbox"
+      ],
+      "values": [
+        "amexgl",
+        "amexrta",
+        "smartdata",
+        "tns",
+        "vbds",
+        "vcf",
+        "vop"
+      ],
+      "members": [
+        {
+          "name": "AMEXGL",
+          "value": "amexgl"
+        },
+        {
+          "name": "AMEXRTA",
+          "value": "amexrta"
+        },
+        {
+          "name": "SMARTDATA",
+          "value": "smartdata"
+        },
+        {
+          "name": "TNS",
+          "value": "tns"
+        },
+        {
+          "name": "VBDS",
+          "value": "vbds"
+        },
+        {
+          "name": "VCF",
+          "value": "vcf"
+        },
+        {
+          "name": "VOP",
+          "value": "vop"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/simulate-transaction-scenario-request/properties/source",
+          "bundles": [
+            "sandbox"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SimulationTransactionType",
+      "description": "The first message of the new transaction.\n- `authorization`: publishes an authorization request, creating a\n  `PENDING` transaction with `amount` on hold.\n- `settlement`: publishes a clearing with no prior authorization,\n  creating a `SETTLED` transaction with `amount` settled and nothing on\n  hold. A later `authorization` step on the transaction joins it.",
+      "nullable": false,
+      "bundles": [
+        "sandbox"
+      ],
+      "values": [
+        "authorization",
+        "settlement"
+      ],
+      "members": [
+        {
+          "name": "AUTHORIZATION",
+          "value": "authorization"
+        },
+        {
+          "name": "SETTLEMENT",
+          "value": "settlement"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/simulate-transaction-request/properties/type",
+          "bundles": [
+            "sandbox"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SortOrder",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "asc",
+        "desc"
+      ],
+      "members": [
+        {
+          "name": "ASC",
+          "value": "asc"
+        },
+        {
+          "name": "DESC",
+          "value": "desc"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/parameters/order/schema",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TransactionExpand",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "cardSubscription",
+        "card",
+        "cardholder"
+      ],
+      "members": [
+        {
+          "name": "CARD_SUBSCRIPTION",
+          "value": "cardSubscription"
+        },
+        {
+          "name": "CARD",
+          "value": "card"
+        },
+        {
+          "name": "CARDHOLDER",
+          "value": "cardholder"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/parameters/expand-transaction/schema/items",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TransactionMatchConfidence",
+      "description": "The confidence level of the match.\n- `HIGH`: Score >= 0.70\n- `MEDIUM`: Score >= 0.50\n- `LOW`: Score >= 0.20. Matches below `MEDIUM` have not been kept since June 2026.",
+      "nullable": false,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
+      "members": [
+        {
+          "name": "HIGH",
+          "value": "HIGH"
+        },
+        {
+          "name": "MEDIUM",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "LOW",
+          "value": "LOW"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/parameters/min-confidence/schema",
+          "bundles": [
+            "banking"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/transaction-match/properties/confidence",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TransactionMatchReasonType",
+      "description": "The matching factor type.",
+      "nullable": false,
+      "bundles": [
+        "banking"
+      ],
+      "values": [
+        "Amount",
+        "Date",
+        "Merchant",
+        "ReferenceId",
+        "PreAuth"
+      ],
+      "members": [
+        {
+          "name": "AMOUNT",
+          "value": "Amount"
+        },
+        {
+          "name": "DATE",
+          "value": "Date"
+        },
+        {
+          "name": "MERCHANT",
+          "value": "Merchant"
+        },
+        {
+          "name": "REFERENCE_ID",
+          "value": "ReferenceId"
+        },
+        {
+          "name": "PRE_AUTH",
+          "value": "PreAuth"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/transaction-match-reason/properties/type",
+          "bundles": [
+            "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TransactionMessageBankDataProvider",
+      "description": "Open banking provider that observed the bank transaction. `mastercard-open-finance` appears once the Mastercard rail is enabled for the subaccount; the payload shape is identical across providers.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "plaid",
+        "mastercard-open-finance"
+      ],
+      "members": [
+        {
+          "name": "PLAID",
+          "value": "plaid"
+        },
+        {
+          "name": "MASTERCARD_OPEN_FINANCE",
+          "value": "mastercard-open-finance"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/transaction-message-bankData/properties/provider",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TransactionMessageResult",
+      "description": "The issuer's decision on whether the transaction message is authorized.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "APPROVED",
+        "DECLINED"
+      ],
+      "members": [
+        {
+          "name": "APPROVED",
+          "value": "APPROVED"
+        },
+        {
+          "name": "DECLINED",
+          "value": "DECLINED"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/transaction-message/properties/result",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TransactionNetwork",
+      "description": "The rail that processed this payment. `OPEN_BANKING` marks a message built from a bank posting whose card network isn't known (the concrete provider is in `bankData.provider`). Not every bank-built message carries it; see [Bank-only transactions](https://docs.astrada.co/docs/bank-linking-webhooks-and-events#bank-only-transactions).",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "VISA",
+        "MASTERCARD",
+        "AMEX",
+        "OPEN_BANKING"
+      ],
+      "members": [
+        {
+          "name": "VISA",
+          "value": "VISA"
+        },
+        {
+          "name": "MASTERCARD",
+          "value": "MASTERCARD"
+        },
+        {
+          "name": "AMEX",
+          "value": "AMEX"
+        },
+        {
+          "name": "OPEN_BANKING",
+          "value": "OPEN_BANKING"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/transaction-message/properties/network",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TransactionStatus",
+      "description": "A semantic understanding of the state of the transaction within the transaction lifecycle. `VOIDED` is not final: a clearing can still arrive after a full reversal, and the transaction then moves to `SETTLED` at the cleared amount. [Learn More](https://docs.astrada.co/docs/transaction)",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "PENDING",
+        "VOIDED",
+        "DECLINED",
+        "SETTLED"
+      ],
+      "members": [
+        {
+          "name": "PENDING",
+          "value": "PENDING"
+        },
+        {
+          "name": "VOIDED",
+          "value": "VOIDED"
+        },
+        {
+          "name": "DECLINED",
+          "value": "DECLINED"
+        },
+        {
+          "name": "SETTLED",
+          "value": "SETTLED"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/transaction/properties/status",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TransactionType",
+      "description": "Types provide additional information about the transaction message, describing the effect that it had on the customer account and the type of accounts affected. [Learn More](https://docs.astrada.co/docs/transaction-message)",
+      "nullable": true,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "DEBIT_01",
+        "DEBIT_02",
+        "DEBIT_19",
+        "CREDIT_01",
+        "CREDIT_02",
+        "CREDIT_08",
+        "INQUIRY_01",
+        "TRANSFER_01",
+        "ADMIN_01",
+        "ADMIN_02"
+      ],
+      "members": [
+        {
+          "name": "DEBIT_01",
+          "value": "DEBIT_01"
+        },
+        {
+          "name": "DEBIT_02",
+          "value": "DEBIT_02"
+        },
+        {
+          "name": "DEBIT_19",
+          "value": "DEBIT_19"
+        },
+        {
+          "name": "CREDIT_01",
+          "value": "CREDIT_01"
+        },
+        {
+          "name": "CREDIT_02",
+          "value": "CREDIT_02"
+        },
+        {
+          "name": "CREDIT_08",
+          "value": "CREDIT_08"
+        },
+        {
+          "name": "INQUIRY_01",
+          "value": "INQUIRY_01"
+        },
+        {
+          "name": "TRANSFER_01",
+          "value": "TRANSFER_01"
+        },
+        {
+          "name": "ADMIN_01",
+          "value": "ADMIN_01"
+        },
+        {
+          "name": "ADMIN_02",
+          "value": "ADMIN_02"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/transaction-message/properties/transactionType",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        },
+        {
+          "pointer": "#/components/schemas/transaction/properties/transactionType",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VerificationPolicyStripeValidationLevel",
+      "description": "Routes card verifications through Stripe at the specified risk tier when set.\n`null` (or absent) routes through Astrada's default card check for the network.\n\nTiers (increasing strictness):\n  * `LOW`: internal-only; 3DS engaged only when risk/regulation requires it; issuer-unsupported\n    soft declines are tolerated. Cannot be self-assigned via this endpoint.\n  * `MEDIUM`: 3DS when the card provider's checks or regulation call for it; the standard tier\n    to opt into.\n  * `HIGH`: 3DS plus a transient authorization hold (no settled charge) and added fraud signals.\n  * `HIGHEST`: 3DS challenge; if the issuer approves frictionlessly, a two-hold confirmation\n    becomes a mandatory second factor. See the \"HIGHEST Verification\" guide.\n\nNetwork note: Visa uses Stripe at every set tier; Mastercard uses its network 3DS at all tiers and\nengages Stripe only at `HIGHEST` (for the two-hold second factor).\n\nResolution: the subaccount value is operative at request time; the account-level value is the\ninheritance source applied when a subaccount is created, not a live fallback.",
+      "nullable": true,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "HIGHEST",
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
+      "members": [
+        {
+          "name": "HIGHEST",
+          "value": "HIGHEST"
+        },
+        {
+          "name": "HIGH",
+          "value": "HIGH"
+        },
+        {
+          "name": "MEDIUM",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "LOW",
+          "value": "LOW"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/verification-policy/properties/stripeValidationLevel",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "compatFields": [
+    {
+      "bundle": "public",
+      "pointer": "#/components/parameters/country/schema",
+      "schema": null,
+      "parameter": "country",
+      "property": null,
+      "values": [
+        "USA",
+        "CAN",
+        "AUS",
+        "NZL",
+        "PRT",
+        "BEL",
+        "SGP"
+      ],
+      "sdkEnumType": null,
+      "releasedAt": "de536692e09918b7ade9d5416d01067577555679",
+      "deprecated": "opened to a plain string in api-spec #709; the SDK keeps the released enum until 4.0"
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/card/properties/country",
+      "schema": "card",
+      "parameter": null,
+      "property": "country",
+      "values": [
+        "USA",
+        "CAN",
+        "GBR",
+        "SWE",
+        "ITA",
+        "AUS",
+        "NZL",
+        "PRT",
+        "BEL",
+        "SGP"
+      ],
+      "sdkEnumType": null,
+      "releasedAt": "de536692e09918b7ade9d5416d01067577555679",
+      "deprecated": "opened to a plain string in api-spec #709; the SDK keeps the released enum until 4.0"
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-AMEX-bulk-enrollment/properties/countries/items",
+      "schema": "subaccount-configuration-AMEX-bulk-enrollment",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "GBR",
+        "ITA",
+        "SWE",
+        "AUS",
+        "NZL"
+      ],
+      "sdkEnumType": null,
+      "releasedAt": "de536692e09918b7ade9d5416d01067577555679",
+      "deprecated": "opened to a plain string in api-spec #709; the SDK keeps the released enum until 4.0"
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-AMEX-single-enrollment/properties/countries/items",
+      "schema": "subaccount-configuration-AMEX-single-enrollment",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "GBR",
+        "ITA",
+        "SWE"
+      ],
+      "sdkEnumType": null,
+      "releasedAt": "de536692e09918b7ade9d5416d01067577555679",
+      "deprecated": "opened to a plain string in api-spec #709; the SDK keeps the released enum until 4.0"
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-AMEX/properties/countries/items",
+      "schema": "subaccount-configuration-AMEX",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "GBR",
+        "ITA",
+        "SWE",
+        "AUS",
+        "NZL"
+      ],
+      "sdkEnumType": null,
+      "releasedAt": "de536692e09918b7ade9d5416d01067577555679",
+      "deprecated": "opened to a plain string in api-spec #709; the SDK keeps the released enum until 4.0"
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-MASTERCARD-bulk-enrollment/properties/countries/items",
+      "schema": "subaccount-configuration-MASTERCARD-bulk-enrollment",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "GBR",
+        "IRL",
+        "SWE",
+        "DEU",
+        "NLD",
+        "DNK",
+        "ITA",
+        "POL",
+        "FIN",
+        "BEL",
+        "ESP",
+        "FRA",
+        "AUT",
+        "NOR",
+        "CHE",
+        "ISR",
+        "AUS",
+        "NZL",
+        "SGP"
+      ],
+      "sdkEnumType": null,
+      "releasedAt": "de536692e09918b7ade9d5416d01067577555679",
+      "deprecated": "opened to a plain string in api-spec #709; the SDK keeps the released enum until 4.0"
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-MASTERCARD-single-enrollment/properties/countries/items",
+      "schema": "subaccount-configuration-MASTERCARD-single-enrollment",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "GBR",
+        "IRL",
+        "SWE",
+        "DEU",
+        "NLD",
+        "DNK",
+        "ITA",
+        "POL",
+        "FIN",
+        "BEL",
+        "ESP",
+        "FRA",
+        "PRT",
+        "AUT",
+        "GRC",
+        "MLT",
+        "NOR",
+        "CHE",
+        "ISR",
+        "AUS",
+        "NZL"
+      ],
+      "sdkEnumType": null,
+      "releasedAt": "de536692e09918b7ade9d5416d01067577555679",
+      "deprecated": "opened to a plain string in api-spec #709; the SDK keeps the released enum until 4.0"
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-MASTERCARD/properties/countries/items",
+      "schema": "subaccount-configuration-MASTERCARD",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "GBR",
+        "IRL",
+        "SWE",
+        "DEU",
+        "NLD",
+        "DNK",
+        "ITA",
+        "POL",
+        "FIN",
+        "BEL",
+        "ESP",
+        "FRA",
+        "PRT",
+        "AUT",
+        "GRC",
+        "MLT",
+        "NOR",
+        "CHE",
+        "ISR",
+        "AUS",
+        "NZL",
+        "SGP"
+      ],
+      "sdkEnumType": null,
+      "releasedAt": "de536692e09918b7ade9d5416d01067577555679",
+      "deprecated": "opened to a plain string in api-spec #709; the SDK keeps the released enum until 4.0"
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-VISA-bulk-enrollment/properties/countries/items",
+      "schema": "subaccount-configuration-VISA-bulk-enrollment",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "IRL",
+        "DEU",
+        "CZE",
+        "SWE",
+        "NLD",
+        "GBR",
+        "SVN",
+        "LUX",
+        "POL",
+        "SVK",
+        "HUN",
+        "ITA",
+        "ROU",
+        "FIN",
+        "DNK",
+        "MLT",
+        "AUT",
+        "FRA",
+        "ESP",
+        "NOR",
+        "CHE",
+        "AUS",
+        "NZL",
+        "PRT",
+        "BEL",
+        "SGP"
+      ],
+      "sdkEnumType": null,
+      "releasedAt": "de536692e09918b7ade9d5416d01067577555679",
+      "deprecated": "opened to a plain string in api-spec #709; the SDK keeps the released enum until 4.0"
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-VISA-single-enrollment/properties/countries/items",
+      "schema": "subaccount-configuration-VISA-single-enrollment",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "IRL",
+        "DEU",
+        "CZE",
+        "SWE",
+        "NLD",
+        "LTU",
+        "GBR",
+        "SVN",
+        "LUX",
+        "POL",
+        "SVK",
+        "HUN",
+        "ITA",
+        "ROU",
+        "FIN",
+        "DNK",
+        "MLT",
+        "LVA",
+        "GRC",
+        "AUT",
+        "HRV",
+        "CHE",
+        "NOR",
+        "ISL",
+        "FRA",
+        "ESP",
+        "ISR",
+        "SMR",
+        "VAT",
+        "AND",
+        "GIB",
+        "PRT",
+        "BEL"
+      ],
+      "sdkEnumType": null,
+      "releasedAt": "de536692e09918b7ade9d5416d01067577555679",
+      "deprecated": "opened to a plain string in api-spec #709; the SDK keeps the released enum until 4.0"
+    },
+    {
+      "bundle": "public",
+      "pointer": "#/components/schemas/subaccount-configuration-VISA/properties/countries/items",
+      "schema": "subaccount-configuration-VISA",
+      "parameter": null,
+      "property": "countries",
+      "values": [
+        "USA",
+        "CAN",
+        "IRL",
+        "DEU",
+        "CZE",
+        "SWE",
+        "NLD",
+        "LTU",
+        "GBR",
+        "SVN",
+        "LUX",
+        "POL",
+        "SVK",
+        "HUN",
+        "ITA",
+        "ROU",
+        "FIN",
+        "DNK",
+        "MLT",
+        "LVA",
+        "GRC",
+        "AUT",
+        "HRV",
+        "CHE",
+        "NOR",
+        "ISL",
+        "FRA",
+        "ESP",
+        "ISR",
+        "SMR",
+        "VAT",
+        "AND",
+        "GIB",
+        "AUS",
+        "NZL",
+        "PRT",
+        "BEL",
+        "SGP"
+      ],
+      "sdkEnumType": null,
+      "releasedAt": "de536692e09918b7ade9d5416d01067577555679",
+      "deprecated": "opened to a plain string in api-spec #709; the SDK keeps the released enum until 4.0"
+    }
+  ]
+}

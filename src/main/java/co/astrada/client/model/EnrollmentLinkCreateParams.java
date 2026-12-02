@@ -97,6 +97,15 @@ public class EnrollmentLinkCreateParams {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link EnrollmentLinkKind}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code EnrollmentLinkKind.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.EnrollmentLinkKind toEnrollmentLinkKind() {
+      return co.astrada.client.model.EnrollmentLinkKind.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<KindEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final KindEnum enumeration) throws IOException {
@@ -263,6 +272,15 @@ public class EnrollmentLinkCreateParams {
       return (String) additionalProperties.get("kind");
     }
     return String.valueOf(this.kind.getValue());
+  }
+
+  /**
+   * {@code kind} as {@link EnrollmentLinkKind}, the type every field with these values shares: the same constant names and values as {@link #getKind()}, and
+   * {@code EnrollmentLinkKind.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getKindRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.EnrollmentLinkKind kind() {
+    return this.kind == null ? null : this.kind.toEnrollmentLinkKind();
   }
 
   public EnrollmentLinkCreateParams customerReferenceId(@javax.annotation.Nullable UUID customerReferenceId) {

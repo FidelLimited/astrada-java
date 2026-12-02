@@ -98,6 +98,15 @@ public class TransactionMatchReason {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link TransactionMatchReasonType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code TransactionMatchReasonType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.TransactionMatchReasonType toTransactionMatchReasonType() {
+      return co.astrada.client.model.TransactionMatchReasonType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<TypeEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
@@ -182,6 +191,15 @@ public class TransactionMatchReason {
       return (String) additionalProperties.get("type");
     }
     return String.valueOf(this.type.getValue());
+  }
+
+  /**
+   * {@code type} as {@link TransactionMatchReasonType}, the type every field with these values shares: the same constant names and values as {@link #getType()}, and
+   * {@code TransactionMatchReasonType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.TransactionMatchReasonType type() {
+    return this.type == null ? null : this.type.toTransactionMatchReasonType();
   }
 
   public TransactionMatchReason score(@javax.annotation.Nullable BigDecimal score) {

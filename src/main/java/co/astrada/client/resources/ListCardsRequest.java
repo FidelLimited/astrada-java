@@ -51,7 +51,7 @@ public final class ListCardsRequest {
         return b;
     }
 
-    /** The card country of issuance following ISO 3166 alpha-3 */
+    /** Only return cards issued in this country, as an upper-case ISO 3166-1 alpha-3 code (for example {@code USA} or {@code DNK}). */
     public String getCountry() {
         return country;
     }
@@ -110,7 +110,7 @@ public final class ListCardsRequest {
 
         private Builder() {}
 
-        /** The card country of issuance following ISO 3166 alpha-3 */
+        /** Only return cards issued in this country, as an upper-case ISO 3166-1 alpha-3 code (for example {@code USA} or {@code DNK}). The match is exact, and a code no card has returns an empty page. */
         public Builder country(String country) {
             this.country = country;
             return this;

@@ -264,10 +264,13 @@ public final class WebhookEvent {
      * result keeps {@code getLinks()} null and writes no link that was not sent.
      */
     private TransactionMessage transactionMessageWithoutLinks() {
+        // Outside the try, so a payload error from getData() itself (the body is not a JSON object)
+        // reaches the caller as it is, not re-wrapped as "does not fit TransactionMessage". Both
+        // callers read getData() first today; this keeps a later caller from changing that.
+        JsonObject check = getData().deepCopy();
         try {
             // The stand-in link reads nothing from the body, so a malformed id (null, an object, an
             // array) is reported by the model's own check below as a payload error naming "id".
-            JsonObject check = getData().deepCopy();
             JsonObject self = new JsonObject();
             self.addProperty("href", "/transaction-messages/stand-in");
             JsonObject links = new JsonObject();

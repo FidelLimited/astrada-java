@@ -93,6 +93,15 @@ public class EnrollmentLinkCreatedBy {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link EnrollmentLinkCreatedVia}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code EnrollmentLinkCreatedVia.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.EnrollmentLinkCreatedVia toEnrollmentLinkCreatedVia() {
+      return co.astrada.client.model.EnrollmentLinkCreatedVia.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<ViaEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final ViaEnum enumeration) throws IOException {
@@ -157,6 +166,15 @@ public class EnrollmentLinkCreatedBy {
       return (String) additionalProperties.get("via");
     }
     return String.valueOf(this.via.getValue());
+  }
+
+  /**
+   * {@code via} as {@link EnrollmentLinkCreatedVia}, the type every field with these values shares: the same constant names and values as {@link #getVia()}, and
+   * {@code EnrollmentLinkCreatedVia.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getViaRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.EnrollmentLinkCreatedVia via() {
+    return this.via == null ? null : this.via.toEnrollmentLinkCreatedVia();
   }
 
   public EnrollmentLinkCreatedBy clientId(@javax.annotation.Nullable String clientId) {

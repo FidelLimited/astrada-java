@@ -93,6 +93,15 @@ public class TransactionMessageBankData {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link TransactionMessageBankDataProvider}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code TransactionMessageBankDataProvider.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.TransactionMessageBankDataProvider toTransactionMessageBankDataProvider() {
+      return co.astrada.client.model.TransactionMessageBankDataProvider.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<ProviderEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final ProviderEnum enumeration) throws IOException {
@@ -162,6 +171,15 @@ public class TransactionMessageBankData {
       return (String) additionalProperties.get("provider");
     }
     return String.valueOf(this.provider.getValue());
+  }
+
+  /**
+   * {@code provider} as {@link TransactionMessageBankDataProvider}, the type every field with these values shares: the same constant names and values as {@link #getProvider()}, and
+   * {@code TransactionMessageBankDataProvider.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getProviderRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.TransactionMessageBankDataProvider provider() {
+    return this.provider == null ? null : this.provider.toTransactionMessageBankDataProvider();
   }
 
   public TransactionMessageBankData bankTransactionId(@javax.annotation.Nonnull UUID bankTransactionId) {

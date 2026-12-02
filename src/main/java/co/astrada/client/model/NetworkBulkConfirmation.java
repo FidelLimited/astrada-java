@@ -114,6 +114,15 @@ public class NetworkBulkConfirmation {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link NetworkCode}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.NetworkCode toNetworkCode() {
+      return co.astrada.client.model.NetworkCode.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<NetworkEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final NetworkEnum enumeration) throws IOException {
@@ -190,6 +199,15 @@ public class NetworkBulkConfirmation {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link BulkLikelihood}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BulkLikelihood.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BulkLikelihood toBulkLikelihood() {
+      return co.astrada.client.model.BulkLikelihood.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<GradeEnum> {
@@ -403,6 +421,15 @@ public class NetworkBulkConfirmation {
     return String.valueOf(this.network.getValue());
   }
 
+  /**
+   * {@code network} as {@link NetworkCode}, the type every field with these values shares: the same constant names and values as {@link #getNetwork()}, and
+   * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getNetworkRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.NetworkCode network() {
+    return this.network == null ? null : this.network.toNetworkCode();
+  }
+
   public NetworkBulkConfirmation bin(@javax.annotation.Nonnull String bin) {
     this.bin = bin;
     return this;
@@ -454,6 +481,15 @@ public class NetworkBulkConfirmation {
       return (String) additionalProperties.get("grade");
     }
     return String.valueOf(this.grade.getValue());
+  }
+
+  /**
+   * {@code grade} as {@link BulkLikelihood}, the type every field with these values shares: the same constant names and values as {@link #getGrade()}, and
+   * {@code BulkLikelihood.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getGradeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BulkLikelihood grade() {
+    return this.grade == null ? null : this.grade.toBulkLikelihood();
   }
 
   public NetworkBulkConfirmation binInfo(@javax.annotation.Nullable NetworkBulkConfirmationBinInfo binInfo) {

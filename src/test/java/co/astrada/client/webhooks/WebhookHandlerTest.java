@@ -254,12 +254,14 @@ class WebhookHandlerTest {
     }
 
     /**
-     * Every ```json block of the page, with the event of the section it is in. A block directly
+     * Every ```json block of the page (and of the undocumented-events file), with the event of the
+     * section it is in. A block directly
      * under an event's own heading is a whole delivery body; a block under a sub-heading is an
      * excerpt the page says is abridged or partial.
      */
     static List<Sample> samples() throws Exception {
-        String page = resource("/docs/event-types.md");
+        // The page, then the bodies it leaves out on purpose (webhooks/undocumented-events.md).
+        String page = resource("/docs/event-types.md") + "\n" + resource("/webhooks/undocumented-events.md");
         List<Sample> out = new ArrayList<>();
         String event = null;
         String sub = null;

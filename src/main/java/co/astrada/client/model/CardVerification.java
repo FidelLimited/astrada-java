@@ -119,6 +119,15 @@ public class CardVerification {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link CardVerificationType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code CardVerificationType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.CardVerificationType toCardVerificationType() {
+      return co.astrada.client.model.CardVerificationType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<TypeEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
@@ -193,6 +202,15 @@ public class CardVerification {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link CardVerificationStepId}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code CardVerificationStepId.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.CardVerificationStepId toCardVerificationStepId() {
+      return co.astrada.client.model.CardVerificationStepId.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<CurrentStepIdEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final CurrentStepIdEnum enumeration) throws IOException {
@@ -258,6 +276,15 @@ public class CardVerification {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link CardVerificationState}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code CardVerificationState.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.CardVerificationState toCardVerificationState() {
+      return co.astrada.client.model.CardVerificationState.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<StateEnum> {
@@ -336,6 +363,15 @@ public class CardVerification {
         return null;
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link CardVerificationAuthenticationFlow}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code CardVerificationAuthenticationFlow.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.CardVerificationAuthenticationFlow toCardVerificationAuthenticationFlow() {
+      return co.astrada.client.model.CardVerificationAuthenticationFlow.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<AuthenticationFlowEnum> {
@@ -490,6 +526,15 @@ public class CardVerification {
     return String.valueOf(this.type.getValue());
   }
 
+  /**
+   * {@code type} as {@link CardVerificationType}, the type every field with these values shares: the same constant names and values as {@link #getType()}, and
+   * {@code CardVerificationType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.CardVerificationType type() {
+    return this.type == null ? null : this.type.toCardVerificationType();
+  }
+
   public CardVerification currentStepId(@javax.annotation.Nullable CurrentStepIdEnum currentStepId) {
     this.currentStepId = currentStepId;
     return this;
@@ -524,6 +569,15 @@ public class CardVerification {
     return String.valueOf(this.currentStepId.getValue());
   }
 
+  /**
+   * {@code currentStepId} as {@link CardVerificationStepId}, the type every field with these values shares: the same constant names and values as {@link #getCurrentStepId()}, and
+   * {@code CardVerificationStepId.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getCurrentStepIdRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.CardVerificationStepId currentStepId() {
+    return this.currentStepId == null ? null : this.currentStepId.toCardVerificationStepId();
+  }
+
   public CardVerification state(@javax.annotation.Nonnull StateEnum state) {
     this.state = state;
     return this;
@@ -556,6 +610,15 @@ public class CardVerification {
       return (String) additionalProperties.get("state");
     }
     return String.valueOf(this.state.getValue());
+  }
+
+  /**
+   * {@code state} as {@link CardVerificationState}, the type every field with these values shares: the same constant names and values as {@link #getState()}, and
+   * {@code CardVerificationState.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStateRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.CardVerificationState state() {
+    return this.state == null ? null : this.state.toCardVerificationState();
   }
 
   public CardVerification clientSecret(@javax.annotation.Nullable String clientSecret) {
@@ -628,6 +691,15 @@ public class CardVerification {
       return (String) additionalProperties.get("authenticationFlow");
     }
     return String.valueOf(this.authenticationFlow.getValue());
+  }
+
+  /**
+   * {@code authenticationFlow} as {@link CardVerificationAuthenticationFlow}, the type every field with these values shares: the same constant names and values as {@link #getAuthenticationFlow()}, and
+   * {@code CardVerificationAuthenticationFlow.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getAuthenticationFlowRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.CardVerificationAuthenticationFlow authenticationFlow() {
+    return this.authenticationFlow == null ? null : this.authenticationFlow.toCardVerificationAuthenticationFlow();
   }
 
   public CardVerification failureReason(@javax.annotation.Nullable FailureReason failureReason) {

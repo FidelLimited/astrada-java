@@ -132,6 +132,15 @@ public class TransactionMatch {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link TransactionMatchConfidence}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code TransactionMatchConfidence.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.TransactionMatchConfidence toTransactionMatchConfidence() {
+      return co.astrada.client.model.TransactionMatchConfidence.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<ConfidenceEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final ConfidenceEnum enumeration) throws IOException {
@@ -330,6 +339,15 @@ public class TransactionMatch {
       return (String) additionalProperties.get("confidence");
     }
     return String.valueOf(this.confidence.getValue());
+  }
+
+  /**
+   * {@code confidence} as {@link TransactionMatchConfidence}, the type every field with these values shares: the same constant names and values as {@link #getConfidence()}, and
+   * {@code TransactionMatchConfidence.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getConfidenceRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.TransactionMatchConfidence confidence() {
+    return this.confidence == null ? null : this.confidence.toTransactionMatchConfidence();
   }
 
   public TransactionMatch score(@javax.annotation.Nonnull BigDecimal score) {

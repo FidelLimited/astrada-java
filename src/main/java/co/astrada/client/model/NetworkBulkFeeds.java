@@ -112,6 +112,15 @@ public class NetworkBulkFeeds {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link NetworkCode}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.NetworkCode toNetworkCode() {
+      return co.astrada.client.model.NetworkCode.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<NetworkEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final NetworkEnum enumeration) throws IOException {
@@ -186,6 +195,15 @@ public class NetworkBulkFeeds {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link NetworkBulkFeedState}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code NetworkBulkFeedState.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.NetworkBulkFeedState toNetworkBulkFeedState() {
+      return co.astrada.client.model.NetworkBulkFeedState.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<StateEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final StateEnum enumeration) throws IOException {
@@ -258,6 +276,15 @@ public class NetworkBulkFeeds {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link NetworkBulkFeedType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code NetworkBulkFeedType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.NetworkBulkFeedType toNetworkBulkFeedType() {
+      return co.astrada.client.model.NetworkBulkFeedType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<TypeEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
@@ -321,6 +348,15 @@ public class NetworkBulkFeeds {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link PanFormat}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code PanFormat.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.PanFormat toPanFormat() {
+      return co.astrada.client.model.PanFormat.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<PanFormatEnum> {
@@ -466,6 +502,15 @@ public class NetworkBulkFeeds {
     return String.valueOf(this.network.getValue());
   }
 
+  /**
+   * {@code network} as {@link NetworkCode}, the type every field with these values shares: the same constant names and values as {@link #getNetwork()}, and
+   * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getNetworkRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.NetworkCode network() {
+    return this.network == null ? null : this.network.toNetworkCode();
+  }
+
   public NetworkBulkFeeds networkReference(@javax.annotation.Nonnull String networkReference) {
     this.networkReference = networkReference;
     return this;
@@ -519,6 +564,15 @@ public class NetworkBulkFeeds {
     return String.valueOf(this.state.getValue());
   }
 
+  /**
+   * {@code state} as {@link NetworkBulkFeedState}, the type every field with these values shares: the same constant names and values as {@link #getState()}, and
+   * {@code NetworkBulkFeedState.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStateRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.NetworkBulkFeedState state() {
+    return this.state == null ? null : this.state.toNetworkBulkFeedState();
+  }
+
   public NetworkBulkFeeds type(@javax.annotation.Nullable TypeEnum type) {
     this.type = type;
     return this;
@@ -553,6 +607,15 @@ public class NetworkBulkFeeds {
     return String.valueOf(this.type.getValue());
   }
 
+  /**
+   * {@code type} as {@link NetworkBulkFeedType}, the type every field with these values shares: the same constant names and values as {@link #getType()}, and
+   * {@code NetworkBulkFeedType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.NetworkBulkFeedType type() {
+    return this.type == null ? null : this.type.toNetworkBulkFeedType();
+  }
+
   public NetworkBulkFeeds panFormat(@javax.annotation.Nonnull PanFormatEnum panFormat) {
     this.panFormat = panFormat;
     return this;
@@ -585,6 +648,15 @@ public class NetworkBulkFeeds {
       return (String) additionalProperties.get("panFormat");
     }
     return String.valueOf(this.panFormat.getValue());
+  }
+
+  /**
+   * {@code panFormat} as {@link PanFormat}, the type every field with these values shares: the same constant names and values as {@link #getPanFormat()}, and
+   * {@code PanFormat.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getPanFormatRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.PanFormat panFormat() {
+    return this.panFormat == null ? null : this.panFormat.toPanFormat();
   }
 
   public NetworkBulkFeeds errorReason(@javax.annotation.Nullable String errorReason) {

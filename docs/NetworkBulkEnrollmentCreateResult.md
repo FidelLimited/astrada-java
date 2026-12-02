@@ -10,16 +10,16 @@
 |**links** | [**NetworkBulkEnrollmentSummaryLinks**](NetworkBulkEnrollmentSummaryLinks.md) |  |  |
 |**id** | **UUID** | The unique identifier of the open kickoff. |  |
 |**subaccountId** | **UUID** | The subaccount of the open kickoff, the same as the request&#39;s. |  |
-|**network** | [**NetworkEnum**](#NetworkEnum) | The network of the open kickoff, the same as the request&#39;s. |  |
+|**network** | [**NetworkEnum**](#NetworkEnum) (as [**NetworkCode**](NetworkCode.md): `network()`) | The network of the open kickoff, the same as the request&#39;s. |  |
 |**bin** | **String** | The leading 6 to 11 digits of the card that opened the kickoff, exactly as submitted. |  |
 |**binInfo** | [**NetworkBulkEnrollmentBinInfo**](NetworkBulkEnrollmentBinInfo.md) |  |  |
 |**company** | [**NetworkBulkEnrollmentCompany**](NetworkBulkEnrollmentCompany.md) |  |  |
 |**cardAdmin** | [**NetworkBulkEnrollmentCardAdmin**](NetworkBulkEnrollmentCardAdmin.md) |  |  |
 |**bankContact** | [**NetworkBulkBankContact**](NetworkBulkBankContact.md) |  |  |
-|**cardCountBand** | [**CardCountBandEnum**](#CardCountBandEnum) | The estimated number of cards in the program, as a band. &#x60;null&#x60; when not provided. |  |
-|**outreach** | [**OutreachEnum**](#OutreachEnum) | Who contacts the bank. &#x60;astrada&#x60;: Astrada reaches out to the bank, copying the company and the card admin. &#x60;self&#x60;: the company emails the bank itself and copies onboarding@astrada.co so Astrada can guide the setup.  |  |
+|**cardCountBand** | [**CardCountBandEnum**](#CardCountBandEnum) (as [**CardCountBand**](CardCountBand.md): `cardCountBand()`) | The estimated number of cards in the program, as a band. &#x60;null&#x60; when not provided. |  |
+|**outreach** | [**OutreachEnum**](#OutreachEnum) (as [**NetworkBulkEnrollmentOutreach**](NetworkBulkEnrollmentOutreach.md): `outreach()`) | Who contacts the bank. &#x60;astrada&#x60;: Astrada reaches out to the bank, copying the company and the card admin. &#x60;self&#x60;: the company emails the bank itself and copies onboarding@astrada.co so Astrada can guide the setup.  |  |
 |**consent** | [**NetworkBulkEnrollmentConsent**](NetworkBulkEnrollmentConsent.md) |  |  |
-|**state** | [**StateEnum**](#StateEnum) | The open kickoff&#39;s state. &#x60;requested&#x60;: it was created less than 90 days ago and no feed has been registered against it yet. &#x60;feed-created&#x60;: a feed was registered against it and that feed is live.  |  |
+|**state** | [**StateEnum**](#StateEnum) (as [**NetworkBulkEnrollmentState**](NetworkBulkEnrollmentState.md): `state()`) | The open kickoff&#39;s state. &#x60;requested&#x60;: it was created less than 90 days ago and no feed has been registered against it yet. &#x60;feed-created&#x60;: a feed was registered against it and that feed is live.  |  |
 |**networkBulkFeedId** | **UUID** | The live feed registered against the open kickoff. &#x60;null&#x60; while the kickoff is &#x60;requested&#x60;. |  |
 |**customerReferenceId** | **String** | An optional id passed by the customer to associate a context with the enrollment. &#x60;null&#x60; when not provided. |  |
 |**createdAt** | **OffsetDateTime** | When the open kickoff was created, in UTC, following ISO 8601 format. Its 90-day window counts from this time. |  |

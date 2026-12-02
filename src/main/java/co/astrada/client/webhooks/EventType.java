@@ -59,11 +59,13 @@ public final class EventType<T> {
     public static final EventType<JsonObject> BANK_TRANSACTION_DELETED =
             new EventType<>("banktransaction.deleted", JsonObject.class, has("id", "deletedAt"));
     // banking emitTransactionMatchCreated, payload at 424-450: matchId (427) and matches (440) always,
-    // and matches is never on a deletion. A created match has "reasons", never "reason": key
-    // presence, so a null top-level reason also refuses (driver decision, 2026-12-01).
+    // and matches is never on a deletion. A created match has "reasons" (439) and no top-level
+    // "reason" key at all; emitTransactionMatchDeleted always sets "reason" (351) to a non-null
+    // string (its parameter, 331). So only a non-null reason marks a deletion, and a null one counts
+    // as absent, as a null deletedAt does on banktransaction.created (service-banking 9246d134).
     public static final EventType<JsonObject> TRANSACTION_MATCH_CREATED =
             new EventType<>("transaction.match.created", JsonObject.class,
-                    has("matchId", "matches").and(b -> !b.has("reason")));
+                    has("matchId", "matches").and(b -> !b.has("reason") || b.get("reason").isJsonNull()));
     // banking emitTransactionMatchDeleted, payload at 347-352: matchId, bankTransactionId and reason
     // (a required argument: bank_transaction_retired or rematch_superseded) always.
     public static final EventType<JsonObject> TRANSACTION_MATCH_DELETED =
@@ -159,10 +161,11 @@ public final class EventType<T> {
      * makes a body fail, with two exceptions that keep a deleted delivery from passing as its
      * created sibling even when it still carries the created fields: banktransaction.created refuses
      * a body with a non-null {@code deletedAt}, and transaction.match.created refuses a body with a
-     * top-level {@code reason} (a created match has {@code reasons}). These two rules must change if
-     * the API adds {@code deletedAt} or {@code reason} to created bodies; EventTypeSiblingsTest fails
-     * if a documented created sample gains either. A type newer than this SDK fits any body. Used only when the body has
-     * no {@code eventType} of its own (see {@link WebhookVerifier#verifyAndParse}). The {@code webhook-event-type} header is not
+     * non-null top-level {@code reason} (a created match has {@code reasons}). These two rules must
+     * change if the API adds {@code deletedAt} or {@code reason} to created bodies;
+     * EventTypeSiblingsTest fails if a documented created sample gains either. A type newer than
+     * this SDK fits any body. Used only when the body has no {@code eventType} of its own (see
+     * {@link WebhookVerifier#verifyAndParse}). The {@code webhook-event-type} header is not
      * signed, so {@link WebhookVerifier#verifyAndParse} refuses a body that does not fit the type
      * the header names. A {@code .created} and an {@code .updated} of one resource have the same
      * shape and cannot be told apart this way. An event type this SDK does not know fits any body.

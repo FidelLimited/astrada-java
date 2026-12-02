@@ -90,6 +90,15 @@ public class BankAccountDisconnect {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link BankAccountState}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankAccountState.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankAccountState toBankAccountState() {
+      return co.astrada.client.model.BankAccountState.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<StateEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final StateEnum enumeration) throws IOException {
@@ -159,6 +168,15 @@ public class BankAccountDisconnect {
       return (String) additionalProperties.get("state");
     }
     return String.valueOf(this.state.getValue());
+  }
+
+  /**
+   * {@code state} as {@link BankAccountState}, the type every field with these values shares: the same constant names and values as {@link #getState()}, and
+   * {@code BankAccountState.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStateRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.BankAccountState state() {
+    return this.state == null ? null : this.state.toBankAccountState();
   }
 
   public BankAccountDisconnect reason(@javax.annotation.Nullable String reason) {

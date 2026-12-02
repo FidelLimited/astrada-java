@@ -8,7 +8,7 @@ The bank-link consent record. The Unified Enrollment SDK sets it on channel `sdk
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**channel** | [**ChannelEnum**](#ChannelEnum) | Always &#x60;sdk-unified&#x60;. |  |
+|**channel** | [**ChannelEnum**](#ChannelEnum) (as [**ConsentChannel**](ConsentChannel.md): `channel()`) | Always &#x60;sdk-unified&#x60;. |  |
 |**textVersionId** | **String** | The id of the bank-connect consent text the SDK showed, such as &#x60;sdk-unified:bank-consent.plaid.bank.en@v1&#x60;. |  [optional] |
 |**textHash** | **String** | &#x60;sha256:&#x60; and the lowercase hex SHA-256 of the text named by &#x60;textVersionId&#x60;, compared with the registered text when sent. |  [optional] |
 |**customerTermsVersionId** | **String** | The id of the Astrada terms text the SDK showed. |  [optional] |

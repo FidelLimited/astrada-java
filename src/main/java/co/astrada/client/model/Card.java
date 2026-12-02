@@ -145,6 +145,15 @@ public class Card {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link Network}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code Network.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.Network toNetwork() {
+      return co.astrada.client.model.Network.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<NetworkEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final NetworkEnum enumeration) throws IOException {
@@ -170,8 +179,10 @@ public class Card {
   private NetworkEnum network;
 
   /**
-   * The country of issuance for this card following ISO 3166 alpha-3.
+   * The country of issuance for this card, as an ISO 3166-1 alpha-3 code. Any valid code can appear, so read this as an open string and accept codes your integration does not know. 
+   * @deprecated The API takes any value here now; this enum keeps the values the SDK released, until the next major version; read the value as text with getCountryRawValue()
    */
+  @Deprecated
   @JsonAdapter(CountryEnum.Adapter.class)
   public enum CountryEnum {
     USA("USA"),
@@ -470,13 +481,22 @@ public class Card {
     return String.valueOf(this.network.getValue());
   }
 
+  /**
+   * {@code network} as {@link Network}, the type every field with these values shares: the same constant names and values as {@link #getNetwork()}, and
+   * {@code Network.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getNetworkRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.Network network() {
+    return this.network == null ? null : this.network.toNetwork();
+  }
+
   public Card country(@javax.annotation.Nonnull CountryEnum country) {
     this.country = country;
     return this;
   }
 
   /**
-   * The country of issuance for this card following ISO 3166 alpha-3.
+   * The country of issuance for this card, as an ISO 3166-1 alpha-3 code. Any valid code can appear, so read this as an open string and accept codes your integration does not know. 
    * @return country
    */
   @javax.annotation.Nonnull

@@ -9,6 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**detail** | **String** |  |  |
 |**title** | [**TitleEnum**](#TitleEnum) |  |  |
+|**status** | **Integer** | The HTTP status code of the response, repeated in the body. |  [optional] |
 
 
 

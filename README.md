@@ -9,8 +9,8 @@ accounts, bank transactions and transaction matches), all from one client. Requi
 later; it is built and tested on Java 11, 17, 21 and 25.
 
 The SDKs have no card-enrollment methods. Card enrollment happens in the browser with the Unified
-Enrollment SDK v2 or an enrollment link. If you are an approved direct-API partner and send card data
-through the generic request method, it passes through your server and your PCI scope applies.
+Enrollment SDK v2 or an enrollment link. If you are an approved direct-API partner and send card
+data through the generic request method, it passes through your server and your PCI scope applies.
 
 **Start here:** [sign up for a sandbox](https://astrada.co/sandbox) ·
 [Getting Started](https://docs.astrada.co/docs/getting-started) ·
@@ -514,11 +514,11 @@ public class AstradaWebhooks {
 
   private final WebhookHandler webhooks = new WebhookHandler(System.getenv("ASTRADA_WEBHOOK_SECRET"))
       .on(EventType.TRANSACTION_CREATED, (transaction, event) ->
-          System.out.println(transaction.getId() + " " + transaction.getStatus() + " sent " + event.getTimestamp()))
+          System.out.println(transaction.getId() + " " + transaction.status() + " sent " + event.getTimestamp()))
       .on(EventType.TRANSACTION_UPDATED, (transaction, event) ->
           System.out.println(transaction.getId() + " " + transaction.getTransactionSettledAmount()))
       .on(EventType.CARD_SUBSCRIPTION_CREATED, (subscription, event) ->
-          System.out.println(subscription.getCardId() + " " + subscription.getState()))
+          System.out.println(subscription.getCardId() + " " + subscription.state()))
       .on(EventType.CARDHOLDER_UPDATED, (cardholder, event) ->
           System.out.println(cardholder.getLastName() + " " + cardholder.getUpdatedAt()))
       .on(EventType.BANK_TRANSACTION_CREATED, (json, event) -> System.out.println(json.get("id")));
@@ -643,12 +643,12 @@ The listener's first argument is typed by its `EventType`:
   resource (relative or absolute; the path is compared), or the fields that bank, match and enrichment events must
   have.
 - A `transactionmessage.created` body is recognised by its `id` and `messageType` (both set) and a `cardId` key,
-  which may be null (real deliveries have no `_links`); if it has a self link, the link must name a transaction message. `strict(true)` checks every other
-  field of it but does not require the `_links` the API resource has.
+  which may be null (real deliveries have no `_links`); if it has a self link, the link must name a transaction
+  message. `strict(true)` checks every other field of it but does not require the `_links` the API resource has.
 - The check only looks for what tells the events apart, so a field the SDK does not know never fails it, with two
   exceptions that stop a deleted delivery passing as its created sibling: `banktransaction.created` refuses a body
-  with a non-null `deletedAt`, and `transaction.match.created` refuses a body with a top-level `reason` (a created
-  match has `reasons`).
+  with a non-null `deletedAt`, and `transaction.match.created` refuses a body with a non-null top-level `reason`
+  (a created match has `reasons`).
 - An event type newer than the SDK passes whatever its body.
 
 Either refusal is a `WebhookEventTypeMismatchException` (a `WebhookVerificationException`; `getType()` is the
@@ -720,12 +720,23 @@ A few enums have an API value named `UNKNOWN` of their own; in those, `UNKNOWN_D
 SDK does not know.
 
 ```java
-import co.astrada.client.model.Transaction;
+import co.astrada.client.model.TransactionStatus;
 
-if (transaction.getStatus() == Transaction.StatusEnum.UNKNOWN) {
+if (transaction.status() == TransactionStatus.UNKNOWN_DEFAULT_OPEN_API) {
   System.out.println("a status this SDK does not know yet: " + transaction.getStatusRawValue());
 }
 ```
+
+**Enum types.** Each set of values the API uses is one enum in `co.astrada.client.model`, shared by every field
+that takes it: `MessageType`, `TransactionStatus`, `TransactionType`, `CardSubscriptionState`, `NetworkCode` and
+the rest. The model docs name each field's type.
+
+- **Reads:** the accessor named after the field returns that type. `message.messageType()` returns a
+  `MessageType`; `getMessageType()` still returns the model's own `TransactionMessage.MessageTypeEnum`, with the
+  same constants.
+- **Conversion:** each nested enum has a `to<Type>()` method (`toMessageType()`).
+- **Writes:** setters still take the nested enum.
+- **Event types** are `co.astrada.client.webhooks.EventType`; a webhook's `eventTypes()` returns them as a list.
 
 `toJson()` writes a null back where the API sent one for a field the definition marks nullable (for example
 `CardSubscription.bankAccountId`), so a model read and written again keeps `null` apart from absent; a list the
@@ -1134,14 +1145,18 @@ Class | Method | HTTP request | Description
  - [BankAccountMaintenanceResultCardholderCards](docs/BankAccountMaintenanceResultCardholderCards.md)
  - [BankAccountMaintenanceResultJunctionLast4](docs/BankAccountMaintenanceResultJunctionLast4.md)
  - [BankAccountMaintenanceResultMintedValue](docs/BankAccountMaintenanceResultMintedValue.md)
+ - [BankAccountNoLinkReason](docs/BankAccountNoLinkReason.md)
  - [BankAccountRefreshResult](docs/BankAccountRefreshResult.md)
+ - [BankAccountState](docs/BankAccountState.md)
  - [BankAccountTransactionsRefreshResult](docs/BankAccountTransactionsRefreshResult.md)
+ - [BankAccountType](docs/BankAccountType.md)
  - [BankAccountUpdateParams](docs/BankAccountUpdateParams.md)
  - [BankAccountUpdateResult](docs/BankAccountUpdateResult.md)
  - [BankAccountUpdateResultBackfill](docs/BankAccountUpdateResultBackfill.md)
  - [BankFeedCard](docs/BankFeedCard.md)
  - [BankInstitutionIncident](docs/BankInstitutionIncident.md)
  - [BankLink](docs/BankLink.md)
+ - [BankLinkAccountType](docs/BankLinkAccountType.md)
  - [BankLinkBankAccount](docs/BankLinkBankAccount.md)
  - [BankLinkConsent](docs/BankLinkConsent.md)
  - [BankLinkCreateParams](docs/BankLinkCreateParams.md)
@@ -1151,6 +1166,10 @@ Class | Method | HTTP request | Description
  - [BankLinkLastRejection](docs/BankLinkLastRejection.md)
  - [BankLinkLinks](docs/BankLinkLinks.md)
  - [BankLinkList](docs/BankLinkList.md)
+ - [BankLinkMintFailureKind](docs/BankLinkMintFailureKind.md)
+ - [BankLinkPersona](docs/BankLinkPersona.md)
+ - [BankLinkProvider](docs/BankLinkProvider.md)
+ - [BankLinkState](docs/BankLinkState.md)
  - [BankLinkSyncParams](docs/BankLinkSyncParams.md)
  - [BankLinkSyncResult](docs/BankLinkSyncResult.md)
  - [BankLinkUpdateParams](docs/BankLinkUpdateParams.md)
@@ -1158,11 +1177,19 @@ Class | Method | HTTP request | Description
  - [BankSubscription](docs/BankSubscription.md)
  - [BankSubscriptionInstitutionHealth](docs/BankSubscriptionInstitutionHealth.md)
  - [BankSubscriptionList](docs/BankSubscriptionList.md)
+ - [BankSubscriptionProvider](docs/BankSubscriptionProvider.md)
+ - [BankSubscriptionState](docs/BankSubscriptionState.md)
  - [BankSubscriptionWebhook](docs/BankSubscriptionWebhook.md)
+ - [BankSubscriptionWebhookStatus](docs/BankSubscriptionWebhookStatus.md)
  - [BankTransaction](docs/BankTransaction.md)
+ - [BankTransactionEmissionType](docs/BankTransactionEmissionType.md)
  - [BankTransactionLinks](docs/BankTransactionLinks.md)
  - [BankTransactionList](docs/BankTransactionList.md)
  - [BankTransactionSettlement](docs/BankTransactionSettlement.md)
+ - [BankTransactionSettlementState](docs/BankTransactionSettlementState.md)
+ - [BankTransactionSource](docs/BankTransactionSource.md)
+ - [BankTransactionStatus](docs/BankTransactionStatus.md)
+ - [BankTransactionType](docs/BankTransactionType.md)
  - [BankTransactionWebhookFailure](docs/BankTransactionWebhookFailure.md)
  - [BankTransactionWebhooksParams](docs/BankTransactionWebhooksParams.md)
  - [BankTransactionWebhooksResult](docs/BankTransactionWebhooksResult.md)
@@ -1171,22 +1198,34 @@ Class | Method | HTTP request | Description
  - [BinLookupValidationProblem](docs/BinLookupValidationProblem.md)
  - [BinLookupValidationProblemItem](docs/BinLookupValidationProblemItem.md)
  - [BinLookupWarning](docs/BinLookupWarning.md)
+ - [BulkLikelihood](docs/BulkLikelihood.md)
  - [Card](docs/Card.md)
+ - [CardCategory](docs/CardCategory.md)
+ - [CardCountBand](docs/CardCountBand.md)
  - [CardEmbedded](docs/CardEmbedded.md)
+ - [CardExpand](docs/CardExpand.md)
+ - [CardFundingType](docs/CardFundingType.md)
  - [CardLinks](docs/CardLinks.md)
  - [CardList](docs/CardList.md)
  - [CardListEmbedded](docs/CardListEmbedded.md)
  - [CardSubscription](docs/CardSubscription.md)
  - [CardSubscriptionDeactivationReason](docs/CardSubscriptionDeactivationReason.md)
  - [CardSubscriptionEmbedded](docs/CardSubscriptionEmbedded.md)
+ - [CardSubscriptionExpand](docs/CardSubscriptionExpand.md)
  - [CardSubscriptionLinks](docs/CardSubscriptionLinks.md)
  - [CardSubscriptionList](docs/CardSubscriptionList.md)
  - [CardSubscriptionListEmbedded](docs/CardSubscriptionListEmbedded.md)
+ - [CardSubscriptionState](docs/CardSubscriptionState.md)
  - [CardSubscriptionUpdateParams](docs/CardSubscriptionUpdateParams.md)
+ - [CardType](docs/CardType.md)
  - [CardVerification](docs/CardVerification.md)
+ - [CardVerificationAuthenticationFlow](docs/CardVerificationAuthenticationFlow.md)
  - [CardVerificationLinks](docs/CardVerificationLinks.md)
  - [CardVerificationList](docs/CardVerificationList.md)
  - [CardVerificationListEmbedded](docs/CardVerificationListEmbedded.md)
+ - [CardVerificationState](docs/CardVerificationState.md)
+ - [CardVerificationStepId](docs/CardVerificationStepId.md)
+ - [CardVerificationType](docs/CardVerificationType.md)
  - [CardVerificationUnlockParams](docs/CardVerificationUnlockParams.md)
  - [CardVerificationUnlockResult](docs/CardVerificationUnlockResult.md)
  - [Cardholder](docs/Cardholder.md)
@@ -1195,7 +1234,10 @@ Class | Method | HTTP request | Description
  - [CardholderUpdateParams](docs/CardholderUpdateParams.md)
  - [CardholderUpdateParamsCorporate](docs/CardholderUpdateParamsCorporate.md)
  - [Conflict](docs/Conflict.md)
+ - [ConsentChannel](docs/ConsentChannel.md)
  - [ConsentPolicy](docs/ConsentPolicy.md)
+ - [ConsentPolicyMode](docs/ConsentPolicyMode.md)
+ - [Country](docs/Country.md)
  - [CreateSubaccountConfigurations](docs/CreateSubaccountConfigurations.md)
  - [CreateSubaccountConfigurationsAMEX](docs/CreateSubaccountConfigurationsAMEX.md)
  - [CreateSubaccountConfigurationsAMEXBulkEnrollment](docs/CreateSubaccountConfigurationsAMEXBulkEnrollment.md)
@@ -1209,13 +1251,16 @@ Class | Method | HTTP request | Description
  - [CursorPagination](docs/CursorPagination.md)
  - [CustomerEnrollmentPolicy](docs/CustomerEnrollmentPolicy.md)
  - [EnrollmentLink](docs/EnrollmentLink.md)
+ - [EnrollmentLinkConflictCode](docs/EnrollmentLinkConflictCode.md)
  - [EnrollmentLinkConflictProblem](docs/EnrollmentLinkConflictProblem.md)
  - [EnrollmentLinkCreateParams](docs/EnrollmentLinkCreateParams.md)
  - [EnrollmentLinkCreateResult](docs/EnrollmentLinkCreateResult.md)
  - [EnrollmentLinkCreateValidationProblem](docs/EnrollmentLinkCreateValidationProblem.md)
  - [EnrollmentLinkCreatedBy](docs/EnrollmentLinkCreatedBy.md)
+ - [EnrollmentLinkCreatedVia](docs/EnrollmentLinkCreatedVia.md)
  - [EnrollmentLinkDetail](docs/EnrollmentLinkDetail.md)
  - [EnrollmentLinkForbiddenProblem](docs/EnrollmentLinkForbiddenProblem.md)
+ - [EnrollmentLinkKind](docs/EnrollmentLinkKind.md)
  - [EnrollmentLinkList](docs/EnrollmentLinkList.md)
  - [EnrollmentLinkListEmbedded](docs/EnrollmentLinkListEmbedded.md)
  - [EnrollmentLinkListValidationProblem](docs/EnrollmentLinkListValidationProblem.md)
@@ -1223,15 +1268,29 @@ Class | Method | HTTP request | Description
  - [EnrollmentLinkRateLimitedProblem](docs/EnrollmentLinkRateLimitedProblem.md)
  - [EnrollmentLinkSession](docs/EnrollmentLinkSession.md)
  - [EnrollmentLinkSessionOutcome](docs/EnrollmentLinkSessionOutcome.md)
+ - [EnrollmentLinkSessionState](docs/EnrollmentLinkSessionState.md)
+ - [EnrollmentLinkState](docs/EnrollmentLinkState.md)
  - [EnrollmentLinkSubaccountNotFoundProblem](docs/EnrollmentLinkSubaccountNotFoundProblem.md)
  - [EnrollmentMethodsParams](docs/EnrollmentMethodsParams.md)
+ - [EnrollmentMethodsProblem](docs/EnrollmentMethodsProblem.md)
  - [EnrollmentMethodsResult](docs/EnrollmentMethodsResult.md)
  - [EnrollmentMethodsResultBinInfo](docs/EnrollmentMethodsResultBinInfo.md)
  - [EnrollmentMethodsResultSingleDecision](docs/EnrollmentMethodsResultSingleDecision.md)
+ - [EnrollmentMethodsResultSingleDecisionReason](docs/EnrollmentMethodsResultSingleDecisionReason.md)
  - [EnrollmentPolicy](docs/EnrollmentPolicy.md)
+ - [EnrollmentPolicyBankEnrollment](docs/EnrollmentPolicyBankEnrollment.md)
+ - [EnrollmentPolicyBulkEnrollment](docs/EnrollmentPolicyBulkEnrollment.md)
+ - [EnrollmentType](docs/EnrollmentType.md)
  - [FailureReason](docs/FailureReason.md)
  - [FailureReasonAcsReferences](docs/FailureReasonAcsReferences.md)
+ - [FailureReasonCategory](docs/FailureReasonCategory.md)
+ - [FineGrainedError](docs/FineGrainedError.md)
+ - [FundingType](docs/FundingType.md)
+ - [InstitutionRefreshInterval](docs/InstitutionRefreshInterval.md)
+ - [IssuerRegion](docs/IssuerRegion.md)
  - [Link](docs/Link.md)
+ - [MessageType](docs/MessageType.md)
+ - [Network](docs/Network.md)
  - [NetworkBlockedCardRule](docs/NetworkBlockedCardRule.md)
  - [NetworkBulkBankContact](docs/NetworkBulkBankContact.md)
  - [NetworkBulkBankContactParams](docs/NetworkBulkBankContactParams.md)
@@ -1257,6 +1316,8 @@ Class | Method | HTTP request | Description
  - [NetworkBulkEnrollmentCreateResult](docs/NetworkBulkEnrollmentCreateResult.md)
  - [NetworkBulkEnrollmentLinks](docs/NetworkBulkEnrollmentLinks.md)
  - [NetworkBulkEnrollmentOpen](docs/NetworkBulkEnrollmentOpen.md)
+ - [NetworkBulkEnrollmentOutreach](docs/NetworkBulkEnrollmentOutreach.md)
+ - [NetworkBulkEnrollmentState](docs/NetworkBulkEnrollmentState.md)
  - [NetworkBulkEnrollmentSummary](docs/NetworkBulkEnrollmentSummary.md)
  - [NetworkBulkEnrollmentSummaryLinks](docs/NetworkBulkEnrollmentSummaryLinks.md)
  - [NetworkBulkFeedCreateAmex](docs/NetworkBulkFeedCreateAmex.md)
@@ -1266,10 +1327,14 @@ Class | Method | HTTP request | Description
  - [NetworkBulkFeedCreateVisa](docs/NetworkBulkFeedCreateVisa.md)
  - [NetworkBulkFeedList](docs/NetworkBulkFeedList.md)
  - [NetworkBulkFeedListEmbedded](docs/NetworkBulkFeedListEmbedded.md)
+ - [NetworkBulkFeedState](docs/NetworkBulkFeedState.md)
+ - [NetworkBulkFeedType](docs/NetworkBulkFeedType.md)
  - [NetworkBulkFeedUpdateParams](docs/NetworkBulkFeedUpdateParams.md)
  - [NetworkBulkFeeds](docs/NetworkBulkFeeds.md)
+ - [NetworkCode](docs/NetworkCode.md)
  - [OffsetPageLinks](docs/OffsetPageLinks.md)
  - [PageLinks](docs/PageLinks.md)
+ - [PanFormat](docs/PanFormat.md)
  - [PlaidEndCustomer](docs/PlaidEndCustomer.md)
  - [Problem](docs/Problem.md)
  - [RawTransactionMessage](docs/RawTransactionMessage.md)
@@ -1283,6 +1348,12 @@ Class | Method | HTTP request | Description
  - [SimulateTransactionScenarioAccepted](docs/SimulateTransactionScenarioAccepted.md)
  - [SimulateTransactionScenarioRequest](docs/SimulateTransactionScenarioRequest.md)
  - [SimulateTransactionScenarioTransaction](docs/SimulateTransactionScenarioTransaction.md)
+ - [SimulationMessageType](docs/SimulationMessageType.md)
+ - [SimulationNetworkSource](docs/SimulationNetworkSource.md)
+ - [SimulationScenario](docs/SimulationScenario.md)
+ - [SimulationSource](docs/SimulationSource.md)
+ - [SimulationTransactionType](docs/SimulationTransactionType.md)
+ - [SortOrder](docs/SortOrder.md)
  - [Subaccount](docs/Subaccount.md)
  - [SubaccountAmexProduct](docs/SubaccountAmexProduct.md)
  - [SubaccountAmexProductClearing](docs/SubaccountAmexProductClearing.md)
@@ -1309,24 +1380,33 @@ Class | Method | HTTP request | Description
  - [Transaction](docs/Transaction.md)
  - [TransactionAcceptor](docs/TransactionAcceptor.md)
  - [TransactionEmbedded](docs/TransactionEmbedded.md)
+ - [TransactionExpand](docs/TransactionExpand.md)
  - [TransactionLinks](docs/TransactionLinks.md)
  - [TransactionList](docs/TransactionList.md)
  - [TransactionListEmbedded](docs/TransactionListEmbedded.md)
  - [TransactionMatch](docs/TransactionMatch.md)
  - [TransactionMatchBankTransaction](docs/TransactionMatchBankTransaction.md)
  - [TransactionMatchCardTransaction](docs/TransactionMatchCardTransaction.md)
+ - [TransactionMatchConfidence](docs/TransactionMatchConfidence.md)
  - [TransactionMatchLinks](docs/TransactionMatchLinks.md)
  - [TransactionMatchList](docs/TransactionMatchList.md)
  - [TransactionMatchReason](docs/TransactionMatchReason.md)
+ - [TransactionMatchReasonType](docs/TransactionMatchReasonType.md)
  - [TransactionMessage](docs/TransactionMessage.md)
  - [TransactionMessageAcceptor](docs/TransactionMessageAcceptor.md)
  - [TransactionMessageBankData](docs/TransactionMessageBankData.md)
  - [TransactionMessageBankDataPersonalFinanceCategory](docs/TransactionMessageBankDataPersonalFinanceCategory.md)
+ - [TransactionMessageBankDataProvider](docs/TransactionMessageBankDataProvider.md)
  - [TransactionMessageLinks](docs/TransactionMessageLinks.md)
+ - [TransactionMessageResult](docs/TransactionMessageResult.md)
+ - [TransactionNetwork](docs/TransactionNetwork.md)
+ - [TransactionStatus](docs/TransactionStatus.md)
+ - [TransactionType](docs/TransactionType.md)
  - [UnprocessableEntity](docs/UnprocessableEntity.md)
  - [ValidationProblem](docs/ValidationProblem.md)
  - [ValidationProblemItem](docs/ValidationProblemItem.md)
  - [VerificationPolicy](docs/VerificationPolicy.md)
+ - [VerificationPolicyStripeValidationLevel](docs/VerificationPolicyStripeValidationLevel.md)
  - [Webhook](docs/Webhook.md)
  - [WebhookCreateParams](docs/WebhookCreateParams.md)
  - [WebhookCreateResult](docs/WebhookCreateResult.md)

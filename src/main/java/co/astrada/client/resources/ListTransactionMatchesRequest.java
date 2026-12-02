@@ -77,7 +77,7 @@ public final class ListTransactionMatchesRequest {
         return bankTransactionId;
     }
 
-    /** Filter by card transaction identifier */
+    /** Filter by the matched card transaction message's id, the {@code cardTransactionId} of a match. */
     public UUID getCardTransactionId() {
         return cardTransactionId;
     }
@@ -152,7 +152,7 @@ public final class ListTransactionMatchesRequest {
             return this;
         }
 
-        /** Filter by card transaction identifier */
+        /** Filter by the matched card transaction message's id, the {@code cardTransactionId} of a match. It is the {@code id} carried by {@code transactionmessage.created} and appears in {@code _embedded.messages[].id} on a transaction; it is not the transaction's own {@code id}. */
         public Builder cardTransactionId(UUID cardTransactionId) {
             this.cardTransactionId = cardTransactionId;
             return this;

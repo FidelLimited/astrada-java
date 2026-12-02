@@ -48,6 +48,8 @@ public final class Response<T> {
         return data;
     }
 
+    // scripts/idempotency-docs.mjs rewrites the Idempotency-Key sentence of the Javadoc below on
+    // every generation; change its words there, not here.
     /**
      * Whether the API answered with the stored result of an earlier request with the same
      * {@code Idempotency-Key} (its {@code Idempotent-Replayed: true} header): nothing new was created.

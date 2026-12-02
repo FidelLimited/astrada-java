@@ -17,6 +17,7 @@ import co.astrada.client.ConflictException;
 import co.astrada.client.ForbiddenException;
 import co.astrada.client.IdempotencyKeyReusedException;
 import co.astrada.client.NotFoundException;
+import co.astrada.client.Pair;
 import co.astrada.client.RateLimitException;
 import co.astrada.client.ServerException;
 import co.astrada.client.UnauthorizedException;
@@ -33,7 +34,10 @@ import java.lang.reflect.Modifier;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import okhttp3.mockwebserver.MockResponse;
@@ -317,14 +321,25 @@ class ClientLayerTest {
         }
     }
 
-    // C9, C15: a create whose operation does not declare Idempotency-Key is sent once.
+    // C9, C15: a create whose operation does not declare Idempotency-Key is sent once. The create
+    // is made up here (POST /things, built as a generated API class builds its calls, outside
+    // Idempotency.declared): a real create can gain the header in the API definition (api-spec
+    // #714 adds it to every public create), and is then retried under its key.
     @Test
     void aCreateWithoutAnIdempotencyKeyIsNotRetried() throws Exception {
         server.enqueue(json(200, TOKEN));
         server.enqueue(json(503, "{}"));
-        server.enqueue(json(201, subaccount(UUID.randomUUID().toString())));
-        assertThrows(ServerException.class, () -> client(2).subaccounts().create(filled(co.astrada.client.model.SubaccountCreateParams.class)));
+        server.enqueue(json(201, "{}"));
+        ApiClient client = client(2);
+        Map<String, String> headers = new HashMap<String, String>();
+        headers.put("Accept", "application/json");
+        headers.put("Content-Type", "application/json");
+        okhttp3.Call call = client.buildCall(null, "/things", "POST", new ArrayList<Pair>(), new ArrayList<Pair>(),
+                Collections.singletonMap("name", "n"), headers, new HashMap<String, String>(),
+                new HashMap<String, Object>(), new String[] {}, null);
+        assertThrows(ServerException.class, () -> client.execute(call));
         RecordedRequest create = takeApiRequest();
+        assertEquals("/things", create.getPath());
         assertEquals("POST", create.getMethod());
         assertNull(create.getHeader("Idempotency-Key"));
         assertNull(server.takeRequest(200, TimeUnit.MILLISECONDS));

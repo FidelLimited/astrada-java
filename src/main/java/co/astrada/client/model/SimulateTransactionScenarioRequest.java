@@ -130,6 +130,15 @@ public class SimulateTransactionScenarioRequest {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link SimulationScenario}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code SimulationScenario.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.SimulationScenario toSimulationScenario() {
+      return co.astrada.client.model.SimulationScenario.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<ScenarioEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final ScenarioEnum enumeration) throws IOException {
@@ -175,7 +184,7 @@ public class SimulateTransactionScenarioRequest {
   private String currency;
 
   /**
-   * Optional card network override, so one scenario can be run against any network. When omitted, the scenario&#39;s own default network is used. 
+   * Optional card network to run the scenario on. When omitted, the card&#39;s own network is used, read from the card with your access token. The scenario&#39;s own default network is used instead when the card&#39;s network cannot be read: the token lacks &#x60;cards:read&#x60;, the card is not found, the read fails, or its network is not one of these values.  The network shapes message times the way production does for that network. Visa times are in UTC and end in &#x60;Z&#x60;. Mastercard times are the merchant&#39;s local time with no time zone. Settlement messages on both networks carry their date at &#x60;23:59:59&#x60;. 
    */
   @JsonAdapter(NetworkEnum.Adapter.class)
   public enum NetworkEnum {
@@ -215,6 +224,15 @@ public class SimulateTransactionScenarioRequest {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link NetworkCode}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.NetworkCode toNetworkCode() {
+      return co.astrada.client.model.NetworkCode.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<NetworkEnum> {
@@ -292,6 +310,15 @@ public class SimulateTransactionScenarioRequest {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link SimulationSource}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code SimulationSource.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.SimulationSource toSimulationSource() {
+      return co.astrada.client.model.SimulationSource.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<SourceEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final SourceEnum enumeration) throws IOException {
@@ -351,6 +378,15 @@ public class SimulateTransactionScenarioRequest {
       return (String) additionalProperties.get("scenario");
     }
     return String.valueOf(this.scenario.getValue());
+  }
+
+  /**
+   * {@code scenario} as {@link SimulationScenario}, the type every field with these values shares: the same constant names and values as {@link #getScenario()}, and
+   * {@code SimulationScenario.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getScenarioRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.SimulationScenario scenario() {
+    return this.scenario == null ? null : this.scenario.toSimulationScenario();
   }
 
   public SimulateTransactionScenarioRequest cardId(@javax.annotation.Nonnull UUID cardId) {
@@ -436,7 +472,7 @@ public class SimulateTransactionScenarioRequest {
   }
 
   /**
-   * Optional card network override, so one scenario can be run against any network. When omitted, the scenario&#39;s own default network is used. 
+   * Optional card network to run the scenario on. When omitted, the card&#39;s own network is used, read from the card with your access token. The scenario&#39;s own default network is used instead when the card&#39;s network cannot be read: the token lacks &#x60;cards:read&#x60;, the card is not found, the read fails, or its network is not one of these values.  The network shapes message times the way production does for that network. Visa times are in UTC and end in &#x60;Z&#x60;. Mastercard times are the merchant&#39;s local time with no time zone. Settlement messages on both networks carry their date at &#x60;23:59:59&#x60;. 
    * @return network
    */
   @javax.annotation.Nullable
@@ -462,6 +498,15 @@ public class SimulateTransactionScenarioRequest {
       return (String) additionalProperties.get("network");
     }
     return String.valueOf(this.network.getValue());
+  }
+
+  /**
+   * {@code network} as {@link NetworkCode}, the type every field with these values shares: the same constant names and values as {@link #getNetwork()}, and
+   * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getNetworkRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.NetworkCode network() {
+    return this.network == null ? null : this.network.toNetworkCode();
   }
 
   public SimulateTransactionScenarioRequest source(@javax.annotation.Nullable SourceEnum source) {
@@ -496,6 +541,15 @@ public class SimulateTransactionScenarioRequest {
       return (String) additionalProperties.get("source");
     }
     return String.valueOf(this.source.getValue());
+  }
+
+  /**
+   * {@code source} as {@link SimulationSource}, the type every field with these values shares: the same constant names and values as {@link #getSource()}, and
+   * {@code SimulationSource.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getSourceRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.SimulationSource source() {
+    return this.source == null ? null : this.source.toSimulationSource();
   }
   /**
    * A container for additional, undeclared properties.

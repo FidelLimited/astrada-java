@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**countries** | [**Set&lt;CountriesEnum&gt;**](#Set&lt;CountriesEnum&gt;) | List of contracted regional areas for American Express |  |
+|**countries** | [**Set&lt;CountriesEnum&gt;**](#Set&lt;CountriesEnum&gt;) (deprecated: The API takes any value here now; this enum keeps the values the SDK released, until the next major version; read the values as text with getCountriesRawValues()) | List of contracted regional areas for American Express |  |
 |**singleEnrollment** | [**SubaccountConfigurationAMEXSingleEnrollment**](SubaccountConfigurationAMEXSingleEnrollment.md) |  |  |
 |**bulkEnrollment** | [**SubaccountConfigurationAMEXBulkEnrollment**](SubaccountConfigurationAMEXBulkEnrollment.md) |  |  |
 

@@ -143,7 +143,7 @@ public class Example {
 | **bankAccountId** | **UUID**| Filter to subscriptions whose card materialized from this bank account (bank-derived subscriptions). | [optional] |
 | **cardId** | **UUID**|  | [optional] |
 | **bankTransactionId** | **UUID**| Filter by bank transaction identifier | [optional] |
-| **cardTransactionId** | **UUID**| Filter by card transaction identifier | [optional] |
+| **cardTransactionId** | **UUID**| Filter by the matched card transaction message&#39;s id, the &#x60;cardTransactionId&#x60; of a match. It is the &#x60;id&#x60; carried by &#x60;transactionmessage.created&#x60; and appears in &#x60;_embedded.messages[].id&#x60; on a transaction; it is not the transaction&#39;s own &#x60;id&#x60;. | [optional] |
 | **minConfidence** | **String**| Filter transaction matches by minimum confidence level. Defaults to &#x60;MEDIUM&#x60;, which returns HIGH and MEDIUM matches. | [optional] [default to MEDIUM] [enum: HIGH, MEDIUM, LOW] |
 | **startDate** | **LocalDate**| Filter results from this date (inclusive), in YYYY-MM-DD format | [optional] |
 | **endDate** | **LocalDate**| Filter results up to this date (inclusive), in YYYY-MM-DD format | [optional] |

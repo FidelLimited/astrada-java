@@ -101,6 +101,15 @@ public class EnrollmentLinkSession {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link EnrollmentLinkSessionState}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code EnrollmentLinkSessionState.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.EnrollmentLinkSessionState toEnrollmentLinkSessionState() {
+      return co.astrada.client.model.EnrollmentLinkSessionState.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<StateEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final StateEnum enumeration) throws IOException {
@@ -199,6 +208,15 @@ public class EnrollmentLinkSession {
       return (String) additionalProperties.get("state");
     }
     return String.valueOf(this.state.getValue());
+  }
+
+  /**
+   * {@code state} as {@link EnrollmentLinkSessionState}, the type every field with these values shares: the same constant names and values as {@link #getState()}, and
+   * {@code EnrollmentLinkSessionState.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStateRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.EnrollmentLinkSessionState state() {
+    return this.state == null ? null : this.state.toEnrollmentLinkSessionState();
   }
 
   public EnrollmentLinkSession startedAt(@javax.annotation.Nonnull OffsetDateTime startedAt) {

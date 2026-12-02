@@ -97,6 +97,15 @@ public class NetworkBlockedCardRule {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link CardType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code CardType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.CardType toCardType() {
+      return co.astrada.client.model.CardType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<CardTypeEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final CardTypeEnum enumeration) throws IOException {
@@ -164,6 +173,15 @@ public class NetworkBlockedCardRule {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link FundingType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code FundingType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.FundingType toFundingType() {
+      return co.astrada.client.model.FundingType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<FundingTypesEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final FundingTypesEnum enumeration) throws IOException {
@@ -225,6 +243,15 @@ public class NetworkBlockedCardRule {
     return String.valueOf(this.cardType.getValue());
   }
 
+  /**
+   * {@code cardType} as {@link CardType}, the type every field with these values shares: the same constant names and values as {@link #getCardType()}, and
+   * {@code CardType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getCardTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.CardType cardType() {
+    return this.cardType == null ? null : this.cardType.toCardType();
+  }
+
   public NetworkBlockedCardRule fundingTypes(@javax.annotation.Nullable Set<FundingTypesEnum> fundingTypes) {
     this.fundingTypes = fundingTypes;
     return this;
@@ -260,6 +287,23 @@ public class NetworkBlockedCardRule {
   public List<String> getFundingTypesRawValues() {
     return co.astrada.client.EnumValues.raw(this.fundingTypes, FundingTypesEnum.UNKNOWN_DEFAULT_OPEN_API,
         additionalProperties == null ? null : additionalProperties.get("fundingTypes"), v -> v.getValue());
+  }
+
+  /**
+   * {@code fundingTypes} as a new set of {@link FundingType}, the type every field with these
+   * values shares: the same constant names and values as {@link #getFundingTypes()}, and
+   * {@code FundingType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (the text is in
+   * {@link #getFundingTypesRawValues()}). Null when absent or null.
+   */
+  public java.util.Set<co.astrada.client.model.FundingType> fundingTypes() {
+    if (this.fundingTypes == null) {
+      return null;
+    }
+    java.util.Set<co.astrada.client.model.FundingType> out = new java.util.LinkedHashSet<>();
+    for (FundingTypesEnum v : this.fundingTypes) {
+      out.add(v == null ? null : v.toFundingType());
+    }
+    return out;
   }
   /**
    * A container for additional, undeclared properties.

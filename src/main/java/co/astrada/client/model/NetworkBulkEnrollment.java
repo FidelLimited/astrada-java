@@ -116,6 +116,15 @@ public class NetworkBulkEnrollment {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link NetworkCode}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.NetworkCode toNetworkCode() {
+      return co.astrada.client.model.NetworkCode.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<NetworkEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final NetworkEnum enumeration) throws IOException {
@@ -217,6 +226,15 @@ public class NetworkBulkEnrollment {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link CardCountBand}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code CardCountBand.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.CardCountBand toCardCountBand() {
+      return co.astrada.client.model.CardCountBand.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<CardCountBandEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final CardCountBandEnum enumeration) throws IOException {
@@ -280,6 +298,15 @@ public class NetworkBulkEnrollment {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link NetworkBulkEnrollmentOutreach}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code NetworkBulkEnrollmentOutreach.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.NetworkBulkEnrollmentOutreach toNetworkBulkEnrollmentOutreach() {
+      return co.astrada.client.model.NetworkBulkEnrollmentOutreach.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<OutreachEnum> {
@@ -352,6 +379,15 @@ public class NetworkBulkEnrollment {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link NetworkBulkEnrollmentState}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code NetworkBulkEnrollmentState.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.NetworkBulkEnrollmentState toNetworkBulkEnrollmentState() {
+      return co.astrada.client.model.NetworkBulkEnrollmentState.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<StateEnum> {
@@ -492,6 +528,15 @@ public class NetworkBulkEnrollment {
     return String.valueOf(this.network.getValue());
   }
 
+  /**
+   * {@code network} as {@link NetworkCode}, the type every field with these values shares: the same constant names and values as {@link #getNetwork()}, and
+   * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getNetworkRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.NetworkCode network() {
+    return this.network == null ? null : this.network.toNetworkCode();
+  }
+
   public NetworkBulkEnrollment bin(@javax.annotation.Nonnull String bin) {
     this.bin = bin;
     return this;
@@ -621,6 +666,15 @@ public class NetworkBulkEnrollment {
     return String.valueOf(this.cardCountBand.getValue());
   }
 
+  /**
+   * {@code cardCountBand} as {@link CardCountBand}, the type every field with these values shares: the same constant names and values as {@link #getCardCountBand()}, and
+   * {@code CardCountBand.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getCardCountBandRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.CardCountBand cardCountBand() {
+    return this.cardCountBand == null ? null : this.cardCountBand.toCardCountBand();
+  }
+
   public NetworkBulkEnrollment outreach(@javax.annotation.Nonnull OutreachEnum outreach) {
     this.outreach = outreach;
     return this;
@@ -653,6 +707,15 @@ public class NetworkBulkEnrollment {
       return (String) additionalProperties.get("outreach");
     }
     return String.valueOf(this.outreach.getValue());
+  }
+
+  /**
+   * {@code outreach} as {@link NetworkBulkEnrollmentOutreach}, the type every field with these values shares: the same constant names and values as {@link #getOutreach()}, and
+   * {@code NetworkBulkEnrollmentOutreach.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getOutreachRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.NetworkBulkEnrollmentOutreach outreach() {
+    return this.outreach == null ? null : this.outreach.toNetworkBulkEnrollmentOutreach();
   }
 
   public NetworkBulkEnrollment consent(@javax.annotation.Nonnull NetworkBulkEnrollmentConsent consent) {
@@ -706,6 +769,15 @@ public class NetworkBulkEnrollment {
       return (String) additionalProperties.get("state");
     }
     return String.valueOf(this.state.getValue());
+  }
+
+  /**
+   * {@code state} as {@link NetworkBulkEnrollmentState}, the type every field with these values shares: the same constant names and values as {@link #getState()}, and
+   * {@code NetworkBulkEnrollmentState.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStateRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.NetworkBulkEnrollmentState state() {
+    return this.state == null ? null : this.state.toNetworkBulkEnrollmentState();
   }
 
   public NetworkBulkEnrollment networkBulkFeedId(@javax.annotation.Nullable UUID networkBulkFeedId) {

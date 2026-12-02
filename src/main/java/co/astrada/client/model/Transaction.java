@@ -174,6 +174,15 @@ public class Transaction {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link TransactionStatus}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code TransactionStatus.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.TransactionStatus toTransactionStatus() {
+      return co.astrada.client.model.TransactionStatus.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<StatusEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final StatusEnum enumeration) throws IOException {
@@ -273,6 +282,15 @@ public class Transaction {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link TransactionType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code TransactionType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.TransactionType toTransactionType() {
+      return co.astrada.client.model.TransactionType.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<TransactionTypeEnum> {
@@ -620,6 +638,15 @@ public class Transaction {
     return String.valueOf(this.status.getValue());
   }
 
+  /**
+   * {@code status} as {@link TransactionStatus}, the type every field with these values shares: the same constant names and values as {@link #getStatus()}, and
+   * {@code TransactionStatus.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStatusRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.TransactionStatus status() {
+    return this.status == null ? null : this.status.toTransactionStatus();
+  }
+
   public Transaction transactionCurrency(@javax.annotation.Nonnull String transactionCurrency) {
     this.transactionCurrency = transactionCurrency;
     return this;
@@ -728,6 +755,15 @@ public class Transaction {
       return (String) additionalProperties.get("transactionType");
     }
     return String.valueOf(this.transactionType.getValue());
+  }
+
+  /**
+   * {@code transactionType} as {@link TransactionType}, the type every field with these values shares: the same constant names and values as {@link #getTransactionType()}, and
+   * {@code TransactionType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getTransactionTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.TransactionType transactionType() {
+    return this.transactionType == null ? null : this.transactionType.toTransactionType();
   }
 
   public Transaction createdAt(@javax.annotation.Nonnull OffsetDateTime createdAt) {

@@ -116,11 +116,11 @@ public class WebhookVerifier {
      * <p>Why the body's {@code eventType} wins: it is inside the signed payload, so only Astrada can
      * have set it for this delivery, while anyone who captured a delivery can resend it with another
      * header. That holds only while a top-level {@code eventType} means the delivery's type and is
-     * never a field of the resource itself. Today no webhook body carries {@code eventType} (api-spec
-     * #715, which would add it, is open). WebhookTypeTrustTest checks the models of the typed bodies and
-     * the body sample of every event type on the public Event types page (the JsonObject events have
-     * no model or schema), and fails if either gains a top-level {@code eventType}; this rule must then
-     * be revisited before that ships.
+     * never a field of the resource itself. The public Event types page shows each
+     * body with a top-level {@code eventType} that is the delivery's type. WebhookTypeTrustTest checks
+     * the models of the typed bodies (none may gain an {@code eventType} field) and the body sample of
+     * every event type on that page (the JsonObject events have no model or schema), and fails if a
+     * sample's top-level {@code eventType} is not its own type; this rule must then be revisited.
      */
     private static String eventType(String header, String payload) throws WebhookVerificationException {
         JsonElement body;

@@ -12,7 +12,7 @@ The `200` body of `POST /network-bulk-confirmations` when the request's program 
 |**id** | **UUID** | The unique identifier of the open confirmation request. |  |
 |**requestId** | **UUID** | The &#x60;requestId&#x60; this request sent. It is never the &#x60;requestId&#x60; the open request was stored under. |  |
 |**subaccountId** | **UUID** | The subaccount of the open request, the same as the request&#39;s. |  |
-|**network** | [**NetworkEnum**](#NetworkEnum) | The network of the open request, the same as the request&#39;s. |  |
+|**network** | [**NetworkEnum**](#NetworkEnum) (as [**NetworkCode**](NetworkCode.md): `network()`) | The network of the open request, the same as the request&#39;s. |  |
 |**state** | [**StateEnum**](#StateEnum) | The state of the open request. &#x60;requested&#x60; is the only state for now. |  |
 |**createdAt** | **OffsetDateTime** | When the open request was created, in UTC, following ISO 8601 format. Its 30-day window counts from this time. |  |
 

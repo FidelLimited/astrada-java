@@ -75,7 +75,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful operation |  -  |
-| **400** | The request failed validation, for example a &#x60;bin&#x60; that is not 6 to 11 digits or a &#x60;subaccountId&#x60; that is not a UUID. A &#x60;subaccountId&#x60; that is not one of your account&#39;s subaccounts also gets &#x60;400&#x60;, with the detail &#x60;Given subaccount is not valid&#x60;. |  -  |
+| **400** | The request failed validation, for example a &#x60;bin&#x60; that is not 6 to 11 digits, a &#x60;bin&#x60; that starts with &#x60;0&#x60;, or a &#x60;subaccountId&#x60; that is not a UUID. A &#x60;subaccountId&#x60; that is not one of your account&#39;s subaccounts also gets &#x60;400&#x60;, with the detail &#x60;Given subaccount is not valid&#x60;. A &#x60;bin&#x60; whose card network is not Visa, Mastercard or American Express gets &#x60;400&#x60; with &#x60;errorCode&#x60; &#x60;card_subscription.card_network_not_supported&#x60;, with or without &#x60;subaccountId&#x60;. |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
 | **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
 | **413** | Content Too Large |  -  |

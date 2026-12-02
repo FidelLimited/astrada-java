@@ -66,8 +66,8 @@ class EventTypeSiblingsTest {
             throw new AssertionError("must not dispatch " + event.getType());
         });
         for (String[] pair : pairs) {
-            String body = WebhookHandlerTest.samples().stream()
-                    .filter(s -> pair[0].equals(s.event) && s.whole).findFirst().orElseThrow().json;
+            // Without its eventType, so the body's shape is what refuses it (not the signed type).
+            String body = sampleOf(pair[0]);
             Map<String, String> headers = WebhookTestSigner.sign(SECRET, body);
             headers.put("webhook-event-type", pair[1]);
             WebhookVerifier.WebhookEventTypeMismatchException e = assertThrows(
@@ -105,11 +105,45 @@ class EventTypeSiblingsTest {
         JsonObject created = JsonParser.parseString(sampleOf("banktransaction.created")).getAsJsonObject();
         created.add("deletedAt", JsonNull.INSTANCE);
         assertTrue(EventType.of("banktransaction.created").fits(created));
+        // Likewise a null top-level reason on a created match: banking never sends the key on a created
+        // match and always sends a non-null reason on a deletion (webhook.service.ts:331, 351, 439).
+        JsonObject match = JsonParser.parseString(sampleOf("transaction.match.created")).getAsJsonObject();
+        match.add("reason", JsonNull.INSTANCE);
+        assertTrue(EventType.of("transaction.match.created").fits(match), "a null reason counts as absent");
+        match.addProperty("reason", "rematch_superseded");
+        assertFalse(EventType.of("transaction.match.created").fits(match), "a non-null reason marks a deletion");
     }
 
+    // The documented body without its top-level eventType (api-spec #715 documents one): these
+    // checks are about the shape rules, which apply when a body has no eventType of its own.
     private static String sampleOf(String event) throws Exception {
-        return WebhookHandlerTest.samples().stream().filter(s -> event.equals(s.event) && s.whole)
-                .findFirst().orElseThrow().json;
+        JsonObject body = JsonParser.parseString(WebhookHandlerTest.samples().stream()
+                .filter(s -> event.equals(s.event) && s.whole).findFirst().orElseThrow().json).getAsJsonObject();
+        body.remove("eventType");
+        return body.toString();
+    }
+
+    // A transaction.match.deleted body as banking sends it (matchId, bankTransactionId and a
+    // non-null reason, no matches) is refused under a transaction.match.created header, and so is
+    // the same body without bankTransactionId: a created match needs matches and no non-null reason.
+    @Test
+    void aDeletedShapedMatchBodyWithAReasonIsRefusedAsCreated() throws Exception {
+        WebhookHandler handler = new WebhookHandler(SECRET).otherwise((event, same) -> {
+            throw new AssertionError("must not dispatch " + event.getType());
+        });
+        JsonObject deleted = JsonParser.parseString(sampleOf("transaction.match.deleted")).getAsJsonObject();
+        assertTrue(deleted.has("matchId") && deleted.get("reason").isJsonPrimitive());
+        JsonObject noBankTransaction = deleted.deepCopy();
+        noBankTransaction.remove("bankTransactionId");
+        for (JsonObject body : Arrays.asList(deleted, noBankTransaction)) {
+            assertFalse(EventType.of("transaction.match.created").fits(body), body.toString());
+            Map<String, String> headers = WebhookTestSigner.sign(SECRET, body.toString());
+            headers.put("webhook-event-type", "transaction.match.created");
+            WebhookVerifier.WebhookEventTypeMismatchException e = assertThrows(
+                    WebhookVerifier.WebhookEventTypeMismatchException.class,
+                    () -> handler.handle(body.toString(), headers), body.toString());
+            assertEquals("transaction.match.created", e.getType());
+        }
     }
 
     @Test

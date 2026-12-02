@@ -118,6 +118,11 @@ public class UnprocessableEntity {
   @javax.annotation.Nonnull
   private TitleEnum title;
 
+  public static final String SERIALIZED_NAME_STATUS = "status";
+  @SerializedName(SERIALIZED_NAME_STATUS)
+  @javax.annotation.Nullable
+  private Integer status;
+
   public UnprocessableEntity() {
   }
 
@@ -173,6 +178,25 @@ public class UnprocessableEntity {
     }
     return String.valueOf(this.title.getValue());
   }
+
+  public UnprocessableEntity status(@javax.annotation.Nullable Integer status) {
+    this.status = status;
+    return this;
+  }
+
+  /**
+   * The HTTP status code of the response, repeated in the body.
+   * @return status
+   */
+  @javax.annotation.Nullable
+  public Integer getStatus() {
+    return status;
+  }
+
+  public void setStatus(@javax.annotation.Nullable Integer status) {
+    this.status = status;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -231,13 +255,14 @@ public class UnprocessableEntity {
     }
     UnprocessableEntity unprocessableEntity = (UnprocessableEntity) o;
     return Objects.equals(this.detail, unprocessableEntity.detail) &&
-        Objects.equals(this.title, unprocessableEntity.title)&&
+        Objects.equals(this.title, unprocessableEntity.title) &&
+        Objects.equals(this.status, unprocessableEntity.status)&&
         Objects.equals(this.additionalProperties, unprocessableEntity.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(detail, title, additionalProperties);
+    return Objects.hash(detail, title, status, additionalProperties);
   }
 
   @Override
@@ -246,6 +271,7 @@ public class UnprocessableEntity {
     sb.append("class UnprocessableEntity {\n");
     sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -268,7 +294,7 @@ public class UnprocessableEntity {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("detail", "title"));
+    openapiFields = new HashSet<String>(Arrays.asList("detail", "title", "status"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("detail", "title"));
@@ -318,6 +344,8 @@ public class UnprocessableEntity {
       }
       // validate the required field `title`
       co.astrada.client.FieldPathException.at("title", () -> TitleEnum.validateJsonElement(jsonObj.get("title")));
+      }
+      if (jsonObj.has("status")) {
       }
   }
 

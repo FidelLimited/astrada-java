@@ -116,6 +116,15 @@ public class NetworkBulkEnrollmentSummary {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link NetworkCode}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.NetworkCode toNetworkCode() {
+      return co.astrada.client.model.NetworkCode.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<NetworkEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final NetworkEnum enumeration) throws IOException {
@@ -179,6 +188,15 @@ public class NetworkBulkEnrollmentSummary {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link NetworkBulkEnrollmentState}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code NetworkBulkEnrollmentState.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.NetworkBulkEnrollmentState toNetworkBulkEnrollmentState() {
+      return co.astrada.client.model.NetworkBulkEnrollmentState.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<StateEnum> {
@@ -333,6 +351,15 @@ public class NetworkBulkEnrollmentSummary {
     return String.valueOf(this.network.getValue());
   }
 
+  /**
+   * {@code network} as {@link NetworkCode}, the type every field with these values shares: the same constant names and values as {@link #getNetwork()}, and
+   * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getNetworkRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.NetworkCode network() {
+    return this.network == null ? null : this.network.toNetworkCode();
+  }
+
   public NetworkBulkEnrollmentSummary state(@javax.annotation.Nonnull StateEnum state) {
     this.state = state;
     return this;
@@ -365,6 +392,15 @@ public class NetworkBulkEnrollmentSummary {
       return (String) additionalProperties.get("state");
     }
     return String.valueOf(this.state.getValue());
+  }
+
+  /**
+   * {@code state} as {@link NetworkBulkEnrollmentState}, the type every field with these values shares: the same constant names and values as {@link #getState()}, and
+   * {@code NetworkBulkEnrollmentState.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStateRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.NetworkBulkEnrollmentState state() {
+    return this.state == null ? null : this.state.toNetworkBulkEnrollmentState();
   }
 
   public NetworkBulkEnrollmentSummary networkBulkFeedId(@javax.annotation.Nullable UUID networkBulkFeedId) {

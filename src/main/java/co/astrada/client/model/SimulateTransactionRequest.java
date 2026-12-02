@@ -99,6 +99,15 @@ public class SimulateTransactionRequest {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link SimulationTransactionType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code SimulationTransactionType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.SimulationTransactionType toSimulationTransactionType() {
+      return co.astrada.client.model.SimulationTransactionType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<TypeEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
@@ -174,6 +183,15 @@ public class SimulateTransactionRequest {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link NetworkCode}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.NetworkCode toNetworkCode() {
+      return co.astrada.client.model.NetworkCode.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<NetworkEnum> {
@@ -266,6 +284,15 @@ public class SimulateTransactionRequest {
     return String.valueOf(this.type.getValue());
   }
 
+  /**
+   * {@code type} as {@link SimulationTransactionType}, the type every field with these values shares: the same constant names and values as {@link #getType()}, and
+   * {@code SimulationTransactionType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.SimulationTransactionType type() {
+    return this.type == null ? null : this.type.toSimulationTransactionType();
+  }
+
   public SimulateTransactionRequest amount(@javax.annotation.Nullable Integer amount) {
     this.amount = amount;
     return this;
@@ -337,6 +364,15 @@ public class SimulateTransactionRequest {
       return (String) additionalProperties.get("network");
     }
     return String.valueOf(this.network.getValue());
+  }
+
+  /**
+   * {@code network} as {@link NetworkCode}, the type every field with these values shares: the same constant names and values as {@link #getNetwork()}, and
+   * {@code NetworkCode.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getNetworkRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.NetworkCode network() {
+    return this.network == null ? null : this.network.toNetworkCode();
   }
 
   public SimulateTransactionRequest merchant(@javax.annotation.Nullable SimulateTransactionRequestMerchant merchant) {

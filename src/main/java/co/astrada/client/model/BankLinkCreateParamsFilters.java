@@ -95,6 +95,15 @@ public class BankLinkCreateParamsFilters {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link BankLinkAccountType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code BankLinkAccountType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.BankLinkAccountType toBankLinkAccountType() {
+      return co.astrada.client.model.BankLinkAccountType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<AccountTypesEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final AccountTypesEnum enumeration) throws IOException {
@@ -162,6 +171,23 @@ public class BankLinkCreateParamsFilters {
   public List<String> getAccountTypesRawValues() {
     return co.astrada.client.EnumValues.raw(this.accountTypes, AccountTypesEnum.UNKNOWN_DEFAULT_OPEN_API,
         additionalProperties == null ? null : additionalProperties.get("accountTypes"), v -> v.getValue());
+  }
+
+  /**
+   * {@code accountTypes} as a new list of {@link BankLinkAccountType}, the type every field with these
+   * values shares: the same constant names and values as {@link #getAccountTypes()}, and
+   * {@code BankLinkAccountType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (the text is in
+   * {@link #getAccountTypesRawValues()}). Null when absent or null.
+   */
+  public java.util.List<co.astrada.client.model.BankLinkAccountType> accountTypes() {
+    if (this.accountTypes == null) {
+      return null;
+    }
+    java.util.List<co.astrada.client.model.BankLinkAccountType> out = new java.util.ArrayList<>();
+    for (AccountTypesEnum v : this.accountTypes) {
+      out.add(v == null ? null : v.toBankLinkAccountType());
+    }
+    return out;
   }
 
   public BankLinkCreateParamsFilters linkCustomizationName(@javax.annotation.Nullable String linkCustomizationName) {

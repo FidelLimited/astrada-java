@@ -9,6 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**detail** | **String** |  |  |
 |**title** | [**TitleEnum**](#TitleEnum) |  |  [optional] |
+|**status** | **Integer** | The HTTP status code of the response, repeated in the body. |  [optional] |
 |**currentValue** | **String** | Current value for the property causing the conflict |  [optional] |
 |**requestedValue** | **String** | Requested value for the property causing the conflict |  [optional] |
 

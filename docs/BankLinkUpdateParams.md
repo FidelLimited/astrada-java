@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**state** | [**StateEnum**](#StateEnum) | The target state for the bank link. Only &#x60;completed&#x60; is accepted. |  |
+|**state** | [**StateEnum**](#StateEnum) (as [**BankLinkState**](BankLinkState.md): `state()`) | The target state for the bank link. Only &#x60;completed&#x60; is accepted. |  |
 |**consent** | [**BankLinkConsent**](BankLinkConsent.md) |  |  [optional] |
 
 

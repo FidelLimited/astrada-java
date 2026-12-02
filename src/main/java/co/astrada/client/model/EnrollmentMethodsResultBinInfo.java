@@ -105,6 +105,15 @@ public class EnrollmentMethodsResultBinInfo {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link CardType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code CardType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.CardType toCardType() {
+      return co.astrada.client.model.CardType.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<TypeEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
@@ -170,6 +179,15 @@ public class EnrollmentMethodsResultBinInfo {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link FundingType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code FundingType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.FundingType toFundingType() {
+      return co.astrada.client.model.FundingType.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<FundingTypeEnum> {
@@ -244,6 +262,15 @@ public class EnrollmentMethodsResultBinInfo {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link CardCategory}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code CardCategory.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.CardCategory toCardCategory() {
+      return co.astrada.client.model.CardCategory.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<CardCategoryEnum> {
@@ -345,6 +372,15 @@ public class EnrollmentMethodsResultBinInfo {
     return String.valueOf(this.type.getValue());
   }
 
+  /**
+   * {@code type} as {@link CardType}, the type every field with these values shares: the same constant names and values as {@link #getType()}, and
+   * {@code CardType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.CardType type() {
+    return this.type == null ? null : this.type.toCardType();
+  }
+
   public EnrollmentMethodsResultBinInfo fundingType(@javax.annotation.Nullable FundingTypeEnum fundingType) {
     this.fundingType = fundingType;
     return this;
@@ -379,6 +415,15 @@ public class EnrollmentMethodsResultBinInfo {
     return String.valueOf(this.fundingType.getValue());
   }
 
+  /**
+   * {@code fundingType} as {@link FundingType}, the type every field with these values shares: the same constant names and values as {@link #getFundingType()}, and
+   * {@code FundingType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getFundingTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.FundingType fundingType() {
+    return this.fundingType == null ? null : this.fundingType.toFundingType();
+  }
+
   public EnrollmentMethodsResultBinInfo cardCategory(@javax.annotation.Nullable CardCategoryEnum cardCategory) {
     this.cardCategory = cardCategory;
     return this;
@@ -411,6 +456,15 @@ public class EnrollmentMethodsResultBinInfo {
       return (String) additionalProperties.get("cardCategory");
     }
     return String.valueOf(this.cardCategory.getValue());
+  }
+
+  /**
+   * {@code cardCategory} as {@link CardCategory}, the type every field with these values shares: the same constant names and values as {@link #getCardCategory()}, and
+   * {@code CardCategory.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getCardCategoryRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.CardCategory cardCategory() {
+    return this.cardCategory == null ? null : this.cardCategory.toCardCategory();
   }
   /**
    * A container for additional, undeclared properties.

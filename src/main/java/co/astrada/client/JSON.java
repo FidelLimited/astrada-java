@@ -213,12 +213,14 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.EnrollmentLinkSessionOutcome.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.EnrollmentLinkSubaccountNotFoundProblem.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.EnrollmentMethodsParams.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.EnrollmentMethodsProblem.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.EnrollmentMethodsResult.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.EnrollmentMethodsResultBinInfo.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.EnrollmentMethodsResultSingleDecision.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.EnrollmentPolicy.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.FailureReason.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.FailureReasonAcsReferences.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.FineGrainedError.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.Link.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.NetworkBlockedCardRule.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.NetworkBulkBankContact.CustomTypeAdapterFactory());

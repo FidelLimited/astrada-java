@@ -143,6 +143,15 @@ public class CardSubscription {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link CardSubscriptionState}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code CardSubscriptionState.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.CardSubscriptionState toCardSubscriptionState() {
+      return co.astrada.client.model.CardSubscriptionState.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<StateEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final StateEnum enumeration) throws IOException {
@@ -233,6 +242,15 @@ public class CardSubscription {
         }
       }
       return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    /**
+     * This value as {@link EnrollmentType}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code EnrollmentType.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.EnrollmentType toEnrollmentType() {
+      return co.astrada.client.model.EnrollmentType.fromValue(value);
     }
 
     public static class Adapter extends TypeAdapter<EnrollmentTypeEnum> {
@@ -439,6 +457,15 @@ public class CardSubscription {
     return String.valueOf(this.state.getValue());
   }
 
+  /**
+   * {@code state} as {@link CardSubscriptionState}, the type every field with these values shares: the same constant names and values as {@link #getState()}, and
+   * {@code CardSubscriptionState.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStateRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.CardSubscriptionState state() {
+    return this.state == null ? null : this.state.toCardSubscriptionState();
+  }
+
   public CardSubscription deactivationReason(@javax.annotation.Nullable CardSubscriptionDeactivationReason deactivationReason) {
     this.deactivationReason = deactivationReason;
     return this;
@@ -581,6 +608,15 @@ public class CardSubscription {
       return (String) additionalProperties.get("enrollmentType");
     }
     return String.valueOf(this.enrollmentType.getValue());
+  }
+
+  /**
+   * {@code enrollmentType} as {@link EnrollmentType}, the type every field with these values shares: the same constant names and values as {@link #getEnrollmentType()}, and
+   * {@code EnrollmentType.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getEnrollmentTypeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.EnrollmentType enrollmentType() {
+    return this.enrollmentType == null ? null : this.enrollmentType.toEnrollmentType();
   }
 
   public CardSubscription createdAt(@javax.annotation.Nonnull OffsetDateTime createdAt) {

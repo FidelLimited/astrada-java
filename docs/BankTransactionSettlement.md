@@ -8,8 +8,8 @@ Settlement outcome on the unified transaction feed. Present when the movement ha
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**state** | [**StateEnum**](#StateEnum) |  |  |
-|**emissionType** | [**EmissionTypeEnum**](#EmissionTypeEnum) |  |  |
+|**state** | [**StateEnum**](#StateEnum) (as [**BankTransactionSettlementState**](BankTransactionSettlementState.md): `state()`) |  |  |
+|**emissionType** | [**EmissionTypeEnum**](#EmissionTypeEnum) (as [**BankTransactionEmissionType**](BankTransactionEmissionType.md): `emissionType()`) |  |  |
 |**emittedAt** | **OffsetDateTime** | When the settlement was emitted to the feed. |  |
 |**supersededAt** | **OffsetDateTime** | When the settlement was superseded or corrected, if applicable. |  |
 

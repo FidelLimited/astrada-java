@@ -17,6 +17,8 @@ import okhttp3.Interceptor;
 import okhttp3.Request;
 import okhttp3.Response;
 
+// scripts/idempotency-docs.mjs rewrites the Idempotency-Key sentence of the Javadoc below on
+// every generation; change its words there, not here.
 /**
  * Retries idempotent requests after a 408, a 429, a 5xx or a failed connection (refused, unreachable,
  * unknown host, or the connect timeout). A read timeout is not retried: the server may still be

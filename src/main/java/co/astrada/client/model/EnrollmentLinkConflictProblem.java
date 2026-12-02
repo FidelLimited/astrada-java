@@ -159,6 +159,15 @@ public class EnrollmentLinkConflictProblem {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link EnrollmentLinkConflictCode}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code EnrollmentLinkConflictCode.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.EnrollmentLinkConflictCode toEnrollmentLinkConflictCode() {
+      return co.astrada.client.model.EnrollmentLinkConflictCode.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<CodeEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final CodeEnum enumeration) throws IOException {
@@ -271,6 +280,15 @@ public class EnrollmentLinkConflictProblem {
       return (String) additionalProperties.get("code");
     }
     return String.valueOf(this.code.getValue());
+  }
+
+  /**
+   * {@code code} as {@link EnrollmentLinkConflictCode}, the type every field with these values shares: the same constant names and values as {@link #getCode()}, and
+   * {@code EnrollmentLinkConflictCode.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getCodeRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.EnrollmentLinkConflictCode code() {
+    return this.code == null ? null : this.code.toEnrollmentLinkConflictCode();
   }
   /**
    * A container for additional, undeclared properties.

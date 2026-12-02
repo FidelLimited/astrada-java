@@ -10,9 +10,9 @@
 |**id** | **UUID** | The unique identifier of this network bulk confirmation. |  |
 |**requestId** | **UUID** | The idempotency key sent on the create request, unique per account. |  |
 |**subaccountId** | **UUID** | The unique identifier of the subaccount the card program belongs to. |  |
-|**network** | [**NetworkEnum**](#NetworkEnum) | The network of the card program. |  |
+|**network** | [**NetworkEnum**](#NetworkEnum) (as [**NetworkCode**](NetworkCode.md): `network()`) | The network of the card program. |  |
 |**bin** | **String** | The first 8 digits of the card, exactly as submitted. |  |
-|**grade** | [**GradeEnum**](#GradeEnum) | The bulk likelihood grade the client saw for this BIN, as sent on the create request. &#x60;unchecked&#x60; when the request had no grade because it could not be determined. |  |
+|**grade** | [**GradeEnum**](#GradeEnum) (as [**BulkLikelihood**](BulkLikelihood.md): `grade()`) | The bulk likelihood grade the client saw for this BIN, as sent on the create request. &#x60;unchecked&#x60; when the request had no grade because it could not be determined. |  |
 |**binInfo** | [**NetworkBulkConfirmationBinInfo**](NetworkBulkConfirmationBinInfo.md) |  |  |
 |**company** | [**NetworkBulkConfirmationCompany**](NetworkBulkConfirmationCompany.md) |  |  |
 |**cardAdmin** | [**NetworkBulkConfirmationCardAdmin**](NetworkBulkConfirmationCardAdmin.md) |  |  |

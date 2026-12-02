@@ -39,7 +39,8 @@ import org.junit.jupiter.api.Test;
  * webhook secret, which the samples read from ASTRADA_WEBHOOK_SECRET.
  *
  * <p>Also: the README says nothing about Idempotency-Key while no generated operation declares the
- * header, so the text comes back with the feature and not before.
+ * header, so the text comes back with the feature and not before; once some do, it names exactly
+ * those (IdempotencyDocsTest).
  */
 public class ReadmeSamplesTest {
     /** A stand-in secret built at run time, so no secret-shaped literal sits in the source. */
@@ -244,6 +245,9 @@ public class ReadmeSamplesTest {
                 .collect(Collectors.toList());
         if (declared) {
             assertFalse(mentions.isEmpty(), "an operation declares Idempotency-Key: describe it in the README");
+            // And the README names exactly those operations (the generation step writes it).
+            assertEquals(co.astrada.client.IdempotencyDocsTest.declaredCalls(),
+                    co.astrada.client.IdempotencyDocsTest.listed(readme(), "`"));
         } else {
             assertEquals(List.of(), mentions, "no operation declares Idempotency-Key, so the README must not offer it");
         }

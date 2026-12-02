@@ -4,6 +4,8 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Supplier;
 
+// scripts/idempotency-docs.mjs rewrites the Idempotency-Key sentence of the Javadoc below on
+// every generation; change its words there, not here.
 /**
  * Idempotency keys for creates. Hand-written; not generated. A create whose operation declares the
  * {@code Idempotency-Key} header sends the caller's key, or a new random one, and the client
