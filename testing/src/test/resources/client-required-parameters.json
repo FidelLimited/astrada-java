@@ -31,7 +31,7 @@
     "operationId": "CreateSubaccount",
     "httpMethod": "POST",
     "sandbox": false,
-    "request": null,
+    "request": "CreateSubaccountRequest",
     "required": [
       {
         "name": "body",
@@ -302,7 +302,7 @@
     "operationId": "CreateEnrollmentLink",
     "httpMethod": "POST",
     "sandbox": false,
-    "request": null,
+    "request": "CreateEnrollmentLinkRequest",
     "required": [
       {
         "name": "body",
@@ -344,7 +344,7 @@
     "operationId": "CreateTeamLink",
     "httpMethod": "POST",
     "sandbox": false,
-    "request": null,
+    "request": "CreateTeamLinkRequest",
     "required": [
       {
         "name": "subaccountId",
@@ -401,7 +401,7 @@
     "operationId": "CreateNetworkBulkEnrollment",
     "httpMethod": "POST",
     "sandbox": false,
-    "request": null,
+    "request": "CreateNetworkBulkEnrollmentRequest",
     "required": [
       {
         "name": "body",
@@ -474,7 +474,7 @@
     "operationId": "CreateNetworkBulkConfirmation",
     "httpMethod": "POST",
     "sandbox": false,
-    "request": null,
+    "request": "CreateNetworkBulkConfirmationRequest",
     "required": [
       {
         "name": "body",
@@ -530,7 +530,7 @@
     "operationId": "CreateNetworkBulkFeed",
     "httpMethod": "POST",
     "sandbox": false,
-    "request": null,
+    "request": "CreateNetworkBulkFeedRequest",
     "required": [
       {
         "name": "body",
@@ -716,7 +716,7 @@
     "operationId": "CreateWebhook",
     "httpMethod": "POST",
     "sandbox": false,
-    "request": null,
+    "request": "CreateWebhookRequest",
     "required": [
       {
         "name": "body",

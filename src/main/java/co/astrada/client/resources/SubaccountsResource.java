@@ -83,18 +83,47 @@ public final class SubaccountsResource {
     public Subaccount create(SubaccountCreateParams body) {
         java.util.Objects.requireNonNull(body, "subaccounts().create: body is required");
         co.astrada.client.RequiredFields.check("CreateSubaccount", body, null);
-        return api.createSubaccount(body);
+        return co.astrada.client.http.Idempotency.declared(() -> api.createSubaccount(body, co.astrada.client.http.Idempotency.keyOr(null)));
     }
 
     /**
-     * Same as {@link #create(SubaccountCreateParams)}, with the response's status and headers.
+     * Same as {@link #create(SubaccountCreateParams)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
      *
      * @param body The request body.
      */
     public Response<Subaccount> createWithResponse(SubaccountCreateParams body) {
         java.util.Objects.requireNonNull(body, "subaccounts().create: body is required");
         co.astrada.client.RequiredFields.check("CreateSubaccount", body, null);
-        ApiResponse<Subaccount> response = api.createSubaccountWithHttpInfo(body);
+        ApiResponse<Subaccount> response = co.astrada.client.http.Idempotency.declared(() -> api.createSubaccountWithHttpInfo(body, co.astrada.client.http.Idempotency.keyOr(null)));
+        return new Response<Subaccount>(response.getStatusCode(), response.getHeaders(), response.getData());
+    }
+
+    /**
+     * Create subaccount
+     * <p>Creates a new subaccount, allowing you to set network and regional configurations.
+     *
+     * @param request the call's parameters; build with CreateSubaccountRequest.builder()
+     * @throws co.astrada.client.AstradaException if the call fails (a subclass names the case)
+     */
+    public Subaccount create(CreateSubaccountRequest request) {
+        java.util.Objects.requireNonNull(request, "subaccounts().create: request is required");
+        co.astrada.client.RequiredFields.check("CreateSubaccount", request.getBody(), null);
+        return co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> co.astrada.client.http.Idempotency.declared(() -> api.createSubaccount(request.getBody(), co.astrada.client.http.Idempotency.keyOr(request.getIdempotencyKey()))));
+    }
+
+    /**
+     * Same as {@link #create(CreateSubaccountRequest)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
+     *
+     * @param request the call's parameters; build with CreateSubaccountRequest.builder()
+     */
+    public Response<Subaccount> createWithResponse(CreateSubaccountRequest request) {
+        java.util.Objects.requireNonNull(request, "subaccounts().create: request is required");
+        co.astrada.client.RequiredFields.check("CreateSubaccount", request.getBody(), null);
+        ApiResponse<Subaccount> response = co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> co.astrada.client.http.Idempotency.declared(() -> api.createSubaccountWithHttpInfo(request.getBody(), co.astrada.client.http.Idempotency.keyOr(request.getIdempotencyKey()))));
         return new Response<Subaccount>(response.getStatusCode(), response.getHeaders(), response.getData());
     }
 

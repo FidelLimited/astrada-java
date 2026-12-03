@@ -34,18 +34,47 @@ public final class NetworkBulkEnrollmentsResource {
     public NetworkBulkEnrollmentCreated create(NetworkBulkEnrollmentCreateParams body) {
         java.util.Objects.requireNonNull(body, "networkBulkEnrollments().create: body is required");
         co.astrada.client.RequiredFields.check("CreateNetworkBulkEnrollment", body, null);
-        return new NetworkBulkEnrollmentCreated(api.createNetworkBulkEnrollment(body));
+        return new NetworkBulkEnrollmentCreated(co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkEnrollment(body, co.astrada.client.http.Idempotency.keyOr(null))));
     }
 
     /**
-     * Same as {@link #create(NetworkBulkEnrollmentCreateParams)}, with the response's status and headers.
+     * Same as {@link #create(NetworkBulkEnrollmentCreateParams)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
      *
      * @param body The request body.
      */
     public Response<NetworkBulkEnrollmentCreated> createWithResponse(NetworkBulkEnrollmentCreateParams body) {
         java.util.Objects.requireNonNull(body, "networkBulkEnrollments().create: body is required");
         co.astrada.client.RequiredFields.check("CreateNetworkBulkEnrollment", body, null);
-        ApiResponse<NetworkBulkEnrollmentCreateResult> response = api.createNetworkBulkEnrollmentWithHttpInfo(body);
+        ApiResponse<NetworkBulkEnrollmentCreateResult> response = co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkEnrollmentWithHttpInfo(body, co.astrada.client.http.Idempotency.keyOr(null)));
+        return new Response<NetworkBulkEnrollmentCreated>(response.getStatusCode(), response.getHeaders(), new NetworkBulkEnrollmentCreated(response.getData()));
+    }
+
+    /**
+     * Create network bulk enrollment
+     * <p>Starts a bulk enrollment kickoff for a whole card program.
+     *
+     * @param request the call's parameters; build with CreateNetworkBulkEnrollmentRequest.builder()
+     * @throws co.astrada.client.AstradaException if the call fails (a subclass names the case)
+     */
+    public NetworkBulkEnrollmentCreated create(CreateNetworkBulkEnrollmentRequest request) {
+        java.util.Objects.requireNonNull(request, "networkBulkEnrollments().create: request is required");
+        co.astrada.client.RequiredFields.check("CreateNetworkBulkEnrollment", request.getBody(), null);
+        return new NetworkBulkEnrollmentCreated(co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkEnrollment(request.getBody(), co.astrada.client.http.Idempotency.keyOr(request.getIdempotencyKey())))));
+    }
+
+    /**
+     * Same as {@link #create(CreateNetworkBulkEnrollmentRequest)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
+     *
+     * @param request the call's parameters; build with CreateNetworkBulkEnrollmentRequest.builder()
+     */
+    public Response<NetworkBulkEnrollmentCreated> createWithResponse(CreateNetworkBulkEnrollmentRequest request) {
+        java.util.Objects.requireNonNull(request, "networkBulkEnrollments().create: request is required");
+        co.astrada.client.RequiredFields.check("CreateNetworkBulkEnrollment", request.getBody(), null);
+        ApiResponse<NetworkBulkEnrollmentCreateResult> response = co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkEnrollmentWithHttpInfo(request.getBody(), co.astrada.client.http.Idempotency.keyOr(request.getIdempotencyKey()))));
         return new Response<NetworkBulkEnrollmentCreated>(response.getStatusCode(), response.getHeaders(), new NetworkBulkEnrollmentCreated(response.getData()));
     }
 
@@ -83,18 +112,47 @@ public final class NetworkBulkEnrollmentsResource {
     public NetworkBulkConfirmationCreated createConfirmation(NetworkBulkConfirmationCreateParams body) {
         java.util.Objects.requireNonNull(body, "networkBulkEnrollments().createConfirmation: body is required");
         co.astrada.client.RequiredFields.check("CreateNetworkBulkConfirmation", body, null);
-        return new NetworkBulkConfirmationCreated(api.createNetworkBulkConfirmation(body));
+        return new NetworkBulkConfirmationCreated(co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkConfirmation(body, co.astrada.client.http.Idempotency.keyOr(null))));
     }
 
     /**
-     * Same as {@link #createConfirmation(NetworkBulkConfirmationCreateParams)}, with the response's status and headers.
+     * Same as {@link #createConfirmation(NetworkBulkConfirmationCreateParams)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
      *
      * @param body The request body.
      */
     public Response<NetworkBulkConfirmationCreated> createConfirmationWithResponse(NetworkBulkConfirmationCreateParams body) {
         java.util.Objects.requireNonNull(body, "networkBulkEnrollments().createConfirmation: body is required");
         co.astrada.client.RequiredFields.check("CreateNetworkBulkConfirmation", body, null);
-        ApiResponse<NetworkBulkConfirmationCreateResult> response = api.createNetworkBulkConfirmationWithHttpInfo(body);
+        ApiResponse<NetworkBulkConfirmationCreateResult> response = co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkConfirmationWithHttpInfo(body, co.astrada.client.http.Idempotency.keyOr(null)));
+        return new Response<NetworkBulkConfirmationCreated>(response.getStatusCode(), response.getHeaders(), new NetworkBulkConfirmationCreated(response.getData()));
+    }
+
+    /**
+     * Create network bulk confirmation
+     * <p>Asks Astrada to confirm that a card program can join a network bulk feed.
+     *
+     * @param request the call's parameters; build with CreateNetworkBulkConfirmationRequest.builder()
+     * @throws co.astrada.client.AstradaException if the call fails (a subclass names the case)
+     */
+    public NetworkBulkConfirmationCreated createConfirmation(CreateNetworkBulkConfirmationRequest request) {
+        java.util.Objects.requireNonNull(request, "networkBulkEnrollments().createConfirmation: request is required");
+        co.astrada.client.RequiredFields.check("CreateNetworkBulkConfirmation", request.getBody(), null);
+        return new NetworkBulkConfirmationCreated(co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkConfirmation(request.getBody(), co.astrada.client.http.Idempotency.keyOr(request.getIdempotencyKey())))));
+    }
+
+    /**
+     * Same as {@link #createConfirmation(CreateNetworkBulkConfirmationRequest)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
+     *
+     * @param request the call's parameters; build with CreateNetworkBulkConfirmationRequest.builder()
+     */
+    public Response<NetworkBulkConfirmationCreated> createConfirmationWithResponse(CreateNetworkBulkConfirmationRequest request) {
+        java.util.Objects.requireNonNull(request, "networkBulkEnrollments().createConfirmation: request is required");
+        co.astrada.client.RequiredFields.check("CreateNetworkBulkConfirmation", request.getBody(), null);
+        ApiResponse<NetworkBulkConfirmationCreateResult> response = co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkConfirmationWithHttpInfo(request.getBody(), co.astrada.client.http.Idempotency.keyOr(request.getIdempotencyKey()))));
         return new Response<NetworkBulkConfirmationCreated>(response.getStatusCode(), response.getHeaders(), new NetworkBulkConfirmationCreated(response.getData()));
     }
 }

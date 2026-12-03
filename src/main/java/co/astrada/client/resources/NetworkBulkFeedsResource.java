@@ -85,18 +85,20 @@ public final class NetworkBulkFeedsResource {
     public NetworkBulkFeeds create(NetworkBulkFeedCreateAmex body) {
         java.util.Objects.requireNonNull(body, "networkBulkFeeds().create: body is required");
         co.astrada.client.RequiredFields.check("CreateNetworkBulkFeed", body, "network");
-        return api.createNetworkBulkFeed(new NetworkBulkFeedCreateParams(body));
+        return co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkFeed(new NetworkBulkFeedCreateParams(body), co.astrada.client.http.Idempotency.keyOr(null)));
     }
 
     /**
-     * Same as {@link #create(NetworkBulkFeedCreateAmex)}, with the response's status and headers.
+     * Same as {@link #create(NetworkBulkFeedCreateAmex)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
      *
      * @param body The request body.
      */
     public Response<NetworkBulkFeeds> createWithResponse(NetworkBulkFeedCreateAmex body) {
         java.util.Objects.requireNonNull(body, "networkBulkFeeds().create: body is required");
         co.astrada.client.RequiredFields.check("CreateNetworkBulkFeed", body, "network");
-        ApiResponse<NetworkBulkFeeds> response = api.createNetworkBulkFeedWithHttpInfo(new NetworkBulkFeedCreateParams(body));
+        ApiResponse<NetworkBulkFeeds> response = co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkFeedWithHttpInfo(new NetworkBulkFeedCreateParams(body), co.astrada.client.http.Idempotency.keyOr(null)));
         return new Response<NetworkBulkFeeds>(response.getStatusCode(), response.getHeaders(), response.getData());
     }
 
@@ -110,18 +112,20 @@ public final class NetworkBulkFeedsResource {
     public NetworkBulkFeeds create(NetworkBulkFeedCreateMastercard body) {
         java.util.Objects.requireNonNull(body, "networkBulkFeeds().create: body is required");
         co.astrada.client.RequiredFields.check("CreateNetworkBulkFeed", body, "network");
-        return api.createNetworkBulkFeed(new NetworkBulkFeedCreateParams(body));
+        return co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkFeed(new NetworkBulkFeedCreateParams(body), co.astrada.client.http.Idempotency.keyOr(null)));
     }
 
     /**
-     * Same as {@link #create(NetworkBulkFeedCreateMastercard)}, with the response's status and headers.
+     * Same as {@link #create(NetworkBulkFeedCreateMastercard)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
      *
      * @param body The request body.
      */
     public Response<NetworkBulkFeeds> createWithResponse(NetworkBulkFeedCreateMastercard body) {
         java.util.Objects.requireNonNull(body, "networkBulkFeeds().create: body is required");
         co.astrada.client.RequiredFields.check("CreateNetworkBulkFeed", body, "network");
-        ApiResponse<NetworkBulkFeeds> response = api.createNetworkBulkFeedWithHttpInfo(new NetworkBulkFeedCreateParams(body));
+        ApiResponse<NetworkBulkFeeds> response = co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkFeedWithHttpInfo(new NetworkBulkFeedCreateParams(body), co.astrada.client.http.Idempotency.keyOr(null)));
         return new Response<NetworkBulkFeeds>(response.getStatusCode(), response.getHeaders(), response.getData());
     }
 
@@ -135,18 +139,47 @@ public final class NetworkBulkFeedsResource {
     public NetworkBulkFeeds create(NetworkBulkFeedCreateVisa body) {
         java.util.Objects.requireNonNull(body, "networkBulkFeeds().create: body is required");
         co.astrada.client.RequiredFields.check("CreateNetworkBulkFeed", body, "network");
-        return api.createNetworkBulkFeed(new NetworkBulkFeedCreateParams(body));
+        return co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkFeed(new NetworkBulkFeedCreateParams(body), co.astrada.client.http.Idempotency.keyOr(null)));
     }
 
     /**
-     * Same as {@link #create(NetworkBulkFeedCreateVisa)}, with the response's status and headers.
+     * Same as {@link #create(NetworkBulkFeedCreateVisa)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
      *
      * @param body The request body.
      */
     public Response<NetworkBulkFeeds> createWithResponse(NetworkBulkFeedCreateVisa body) {
         java.util.Objects.requireNonNull(body, "networkBulkFeeds().create: body is required");
         co.astrada.client.RequiredFields.check("CreateNetworkBulkFeed", body, "network");
-        ApiResponse<NetworkBulkFeeds> response = api.createNetworkBulkFeedWithHttpInfo(new NetworkBulkFeedCreateParams(body));
+        ApiResponse<NetworkBulkFeeds> response = co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkFeedWithHttpInfo(new NetworkBulkFeedCreateParams(body), co.astrada.client.http.Idempotency.keyOr(null)));
+        return new Response<NetworkBulkFeeds>(response.getStatusCode(), response.getHeaders(), response.getData());
+    }
+
+    /**
+     * Create network bulk feed
+     * <p>Registers a new feed for network bulk.
+     *
+     * @param request the call's parameters; build with CreateNetworkBulkFeedRequest.builder()
+     * @throws co.astrada.client.AstradaException if the call fails (a subclass names the case)
+     */
+    public NetworkBulkFeeds create(CreateNetworkBulkFeedRequest request) {
+        java.util.Objects.requireNonNull(request, "networkBulkFeeds().create: request is required");
+        co.astrada.client.RequiredFields.check("CreateNetworkBulkFeed", request.getBody(), "network");
+        return co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkFeed(request.getBody(), co.astrada.client.http.Idempotency.keyOr(request.getIdempotencyKey()))));
+    }
+
+    /**
+     * Same as {@link #create(CreateNetworkBulkFeedRequest)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
+     *
+     * @param request the call's parameters; build with CreateNetworkBulkFeedRequest.builder()
+     */
+    public Response<NetworkBulkFeeds> createWithResponse(CreateNetworkBulkFeedRequest request) {
+        java.util.Objects.requireNonNull(request, "networkBulkFeeds().create: request is required");
+        co.astrada.client.RequiredFields.check("CreateNetworkBulkFeed", request.getBody(), "network");
+        ApiResponse<NetworkBulkFeeds> response = co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> co.astrada.client.http.Idempotency.declared(() -> api.createNetworkBulkFeedWithHttpInfo(request.getBody(), co.astrada.client.http.Idempotency.keyOr(request.getIdempotencyKey()))));
         return new Response<NetworkBulkFeeds>(response.getStatusCode(), response.getHeaders(), response.getData());
     }
 

@@ -15,7 +15,7 @@ All URIs are relative to *https://api.astrada.co*
 
 <a id="createSubaccount"></a>
 # **createSubaccount**
-> Subaccount createSubaccount(subaccountCreateParams)
+> Subaccount createSubaccount(subaccountCreateParams, idempotencyKey)
 
 Create subaccount
 
@@ -43,8 +43,9 @@ public class Example {
         .build();
     SubaccountsApi api = new SubaccountsApi(client);
     SubaccountCreateParams subaccountCreateParams = new SubaccountCreateParams();
+    String idempotencyKey = null; // optional
     try {
-      Subaccount result = api.createSubaccount(subaccountCreateParams);
+      Subaccount result = api.createSubaccount(subaccountCreateParams, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
@@ -60,6 +61,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **subaccountCreateParams** | [**SubaccountCreateParams**](SubaccountCreateParams.md)|  | |
+| **idempotencyKey** | **String**| Optional. A unique value you choose for this create, so that sending the request again cannot create a second object. Use a new random UUID for each new create, and send the same key with the same body when you retry it.  For 24 hours after the first request, a request with the same key, method and path from the same account is not run again: it gets the first request&#39;s status and body, with the &#x60;Idempotent-Replayed: true&#x60; header. That includes a &#x60;4xx&#x60; answer, such as a &#x60;400&#x60; for a bad field: fix the body and send it with a new key. A first request that ended in a &#x60;429&#x60; or a &#x60;5xx&#x60; is not stored, so a retry runs the create again.  The same key with a different body answers &#x60;422&#x60; with code &#x60;IDEMPOTENCY_KEY_REUSED&#x60;. A retry that arrives while the first request is still running answers &#x60;409&#x60; with code &#x60;IDEMPOTENCY_KEY_IN_FLIGHT&#x60;; send it again after a second or two. After an attempt that got no answer (for example one that timed out), this &#x60;409&#x60; can last up to 60 seconds, until that attempt&#39;s lock on the key runs out.  At most 255 printable ASCII characters, without spaces; any other value answers &#x60;400&#x60; with code &#x60;IDEMPOTENCY_KEY_INVALID&#x60;. The backend SDKs send one on every create that lists this header and retry those creates with the same key. If Astrada cannot check the key, the request answers &#x60;503&#x60; without running; retry it with the same key.  | [optional] |
 
 ### Return type
 
@@ -77,11 +79,14 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | New subaccount created successfully. The body is the same effective read model &#x60;GET /subaccounts/{subaccountId}&#x60; returns (&#x60;enrollmentPolicy&#x60;, &#x60;bankLinkingPolicy&#x60;, &#x60;plaidEndCustomer&#x60; and &#x60;enforceIssuerCountry&#x60; resolved against the parent account, and &#x60;networkBlockedCards&#x60; resolved from the platform network configuration), not the raw create-time snapshot. Account-level and platform-level settings therefore appear here even though the new subaccount stores no value for them.  |  -  |
-| **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
+| **201** | New subaccount created successfully. The body is the same effective read model &#x60;GET /subaccounts/{subaccountId}&#x60; returns (&#x60;enrollmentPolicy&#x60;, &#x60;bankLinkingPolicy&#x60;, &#x60;plaidEndCustomer&#x60; and &#x60;enforceIssuerCountry&#x60; resolved against the parent account, and &#x60;networkBlockedCards&#x60; resolved from the platform network configuration), not the raw create-time snapshot. Account-level and platform-level settings therefore appear here even though the new subaccount stores no value for them.  |  * Idempotent-Replayed -  <br>  |
+| **400** | The request failed validation, or the &#x60;Idempotency-Key&#x60; header is not a valid key (code &#x60;IDEMPOTENCY_KEY_INVALID&#x60;).  |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
 | **403** | The token lacks a scope the call needs, or the request was refused (for example a card the subaccount does not accept); &#x60;errorCode&#x60; says which. |  -  |
+| **409** | A request with the same &#x60;Idempotency-Key&#x60; is still running. Nothing was done for this one. Send it again after a second or two.  |  -  |
+| **422** | The &#x60;Idempotency-Key&#x60; was already used, within the last 24 hours, for a request with a different body. Nothing was created. Use a new key for a new create.  |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
+| **503** | Service unavailable. The operation is temporarily disabled or a dependency failed; retry later. |  -  |
 
 <a id="getSubaccount"></a>
 # **getSubaccount**

@@ -28,6 +28,7 @@
 |---- | -----|
 | ENROLLMENT_LINKS_NOT_ENABLED | &quot;ENROLLMENT_LINKS_NOT_ENABLED&quot; |
 | CARD_ENROLLMENT_OFF | &quot;CARD_ENROLLMENT_OFF&quot; |
+| IDEMPOTENCY_KEY_IN_FLIGHT | &quot;IDEMPOTENCY_KEY_IN_FLIGHT&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 

@@ -12,9 +12,16 @@ import java.util.function.Supplier;
  * layer marks that request as declared ({@link #declared}); {@link RetryInterceptor} retries a
  * POST or PATCH only when it carries a key <em>and</em> that mark. A key added by hand to another
  * call (through the 2.x API classes, or an interceptor of your own) does not make it retried: the
- * API honours the key only on operations that declare it. No operation of the API declares the
- * header yet, so no request is marked and every POST and PATCH is sent once; this is here for when
- * the API declares it.
+ * API honours the key only on operations that declare it.
+ * <p>These operations take the {@code Idempotency-Key} header: {@code client.subaccounts().create},
+ * {@code client.enrollmentLinks().create}, {@code client.enrollmentLinks().createTeamLink},
+ * {@code client.networkBulkEnrollments().create},
+ * {@code client.networkBulkEnrollments().createConfirmation},
+ * {@code client.networkBulkFeeds().create} and {@code client.webhooks().create}. The SDK sends a
+ * new random key on each call to one of them and the same key on every retry of that call; pass
+ * your own with {@code .idempotencyKey(...)} on the call's request builder. For 24 hours, a request
+ * repeated with the same key gets the first request's status and body, with the
+ * {@code Idempotent-Replayed: true} header.
  */
 public final class Idempotency {
     /** The request tag type that marks a request whose operation declares {@code Idempotency-Key}. */

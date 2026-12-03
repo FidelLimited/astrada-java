@@ -184,7 +184,7 @@ Payload consists of the created transaction aggregate, links to its related enti
 }
 ```
 
-The `_embedded.messages[]` projection is included by default: one entry per correlated message, carrying its financial fields plus a per-message `superseded` marker (see the *Superseded messages* section below). If your integration cannot accept the `_embedded` projection, reach out to your Astrada Account Manager or [product@astrada.co](mailto:product@astrada.co) to have it disabled. Some accounts set up before July 2026 receive `transaction.created` and `transaction.updated` without `_embedded.messages[]`; ask your Astrada contact whether yours is one.
+The `_embedded.messages[]` projection is included by default: one entry per correlated message, carrying its financial fields plus a per-message `superseded` marker (see the *Superseded messages* section below). If your integration cannot accept the `_embedded` projection, reach out to your Astrada Account Manager or [support@astrada.co](mailto:support@astrada.co) to have it disabled. Some accounts set up before July 2026 receive `transaction.created` and `transaction.updated` without `_embedded.messages[]`; ask your Astrada contact whether yours is one.
 
 ## transaction.updated
 
@@ -284,11 +284,11 @@ Payload consists of the updated transaction aggregate, links to its related enti
 }
 ```
 
-The `_embedded.messages[]` projection is included by default: one entry per correlated message, carrying its financial fields plus a per-message `superseded` marker (see the *Superseded messages* section below). If your integration cannot accept the `_embedded` projection, reach out to your Astrada Account Manager or [product@astrada.co](mailto:product@astrada.co) to have it disabled. Some accounts set up before July 2026 receive `transaction.created` and `transaction.updated` without `_embedded.messages[]`; ask your Astrada contact whether yours is one.
+The `_embedded.messages[]` projection is included by default: one entry per correlated message, carrying its financial fields plus a per-message `superseded` marker (see the *Superseded messages* section below). If your integration cannot accept the `_embedded` projection, reach out to your Astrada Account Manager or [support@astrada.co](mailto:support@astrada.co) to have it disabled. Some accounts set up before July 2026 receive `transaction.created` and `transaction.updated` without `_embedded.messages[]`; ask your Astrada contact whether yours is one.
 
 ### Card subscription in transaction webhooks: `_embedded.cardSubscription`
 
-On request, `transaction.created` and `transaction.updated` can also carry the transaction's card subscription under `_embedded.cardSubscription`, the same object [GET Transaction](https://docs.astrada.co/reference/gettransaction) returns with `expand=cardSubscription`. It is off by default and enabled per account: reach out to your Astrada Account Manager or [product@astrada.co](mailto:product@astrada.co) to turn it on. Accounts that have not enabled it receive exactly the payload described above.
+On request, `transaction.created` and `transaction.updated` can also carry the transaction's card subscription under `_embedded.cardSubscription`, the same object [GET Transaction](https://docs.astrada.co/reference/gettransaction) returns with `expand=cardSubscription`. It is off by default and enabled per account: reach out to your Astrada Account Manager or [support@astrada.co](mailto:support@astrada.co) to turn it on. Accounts that have not enabled it receive exactly the payload described above.
 
 The embedded body is identical to [GET Card Subscription](https://docs.astrada.co/reference/getcardsubscription) (not itself expanded).
 
@@ -341,7 +341,7 @@ On request, `transaction.created` and `transaction.updated` can also carry the t
 
 Turning them on:
 
-- Each is off by default and enabled **separately** per account: reach out to your Astrada Account Manager or [product@astrada.co](mailto:product@astrada.co) to turn on either or both.
+- Each is off by default and enabled **separately** per account: reach out to your Astrada Account Manager or [support@astrada.co](mailto:support@astrada.co) to turn on either or both.
 - Because cardholder details are personal data, you can enable the card (and the card subscription) without the cardholder.
 - Accounts that have enabled neither receive exactly the payload described above.
 

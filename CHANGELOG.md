@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.0 (2026-12-03)
+
+- feat: update SDK from api-spec 65172ef8b76b
+
 ## 3.1.1 (2026-12-02)
 
 - Maintenance release.

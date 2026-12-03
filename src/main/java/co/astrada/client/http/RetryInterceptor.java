@@ -34,8 +34,17 @@ import okhttp3.Response;
  * the first result. A key added by hand to any other POST or PATCH does not make it retried. Such a request
  * is also retried after a 409 with code {@code IDEMPOTENCY_KEY_IN_FLIGHT} (the first request with
  * that key is still running). Every other POST or PATCH is sent once, since sending it again could
- * create or change something twice; no operation of the API declares the header yet, so today that
- * is every POST and PATCH. An interrupt during the wait before a retry stops the retries: it throws
+ * create or change something twice.
+ * These operations take the {@code Idempotency-Key} header: {@code client.subaccounts().create},
+ * {@code client.enrollmentLinks().create}, {@code client.enrollmentLinks().createTeamLink},
+ * {@code client.networkBulkEnrollments().create},
+ * {@code client.networkBulkEnrollments().createConfirmation},
+ * {@code client.networkBulkFeeds().create} and {@code client.webhooks().create}. The SDK sends a
+ * new random key on each call to one of them and the same key on every retry of that call; pass
+ * your own with {@code .idempotencyKey(...)} on the call's request builder. For 24 hours, a request
+ * repeated with the same key gets the first request's status and body, with the
+ * {@code Idempotent-Replayed: true} header.
+ * An interrupt during the wait before a retry stops the retries: it throws
  * {@link InterruptedIOException} with the thread's interrupt flag set again. The wait before a
  * retry is the response's {@code Retry-After} (seconds or an HTTP date) when it has one, otherwise
  * an exponential backoff with jitter (about 0.5, 1, 2 seconds and so on, at most 8). A {@code Retry-After} longer than
