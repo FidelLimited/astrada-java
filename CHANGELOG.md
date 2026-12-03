@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.1 (2026-12-02)
+
+- Maintenance release.
+
 ## 3.1.0 (2026-12-02)
 
 - feat: shared enum types, idempotency keys (3.1.0)

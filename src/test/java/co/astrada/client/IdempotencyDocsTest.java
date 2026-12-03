@@ -93,7 +93,9 @@ public class IdempotencyDocsTest {
 
     /**
      * The calls a text names after "These operations take the ... header:", sorted; empty when it
-     * has no such list. {@code quote} is how a name is quoted: {@code "`"} or {@code "{@code "}.
+     * has no such list. The names follow in the sentence ({@code a}, {@code b} and {@code c}.) or
+     * as a Markdown list, one {@code - } item each (the README). {@code quote} is how a name is
+     * quoted: {@code "`"} or {@code "{@code "}.
      */
     public static List<String> listed(String text, String quote) {
         String flat = flat(text);
@@ -103,10 +105,19 @@ public class IdempotencyDocsTest {
         }
         int colon = flat.indexOf("header: ", i);
         assertTrue(colon >= 0, "\"" + LIST_START + "\" with no \"header: \" after it: " + excerpt(flat, i));
-        int end = flat.indexOf(". ", colon);
-        assertTrue(end >= 0, "the list after \"" + LIST_START + "\" has no \". \" after it: " + excerpt(flat, i));
-        String names = flat.substring(colon + "header: ".length(), end);
         String close = quote.equals("`") ? "`" : "}";
+        String after = flat.substring(colon + "header: ".length());
+        String names;
+        if (after.startsWith("- ")) {
+            Matcher items = Pattern.compile("(- " + Pattern.quote(quote) + "[^`}]+" + Pattern.quote(close) + " ?)+")
+                    .matcher(after);
+            assertTrue(items.lookingAt(), "the list after \"" + LIST_START + "\" has no item: " + excerpt(flat, i));
+            names = items.group();
+        } else {
+            int end = flat.indexOf(". ", colon);
+            assertTrue(end >= 0, "the list after \"" + LIST_START + "\" has no \". \" after it: " + excerpt(flat, i));
+            names = flat.substring(colon + "header: ".length(), end);
+        }
         Matcher m = Pattern.compile(Pattern.quote(quote) + "([^`}]+)" + Pattern.quote(close)).matcher(names);
         TreeSet<String> out = new TreeSet<>();
         while (m.find()) {
@@ -146,6 +157,15 @@ public class IdempotencyDocsTest {
         assertTrue(noEnd.getMessage().contains("has no \". \" after it"), noEnd.getMessage());
         assertEquals(Arrays.asList("a", "b"),
                 listed("These operations take the {@code Idempotency-Key} header: {@code b} and {@code a}. More.", "{@code "));
+    }
+
+    @Test
+    void aMarkdownListEndsAtItsLastItem() {
+        String readme = "These operations take the `Idempotency-Key` header:\n\n- `b`\n- `a`\n\nThe SDK sends `c`. More.";
+        assertEquals(Arrays.asList("a", "b"), listed(readme, "`"));
+        AssertionFailedError empty = assertThrows(AssertionFailedError.class,
+                () -> listed("These operations take the `Idempotency-Key` header:\n\n- b\n", "`"));
+        assertTrue(empty.getMessage().contains("has no item"), empty.getMessage());
     }
 
     @Test
