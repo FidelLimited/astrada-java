@@ -869,6 +869,39 @@ For 24 hours, a request repeated with the same key gets the first request's stat
 `Idempotent-Replayed: true` header. The call's `...WithResponse` form returns a `Response` whose
 `isIdempotentReplayed()` says so.
 
+Do not wrap these creates in a retry loop of your own that sends a new key on each attempt: the SDK already retries
+them, and each new key is a new create to the API, so a create that already ran can be made a second time. If you
+retry them yourself, pass `.idempotencyKey(...)` and keep the same key across your retries.
+
+A `ConflictException` whose `getCode()` is `IDEMPOTENCY_KEY_IN_FLIGHT` after the SDK's retries means the first
+attempt with that key may still be running: after an attempt that got no answer, the API holds the key for up to 60
+seconds. Catch it and try again later with the same key:
+
+```java
+import co.astrada.client.ConflictException;
+import co.astrada.client.model.WebhookCreateParams;
+import co.astrada.client.resources.CreateWebhookRequest;
+import java.net.URI;
+import java.util.UUID;
+
+// One key per create: keep it with your own record of the create, so a later try sends it again.
+String webhookKey = UUID.randomUUID().toString();
+try {
+    client.webhooks().create(CreateWebhookRequest.builder()
+        .body(new WebhookCreateParams()
+            .url(URI.create("https://example.com/astrada/webhooks"))
+            .addEventTypesItem(WebhookCreateParams.EventTypesEnum.TRANSACTION_CREATED)
+            .subaccountId(subaccountId))
+        .idempotencyKey(webhookKey)
+        .build());
+} catch (ConflictException inFlight) {
+    if (!"IDEMPOTENCY_KEY_IN_FLIGHT".equals(inFlight.getCode())) {
+        throw inFlight;
+    }
+    // Still running: call create again later with webhookKey, not a new key.
+}
+```
+
 Any other POST or PATCH is sent once, so a create is never made twice: after a timeout or a 5xx on one, read the
 resource (or list it) before you send the create again. With a client from `Astrada.builder()`, OkHttp itself does
 not resend a POST or PATCH either, and does not follow a 307 or 308 for one.
