@@ -16,7 +16,7 @@ All URIs are relative to *https://api.astrada.co*
 
 <a id="createEnrollmentLink"></a>
 # **createEnrollmentLink**
-> EnrollmentLinkCreateResult createEnrollmentLink(enrollmentLinkCreateParams)
+> EnrollmentLinkCreateResult createEnrollmentLink(enrollmentLinkCreateParams, idempotencyKey)
 
 Create enrollment link
 
@@ -44,8 +44,9 @@ public class Example {
         .build();
     EnrollmentLinksApi api = new EnrollmentLinksApi(client);
     EnrollmentLinkCreateParams enrollmentLinkCreateParams = new EnrollmentLinkCreateParams();
+    String idempotencyKey = null; // optional
     try {
-      EnrollmentLinkCreateResult result = api.createEnrollmentLink(enrollmentLinkCreateParams);
+      EnrollmentLinkCreateResult result = api.createEnrollmentLink(enrollmentLinkCreateParams, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
@@ -61,6 +62,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **enrollmentLinkCreateParams** | [**EnrollmentLinkCreateParams**](EnrollmentLinkCreateParams.md)|  | |
+| **idempotencyKey** | **String**| Optional. A unique value you choose for this create, so that sending the request again cannot create a second object. Use a new random UUID for each new create, and send the same key with the same body when you retry it.  For 24 hours after the first request, a request with the same key, method and path from the same account is not run again: it gets the first request&#39;s status and body, with the &#x60;Idempotent-Replayed: true&#x60; header. That includes a &#x60;4xx&#x60; answer, such as a &#x60;400&#x60; for a bad field: fix the body and send it with a new key. A first request that ended in a &#x60;429&#x60; or a &#x60;5xx&#x60; is not stored, so a retry runs the create again.  The same key with a different body answers &#x60;422&#x60; with code &#x60;IDEMPOTENCY_KEY_REUSED&#x60;. A retry that arrives while the first request is still running answers &#x60;409&#x60; with code &#x60;IDEMPOTENCY_KEY_IN_FLIGHT&#x60;; send it again after a second or two. After an attempt that got no answer (for example one that timed out), this &#x60;409&#x60; can last up to 60 seconds, until that attempt&#39;s lock on the key runs out.  At most 255 printable ASCII characters, without spaces; any other value answers &#x60;400&#x60; with code &#x60;IDEMPOTENCY_KEY_INVALID&#x60;. The backend SDKs send one on every create that lists this header and retry those creates with the same key. If Astrada cannot check the key, the request answers &#x60;503&#x60; without running; retry it with the same key.  | [optional] |
 
 ### Return type
 
@@ -78,18 +80,20 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | The link, with its &#x60;url&#x60;. |  -  |
-| **400** | The body failed validation, and &#x60;errors&#x60; names the field. Or &#x60;organizationName&#x60; or &#x60;platformName&#x60; is a well-known brand name, with &#x60;code&#x60; &#x60;LINK_NAME_NOT_ALLOWED&#x60;.  |  -  |
+| **201** | The link, with its &#x60;url&#x60;. |  * Idempotent-Replayed -  <br>  |
+| **400** | The body failed validation, and &#x60;errors&#x60; names the field. Or &#x60;organizationName&#x60; or &#x60;platformName&#x60; is a well-known brand name, with &#x60;code&#x60; &#x60;LINK_NAME_NOT_ALLOWED&#x60;. Or the &#x60;Idempotency-Key&#x60; header is not a valid key, with &#x60;code&#x60; &#x60;IDEMPOTENCY_KEY_INVALID&#x60;.  |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
 | **403** | The token holds none of the scopes the route accepts, or it is an enrollment link session&#39;s token, which no scope lets manage links. A missing scope answers without a &#x60;code&#x60;. A link session token that holds an accepted scope answers with &#x60;code&#x60; &#x60;LINK_SESSION_FORBIDDEN&#x60;.  |  -  |
 | **404** | The subaccount is not one of your account&#39;s subaccounts. Nothing is created.  |  -  |
-| **409** | The link was not created, and nothing is stored. &#x60;code&#x60; says why:  - &#x60;ENROLLMENT_LINKS_NOT_ENABLED&#x60;: enrollment links are not enabled for the account.   Astrada enables them per account. - &#x60;CARD_ENROLLMENT_OFF&#x60;: card enrollment is off for the subaccount (its   &#x60;enrollmentPolicy.cardEnrollment&#x60; is &#x60;false&#x60;). The hosted page offers card enrollment   only, so a link would have nothing to enroll.  |  -  |
+| **409** | The link was not created, and nothing is stored. &#x60;code&#x60; says why:  - &#x60;ENROLLMENT_LINKS_NOT_ENABLED&#x60;: enrollment links are not enabled for the account.   Astrada enables them per account. - &#x60;CARD_ENROLLMENT_OFF&#x60;: card enrollment is off for the subaccount (its   &#x60;enrollmentPolicy.cardEnrollment&#x60; is &#x60;false&#x60;). The hosted page offers card enrollment   only, so a link would have nothing to enroll. - &#x60;IDEMPOTENCY_KEY_IN_FLIGHT&#x60;: a request with the same &#x60;Idempotency-Key&#x60; is still running.   Send it again after a second or two.  |  -  |
+| **422** | The &#x60;Idempotency-Key&#x60; was already used, within the last 24 hours, for a request with a different body. Nothing was created. Use a new key for a new create.  |  -  |
 | **429** | A rate limit was reached. The operation&#39;s description names its limits. Retry later.  |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
+| **503** | Service unavailable. The operation is temporarily disabled or a dependency failed; retry later. |  -  |
 
 <a id="createTeamLink"></a>
 # **createTeamLink**
-> TeamLink createTeamLink(subaccountId)
+> TeamLink createTeamLink(subaccountId, idempotencyKey)
 
 Create team link
 
@@ -117,8 +121,9 @@ public class Example {
         .build();
     EnrollmentLinksApi api = new EnrollmentLinksApi(client);
     UUID subaccountId = UUID.fromString("24c4f90d-ab3b-4f6e-8a1d-d251a4fcf34c");
+    String idempotencyKey = null; // optional
     try {
-      TeamLink result = api.createTeamLink(subaccountId);
+      TeamLink result = api.createTeamLink(subaccountId, idempotencyKey);
       System.out.println(result);
     } catch (ApiException e) {
       // getStatus() is the HTTP status (0 if no response arrived); getMessage() has the title,
@@ -134,6 +139,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **subaccountId** | **UUID**|  | |
+| **idempotencyKey** | **String**| Optional. A unique value you choose for this create, so that sending the request again cannot create a second object. Use a new random UUID for each new create, and send the same key with the same body when you retry it.  For 24 hours after the first request, a request with the same key, method and path from the same account is not run again: it gets the first request&#39;s status and body, with the &#x60;Idempotent-Replayed: true&#x60; header. That includes a &#x60;4xx&#x60; answer, such as a &#x60;400&#x60; for a bad field: fix the body and send it with a new key. A first request that ended in a &#x60;429&#x60; or a &#x60;5xx&#x60; is not stored, so a retry runs the create again.  The same key with a different body answers &#x60;422&#x60; with code &#x60;IDEMPOTENCY_KEY_REUSED&#x60;. A retry that arrives while the first request is still running answers &#x60;409&#x60; with code &#x60;IDEMPOTENCY_KEY_IN_FLIGHT&#x60;; send it again after a second or two. After an attempt that got no answer (for example one that timed out), this &#x60;409&#x60; can last up to 60 seconds, until that attempt&#39;s lock on the key runs out.  At most 255 printable ASCII characters, without spaces; any other value answers &#x60;400&#x60; with code &#x60;IDEMPOTENCY_KEY_INVALID&#x60;. The backend SDKs send one on every create that lists this header and retry those creates with the same key. If Astrada cannot check the key, the request answers &#x60;503&#x60; without running; retry it with the same key.  | [optional] |
 
 ### Return type
 
@@ -151,14 +157,16 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | The team link. |  -  |
-| **400** | The server cannot or will not process the request due to something that is perceived to be a client error |  -  |
+| **201** | The team link. |  * Idempotent-Replayed -  <br>  |
+| **400** | The request failed validation, or the &#x60;Idempotency-Key&#x60; header is not a valid key (code &#x60;IDEMPOTENCY_KEY_INVALID&#x60;).  |  -  |
 | **401** | Authentication credentials were either missing or incorrect |  -  |
 | **403** | The token holds none of the scopes the route accepts, or it is an enrollment link session&#39;s token, which no scope lets manage links. A missing scope answers without a &#x60;code&#x60;. A link session token that holds an accepted scope answers with &#x60;code&#x60; &#x60;LINK_SESSION_FORBIDDEN&#x60;.  |  -  |
 | **404** | The subaccount is not one of your account&#39;s subaccounts. Nothing is created.  |  -  |
-| **409** | The link was not created, and nothing is stored. &#x60;code&#x60; says why:  - &#x60;ENROLLMENT_LINKS_NOT_ENABLED&#x60;: enrollment links are not enabled for the account.   Astrada enables them per account. - &#x60;CARD_ENROLLMENT_OFF&#x60;: card enrollment is off for the subaccount (its   &#x60;enrollmentPolicy.cardEnrollment&#x60; is &#x60;false&#x60;). The hosted page offers card enrollment   only, so a link would have nothing to enroll.  |  -  |
+| **409** | The link was not created, and nothing is stored. &#x60;code&#x60; says why:  - &#x60;ENROLLMENT_LINKS_NOT_ENABLED&#x60;: enrollment links are not enabled for the account.   Astrada enables them per account. - &#x60;CARD_ENROLLMENT_OFF&#x60;: card enrollment is off for the subaccount (its   &#x60;enrollmentPolicy.cardEnrollment&#x60; is &#x60;false&#x60;). The hosted page offers card enrollment   only, so a link would have nothing to enroll. - &#x60;IDEMPOTENCY_KEY_IN_FLIGHT&#x60;: a request with the same &#x60;Idempotency-Key&#x60; is still running.   Send it again after a second or two.  |  -  |
+| **422** | The &#x60;Idempotency-Key&#x60; was already used, within the last 24 hours, for a request with a different body. Nothing was created. Use a new key for a new create.  |  -  |
 | **429** | A rate limit was reached. The operation&#39;s description names its limits. Retry later.  |  -  |
 | **500** | The server encountered an unexpected condition that prevented it from fulfilling the request |  -  |
+| **503** | Service unavailable. The operation is temporarily disabled or a dependency failed; retry later. |  -  |
 
 <a id="getEnrollmentLink"></a>
 # **getEnrollmentLink**

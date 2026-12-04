@@ -17,7 +17,7 @@ data through the generic request method, it passes through your server and your 
 [Authentication](https://docs.astrada.co/docs/authentication) ·
 [API reference](https://docs.astrada.co/reference)
 
-Questions: developer@astrada.co. Bugs and feature requests: [GitHub issues](https://github.com/FidelLimited/astrada-java/issues).
+Questions: support@astrada.co. Bugs and feature requests: [GitHub issues](https://github.com/FidelLimited/astrada-java/issues).
 Security problems: report them privately as [SECURITY.md](https://github.com/FidelLimited/astrada-java/blob/main/SECURITY.md) explains.
 
 The reference for every class and method is on the [reference site](https://fidellimited.github.io/astrada-java/)
@@ -845,15 +845,66 @@ Catch `AstradaException` to handle it with every other error.
 | any request after a 401 | once: the SDK logs in again and sends the request again |
 | a refused login (wrong secret or account) | no |
 | a read timeout | no |
-| a POST or PATCH | no (apart from the resend after a 401): it is sent once, so a create is never made twice |
+| a POST or PATCH | no (apart from the resend after a 401), except the creates that take the `Idempotency-Key` header: `client.subaccounts().create`, `client.enrollmentLinks().create`, `client.enrollmentLinks().createTeamLink`, `client.networkBulkEnrollments().create`, `client.networkBulkEnrollments().createConfirmation`, `client.networkBulkFeeds().create` and `client.webhooks().create`. Those are retried like a GET (see "After a failed create") |
 | the sandbox deletes | no (see "Clear test data in the sandbox") |
 
 **Waits.** A `Retry-After` header sets the wait instead of the backoff (up to 60 seconds; a longer one is returned
 to you as the error).
 
-**After a failed create.** After a timeout or a 5xx on a POST or PATCH, read the resource (or list it) before you
-send the create again. With a client from `Astrada.builder()`, OkHttp itself does not resend a POST or PATCH
-either, and does not follow a 307 or 308 for one.
+**After a failed create.** These operations take the `Idempotency-Key` header:
+
+- `client.subaccounts().create`
+- `client.enrollmentLinks().create`
+- `client.enrollmentLinks().createTeamLink`
+- `client.networkBulkEnrollments().create`
+- `client.networkBulkEnrollments().createConfirmation`
+- `client.networkBulkFeeds().create`
+- `client.webhooks().create`
+
+The SDK sends a new random key on each call to one of them and the same key on every retry of that call, so they
+are retried like a GET, and also after a 409 with code `IDEMPOTENCY_KEY_IN_FLIGHT`. Pass your own key with
+`.idempotencyKey(...)` on the call's request builder.
+
+For 24 hours, a request repeated with the same key gets the first request's status and body, with the
+`Idempotent-Replayed: true` header. The call's `...WithResponse` form returns a `Response` whose
+`isIdempotentReplayed()` says so.
+
+Do not wrap these creates in a retry loop of your own that sends a new key on each attempt: the SDK already retries
+them, and each new key is a new create to the API, so a create that already ran can be made a second time. If you
+retry them yourself, pass `.idempotencyKey(...)` and keep the same key across your retries.
+
+A `ConflictException` whose `getCode()` is `IDEMPOTENCY_KEY_IN_FLIGHT` after the SDK's retries means the first
+attempt with that key may still be running: after an attempt that got no answer, the API holds the key for up to 60
+seconds. Catch it and try again later with the same key:
+
+```java
+import co.astrada.client.ConflictException;
+import co.astrada.client.model.WebhookCreateParams;
+import co.astrada.client.resources.CreateWebhookRequest;
+import java.net.URI;
+import java.util.UUID;
+
+// One key per create: keep it with your own record of the create, so a later try sends it again.
+String webhookKey = UUID.randomUUID().toString();
+try {
+    client.webhooks().create(CreateWebhookRequest.builder()
+        .body(new WebhookCreateParams()
+            .url(URI.create("https://example.com/astrada/webhooks"))
+            .addEventTypesItem(WebhookCreateParams.EventTypesEnum.TRANSACTION_CREATED)
+            .subaccountId(subaccountId))
+        .idempotencyKey(webhookKey)
+        .build());
+} catch (ConflictException inFlight) {
+    if (!"IDEMPOTENCY_KEY_IN_FLIGHT".equals(inFlight.getCode())) {
+        throw inFlight;
+    }
+    // Still running: call create again later with webhookKey, not a new key.
+}
+```
+
+Any other POST or PATCH is sent once, so a create is never made twice: after a timeout or a 5xx on one, read the
+resource (or list it) before you send the create again. With a client from `Astrada.builder()`, OkHttp itself does
+not resend a POST or PATCH either, and does not follow a 307 or 308 for one.
 
 **Timeouts** default to 10 seconds to connect and 30 seconds to read or write.
 
@@ -986,7 +1037,7 @@ Client method | HTTP request | Description
 ------------- | ------------- | -------------
 `client.subaccounts().list()`<br>`list(ListSubaccountsRequest)`<br>`listAll(ListSubaccountsRequest)`<br>`listAll()` | **GET** /subaccounts | List subaccounts
 `client.subaccounts().get(UUID subaccountId)` | **GET** /subaccounts/{subaccountId} | Retrieve subaccount
-`client.subaccounts().create(SubaccountCreateParams)` | **POST** /subaccounts | Create subaccount
+`client.subaccounts().create(SubaccountCreateParams)`<br>`create(CreateSubaccountRequest)` | **POST** /subaccounts | Create subaccount
 `client.subaccounts().update(UUID subaccountId, SubaccountUpdateParams)` | **PATCH** /subaccounts/{subaccountId} | Update subaccount configurations
 `client.cards().list()`<br>`list(ListCardsRequest)`<br>`listAll(ListCardsRequest)`<br>`listAll()` | **GET** /cards | List cards
 `client.cards().get(UUID cardId)`<br>`get(GetCardRequest)` | **GET** /cards/{cardId} | Retrieve card
@@ -1000,18 +1051,18 @@ Client method | HTTP request | Description
 `client.cardVerifications().unlock(CardVerificationUnlockParams)` | **POST** /card-verifications/unlock | Unlock a card's verification attempt lockout
 `client.enrollmentLinks().list(ListEnrollmentLinksRequest)`<br>`listAll(ListEnrollmentLinksRequest)` | **GET** /enrollment-links | List enrollment links
 `client.enrollmentLinks().get(UUID linkId)` | **GET** /enrollment-links/{linkId} | Retrieve enrollment link
-`client.enrollmentLinks().create(EnrollmentLinkCreateParams)` | **POST** /enrollment-links | Create enrollment link
+`client.enrollmentLinks().create(EnrollmentLinkCreateParams)`<br>`create(CreateEnrollmentLinkRequest)` | **POST** /enrollment-links | Create enrollment link
 `client.enrollmentLinks().revoke(UUID linkId)` | **POST** /enrollment-links/{linkId}/revoke | Revoke enrollment link
-`client.enrollmentLinks().createTeamLink(UUID subaccountId)` | **POST** /subaccounts/{subaccountId}/team-link | Create team link
+`client.enrollmentLinks().createTeamLink(UUID subaccountId)`<br>`createTeamLink(CreateTeamLinkRequest)` | **POST** /subaccounts/{subaccountId}/team-link | Create team link
 `client.enrollmentMethods().get(EnrollmentMethodsParams)` | **POST** /enrollment-methods | List the available enrollment methods given a card BIN
 `client.binLookup().lookup(String bin)` | **GET** /bin-lookup | Lookup card information by BIN
-`client.networkBulkEnrollments().create(NetworkBulkEnrollmentCreateParams)` | **POST** /network-bulk-enrollments | Create network bulk enrollment
+`client.networkBulkEnrollments().create(NetworkBulkEnrollmentCreateParams)`<br>`create(CreateNetworkBulkEnrollmentRequest)` | **POST** /network-bulk-enrollments | Create network bulk enrollment
 `client.networkBulkEnrollments().get(UUID networkBulkEnrollmentId)` | **GET** /network-bulk-enrollments/{networkBulkEnrollmentId} | Retrieve a network bulk enrollment
 `client.networkBulkEnrollments().getOpen(GetOpenNetworkBulkEnrollmentRequest)` | **GET** /network-bulk-enrollments/open | Check for an open network bulk enrollment
-`client.networkBulkEnrollments().createConfirmation(NetworkBulkConfirmationCreateParams)` | **POST** /network-bulk-confirmations | Create network bulk confirmation
+`client.networkBulkEnrollments().createConfirmation(NetworkBulkConfirmationCreateParams)`<br>`createConfirmation(CreateNetworkBulkConfirmationRequest)` | **POST** /network-bulk-confirmations | Create network bulk confirmation
 `client.networkBulkFeeds().list()`<br>`list(ListNetworkBulkFeedsRequest)`<br>`listAll(ListNetworkBulkFeedsRequest)`<br>`listAll()` | **GET** /network-bulk-feeds | List network bulk feed
 `client.networkBulkFeeds().get(UUID networkBulkFeedId)` | **GET** /network-bulk-feeds/{networkBulkFeedId} | Retrieve a network bulk feed
-`client.networkBulkFeeds().create(NetworkBulkFeedCreateAmex)`<br>`create(NetworkBulkFeedCreateMastercard)`<br>`create(NetworkBulkFeedCreateVisa)` | **POST** /network-bulk-feeds | Create network bulk feed
+`client.networkBulkFeeds().create(NetworkBulkFeedCreateAmex)`<br>`create(NetworkBulkFeedCreateMastercard)`<br>`create(NetworkBulkFeedCreateVisa)`<br>`create(CreateNetworkBulkFeedRequest)` | **POST** /network-bulk-feeds | Create network bulk feed
 `client.networkBulkFeeds().update(UUID networkBulkFeedId, NetworkBulkFeedUpdateParams)` | **PATCH** /network-bulk-feeds/{networkBulkFeedId} | Update a network bulk feed
 `client.transactions().list()`<br>`list(ListTransactionsRequest)`<br>`listAll(ListTransactionsRequest)`<br>`listAll()` | **GET** /transactions | List transactions
 `client.transactions().get(UUID transactionId)`<br>`get(GetTransactionRequest)` | **GET** /transactions/{transactionId} | Retrieve transaction
@@ -1021,7 +1072,7 @@ Client method | HTTP request | Description
 `client.transactionMatches().get(UUID subaccountId, UUID transactionMatchId)` | **GET** /transaction-matches/{subaccountId}/{transactionMatchId} | Retrieve transaction match
 `client.webhooks().list()`<br>`list(ListWebhooksRequest)`<br>`listAll(ListWebhooksRequest)`<br>`listAll()` | **GET** /webhooks | List webhooks
 `client.webhooks().get(UUID webhookId)` | **GET** /webhooks/{webhookId} | Retrieve webhook
-`client.webhooks().create(WebhookCreateParams)` | **POST** /webhooks | Create webhook
+`client.webhooks().create(WebhookCreateParams)`<br>`create(CreateWebhookRequest)` | **POST** /webhooks | Create webhook
 `client.webhooks().update(UUID webhookId, WebhookUpdateParams)` | **PATCH** /webhooks/{webhookId} | Update webhook
 `client.webhooks().delete(UUID webhookId)` | **DELETE** /webhooks/{webhookId} | Delete webhook
 `client.bankLinks().list()`<br>`list(ListBankLinksRequest)`<br>`listAll(ListBankLinksRequest)`<br>`listAll()` | **GET** /bank-links | List bank links
@@ -1238,6 +1289,7 @@ Class | Method | HTTP request | Description
  - [ConsentPolicy](docs/ConsentPolicy.md)
  - [ConsentPolicyMode](docs/ConsentPolicyMode.md)
  - [Country](docs/Country.md)
+ - [CreateConflictProblem](docs/CreateConflictProblem.md)
  - [CreateSubaccountConfigurations](docs/CreateSubaccountConfigurations.md)
  - [CreateSubaccountConfigurationsAMEX](docs/CreateSubaccountConfigurationsAMEX.md)
  - [CreateSubaccountConfigurationsAMEXBulkEnrollment](docs/CreateSubaccountConfigurationsAMEXBulkEnrollment.md)
@@ -1256,6 +1308,7 @@ Class | Method | HTTP request | Description
  - [EnrollmentLinkCreateParams](docs/EnrollmentLinkCreateParams.md)
  - [EnrollmentLinkCreateResult](docs/EnrollmentLinkCreateResult.md)
  - [EnrollmentLinkCreateValidationProblem](docs/EnrollmentLinkCreateValidationProblem.md)
+ - [EnrollmentLinkCreateValidationProblemCode](docs/EnrollmentLinkCreateValidationProblemCode.md)
  - [EnrollmentLinkCreatedBy](docs/EnrollmentLinkCreatedBy.md)
  - [EnrollmentLinkCreatedVia](docs/EnrollmentLinkCreatedVia.md)
  - [EnrollmentLinkDetail](docs/EnrollmentLinkDetail.md)
@@ -1286,6 +1339,9 @@ Class | Method | HTTP request | Description
  - [FailureReasonCategory](docs/FailureReasonCategory.md)
  - [FineGrainedError](docs/FineGrainedError.md)
  - [FundingType](docs/FundingType.md)
+ - [IdempotencyProblem](docs/IdempotencyProblem.md)
+ - [IdempotencyProblemCode](docs/IdempotencyProblemCode.md)
+ - [IdempotentCreateValidationProblem](docs/IdempotentCreateValidationProblem.md)
  - [InstitutionRefreshInterval](docs/InstitutionRefreshInterval.md)
  - [IssuerRegion](docs/IssuerRegion.md)
  - [Link](docs/Link.md)

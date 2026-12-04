@@ -40,8 +40,8 @@
 | AUTH_ADVC | &quot;AUTH_ADVC&quot; |
 | AUTH_REQU | &quot;AUTH_REQU&quot; |
 | FINL_ADVC | &quot;FINL_ADVC&quot; |
-| CBCK_ADVC | &quot;CBCK_ADVC&quot; |
 | FINL_REQU | &quot;FINL_REQU&quot; |
+| CBCK_ADVC | &quot;CBCK_ADVC&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 

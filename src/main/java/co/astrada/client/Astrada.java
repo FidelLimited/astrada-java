@@ -129,8 +129,18 @@ public final class Astrada {
          * How many times to retry a GET, HEAD, PUT, DELETE or OPTIONS request that got a 408, a 429
          * or a 5xx response or failed to connect (default 2; 0 turns retries off). A POST or PATCH
          * is retried only when it carries an {@code Idempotency-Key} and its operation declares that
-         * header; no operation of the API declares it yet, so today every POST and PATCH is sent
-         * once. See {@link RetryInterceptor}.
+         * header.
+         * These operations take the {@code Idempotency-Key} header:
+         * {@code client.subaccounts().create}, {@code client.enrollmentLinks().create},
+         * {@code client.enrollmentLinks().createTeamLink},
+         * {@code client.networkBulkEnrollments().create},
+         * {@code client.networkBulkEnrollments().createConfirmation},
+         * {@code client.networkBulkFeeds().create} and {@code client.webhooks().create}. The SDK
+         * sends a new random key on each call to one of them and the same key on every retry of
+         * that call; pass your own with {@code .idempotencyKey(...)} on the call's request builder.
+         * For 24 hours, a request repeated with the same key gets the first request's status and
+         * body, with the {@code Idempotent-Replayed: true} header.
+         * See {@link RetryInterceptor}.
          */
         public Builder maxRetries(int maxRetries) {
             if (maxRetries < 0) {

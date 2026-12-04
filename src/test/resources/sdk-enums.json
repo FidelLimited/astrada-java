@@ -1806,7 +1806,8 @@
       ],
       "values": [
         "ENROLLMENT_LINKS_NOT_ENABLED",
-        "CARD_ENROLLMENT_OFF"
+        "CARD_ENROLLMENT_OFF",
+        "IDEMPOTENCY_KEY_IN_FLIGHT"
       ],
       "members": [
         {
@@ -1816,6 +1817,10 @@
         {
           "name": "CARD_ENROLLMENT_OFF",
           "value": "CARD_ENROLLMENT_OFF"
+        },
+        {
+          "name": "IDEMPOTENCY_KEY_IN_FLIGHT",
+          "value": "IDEMPOTENCY_KEY_IN_FLIGHT"
         }
       ],
       "sites": [
@@ -1856,6 +1861,35 @@
       "sites": [
         {
           "pointer": "#/components/schemas/enrollment-link-createdBy/properties/via",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EnrollmentLinkCreateValidationProblemCode",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "LINK_NAME_NOT_ALLOWED",
+        "IDEMPOTENCY_KEY_INVALID"
+      ],
+      "members": [
+        {
+          "name": "LINK_NAME_NOT_ALLOWED",
+          "value": "LINK_NAME_NOT_ALLOWED"
+        },
+        {
+          "name": "IDEMPOTENCY_KEY_INVALID",
+          "value": "IDEMPOTENCY_KEY_INVALID"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/enrollment-link-create-validation-problem/properties/code",
           "bundles": [
             "public"
           ]
@@ -2511,6 +2545,40 @@
       ]
     },
     {
+      "name": "IdempotencyProblemCode",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "IDEMPOTENCY_KEY_INVALID",
+        "IDEMPOTENCY_KEY_IN_FLIGHT",
+        "IDEMPOTENCY_KEY_REUSED"
+      ],
+      "members": [
+        {
+          "name": "IDEMPOTENCY_KEY_INVALID",
+          "value": "IDEMPOTENCY_KEY_INVALID"
+        },
+        {
+          "name": "IDEMPOTENCY_KEY_IN_FLIGHT",
+          "value": "IDEMPOTENCY_KEY_IN_FLIGHT"
+        },
+        {
+          "name": "IDEMPOTENCY_KEY_REUSED",
+          "value": "IDEMPOTENCY_KEY_REUSED"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/idempotency-problem/properties/code",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
       "name": "InstitutionRefreshInterval",
       "description": "Whether the provider is refreshing this bank on schedule (`NORMAL`), late (`DELAYED`) or not at all (`STOPPED`).",
       "nullable": true,
@@ -2628,7 +2696,8 @@
           "name": "CBCK_ADVC",
           "value": "CBCK_ADVC",
           "deprecated": true,
-          "reason": "never sent: chargeback advice is acknowledged and not delivered (SHIP-1255)"
+          "reason": "never sent: chargeback advice is acknowledged and not delivered (SHIP-1255)",
+          "inSpec": false
         },
         {
           "name": "FINL_REQU",

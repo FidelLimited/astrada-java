@@ -4,7 +4,7 @@
     "title": "Astrada API",
     "version": "2024-02-28",
     "contact": {
-      "email": "developer@astrada.co"
+      "email": "support@astrada.co"
     },
     "description": "Welcome to our API Reference. 👋\n"
   },
@@ -1510,9 +1510,19 @@
             }
           }
         },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/idempotency-key"
+          }
+        ],
         "responses": {
           "201": {
             "description": "The link, with its `url`.",
+            "headers": {
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent-replayed"
+              }
+            },
             "content": {
               "application/hal+json": {
                 "schema": {
@@ -1527,7 +1537,7 @@
             }
           },
           "400": {
-            "description": "The body failed validation, and `errors` names the field. Or `organizationName` or\n`platformName` is a well-known brand name, with `code` `LINK_NAME_NOT_ALLOWED`.\n",
+            "description": "The body failed validation, and `errors` names the field. Or `organizationName` or\n`platformName` is a well-known brand name, with `code` `LINK_NAME_NOT_ALLOWED`. Or the\n`Idempotency-Key` header is not a valid key, with `code` `IDEMPOTENCY_KEY_INVALID`.\n",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -1546,6 +1556,9 @@
                       "detail": "That platform name is not allowed.",
                       "code": "LINK_NAME_NOT_ALLOWED"
                     }
+                  },
+                  "Idempotency key invalid": {
+                    "$ref": "#/components/examples/idempotency-key-invalid"
                   }
                 }
               }
@@ -1563,13 +1576,20 @@
           "409": {
             "$ref": "#/components/responses/enrollment_link_conflict"
           },
+          "422": {
+            "$ref": "#/components/responses/idempotency-key-reused"
+          },
           "429": {
             "$ref": "#/components/responses/enrollment_link_rate_limited"
           },
           "500": {
             "$ref": "#/components/responses/server-error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service-unavailable"
           }
-        }
+        },
+        "x-astrada-idempotency-key-overloads": true
       },
       "get": {
         "tags": [
@@ -1847,9 +1867,19 @@
             }
           }
         },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/idempotency-key"
+          }
+        ],
         "responses": {
           "201": {
             "description": "Resource created",
+            "headers": {
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent-replayed"
+              }
+            },
             "content": {
               "application/hal+json": {
                 "schema": {
@@ -1864,7 +1894,7 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/bad-request"
+            "$ref": "#/components/responses/idempotent-create-bad-request"
           },
           "401": {
             "$ref": "#/components/responses/unauthorized"
@@ -1873,23 +1903,41 @@
             "$ref": "#/components/responses/forbidden"
           },
           "409": {
-            "description": "The network bulk feed already exists.",
+            "description": "The network bulk feed already exists, or a request with the same `Idempotency-Key` is\nstill running (code `IDEMPOTENCY_KEY_IN_FLIGHT`; send it again after a second or two).\n",
             "content": {
               "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/conflict"
+                  "$ref": "#/components/schemas/create-conflict-problem"
                 },
-                "example": {
-                  "title": "Conflict",
-                  "detail": "The network bulk feed already exists"
+                "examples": {
+                  "Feed already exists": {
+                    "value": {
+                      "title": "Conflict",
+                      "detail": "The network bulk feed already exists"
+                    }
+                  },
+                  "Idempotency key in flight": {
+                    "value": {
+                      "title": "Conflict",
+                      "detail": "A request with this Idempotency-Key is still in progress. Retry after it completes.",
+                      "code": "IDEMPOTENCY_KEY_IN_FLIGHT"
+                    }
+                  }
                 }
               }
             }
           },
+          "422": {
+            "$ref": "#/components/responses/idempotency-key-reused"
+          },
           "500": {
             "$ref": "#/components/responses/server-error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service-unavailable"
           }
-        }
+        },
+        "x-astrada-idempotency-key-overloads": true
       },
       "get": {
         "parameters": [
@@ -2248,9 +2296,19 @@
             }
           }
         },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/idempotency-key"
+          }
+        ],
         "responses": {
           "200": {
             "description": "A stored kickoff, returned unchanged, in one of two shapes:\n\n- An enrollment with this `requestId` already exists: the full enrollment, as your\n  request wrote it.\n- The program already has an open kickoff that another request wrote: its summary,\n  marked `alreadyOpen: true`, with the `requestId` this request sent (`null` when it\n  sent none) and only the `self` link. Names, emails, bank contact, `binInfo`, consent\n  and outreach are left out.\n",
+            "headers": {
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent-replayed"
+              }
+            },
             "content": {
               "application/hal+json": {
                 "schema": {
@@ -2269,6 +2327,11 @@
           },
           "201": {
             "description": "Resource created. The program had no open kickoff, so this request wrote one.",
+            "headers": {
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent-replayed"
+              }
+            },
             "content": {
               "application/hal+json": {
                 "schema": {
@@ -2286,7 +2349,7 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/bad-request"
+            "$ref": "#/components/responses/idempotent-create-bad-request"
           },
           "401": {
             "$ref": "#/components/responses/unauthorized"
@@ -2294,10 +2357,20 @@
           "403": {
             "$ref": "#/components/responses/forbidden"
           },
+          "409": {
+            "$ref": "#/components/responses/idempotency-key-in-flight"
+          },
+          "422": {
+            "$ref": "#/components/responses/idempotency-key-reused"
+          },
           "500": {
             "$ref": "#/components/responses/server-error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service-unavailable"
           }
-        }
+        },
+        "x-astrada-idempotency-key-overloads": true
       }
     },
     "/network-bulk-enrollments/open": {
@@ -2509,9 +2582,19 @@
             }
           }
         },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/idempotency-key"
+          }
+        ],
         "responses": {
           "200": {
             "description": "A stored confirmation request, returned unchanged, in one of two shapes:\n\n- A confirmation with this `requestId` already exists: the full confirmation, as your\n  request wrote it.\n- The program already has an open request that another request wrote: its summary,\n  marked `alreadyOpen: true`, with the `requestId` this request sent. Names, emails,\n  bank contact, `binInfo` and `grade` are left out.\n\nBoth are plain JSON with no `_links`.\n",
+            "headers": {
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent-replayed"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -2530,6 +2613,11 @@
           },
           "201": {
             "description": "Resource created. The program had no open request, so this request wrote one. Served as plain JSON rather than HAL, since a confirmation has no GET and so carries no `_links`.",
+            "headers": {
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent-replayed"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -2547,7 +2635,7 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/bad-request"
+            "$ref": "#/components/responses/idempotent-create-bad-request"
           },
           "401": {
             "$ref": "#/components/responses/unauthorized"
@@ -2555,10 +2643,20 @@
           "403": {
             "$ref": "#/components/responses/forbidden"
           },
+          "409": {
+            "$ref": "#/components/responses/idempotency-key-in-flight"
+          },
+          "422": {
+            "$ref": "#/components/responses/idempotency-key-reused"
+          },
           "500": {
             "$ref": "#/components/responses/server-error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service-unavailable"
           }
-        }
+        },
+        "x-astrada-idempotency-key-overloads": true
       }
     },
     "/subaccounts/{subaccountId}": {
@@ -2761,9 +2859,19 @@
         "summary": "Create team link",
         "description": "Creates a team link for the subaccount: the route for the SDK's \"Invite your team\"\nending, which calls it with the SDK token's `card-subscriptions:write`. An API client\nmay call it with `subaccounts:write`. No body.\n\n`_links.team-link` on `GET /subaccounts/{subaccountId}` points here when the route is\navailable to the caller.\n\nThe link has the team defaults: it expires after 14 days and allows 50 session starts.\nThe response holds only what the SDK screen shows, and is sent with\n`Cache-Control: no-store`. Every call makes a new link. A new link does not revoke an\nolder one: each link ends at its own expiry, when its session starts are used up, or\nwhen it is revoked. Revoke a link you no longer want shared with\n`POST /enrollment-links/{linkId}/revoke`.\n\nRefusals carry a `code`:\n\n- `403` `LINK_SESSION_FORBIDDEN`: the token is an enrollment link session's. It holds\n  `card-subscriptions:write` too, but cannot make links.\n- `404` `SUBACCOUNT_NOT_FOUND`: the subaccount is not one of your account's.\n- `409` `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for your\n  account.\n- `409` `CARD_ENROLLMENT_OFF`: card enrollment is off for the subaccount (its\n  `enrollmentPolicy.cardEnrollment` is `false`). The hosted page offers card enrollment\n  only, so a link would have nothing to enroll. This check runs before the daily limits\n  are counted, so a refused request does not use them up.\n- `429` `RATE_LIMITED`: 20 links were made here for the subaccount today (UTC), or your\n  account has created 2,000 links today.\n\nA link made before card enrollment was turned off starts no session while card\nenrollment stays off: `POST /enrollment-link-sessions/preview` and\n`POST /enrollment-link-sessions` answer `409` `CARD_ENROLLMENT_OFF`, and no start is\ncounted.\n",
         "operationId": "CreateTeamLink",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/idempotency-key"
+          }
+        ],
         "responses": {
           "201": {
             "description": "The team link.",
+            "headers": {
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent-replayed"
+              }
+            },
             "content": {
               "application/hal+json": {
                 "schema": {
@@ -2783,7 +2891,7 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/bad-request"
+            "$ref": "#/components/responses/idempotent-create-bad-request"
           },
           "401": {
             "$ref": "#/components/responses/unauthorized"
@@ -2797,13 +2905,20 @@
           "409": {
             "$ref": "#/components/responses/enrollment_link_conflict"
           },
+          "422": {
+            "$ref": "#/components/responses/idempotency-key-reused"
+          },
           "429": {
             "$ref": "#/components/responses/enrollment_link_rate_limited"
           },
           "500": {
             "$ref": "#/components/responses/server-error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service-unavailable"
           }
-        }
+        },
+        "x-astrada-idempotency-key-overloads": true
       }
     },
     "/subaccounts": {
@@ -3051,9 +3166,19 @@
             }
           }
         },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/idempotency-key"
+          }
+        ],
         "responses": {
           "201": {
             "description": "New subaccount created successfully. The body is the same effective read model\n`GET /subaccounts/{subaccountId}` returns (`enrollmentPolicy`,\n`bankLinkingPolicy`, `plaidEndCustomer` and `enforceIssuerCountry` resolved\nagainst the parent account, and `networkBlockedCards` resolved from the platform\nnetwork configuration), not the raw create-time snapshot. Account-level and\nplatform-level settings therefore appear here even though the new subaccount\nstores no value for them.\n",
+            "headers": {
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent-replayed"
+              }
+            },
             "content": {
               "application/hal+json": {
                 "schema": {
@@ -3068,7 +3193,7 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/bad-request"
+            "$ref": "#/components/responses/idempotent-create-bad-request"
           },
           "401": {
             "$ref": "#/components/responses/unauthorized"
@@ -3076,10 +3201,20 @@
           "403": {
             "$ref": "#/components/responses/forbidden"
           },
+          "409": {
+            "$ref": "#/components/responses/idempotency-key-in-flight"
+          },
+          "422": {
+            "$ref": "#/components/responses/idempotency-key-reused"
+          },
           "500": {
             "$ref": "#/components/responses/server-error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service-unavailable"
           }
-        }
+        },
+        "x-astrada-idempotency-key-overloads": true
       }
     },
     "/transactions": {
@@ -3621,9 +3756,19 @@
             }
           }
         },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/idempotency-key"
+          }
+        ],
         "responses": {
           "201": {
             "description": "Successful operation",
+            "headers": {
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/idempotent-replayed"
+              }
+            },
             "content": {
               "application/hal+json": {
                 "schema": {
@@ -3655,11 +3800,11 @@
             }
           },
           "400": {
-            "description": "The request body is invalid, or `subaccountId` is not one of your subaccounts.",
+            "description": "The request body is invalid, `subaccountId` is not one of your subaccounts, or the `Idempotency-Key` header is not a valid key (code `IDEMPOTENCY_KEY_INVALID`).",
             "content": {
               "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/validation-problem"
+                  "$ref": "#/components/schemas/idempotent-create-validation-problem"
                 },
                 "examples": {
                   "Unknown subaccount": {
@@ -3673,6 +3818,9 @@
                         }
                       ]
                     }
+                  },
+                  "Idempotency key invalid": {
+                    "$ref": "#/components/examples/idempotency-key-invalid"
                   }
                 }
               }
@@ -3684,10 +3832,20 @@
           "403": {
             "$ref": "#/components/responses/forbidden"
           },
+          "409": {
+            "$ref": "#/components/responses/idempotency-key-in-flight"
+          },
+          "422": {
+            "$ref": "#/components/responses/idempotency-key-reused"
+          },
           "500": {
             "$ref": "#/components/responses/server-error"
+          },
+          "503": {
+            "$ref": "#/components/responses/service-unavailable"
           }
-        }
+        },
+        "x-astrada-idempotency-key-overloads": true
       },
       "get": {
         "parameters": [
@@ -6705,6 +6863,20 @@
         },
         "example": "6d18f5bb-b9d6-4237-97c2-44b1bdb71d6b"
       },
+      "idempotency-key": {
+        "in": "header",
+        "name": "Idempotency-Key",
+        "description": "Optional. A unique value you choose for this create, so that sending the request again\ncannot create a second object. Use a new random UUID for each new create, and send the\nsame key with the same body when you retry it.\n\nFor 24 hours after the first request, a request with the same key, method and path from\nthe same account is not run again: it gets the first request's status and body, with the\n`Idempotent-Replayed: true` header. That includes a `4xx` answer, such as a `400` for a\nbad field: fix the body and send it with a new key. A first request that ended in a `429`\nor a `5xx` is not stored, so a retry runs the create again.\n\nThe same key with a different body answers `422` with code `IDEMPOTENCY_KEY_REUSED`. A\nretry that arrives while the first request is still running answers `409` with code\n`IDEMPOTENCY_KEY_IN_FLIGHT`; send it again after a second or two. After an attempt that got\nno answer (for example one that timed out), this `409` can last up to 60 seconds, until\nthat attempt's lock on the key runs out.\n\nAt most 255 printable ASCII characters, without spaces; any other value answers `400`\nwith code `IDEMPOTENCY_KEY_INVALID`. The backend SDKs send one on\nevery create that lists this header and retry those creates with the same key. If Astrada\ncannot check the key, the request answers `503` without running; retry it with the same key.\n",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[\\x21-\\x7E]+$"
+        },
+        "example": "9b2f6c1e-3d7a-4f0b-8e51-2a6d4c9f7e10",
+        "x-astrada-idempotency-key": true
+      },
       "link-id": {
         "in": "path",
         "name": "linkId",
@@ -8710,8 +8882,11 @@
           "code": {
             "type": "string",
             "enum": [
-              "LINK_NAME_NOT_ALLOWED"
-            ]
+              "LINK_NAME_NOT_ALLOWED",
+              "IDEMPOTENCY_KEY_INVALID"
+            ],
+            "x-sdk-enum-type": "EnrollmentLinkCreateValidationProblemCode",
+            "x-sdk-enum-bridge": "EnrollmentLinkCreateValidationProblemCode"
           },
           "errors": {
             "type": "array",
@@ -8767,9 +8942,41 @@
             "x-sdk-enum-type": "EnrollmentLinkConflictCode",
             "enum": [
               "ENROLLMENT_LINKS_NOT_ENABLED",
-              "CARD_ENROLLMENT_OFF"
+              "CARD_ENROLLMENT_OFF",
+              "IDEMPOTENCY_KEY_IN_FLIGHT"
             ],
             "x-sdk-enum-bridge": "EnrollmentLinkConflictCode"
+          }
+        },
+        "required": [
+          "title",
+          "detail",
+          "code"
+        ]
+      },
+      "idempotency-problem": {
+        "description": "An `Idempotency-Key` error. `code` says which:\n\n- `IDEMPOTENCY_KEY_IN_FLIGHT` (`409`): a request with this key is still running. Send the\n  same request again after a second or two; once the first one finishes, you get its\n  response.\n- `IDEMPOTENCY_KEY_INVALID` (`400`): the header is empty, longer than 255 characters, or\n  holds a space or a character outside printable ASCII. Nothing was run.\n- `IDEMPOTENCY_KEY_REUSED` (`422`): this key was already used, within the last 24 hours,\n  for a request with a different body. Nothing was created. Use a new key for a new create.\n",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "description": "The HTTP status code of the response, repeated in the body."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "IDEMPOTENCY_KEY_INVALID",
+              "IDEMPOTENCY_KEY_IN_FLIGHT",
+              "IDEMPOTENCY_KEY_REUSED"
+            ],
+            "x-sdk-enum-type": "IdempotencyProblemCode",
+            "x-sdk-enum-bridge": "IdempotencyProblemCode"
           }
         },
         "required": [
@@ -9269,6 +9476,67 @@
             "VISA": "#/components/schemas/network-bulk-feed-create-visa"
           }
         }
+      },
+      "idempotent-create-validation-problem": {
+        "description": "A `400 Bad Request` body from a create that takes an `Idempotency-Key`. `errors`, when\npresent, lists each problem found in the request. `code` `IDEMPOTENCY_KEY_INVALID` means the\n`Idempotency-Key` header is not a valid key, and nothing was run.\n",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "The HTTP status code of the response, repeated in the body."
+          },
+          "detail": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short summary of the status, `Bad Request` on this response."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "IDEMPOTENCY_KEY_INVALID"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/validation-problem-item"
+            }
+          }
+        },
+        "required": [
+          "detail",
+          "title"
+        ]
+      },
+      "create-conflict-problem": {
+        "description": "A `409` from a create that takes an `Idempotency-Key`. Without `code`, the object already\nexists, and `currentValue` (when present) is its id. With `code` `IDEMPOTENCY_KEY_IN_FLIGHT`, a\nrequest with the same `Idempotency-Key` is still running; send it again after a second or two.\n",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "enum": [
+              "Conflict"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          },
+          "currentValue": {
+            "type": "string",
+            "description": "The id of the object that already exists."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "IDEMPOTENCY_KEY_IN_FLIGHT"
+            ]
+          }
+        },
+        "required": [
+          "detail"
+        ]
       },
       "network-bulk-feed-update-params": {
         "type": "object",
@@ -12387,8 +12655,8 @@
               "AUTH_ADVC",
               "AUTH_REQU",
               "FINL_ADVC",
-              "CBCK_ADVC",
-              "FINL_REQU"
+              "FINL_REQU",
+              "CBCK_ADVC"
             ],
             "x-sdk-enum-bridge": "MessageType"
           },
@@ -15835,11 +16103,13 @@
         "nullable": true,
         "enum": [
           "ENROLLMENT_LINKS_NOT_ENABLED",
-          "CARD_ENROLLMENT_OFF"
+          "CARD_ENROLLMENT_OFF",
+          "IDEMPOTENCY_KEY_IN_FLIGHT"
         ],
         "x-enum-varnames": [
           "ENROLLMENT_LINKS_NOT_ENABLED",
           "CARD_ENROLLMENT_OFF",
+          "IDEMPOTENCY_KEY_IN_FLIGHT",
           "UNKNOWN_DEFAULT_OPEN_API"
         ]
       },
@@ -15856,6 +16126,19 @@
           "API",
           "SDK",
           "STAFF",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "EnrollmentLinkCreateValidationProblemCode": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+          "LINK_NAME_NOT_ALLOWED",
+          "IDEMPOTENCY_KEY_INVALID"
+        ],
+        "x-enum-varnames": [
+          "LINK_NAME_NOT_ALLOWED",
+          "IDEMPOTENCY_KEY_INVALID",
           "UNKNOWN_DEFAULT_OPEN_API"
         ]
       },
@@ -16022,6 +16305,21 @@
           "CREDIT",
           "DEBIT",
           "PREPAID",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "IdempotencyProblemCode": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+          "IDEMPOTENCY_KEY_INVALID",
+          "IDEMPOTENCY_KEY_IN_FLIGHT",
+          "IDEMPOTENCY_KEY_REUSED"
+        ],
+        "x-enum-varnames": [
+          "IDEMPOTENCY_KEY_INVALID",
+          "IDEMPOTENCY_KEY_IN_FLIGHT",
+          "IDEMPOTENCY_KEY_REUSED",
           "UNKNOWN_DEFAULT_OPEN_API"
         ]
       },
@@ -16624,7 +16922,7 @@
         }
       },
       "enrollment_link_conflict": {
-        "description": "The link was not created, and nothing is stored. `code` says why:\n\n- `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for the account.\n  Astrada enables them per account.\n- `CARD_ENROLLMENT_OFF`: card enrollment is off for the subaccount (its\n  `enrollmentPolicy.cardEnrollment` is `false`). The hosted page offers card enrollment\n  only, so a link would have nothing to enroll.\n",
+        "description": "The link was not created, and nothing is stored. `code` says why:\n\n- `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for the account.\n  Astrada enables them per account.\n- `CARD_ENROLLMENT_OFF`: card enrollment is off for the subaccount (its\n  `enrollmentPolicy.cardEnrollment` is `false`). The hosted page offers card enrollment\n  only, so a link would have nothing to enroll.\n- `IDEMPOTENCY_KEY_IN_FLIGHT`: a request with the same `Idempotency-Key` is still running.\n  Send it again after a second or two.\n",
         "content": {
           "application/problem+json": {
             "schema": {
@@ -16644,7 +16942,29 @@
                   "detail": "Card enrollment is off for this subaccount, so an enrollment link would have nothing to enroll.",
                   "code": "CARD_ENROLLMENT_OFF"
                 }
+              },
+              "Idempotency key in flight": {
+                "value": {
+                  "title": "Conflict",
+                  "detail": "A request with this Idempotency-Key is still in progress. Retry after it completes.",
+                  "code": "IDEMPOTENCY_KEY_IN_FLIGHT"
+                }
               }
+            }
+          }
+        }
+      },
+      "idempotency-key-reused": {
+        "description": "The `Idempotency-Key` was already used, within the last 24 hours, for a request with a\ndifferent body. Nothing was created. Use a new key for a new create.\n",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/idempotency-problem"
+            },
+            "example": {
+              "title": "Unprocessable Entity",
+              "detail": "This Idempotency-Key was already used with a different request body.",
+              "code": "IDEMPOTENCY_KEY_REUSED"
             }
           }
         }
@@ -16664,6 +16984,20 @@
           }
         }
       },
+      "service-unavailable": {
+        "description": "Service unavailable. The operation is temporarily disabled or a dependency failed; retry later.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/problem"
+            },
+            "example": {
+              "title": "Service Unavailable",
+              "detail": "Sandbox signups are temporarily unavailable. Retry later."
+            }
+          }
+        }
+      },
       "enrollment_link_not_found": {
         "description": "No link with this id belongs to your account. Another account's link answers the same.\n",
         "content": {
@@ -16679,6 +17013,33 @@
           }
         }
       },
+      "idempotent-create-bad-request": {
+        "description": "The request failed validation, or the `Idempotency-Key` header is not a valid key (code\n`IDEMPOTENCY_KEY_INVALID`).\n",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/idempotent-create-validation-problem"
+            },
+            "examples": {
+              "Example Generic Bad Request Payload Response": {
+                "value": {
+                  "title": "Bad Request",
+                  "detail": "Request object failed validation."
+                }
+              },
+              "Example Generic Bad Request Parameters Response": {
+                "value": {
+                  "title": "Bad Request",
+                  "detail": "Request parameters are invalid."
+                }
+              },
+              "Idempotency key invalid": {
+                "$ref": "#/components/examples/idempotency-key-invalid"
+              }
+            }
+          }
+        }
+      },
       "unprocessable-entity": {
         "description": "The request is well formatted but it fails some business logic validation",
         "content": {
@@ -16689,6 +17050,21 @@
             "example": {
               "title": "Unprocessable Entity",
               "detail": "The request is well formatted but it fails some business logic validation"
+            }
+          }
+        }
+      },
+      "idempotency-key-in-flight": {
+        "description": "A request with the same `Idempotency-Key` is still running. Nothing was done for this one.\nSend it again after a second or two.\n",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/idempotency-problem"
+            },
+            "example": {
+              "title": "Conflict",
+              "detail": "A request with this Idempotency-Key is still in progress. Retry after it completes.",
+              "code": "IDEMPOTENCY_KEY_IN_FLIGHT"
             }
           }
         }
@@ -17436,6 +17812,14 @@
           "createdAt": "2026-11-04T18:00:00.000Z",
           "updatedAt": "2026-11-04T18:00:00.000Z",
           "url": "https://sdk.sandbox.astrada.co/unified/v2/enroll.html#el1_4bT7m2QxwZ9lK1pN0vYcRfHsUeGdJaLoWiXqBnMzE3S"
+        }
+      },
+      "idempotency-key-invalid": {
+        "description": "The Idempotency-Key header is not a valid key. Nothing was run.",
+        "value": {
+          "title": "Bad Request",
+          "detail": "Idempotency-Key must be 1 to 255 printable ASCII characters without spaces.",
+          "code": "IDEMPOTENCY_KEY_INVALID"
         }
       },
       "enrollment-link-detail": {
@@ -18582,6 +18966,17 @@
             }
           ],
           "createdAt": "2025-10-15T14:31:00.000Z"
+        }
+      }
+    },
+    "headers": {
+      "idempotent-replayed": {
+        "description": "Present, with the value `true`, when this response is the stored response of an earlier\nrequest with the same `Idempotency-Key`. The request was not run again. A replayed `4xx`\nanswer carries it too, not only a replayed `2xx`. Absent on a response to a request that\nran.\n",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "true"
+          ]
         }
       }
     }

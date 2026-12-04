@@ -5,7 +5,7 @@
     <artifactId>astrada-java</artifactId>
     <packaging>jar</packaging>
     <name>astrada-java</name>
-    <version>3.1.1</version>
+    <version>3.2.0</version>
     <url>https://github.com/FidelLimited/astrada-java</url>
     <description>Java client for the Astrada API</description>
     <scm>
@@ -33,7 +33,7 @@
         </developer>
         <developer>
             <name>Astrada</name>
-            <email>developer@astrada.co</email>
+            <email>support@astrada.co</email>
             <organization>Astrada</organization>
             <organizationUrl>https://astrada.co</organizationUrl>
         </developer>

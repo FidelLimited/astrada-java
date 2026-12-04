@@ -83,18 +83,47 @@ public final class WebhooksResource {
     public WebhookCreateResult create(WebhookCreateParams body) {
         java.util.Objects.requireNonNull(body, "webhooks().create: body is required");
         co.astrada.client.RequiredFields.check("CreateWebhook", body, null);
-        return api.createWebhook(body);
+        return co.astrada.client.http.Idempotency.declared(() -> api.createWebhook(body, co.astrada.client.http.Idempotency.keyOr(null)));
     }
 
     /**
-     * Same as {@link #create(WebhookCreateParams)}, with the response's status and headers.
+     * Same as {@link #create(WebhookCreateParams)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
      *
      * @param body The request body.
      */
     public Response<WebhookCreateResult> createWithResponse(WebhookCreateParams body) {
         java.util.Objects.requireNonNull(body, "webhooks().create: body is required");
         co.astrada.client.RequiredFields.check("CreateWebhook", body, null);
-        ApiResponse<WebhookCreateResult> response = api.createWebhookWithHttpInfo(body);
+        ApiResponse<WebhookCreateResult> response = co.astrada.client.http.Idempotency.declared(() -> api.createWebhookWithHttpInfo(body, co.astrada.client.http.Idempotency.keyOr(null)));
+        return new Response<WebhookCreateResult>(response.getStatusCode(), response.getHeaders(), response.getData());
+    }
+
+    /**
+     * Create webhook
+     * <p>Registers a new webhook for capturing event notifications.
+     *
+     * @param request the call's parameters; build with CreateWebhookRequest.builder()
+     * @throws co.astrada.client.AstradaException if the call fails (a subclass names the case)
+     */
+    public WebhookCreateResult create(CreateWebhookRequest request) {
+        java.util.Objects.requireNonNull(request, "webhooks().create: request is required");
+        co.astrada.client.RequiredFields.check("CreateWebhook", request.getBody(), null);
+        return co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> co.astrada.client.http.Idempotency.declared(() -> api.createWebhook(request.getBody(), co.astrada.client.http.Idempotency.keyOr(request.getIdempotencyKey()))));
+    }
+
+    /**
+     * Same as {@link #create(CreateWebhookRequest)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
+     *
+     * @param request the call's parameters; build with CreateWebhookRequest.builder()
+     */
+    public Response<WebhookCreateResult> createWithResponse(CreateWebhookRequest request) {
+        java.util.Objects.requireNonNull(request, "webhooks().create: request is required");
+        co.astrada.client.RequiredFields.check("CreateWebhook", request.getBody(), null);
+        ApiResponse<WebhookCreateResult> response = co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> co.astrada.client.http.Idempotency.declared(() -> api.createWebhookWithHttpInfo(request.getBody(), co.astrada.client.http.Idempotency.keyOr(request.getIdempotencyKey()))));
         return new Response<WebhookCreateResult>(response.getStatusCode(), response.getHeaders(), response.getData());
     }
 

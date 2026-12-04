@@ -69,18 +69,47 @@ public final class EnrollmentLinksResource {
     public EnrollmentLinkCreateResult create(EnrollmentLinkCreateParams body) {
         java.util.Objects.requireNonNull(body, "enrollmentLinks().create: body is required");
         co.astrada.client.RequiredFields.check("CreateEnrollmentLink", body, null);
-        return api.createEnrollmentLink(body);
+        return co.astrada.client.http.Idempotency.declared(() -> api.createEnrollmentLink(body, co.astrada.client.http.Idempotency.keyOr(null)));
     }
 
     /**
-     * Same as {@link #create(EnrollmentLinkCreateParams)}, with the response's status and headers.
+     * Same as {@link #create(EnrollmentLinkCreateParams)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
      *
      * @param body The request body.
      */
     public Response<EnrollmentLinkCreateResult> createWithResponse(EnrollmentLinkCreateParams body) {
         java.util.Objects.requireNonNull(body, "enrollmentLinks().create: body is required");
         co.astrada.client.RequiredFields.check("CreateEnrollmentLink", body, null);
-        ApiResponse<EnrollmentLinkCreateResult> response = api.createEnrollmentLinkWithHttpInfo(body);
+        ApiResponse<EnrollmentLinkCreateResult> response = co.astrada.client.http.Idempotency.declared(() -> api.createEnrollmentLinkWithHttpInfo(body, co.astrada.client.http.Idempotency.keyOr(null)));
+        return new Response<EnrollmentLinkCreateResult>(response.getStatusCode(), response.getHeaders(), response.getData());
+    }
+
+    /**
+     * Create enrollment link
+     * <p>Creates an enrollment link for one of your subaccounts.
+     *
+     * @param request the call's parameters; build with CreateEnrollmentLinkRequest.builder()
+     * @throws co.astrada.client.AstradaException if the call fails (a subclass names the case)
+     */
+    public EnrollmentLinkCreateResult create(CreateEnrollmentLinkRequest request) {
+        java.util.Objects.requireNonNull(request, "enrollmentLinks().create: request is required");
+        co.astrada.client.RequiredFields.check("CreateEnrollmentLink", request.getBody(), null);
+        return co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> co.astrada.client.http.Idempotency.declared(() -> api.createEnrollmentLink(request.getBody(), co.astrada.client.http.Idempotency.keyOr(request.getIdempotencyKey()))));
+    }
+
+    /**
+     * Same as {@link #create(CreateEnrollmentLinkRequest)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
+     *
+     * @param request the call's parameters; build with CreateEnrollmentLinkRequest.builder()
+     */
+    public Response<EnrollmentLinkCreateResult> createWithResponse(CreateEnrollmentLinkRequest request) {
+        java.util.Objects.requireNonNull(request, "enrollmentLinks().create: request is required");
+        co.astrada.client.RequiredFields.check("CreateEnrollmentLink", request.getBody(), null);
+        ApiResponse<EnrollmentLinkCreateResult> response = co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> co.astrada.client.http.Idempotency.declared(() -> api.createEnrollmentLinkWithHttpInfo(request.getBody(), co.astrada.client.http.Idempotency.keyOr(request.getIdempotencyKey()))));
         return new Response<EnrollmentLinkCreateResult>(response.getStatusCode(), response.getHeaders(), response.getData());
     }
 
@@ -116,17 +145,44 @@ public final class EnrollmentLinksResource {
      */
     public TeamLink createTeamLink(UUID subaccountId) {
         java.util.Objects.requireNonNull(subaccountId, "enrollmentLinks().createTeamLink: subaccountId is required");
-        return api.createTeamLink(subaccountId);
+        return co.astrada.client.http.Idempotency.declared(() -> api.createTeamLink(subaccountId, co.astrada.client.http.Idempotency.keyOr(null)));
     }
 
     /**
-     * Same as {@link #createTeamLink(UUID)}, with the response's status and headers.
+     * Same as {@link #createTeamLink(UUID)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
      *
      * @param subaccountId subaccountId
      */
     public Response<TeamLink> createTeamLinkWithResponse(UUID subaccountId) {
         java.util.Objects.requireNonNull(subaccountId, "enrollmentLinks().createTeamLink: subaccountId is required");
-        ApiResponse<TeamLink> response = api.createTeamLinkWithHttpInfo(subaccountId);
+        ApiResponse<TeamLink> response = co.astrada.client.http.Idempotency.declared(() -> api.createTeamLinkWithHttpInfo(subaccountId, co.astrada.client.http.Idempotency.keyOr(null)));
+        return new Response<TeamLink>(response.getStatusCode(), response.getHeaders(), response.getData());
+    }
+
+    /**
+     * Create team link
+     * <p>Creates a team link for the subaccount: the route for the SDK's "Invite your team" ending, which calls it with the SDK token's {@code card-subscriptions:write}.
+     *
+     * @param request the call's parameters; build with CreateTeamLinkRequest.builder()
+     * @throws co.astrada.client.AstradaException if the call fails (a subclass names the case)
+     */
+    public TeamLink createTeamLink(CreateTeamLinkRequest request) {
+        java.util.Objects.requireNonNull(request, "enrollmentLinks().createTeamLink: request is required");
+        return co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> co.astrada.client.http.Idempotency.declared(() -> api.createTeamLink(request.getSubaccountId(), co.astrada.client.http.Idempotency.keyOr(request.getIdempotencyKey()))));
+    }
+
+    /**
+     * Same as {@link #createTeamLink(CreateTeamLinkRequest)}, with the response's status and headers:
+     * {@link Response#isIdempotentReplayed()} says whether the API answered with the stored result of
+     * an earlier request with the same {@code Idempotency-Key}.
+     *
+     * @param request the call's parameters; build with CreateTeamLinkRequest.builder()
+     */
+    public Response<TeamLink> createTeamLinkWithResponse(CreateTeamLinkRequest request) {
+        java.util.Objects.requireNonNull(request, "enrollmentLinks().createTeamLink: request is required");
+        ApiResponse<TeamLink> response = co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> co.astrada.client.http.Idempotency.declared(() -> api.createTeamLinkWithHttpInfo(request.getSubaccountId(), co.astrada.client.http.Idempotency.keyOr(request.getIdempotencyKey()))));
         return new Response<TeamLink>(response.getStatusCode(), response.getHeaders(), response.getData());
     }
 

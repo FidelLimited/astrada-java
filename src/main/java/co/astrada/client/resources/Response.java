@@ -53,7 +53,16 @@ public final class Response<T> {
     /**
      * Whether the API answered with the stored result of an earlier request with the same
      * {@code Idempotency-Key} (its {@code Idempotent-Replayed: true} header): nothing new was created.
-     * No operation of the API takes that header yet, so today this is always false.
+     * These operations take the {@code Idempotency-Key} header:
+     * {@code client.subaccounts().create}, {@code client.enrollmentLinks().create},
+     * {@code client.enrollmentLinks().createTeamLink},
+     * {@code client.networkBulkEnrollments().create},
+     * {@code client.networkBulkEnrollments().createConfirmation},
+     * {@code client.networkBulkFeeds().create} and {@code client.webhooks().create}. The SDK sends
+     * a new random key on each call to one of them and the same key on every retry of that call;
+     * pass your own with {@code .idempotencyKey(...)} on the call's request builder. For 24 hours,
+     * a request repeated with the same key gets the first request's status and body, with the
+     * {@code Idempotent-Replayed: true} header.
      */
     public boolean isIdempotentReplayed() {
         return "true".equalsIgnoreCase(getHeader(RetryInterceptor.IDEMPOTENT_REPLAYED));
