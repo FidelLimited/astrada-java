@@ -61,7 +61,7 @@ import java.util.List;
 public final class Recipe04BrowserTokenForEnrollment {
     private Recipe04BrowserTokenForEnrollment() {}
 
-    // cookbook:start token-route
+    // cookbook:start inputs
     /**
      * The scopes the browser calls need: card enrollment and bank sign-in. Drop the two banking scopes
      * if you do not offer bank sign-in, and ask Astrada to remove any scope your SDK client holds
@@ -99,6 +99,8 @@ public final class Recipe04BrowserTokenForEnrollment {
         }
     }
 
+    // cookbook:end inputs
+    // cookbook:start token-route
     /** The token route, {@code GET /your-backend/astrada-sdk-token?subaccountId=...}. */
     public static HttpHandler sdkTokenRoute(ApiClient client, SdkClient sdkClient, Sessions sessions) {
         return exchange -> {
