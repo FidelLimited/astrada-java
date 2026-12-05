@@ -29,7 +29,10 @@ jobs:
       - name: Build and test
         run: mvn -B --no-transfer-progress install
       - name: Build and test the testing artifact
-        run: mvn -B --no-transfer-progress -f testing/pom.xml verify
+        run: mvn -B --no-transfer-progress -f testing/pom.xml install
+      # The cookbook recipes (examples/), run against the testing artifact's WireMock stubs.
+      - name: Build and test the cookbook examples
+        run: mvn -B --no-transfer-progress -f examples/pom.xml verify
       # The post-publish check (publish.yml's smoke job) against the jar just built, so a broken
       # script fails here and not after a version is on Maven Central.
       - name: Run the post-publish smoke check against the local build
