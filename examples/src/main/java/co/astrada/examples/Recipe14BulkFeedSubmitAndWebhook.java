@@ -111,7 +111,7 @@ public final class Recipe14BulkFeedSubmitAndWebhook {
     }
     // cookbook:end submit
 
-    // cookbook:start results
+    // cookbook:start feed-results
     /** What a feed has done so far. */
     public static final class FeedResults {
         public final UUID feedId;
@@ -136,6 +136,8 @@ public final class Recipe14BulkFeedSubmitAndWebhook {
         }
     }
 
+    // cookbook:end feed-results
+    // cookbook:start results
     /** Reads the feed as it is now, and counts its card subscriptions by state. */
     public static FeedResults readFeedResults(ApiClient client, UUID feedId) {
         NetworkBulkFeeds feed = client.networkBulkFeeds().get(feedId);

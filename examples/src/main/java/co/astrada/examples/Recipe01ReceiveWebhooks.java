@@ -49,7 +49,7 @@ import java.util.concurrent.Executors;
 public final class Recipe01ReceiveWebhooks {
     private Recipe01ReceiveWebhooks() {}
 
-    // cookbook:start stores
+    // cookbook:start job-types
     /** One verified event, as it waits on your queue. */
     public static final class WebhookJob {
         public final String subaccountId;
@@ -76,6 +76,8 @@ public final class Recipe01ReceiveWebhooks {
         }
     }
 
+    // cookbook:end job-types
+    // cookbook:start stores
     /** What the receiver needs from your app. Replace each with your database, cache or queue. */
     public interface ReceiverStores {
         /** The secret of the webhook you registered for this subaccount (recipe 2 saves it), or null. */
@@ -194,7 +196,7 @@ public final class Recipe01ReceiveWebhooks {
         return headers;
     }
 
-    // cookbook:start worker
+    // cookbook:start transaction-table
     /** The newest copy of one transaction your app has seen. */
     public static final class TransactionRow {
         public final String status;
@@ -210,6 +212,8 @@ public final class Recipe01ReceiveWebhooks {
         }
     }
 
+    // cookbook:end transaction-table
+    // cookbook:start worker
     /**
      * The worker: does the work for one event, after the delivery was answered. Events can arrive
      * in any order, and an event can be queued again after a crash, so each write here is safe to

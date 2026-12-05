@@ -57,7 +57,7 @@ import java.util.UUID;
 public final class Recipe15SpendBySubaccountAndCard {
     private Recipe15SpendBySubaccountAndCard() {}
 
-    // cookbook:start spend-report
+    // cookbook:start report-types
     /** The spend of one group in one currency. */
     public static final class SpendTotals {
         public BigDecimal settled = BigDecimal.ZERO;
@@ -80,6 +80,8 @@ public final class Recipe15SpendBySubaccountAndCard {
 
     public static final String NO_CARD = "no-card";
 
+    // cookbook:end report-types
+    // cookbook:start totals
     static BigDecimal orZero(BigDecimal amount) {
         return Objects.requireNonNullElse(amount, BigDecimal.ZERO);
     }
@@ -94,6 +96,8 @@ public final class Recipe15SpendBySubaccountAndCard {
         totals.transactions++;
     }
 
+    // cookbook:end totals
+    // cookbook:start spend-report
     /**
      * Spend of each subaccount, and of each card in them, from {@code from} to {@code to} (both
      * included). {@code cardId} (or null) keeps one card's transactions (the list's cardId filter).

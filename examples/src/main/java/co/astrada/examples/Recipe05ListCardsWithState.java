@@ -30,7 +30,7 @@ import java.util.UUID;
 public final class Recipe05ListCardsWithState {
     private Recipe05ListCardsWithState() {}
 
-    // cookbook:start cards-with-state
+    // cookbook:start ranking
     /** One card, as your page shows it. */
     public static final class CardRow {
         public final UUID cardId;
@@ -77,6 +77,8 @@ public final class Recipe05ListCardsWithState {
         return candidate.getCreatedAt().isAfter(current.getCreatedAt());
     }
 
+    // cookbook:end ranking
+    // cookbook:start cards-with-state
     /** Every card of the subaccount with the state of its current subscription. */
     public static List<CardRow> cardsWithState(ApiClient client, UUID subaccountId) {
         Map<UUID, CardSubscription> byCard = new LinkedHashMap<>();

@@ -47,7 +47,7 @@ import java.util.function.Consumer;
 public final class Recipe03SubaccountPerCustomer {
     private Recipe03SubaccountPerCustomer() {}
 
-    // cookbook:start subaccount-for-customer
+    // cookbook:start directory
     /** Your table of customer reference to subaccount id. */
     public interface CustomerDirectory {
         UUID subaccountFor(String customerReference);
@@ -55,6 +55,8 @@ public final class Recipe03SubaccountPerCustomer {
         void saveSubaccount(String customerReference, UUID subaccountId);
     }
 
+    // cookbook:end directory
+    // cookbook:start subaccount-for-customer
     /** Returns the customer's subaccount id, making the subaccount the first time. */
     public static UUID subaccountForCustomer(ApiClient client, CustomerDirectory directory, String customerReference,
             Consumer<UUID> prepare) {

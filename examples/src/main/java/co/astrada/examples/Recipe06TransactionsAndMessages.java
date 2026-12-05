@@ -39,7 +39,7 @@ import java.util.function.Consumer;
 public final class Recipe06TransactionsAndMessages {
     private Recipe06TransactionsAndMessages() {}
 
-    // cookbook:start transactions-with-messages
+    // cookbook:start message-ids
     /** One transaction and its messages. */
     public static final class TransactionWithMessages {
         public final Transaction transaction;
@@ -64,6 +64,8 @@ public final class Recipe06TransactionsAndMessages {
         throw new IllegalArgumentException("No message id in link " + href);
     }
 
+    // cookbook:end message-ids
+    // cookbook:start transactions-with-messages
     /**
      * Hands each transaction of the subaccount, with its messages, to {@code each}. Pages are fetched
      * as the loop reaches them, and {@code maxTransactions} (null for all) stops it early.

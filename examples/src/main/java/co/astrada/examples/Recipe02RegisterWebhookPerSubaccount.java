@@ -53,7 +53,7 @@ import java.util.stream.Collectors;
 public final class Recipe02RegisterWebhookPerSubaccount {
     private Recipe02RegisterWebhookPerSubaccount() {}
 
-    // cookbook:start ensure-webhook
+    // cookbook:start registrations
     /** The events this app wants. Add the ones you handle; the worker in recipe 1 logs the rest. */
     public static final List<String> EVENT_TYPES = Collections.unmodifiableList(Arrays.asList(
             "cardsubscription.created",
@@ -93,6 +93,8 @@ public final class Recipe02RegisterWebhookPerSubaccount {
         public final List<UUID> deleted = new ArrayList<>();
     }
 
+    // cookbook:end registrations
+    // cookbook:start ensure-webhook
     /** Makes sure the subaccount has exactly one webhook at your URL, and that you hold its secret. */
     public static EnsureWebhookResult ensureWebhook(ApiClient client, WebhookRegistrations registrations, UUID subaccountId,
             String receiverBaseUrl, List<String> eventTypes) {
