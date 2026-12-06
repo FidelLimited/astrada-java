@@ -81,7 +81,11 @@ public final class Recipe02RegisterWebhookPerSubaccount {
 
     /** The URL of a subaccount's webhook: recipe 1 reads the subaccount id back from the path. */
     public static String webhookUrlFor(String receiverBaseUrl, UUID subaccountId) {
-        return receiverBaseUrl.replaceAll("/+$", "") + "/astrada/webhooks/"
+        String base = receiverBaseUrl;
+        while (base.endsWith("/")) {
+            base = base.substring(0, base.length() - 1);
+        }
+        return base + "/astrada/webhooks/"
                 + URLEncoder.encode(subaccountId.toString(), StandardCharsets.UTF_8);
     }
 

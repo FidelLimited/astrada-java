@@ -88,7 +88,9 @@ final class MockApi implements AutoCloseable {
     List<String> calls() {
         List<String> out = new ArrayList<>();
         for (LoggedRequest r : requests()) {
-            String path = r.getUrl().split("\\?", 2)[0];
+            String url = r.getUrl();
+            int question = url.indexOf('?');
+            String path = question < 0 ? url : url.substring(0, question);
             out.add(path.endsWith("/protocol/openid-connect/token") ? "login" : r.getMethod() + " " + path);
         }
         return out;

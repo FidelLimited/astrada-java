@@ -33,17 +33,17 @@ public final class EventType<T> {
     public static final EventType<TransactionMessage> TRANSACTION_MESSAGE_CREATED =
             new EventType<>("transactionmessage.created", TransactionMessage.class, transactionMessage());
     // service-transactions-platform a7cb172a src/data-mappers/transaction.ts:95: self /transactions/{id}.
-    public static final EventType<Transaction> TRANSACTION_CREATED = new EventType<>("transaction.created", Transaction.class, selfPath(".*/transactions/[^/]+/?"));
-    public static final EventType<Transaction> TRANSACTION_UPDATED = new EventType<>("transaction.updated", Transaction.class, selfPath(".*/transactions/[^/]+/?"));
+    public static final EventType<Transaction> TRANSACTION_CREATED = new EventType<>("transaction.created", Transaction.class, selfPath("transactions/{id}"));
+    public static final EventType<Transaction> TRANSACTION_UPDATED = new EventType<>("transaction.updated", Transaction.class, selfPath("transactions/{id}"));
     // service-card-subscription ee75f297 src/core/models/cards-subscription-service/
     // card-subscription-resource.mts:27,67,80: self /card-subscriptions/{id}.
     public static final EventType<CardSubscription> CARD_SUBSCRIPTION_CREATED =
-            new EventType<>("cardsubscription.created", CardSubscription.class, selfPath(".*/card-subscriptions/[^/]+/?"));
+            new EventType<>("cardsubscription.created", CardSubscription.class, selfPath("card-subscriptions/{id}"));
     public static final EventType<CardSubscription> CARD_SUBSCRIPTION_UPDATED =
-            new EventType<>("cardsubscription.updated", CardSubscription.class, selfPath(".*/card-subscriptions/[^/]+/?"));
+            new EventType<>("cardsubscription.updated", CardSubscription.class, selfPath("card-subscriptions/{id}"));
     // service-card-subscription ee75f297 src/core/models/cards-service/card-resource.mts:54:
     // self /cards/{cardId}/cardholder.
-    public static final EventType<Cardholder> CARDHOLDER_UPDATED = new EventType<>("cardholder.updated", Cardholder.class, selfPath(".*/cards/[^/]+/cardholder/?"));
+    public static final EventType<Cardholder> CARDHOLDER_UPDATED = new EventType<>("cardholder.updated", Cardholder.class, selfPath("cards/{id}/cardholder"));
     // banking emitBankLinkCompleted, payload at 527-532: bankLinkId and bankAccounts always.
     public static final EventType<JsonObject> BANK_LINK_COMPLETED = new EventType<>("banklink.completed", JsonObject.class, has("bankLinkId", "bankAccounts"));
     // banking emitBankAccountStateChanged, payload at 601-606: bankAccountId, state, previousState.
@@ -73,7 +73,7 @@ public final class EventType<T> {
     // service-network-bulk-feed 8f40e66 src/services/network-bulk-feed-webhook-emission-service.ts:
     // _links.self /network-bulk-feeds/{id} (41-45) and newState (50) always.
     public static final EventType<JsonObject> NETWORK_BULK_FEED_STATE_CHANGED =
-            new EventType<>("networkbulkfeed.statechanged", JsonObject.class, b -> selfPath(".*/network-bulk-feeds/[^/]+/?").test(b) && b.has("newState"));
+            new EventType<>("networkbulkfeed.statechanged", JsonObject.class, b -> selfPath("network-bulk-feeds/{id}").test(b) && b.has("newState"));
     // service-enrichments 428a3e3 src/services/enrich-transaction-message-service.ts:262: merchant always.
     public static final EventType<JsonObject> ENRICHMENT_MERCHANT_CREATED =
             new EventType<>("enrichment.merchant.created", JsonObject.class, has("merchant"));
@@ -113,7 +113,7 @@ public final class EventType<T> {
      * {@code messageType}.
      */
     private static Predicate<JsonObject> transactionMessage() {
-        Predicate<JsonObject> self = selfPath(".*/transaction-messages/[^/]+/?");
+        Predicate<JsonObject> self = selfPath("transaction-messages/{id}");
         return has("cardId").and(b -> present(b, "id") && present(b, "messageType"))
                 .and(b -> selfHref(b) == null || self.test(b));
     }
@@ -134,12 +134,15 @@ public final class EventType<T> {
     }
 
     /**
-     * The self link's path matches {@code pathPattern}. Only the path part is compared, so an
-     * absolute href ({@code https://api.astrada.co/transactions/...}) or a prefixed one
-     * ({@code /v1/transactions/...}) fits as well as a relative one.
+     * The self link's path ends with the segments of {@code template}, such as
+     * {@code "transactions/{id}"}: a literal segment is compared as it is, and a {@code {name}}
+     * segment stands for any one non-empty segment. One trailing "/" is allowed, and a "/" must come
+     * before the first segment. Only the path part is compared, so an absolute href
+     * ({@code https://api.astrada.co/transactions/...}) or a prefixed one ({@code /v1/transactions/...})
+     * fits as well as a relative one.
      */
-    private static Predicate<JsonObject> selfPath(String pathPattern) {
-        java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(pathPattern);
+    private static Predicate<JsonObject> selfPath(String template) {
+        List<String> expected = segments(template);
         return body -> {
             String href = selfHref(body);
             if (href == null) {
@@ -151,8 +154,40 @@ public final class EventType<T> {
             } catch (IllegalArgumentException e) {
                 path = href;
             }
-            return path != null && pattern.matcher(path).matches();
+            return path != null && endsWithSegments(path, expected);
         };
+    }
+
+    /** Whether {@code path} (one trailing "/" allowed) ends with "/" and then the template's segments. */
+    static boolean endsWithSegments(String path, List<String> template) {
+        String trimmed = path.endsWith("/") ? path.substring(0, path.length() - 1) : path;
+        List<String> actual = segments(trimmed);
+        // One more segment than the template: the text before the "/" that leads the template.
+        int offset = actual.size() - template.size();
+        if (offset < 1) {
+            return false;
+        }
+        for (int i = 0; i < template.size(); i++) {
+            String want = template.get(i);
+            String got = actual.get(offset + i);
+            boolean parameter = want.startsWith("{") && want.endsWith("}");
+            if (parameter ? got.isEmpty() : !want.equals(got)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** {@code path} cut at every "/", empty segments kept ("/a//b/" is "", "a", "", "b", ""). */
+    static List<String> segments(String path) {
+        List<String> out = new java.util.ArrayList<>();
+        int start = 0;
+        for (int slash = path.indexOf('/'); slash >= 0; slash = path.indexOf('/', start)) {
+            out.add(path.substring(start, slash));
+            start = slash + 1;
+        }
+        out.add(path.substring(start));
+        return out;
     }
 
     /**

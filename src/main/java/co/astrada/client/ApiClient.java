@@ -431,12 +431,8 @@ public class ApiClient extends AstradaResources {
         String upperMethod = method.toUpperCase(java.util.Locale.ROOT);
         // The sandbox-only operations, listed from the sandbox API definition at generation
         // (sandbox/SandboxRoutes.java), and any /simulate path: the same check as sandbox().
-        boolean sandboxOnly = decoded.equals("/simulate") || decoded.startsWith("/simulate/");
-        for (String[] route : co.astrada.client.sandbox.SandboxRoutes.ROUTES) {
-            if (route[0].equals(upperMethod) && decoded.matches(route[1])) {
-                sandboxOnly = true;
-            }
-        }
+        boolean sandboxOnly = decoded.equals("/simulate") || decoded.startsWith("/simulate/")
+                || co.astrada.client.sandbox.SandboxRoutes.matches(upperMethod, decoded);
         if (sandboxOnly) {
             co.astrada.client.sandbox.SandboxGuard.check(this, null);
         }

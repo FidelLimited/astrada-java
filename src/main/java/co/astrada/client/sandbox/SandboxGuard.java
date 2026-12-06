@@ -205,12 +205,21 @@ public final class SandboxGuard {
         if (url == null) {
             return true;
         }
-        String host = url.host().toLowerCase(Locale.ROOT).replaceAll("\\.+$", "");
+        String host = trimTrailing(url.host().toLowerCase(Locale.ROOT), '.');
         boolean astrada = host.equals("astrada.co") || host.endsWith(".astrada.co");
         return astrada && !isSandboxApi(baseUrl.trim());
     }
 
     private static String strip(String url) {
-        return url == null ? null : url.replaceAll("/+$", "");
+        return url == null ? null : trimTrailing(url, '/');
+    }
+
+    /** {@code text} without the run of {@code c} at its end. */
+    static String trimTrailing(String text, char c) {
+        int end = text.length();
+        while (end > 0 && text.charAt(end - 1) == c) {
+            end--;
+        }
+        return text.substring(0, end);
     }
 }

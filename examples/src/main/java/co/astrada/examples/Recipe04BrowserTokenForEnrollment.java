@@ -166,7 +166,12 @@ public final class Recipe04BrowserTokenForEnrollment {
         if (rawQuery == null) {
             return null;
         }
-        for (String pair : rawQuery.split("&")) {
+        int start = 0;
+        while (start <= rawQuery.length()) {
+            int amp = rawQuery.indexOf('&', start);
+            int end = amp < 0 ? rawQuery.length() : amp;
+            String pair = rawQuery.substring(start, end);
+            start = end + 1;
             int equals = pair.indexOf('=');
             if (equals > 0 && name.equals(URLDecoder.decode(pair.substring(0, equals), StandardCharsets.UTF_8))) {
                 return URLDecoder.decode(pair.substring(equals + 1), StandardCharsets.UTF_8);

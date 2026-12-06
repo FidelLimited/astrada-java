@@ -224,7 +224,12 @@ public class WebhookVerifier {
 
         byte[] expected = sign((id + "." + timestamp + ".").getBytes(StandardCharsets.UTF_8), payload);
         // The header can hold several space-separated "v1,<signature>" entries (during secret rotation).
-        for (String entry : signatures.split(" ")) {
+        int start = 0;
+        while (start <= signatures.length()) {
+            int space = signatures.indexOf(' ', start);
+            int end = space < 0 ? signatures.length() : space;
+            String entry = signatures.substring(start, end);
+            start = end + 1;
             int comma = entry.indexOf(',');
             if (comma < 0 || !"v1".equals(entry.substring(0, comma))) {
                 continue;
