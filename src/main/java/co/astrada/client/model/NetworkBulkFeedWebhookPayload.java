@@ -150,7 +150,7 @@ public class NetworkBulkFeedWebhookPayload {
   private String networkReference;
 
   /**
-   * The feed&#39;s delivery rail at the time of the transition. &#x60;null&#x60; while a &#x60;VISA&#x60; feed created without a type is still discovering its rail; the &#x60;submitted&#x60; to &#x60;active&#x60; transition carries the rail that confirmed (&#x60;VBDS&#x60; or &#x60;VCF&#x60;). 
+   * The feed&#39;s delivery rail at the time of the transition. &#x60;null&#x60; while a &#x60;VISA&#x60; feed created without a type is still discovering its rail; the &#x60;submitted&#x60; to &#x60;active&#x60; transition carries the rail that confirmed (&#x60;VBDS&#x60; or &#x60;VCF&#x60;). Sent on every delivery since late September 2026; a delivery from before then may not include it, for example when it is resent. 
    */
   @JsonAdapter(TypeEnum.Adapter.class)
   public enum TypeEnum {
@@ -534,7 +534,7 @@ public class NetworkBulkFeedWebhookPayload {
   }
 
   /**
-   * The feed&#39;s delivery rail at the time of the transition. &#x60;null&#x60; while a &#x60;VISA&#x60; feed created without a type is still discovering its rail; the &#x60;submitted&#x60; to &#x60;active&#x60; transition carries the rail that confirmed (&#x60;VBDS&#x60; or &#x60;VCF&#x60;). 
+   * The feed&#39;s delivery rail at the time of the transition. &#x60;null&#x60; while a &#x60;VISA&#x60; feed created without a type is still discovering its rail; the &#x60;submitted&#x60; to &#x60;active&#x60; transition carries the rail that confirmed (&#x60;VBDS&#x60; or &#x60;VCF&#x60;). Sent on every delivery since late September 2026; a delivery from before then may not include it, for example when it is resent. 
    * @return type
    */
   @javax.annotation.Nullable
@@ -852,7 +852,7 @@ public class NetworkBulkFeedWebhookPayload {
     openapiFields = new HashSet<String>(Arrays.asList("_links", "id", "subaccountId", "network", "networkReference", "type", "oldState", "newState", "errorReason", "expectedCardCount", "createdAt", "updatedAt"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("_links", "id", "subaccountId", "network", "networkReference", "type", "oldState", "newState", "createdAt", "updatedAt"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("_links", "id", "subaccountId", "network", "networkReference", "oldState", "newState", "createdAt", "updatedAt"));
   }
 
   /**
@@ -920,9 +920,9 @@ public class NetworkBulkFeedWebhookPayload {
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
         throw new co.astrada.client.FieldPathException("type", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("type").toString()));
       }
+      // validate the optional field `type`
       if (jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) {
-      // validate the required field `type`
-      co.astrada.client.FieldPathException.at("type", () -> TypeEnum.validateJsonElement(jsonObj.get("type")));
+        co.astrada.client.FieldPathException.at("type", () -> TypeEnum.validateJsonElement(jsonObj.get("type")));
       }
       }
       if (jsonObj.has("oldState")) {
@@ -954,7 +954,7 @@ public class NetworkBulkFeedWebhookPayload {
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
     private static final java.util.Set<String> KEPT_NULLS = java.util.Collections.unmodifiableSet(
-        new java.util.HashSet<String>(java.util.Arrays.asList(new String[] { "type",  })));
+        new java.util.HashSet<String>(java.util.Arrays.asList(new String[] {  })));
     private static final java.util.Set<String> NULLABLE_FIELDS = java.util.Collections.unmodifiableSet(
         new java.util.HashSet<String>(java.util.Arrays.asList(new String[] { "type", "errorReason",  })));
 
