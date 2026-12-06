@@ -3,9 +3,17 @@ package co.astrada.client.webhooks;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import co.astrada.client.model.BankAccountStateChangedWebhookPayload;
+import co.astrada.client.model.BankLinkCompletedWebhookPayload;
+import co.astrada.client.model.BankTransactionCreatedWebhookPayload;
+import co.astrada.client.model.BankTransactionDeletedWebhookPayload;
 import co.astrada.client.model.CardSubscription;
 import co.astrada.client.model.Cardholder;
+import co.astrada.client.model.MerchantEnrichmentWebhookPayload;
+import co.astrada.client.model.NetworkBulkFeedWebhookPayload;
 import co.astrada.client.model.Transaction;
+import co.astrada.client.model.TransactionMatchCreatedWebhookPayload;
+import co.astrada.client.model.TransactionMatchDeletedWebhookPayload;
 import co.astrada.client.model.TransactionMessage;
 import com.google.gson.JsonParser;
 import java.lang.reflect.Field;
@@ -22,16 +30,19 @@ import org.junit.jupiter.api.Test;
  * (src/test/resources/docs/event-types.md, api-spec's copy) has a top-level eventType other than
  * the delivery's own type, so the rule is looked at again first. Since api-spec #715 the page shows
  * the delivery's type as a top-level eventType on the bodies, which is the meaning the rule
- * assumes. The page covers every event type, the ones read as JsonObject (bank linking, match,
- * bulk feed and enrichment) included, which have no model or schema to check;
- * transaction.match.deleted, which the page leaves out on purpose, comes from
- * src/test/resources/webhooks/undocumented-events.md.
+ * assumes. The page covers every event type; transaction.match.deleted, which the page leaves out
+ * on purpose, comes from src/test/resources/webhooks/undocumented-events.md. The models checked are
+ * every event type's model, the bank, match, bulk feed and enrichment payloads (api-spec #743)
+ * included.
  */
 class WebhookTypeTrustTest {
     @Test
     void noWebhookBodyModelHasItsOwnEventTypeField() throws Exception {
         for (Class<?> model : Arrays.asList(Transaction.class, TransactionMessage.class, CardSubscription.class,
-                Cardholder.class)) {
+                Cardholder.class, BankLinkCompletedWebhookPayload.class, BankAccountStateChangedWebhookPayload.class,
+                BankTransactionCreatedWebhookPayload.class, BankTransactionDeletedWebhookPayload.class,
+                TransactionMatchCreatedWebhookPayload.class, TransactionMatchDeletedWebhookPayload.class,
+                NetworkBulkFeedWebhookPayload.class, MerchantEnrichmentWebhookPayload.class)) {
             for (Field f : model.getDeclaredFields()) {
                 if (f.getName().startsWith("SERIALIZED_NAME_") && f.getType() == String.class) {
                     f.setAccessible(true);

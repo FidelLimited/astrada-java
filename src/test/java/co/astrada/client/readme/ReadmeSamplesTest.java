@@ -118,7 +118,8 @@ public class ReadmeSamplesTest {
             }
         }
         assertEquals(Boolean.TRUE, handled);
-        assertTrue(printed.toString("UTF-8").contains("\"active\""), printed.toString("UTF-8"));
+        // The listener prints the typed state (BANK_ACCOUNT_STATE_CHANGED_TYPED), as the sample's comment says.
+        assertEquals("active", printed.toString("UTF-8").trim());
     }
 
     @Test

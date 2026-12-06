@@ -11,7 +11,7 @@
     <artifactId>astrada-java-testing</artifactId>
     <packaging>jar</packaging>
     <name>astrada-java-testing</name>
-    <version>3.3.2</version>
+    <version>3.4.0</version>
     <url>https://github.com/FidelLimited/astrada-java</url>
     <description>WireMock stubs of the Astrada API for testing code that uses astrada-java</description>
     <scm>
