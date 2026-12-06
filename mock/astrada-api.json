@@ -13885,7 +13885,6 @@
           "subaccountId",
           "network",
           "networkReference",
-          "type",
           "oldState",
           "newState",
           "createdAt",
@@ -13930,7 +13929,7 @@
               "VCF",
               null
             ],
-            "description": "The feed's delivery rail at the time of the transition. `null` while a `VISA` feed\ncreated without a type is still discovering its rail; the `submitted` to `active`\ntransition carries the rail that confirmed (`VBDS` or `VCF`).\n",
+            "description": "The feed's delivery rail at the time of the transition. `null` while a `VISA` feed\ncreated without a type is still discovering its rail; the `submitted` to `active`\ntransition carries the rail that confirmed (`VBDS` or `VCF`). Sent on every delivery\nsince late September 2026; a delivery from before then may not include it, for\nexample when it is resent.\n",
             "x-sdk-enum-bridge": "NetworkBulkFeedType"
           },
           "oldState": {
