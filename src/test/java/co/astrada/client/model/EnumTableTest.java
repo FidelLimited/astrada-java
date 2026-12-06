@@ -165,10 +165,21 @@ class EnumTableTest {
         Map<String, String> expected = new LinkedHashMap<>();
         members(table).forEach((n, m) -> expected.put(n, m.get("value").getAsString()));
         Map<String, String> actual = new LinkedHashMap<>();
+        Map<String, String> typed = new LinkedHashMap<>();
         for (Field f : EventType.class.getFields()) {
             if (Modifier.isStatic(f.getModifiers()) && f.getType() == EventType.class) {
-                actual.put(f.getName(), ((EventType<?>) f.get(null)).getName());
+                // A _TYPED constant is the typed twin of the table's constant without the suffix,
+                // with the same value; the table lists the name once.
+                String value = ((EventType<?>) f.get(null)).getName();
+                if (f.getName().endsWith("_TYPED")) {
+                    typed.put(f.getName().substring(0, f.getName().length() - "_TYPED".length()), value);
+                } else {
+                    actual.put(f.getName(), value);
+                }
             }
+        }
+        for (Map.Entry<String, String> t : typed.entrySet()) {
+            assertEquals(t.getValue(), expected.get(t.getKey()), t.getKey() + "_TYPED");
         }
         assertEquals(new TreeSet<>(expected.entrySet().stream().map(Object::toString).collect(Collectors.toList())),
             new TreeSet<>(actual.entrySet().stream().map(Object::toString).collect(Collectors.toList())));

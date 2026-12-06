@@ -521,7 +521,8 @@ public class AstradaWebhooks {
           System.out.println(subscription.getCardId() + " " + subscription.state()))
       .on(EventType.CARDHOLDER_UPDATED, (cardholder, event) ->
           System.out.println(cardholder.getLastName() + " " + cardholder.getUpdatedAt()))
-      .on(EventType.BANK_TRANSACTION_CREATED, (json, event) -> System.out.println(json.get("id")));
+      .on(EventType.BANK_TRANSACTION_CREATED_TYPED, (bankTransaction, event) ->
+          System.out.println(bankTransaction.getId() + " " + bankTransaction.getAmount()));
 
   /**
    * Replace with your own store (a table keyed by the delivery id). Save the id, type, raw body,
@@ -630,7 +631,23 @@ The listener's first argument is typed by its `EventType`:
 | `transactionmessage.created` | `TransactionMessage` |
 | `cardsubscription.created`, `cardsubscription.updated` | `CardSubscription` |
 | `cardholder.updated` | `Cardholder` (also `event.getCardholder()`) |
-| bank-linking, match, bulk feed and enrichment events | a Gson `JsonObject` (they have no model in the API definition) |
+| `banklink.completed` | `BankLinkCompletedWebhookPayload` (`EventType.BANK_LINK_COMPLETED_TYPED`) |
+| `bankaccount.state_changed` | `BankAccountStateChangedWebhookPayload` (`EventType.BANK_ACCOUNT_STATE_CHANGED_TYPED`) |
+| `banktransaction.created` | `BankTransactionCreatedWebhookPayload` (`EventType.BANK_TRANSACTION_CREATED_TYPED`) |
+| `banktransaction.deleted` | `BankTransactionDeletedWebhookPayload` (`EventType.BANK_TRANSACTION_DELETED_TYPED`) |
+| `transaction.match.created` | `TransactionMatchCreatedWebhookPayload` (`EventType.TRANSACTION_MATCH_CREATED_TYPED`) |
+| `transaction.match.deleted` | `TransactionMatchDeletedWebhookPayload` (`EventType.TRANSACTION_MATCH_DELETED_TYPED`) |
+| `networkbulkfeed.statechanged` | `NetworkBulkFeedWebhookPayload` (`EventType.NETWORK_BULK_FEED_STATE_CHANGED_TYPED`) |
+| `enrichment.merchant.created` | `MerchantEnrichmentWebhookPayload` (`EventType.ENRICHMENT_MERCHANT_CREATED_TYPED`) |
+
+The bank, match, bulk feed and enrichment events also keep their older constants without `_TYPED` (for example
+`EventType.BANK_LINK_COMPLETED`), which give the listener a Gson `JsonObject`. They are deprecated: move to the
+`_TYPED` constants. `EventType.of(name)` and `EventType.values()` still return the older ones. While migrating:
+
+- An older constant and its `_TYPED` one are equal (by name), so registering both for the same event replaces
+  the earlier listener.
+- In strict mode, a `_TYPED` listener enforces the required fields of the event's payload schema, which the
+  `JsonObject` one did not check.
 
 `otherwise(listener)` takes the deliveries of event types with no listener.
 
@@ -681,7 +698,7 @@ String body = "{\"bankAccountId\":\"3a8f2c1d-5e7b-4d9a-b6c8-9f0e1d2a3b4c\",\"sta
 Map<String, String> headers = WebhookTestSigner.sign(testSecret, body);
 headers.put("webhook-event-type", "bankaccount.state_changed");
 boolean handled = new WebhookHandler(testSecret)
-    .on(EventType.BANK_ACCOUNT_STATE_CHANGED, (json, event) -> System.out.println(json.get("state")))
+    .on(EventType.BANK_ACCOUNT_STATE_CHANGED_TYPED, (account, event) -> System.out.println(account.getState()))
     .handle(body, headers); // true: the listener printed "active"
 ```
 

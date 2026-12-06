@@ -29,7 +29,9 @@ import java.util.List;
  *   <li>{@code cardholder.updated}: {@link #getCardholder()}</li>
  * </ul>
  * {@link #getData(EventType)} reads any event by its {@link EventType}, and {@link WebhookHandler}
- * calls a listener per event type.
+ * calls a listener per event type. The bank, match, bulk feed and enrichment events read as their
+ * models through their {@code _TYPED} constants, for example
+ * {@code getData(EventType.BANK_LINK_COMPLETED_TYPED)}.
  *
  * <p>A body that does not fit its model throws {@link WebhookPayloadException}, whose
  * {@link WebhookPayloadException#getFieldPath()} names the field. A field the definition requires
@@ -239,9 +241,9 @@ public final class WebhookEvent {
     }
 
     /**
-     * The body read as {@code eventType}'s model ({@code JsonObject} for an event the definition
-     * gives no model). Reads the body whatever this delivery's type is; check {@link #getType()} or
-     * use {@link WebhookHandler}.
+     * The body read as {@code eventType}'s class ({@link EventType#getDataType()}): its model, or
+     * {@code JsonObject} for a deprecated constant or an event type this SDK does not know. Reads the
+     * body whatever this delivery's type is; check {@link #getType()} or use {@link WebhookHandler}.
      *
      * @throws WebhookPayloadException the body does not fit, with the field's path
      */

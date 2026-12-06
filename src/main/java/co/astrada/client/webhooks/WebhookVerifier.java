@@ -118,9 +118,9 @@ public class WebhookVerifier {
      * header. That holds only while a top-level {@code eventType} means the delivery's type and is
      * never a field of the resource itself. The public Event types page shows each
      * body with a top-level {@code eventType} that is the delivery's type. WebhookTypeTrustTest checks
-     * the models of the typed bodies (none may gain an {@code eventType} field) and the body sample of
-     * every event type on that page (the JsonObject events have no model or schema), and fails if a
-     * sample's top-level {@code eventType} is not its own type; this rule must then be revisited.
+     * the model of every webhook body (none may gain an {@code eventType} field) and the body sample of
+     * every event type on that page, and fails if a sample's top-level {@code eventType} is not its
+     * own type; this rule must then be revisited.
      */
     private static String eventType(String header, String payload) throws WebhookVerificationException {
         JsonElement body;

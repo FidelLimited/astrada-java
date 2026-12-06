@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Hand-written; not generated. The cookbook recipes (src/main/java/co/astrada/examples), one class
-     per recipe, written for a customer to copy, and their tests against the astrada-java-testing
-     WireMock stubs (src/test). Not published. Build after installing the SDK and the testing
-     artifact: mvn install; mvn -f testing/pom.xml install; mvn -f examples/pom.xml verify -->
+     per recipe, written for a customer to copy, the API reference samples
+     (src/main/java/co/astrada/examples/reference), one class per operation, whose sample region
+     docs.astrada.co shows as the Java SDK sample, and their tests against the astrada-java-testing
+     WireMock stubs (src/test). Not published to Maven Central. Build after installing the SDK and
+     the testing artifact: mvn install; mvn -f testing/pom.xml install; mvn -f examples/pom.xml verify -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
@@ -10,8 +12,8 @@
     <artifactId>astrada-java-examples</artifactId>
     <packaging>jar</packaging>
     <name>astrada-java-examples</name>
-    <version>3.3.2</version>
-    <description>Cookbook recipes for astrada-java</description>
+    <version>3.4.0</version>
+    <description>Cookbook recipes and API reference samples for astrada-java</description>
 
     <properties>
         <maven.compiler.release>11</maven.compiler.release>
@@ -57,6 +59,16 @@
             <plugin>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>2.22.2</version>
+                <configuration>
+                    <!-- The reference samples (src/main/java/co/astrada/examples/reference) read their
+                         credentials from these, as a reader's program does; the WireMock login
+                         accepts any values. -->
+                    <environmentVariables>
+                        <ASTRADA_ACCOUNT_ID>11111111-0000-4000-8000-000000000000</ASTRADA_ACCOUNT_ID>
+                        <ASTRADA_CLIENT_ID>mock-client</ASTRADA_CLIENT_ID>
+                        <ASTRADA_CLIENT_SECRET>mock-secret</ASTRADA_CLIENT_SECRET>
+                    </environmentVariables>
+                </configuration>
             </plugin>
         </plugins>
     </build>
