@@ -34,7 +34,7 @@ public final class Recipe05ListCardsWithState {
     /** One card, as your page shows it. */
     public static final class CardRow {
         public final UUID cardId;
-        /** Null when the card itself could not be read (its key is then missing from {@code _embedded}). */
+        /** Null when the subscription's card is missing or was deleted (its key is then missing from {@code _embedded}). */
         public final String last4;
         public final String network;
         public final String expiry;
