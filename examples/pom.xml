@@ -10,7 +10,7 @@
     <artifactId>astrada-java-examples</artifactId>
     <packaging>jar</packaging>
     <name>astrada-java-examples</name>
-    <version>3.2.2</version>
+    <version>3.2.3</version>
     <description>Cookbook recipes for astrada-java</description>
 
     <properties>
