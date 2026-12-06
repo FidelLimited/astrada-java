@@ -3845,6 +3845,344 @@
             "$ref": "#/components/responses/service-unavailable"
           }
         },
+        "callbacks": {
+          "cardsubscription.created": {
+            "{$request.body#/url}": {
+              "post": {
+                "operationId": "CardSubscriptionCreatedWebhook",
+                "summary": "cardsubscription.created",
+                "description": "A card subscription was created.",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/card-subscription-webhook-payload"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "2XX": {
+                    "description": "Any 2XX status acknowledges the event."
+                  }
+                }
+              }
+            }
+          },
+          "cardsubscription.updated": {
+            "{$request.body#/url}": {
+              "post": {
+                "operationId": "CardSubscriptionUpdatedWebhook",
+                "summary": "cardsubscription.updated",
+                "description": "A card subscription changed.",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/card-subscription-webhook-payload"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "2XX": {
+                    "description": "Any 2XX status acknowledges the event."
+                  }
+                }
+              }
+            }
+          },
+          "cardholder.updated": {
+            "{$request.body#/url}": {
+              "post": {
+                "operationId": "CardholderUpdatedWebhook",
+                "summary": "cardholder.updated",
+                "description": "A card's cardholder details changed.",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/cardholder-webhook-payload"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "2XX": {
+                    "description": "Any 2XX status acknowledges the event."
+                  }
+                }
+              }
+            }
+          },
+          "transaction.created": {
+            "{$request.body#/url}": {
+              "post": {
+                "operationId": "TransactionCreatedWebhook",
+                "summary": "transaction.created",
+                "description": "A transaction was created.",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/transaction-webhook-payload"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "2XX": {
+                    "description": "Any 2XX status acknowledges the event."
+                  }
+                }
+              }
+            }
+          },
+          "transaction.updated": {
+            "{$request.body#/url}": {
+              "post": {
+                "operationId": "TransactionUpdatedWebhook",
+                "summary": "transaction.updated",
+                "description": "A transaction changed.",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/transaction-webhook-payload"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "2XX": {
+                    "description": "Any 2XX status acknowledges the event."
+                  }
+                }
+              }
+            }
+          },
+          "transactionmessage.created": {
+            "{$request.body#/url}": {
+              "post": {
+                "operationId": "TransactionMessageCreatedWebhook",
+                "summary": "transactionmessage.created",
+                "description": "A transaction message was received.",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/transaction-message-webhook-payload"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "2XX": {
+                    "description": "Any 2XX status acknowledges the event."
+                  }
+                }
+              }
+            }
+          },
+          "networkbulkfeed.statechanged": {
+            "{$request.body#/url}": {
+              "post": {
+                "operationId": "NetworkBulkFeedStateChangedWebhook",
+                "summary": "networkbulkfeed.statechanged",
+                "description": "A network bulk feed changed state.",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/network-bulk-feed-webhook-payload"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "2XX": {
+                    "description": "Any 2XX status acknowledges the event."
+                  }
+                }
+              }
+            }
+          },
+          "enrichment.merchant.created": {
+            "{$request.body#/url}": {
+              "post": {
+                "operationId": "MerchantEnrichmentCreatedWebhook",
+                "summary": "enrichment.merchant.created",
+                "description": "A transaction message was enriched with merchant data (experimental).",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/merchant-enrichment-webhook-payload"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "2XX": {
+                    "description": "Any 2XX status acknowledges the event."
+                  }
+                }
+              }
+            }
+          },
+          "banklink.completed": {
+            "{$request.body#/url}": {
+              "post": {
+                "operationId": "BankLinkCompletedWebhook",
+                "summary": "banklink.completed",
+                "description": "A bank link completed.",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/bank-link-completed-webhook-payload"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "2XX": {
+                    "description": "Any 2XX status acknowledges the event."
+                  }
+                }
+              }
+            }
+          },
+          "bankaccount.state_changed": {
+            "{$request.body#/url}": {
+              "post": {
+                "operationId": "BankAccountStateChangedWebhook",
+                "summary": "bankaccount.state_changed",
+                "description": "A bank account's connection state changed.",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/bank-account-state-changed-webhook-payload"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "2XX": {
+                    "description": "Any 2XX status acknowledges the event."
+                  }
+                }
+              }
+            }
+          },
+          "banktransaction.created": {
+            "{$request.body#/url}": {
+              "post": {
+                "operationId": "BankTransactionCreatedWebhook",
+                "summary": "banktransaction.created",
+                "description": "A bank transaction was synced.",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/bank-transaction-created-webhook-payload"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "2XX": {
+                    "description": "Any 2XX status acknowledges the event."
+                  }
+                }
+              }
+            }
+          },
+          "banktransaction.deleted": {
+            "{$request.body#/url}": {
+              "post": {
+                "operationId": "BankTransactionDeletedWebhook",
+                "summary": "banktransaction.deleted",
+                "description": "A bank transaction was removed.",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/bank-transaction-deleted-webhook-payload"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "2XX": {
+                    "description": "Any 2XX status acknowledges the event."
+                  }
+                }
+              }
+            }
+          },
+          "transaction.match.created": {
+            "{$request.body#/url}": {
+              "post": {
+                "operationId": "TransactionMatchCreatedWebhook",
+                "summary": "transaction.match.created",
+                "description": "A bank transaction was matched to a card transaction.",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/transaction-match-created-webhook-payload"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "2XX": {
+                    "description": "Any 2XX status acknowledges the event."
+                  }
+                }
+              }
+            }
+          },
+          "transaction.match.deleted": {
+            "{$request.body#/url}": {
+              "post": {
+                "operationId": "TransactionMatchDeletedWebhook",
+                "summary": "transaction.match.deleted",
+                "description": "A match was removed.",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/transaction-match-deleted-webhook-payload"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "2XX": {
+                    "description": "Any 2XX status acknowledges the event."
+                  }
+                }
+              }
+            }
+          }
+        },
         "x-astrada-idempotency-key-overloads": true
       },
       "get": {
@@ -5163,7 +5501,7 @@
                               "href": "/transaction-matches/1fcb895e-9217-4a6f-9d10-5a7dcef86c11/b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e"
                             },
                             "cardTransaction": {
-                              "href": "/transactions/a9b8c7d6-e5f4-3a2b-1c0d-9e8f7a6b5c4d"
+                              "href": "/transaction-messages/a9b8c7d6-e5f4-3a2b-1c0d-9e8f7a6b5c4d"
                             },
                             "bankTransaction": {
                               "href": "/bank-transactions/1fcb895e-9217-4a6f-9d10-5a7dcef86c11/7f2a9c4e-3b1d-4e8f-a5c7-6d0e2f9b8a3c"
@@ -9195,6 +9533,7 @@
           "state": {
             "type": "string",
             "x-sdk-enum-type": "NetworkBulkFeedState",
+            "x-sdk-enum-description": true,
             "enum": [
               "submitted",
               "active",
@@ -9208,6 +9547,7 @@
             "type": "string",
             "nullable": true,
             "x-sdk-enum-type": "NetworkBulkFeedType",
+            "x-sdk-enum-description": true,
             "enum": [
               "GL",
               "SMARTDATA",
@@ -13182,6 +13522,1306 @@
           "title"
         ]
       },
+      "card-subscription-webhook-payload": {
+        "type": "object",
+        "description": "Body of `cardsubscription.created` and `cardsubscription.updated`: the card subscription as the event\nrecorded it. Unlike `GET /card-subscriptions/{subscriptionId}`, it never carries `deactivationReason` or\n`_embedded`, and `_links` has no `verifications`.\n",
+        "required": [
+          "_links",
+          "bankAccountId",
+          "cardId",
+          "createdAt",
+          "customerReferenceId",
+          "effectiveDate",
+          "enrollmentType",
+          "expirationDate",
+          "id",
+          "networkBulkFeedId",
+          "state",
+          "subaccountId",
+          "updatedAt"
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/card-subscription-webhook-payload-links"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The unique identifier of this subscription entity."
+          },
+          "subaccountId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The unique identifier of the subaccount related to this entity."
+          },
+          "cardId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The unique identifier of the card related to this entity."
+          },
+          "customerReferenceId": {
+            "type": "string",
+            "nullable": true,
+            "description": "The id the customer passed to associate a context with the subscription, or `null`."
+          },
+          "state": {
+            "type": "string",
+            "description": "State of the subscription, one of the `state` values of the Card Subscription resource. Passed through\nfrom the event, so treat an unknown value as not enrolled.\n"
+          },
+          "effectiveDate": {
+            "description": "Date and time when this card subscription will be activated and start receiving data, in UTC, following ISO 8601 format.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "expirationDate": {
+            "description": "The card's expiry (the end of its expiry month), in UTC, following ISO 8601 format. A `pending` subscription moves to `expired` when it passes; an `active` one keeps receiving data. On a deactivated subscription it is the time of deactivation.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "networkBulkFeedId": {
+            "type": "string",
+            "nullable": true,
+            "description": "The network bulk feed of a `network-bulk` subscription, `null` otherwise."
+          },
+          "bankAccountId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "The bank account the card was linked to or created from, `null` when there is none."
+          },
+          "enrollmentType": {
+            "type": "string",
+            "description": "The flow that led to the creation of the card subscription. `cardholder-single` refers to enrollments where cardholders themselves are responsible for inputting card data and where a single card is attempted at a time. `network-bulk` refers to enrollments where card data will be captured by Astrada using network data sources (eg Mastercard Smart Data) and where many cards may be attempted at once. `bank-feed` refers to cards materialized from a bank connection (e.g. American Express via the hosted bank-linking flow); the bank-side analog of `network-bulk`, with `bankAccountId` as the back-reference. A `cardholder-single` Visa or Mastercard subscription becomes `network-bulk`, keeping its id, when the same card later arrives in a network bulk feed on its subaccount; it can then no longer be deactivated with `PATCH`.",
+            "x-sdk-enum-type": "EnrollmentType",
+            "enum": [
+              "cardholder-single",
+              "network-bulk",
+              "bank-feed"
+            ],
+            "x-sdk-enum-bridge": "EnrollmentType"
+          },
+          "createdAt": {
+            "description": "Date and time when this resource was created, in UTC, following ISO 8601 format.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "description": "Date and time when this resource was last updated, in UTC, following ISO 8601 format.",
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "cardholder-webhook-payload": {
+        "type": "object",
+        "description": "Body of `cardholder.updated`: the card's current cardholder details, with the ids they belong to.\nFields the producer adds later are passed through, so ignore unknown keys.\n",
+        "required": [
+          "_links",
+          "accountId",
+          "cardId",
+          "corporate",
+          "createdAt",
+          "email",
+          "firstName",
+          "lastName",
+          "postalCode",
+          "subaccountId",
+          "updatedAt"
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/cardholder-webhook-payload-links"
+          },
+          "accountId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The account the card belongs to."
+          },
+          "subaccountId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The subaccount the card belongs to."
+          },
+          "cardId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The card whose cardholder changed."
+          },
+          "corporate": {
+            "$ref": "#/components/schemas/cardholder-webhook-payload-corporate"
+          },
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "postalCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the cardholder was created, in UTC, following ISO 8601 format."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the cardholder was last updated, in UTC, following ISO 8601 format."
+          }
+        }
+      },
+      "transaction-webhook-payload": {
+        "description": "Body of `transaction.created` and `transaction.updated`: the Transaction resource, with\n`supersededMessageIds` and the `self`, `subaccount` and `messages` links always present. `_embedded` is\npresent when there is something to embed: `messages` when the transaction has messages, and\n`cardSubscription`, `card` and `cardholder` only for accounts opted in to them.\n",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/transaction"
+          },
+          {
+            "type": "object",
+            "required": [
+              "supersededMessageIds"
+            ],
+            "properties": {
+              "_links": {
+                "type": "object",
+                "required": [
+                  "self",
+                  "subaccount",
+                  "messages"
+                ]
+              },
+              "_embedded": {
+                "$ref": "#/components/schemas/transaction-webhook-payload-embedded"
+              }
+            }
+          }
+        ]
+      },
+      "transaction-message-webhook-payload": {
+        "type": "object",
+        "description": "Body of `transactionmessage.created`: the Transaction Message resource without `_links`.\n",
+        "required": [
+          "acceptor",
+          "accountId",
+          "approvalCode",
+          "bankData",
+          "cardId",
+          "cardType",
+          "cardholderBillingAmount",
+          "cardholderBillingCurrency",
+          "createdDateTime",
+          "dateTime",
+          "discountAmount",
+          "id",
+          "messageType",
+          "network",
+          "result",
+          "subaccountId",
+          "traceId",
+          "transactionAmount",
+          "transactionCurrency",
+          "transactionReference",
+          "transactionType",
+          "transmissionDateTime"
+        ],
+        "properties": {
+          "acceptor": {
+            "$ref": "#/components/schemas/transaction-message-acceptor"
+          },
+          "accountId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The unique identifier of the account related to this entity."
+          },
+          "approvalCode": {
+            "type": "string",
+            "nullable": true,
+            "description": "Unique code that authorizes a transaction message, sent by the card issuer/issuer-processor when approving a transaction. `UNKNOWN` when the network sent no usable code. Always absent on bank-only messages; no card authorization occurred (its absence, together with the `bank_`-prefixed transactionReference, is the marker of a bank-only message)."
+          },
+          "bankData": {
+            "$ref": "#/components/schemas/transaction-message-bankData"
+          },
+          "cardId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "The unique identifier of the card related to this entity. Null only for bank-sourced messages from a bank account with no linked cards (the card-less unified feed)."
+          },
+          "cardType": {
+            "type": "string",
+            "nullable": true,
+            "description": "The type of card used in the transaction. The only value is `virtual`; `null` otherwise."
+          },
+          "cardholderBillingAmount": {
+            "type": "number",
+            "description": "The amount in the currency of the country of issuance. The transactionAmount and cardholderBillingAmount values may differ in case of international transactions. A decimal amount in the currency's main unit (for example `45.00` USD), not cents."
+          },
+          "cardholderBillingCurrency": {
+            "type": "string",
+            "description": "The currency of the country of issuance following ISO 4217 alpha-3 format."
+          },
+          "createdDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when this resource was created, in UTC, following ISO 8601 format."
+          },
+          "dateTime": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?([Zz]|[+-]\\d{2}:\\d{2})?$",
+            "x-offset-optional": true,
+            "description": "The timestamp of the transaction message (e.g. authorization, movement of funds, etc) following ISO 8601 format. The timezone depends on the card network:\n- **Visa/Amex**: UTC (suffixed with `Z`)\n- **Mastercard**: Local time zone of the merchant/acquirer (no `Z` suffix, timezone offset not included)\n\nThe presence or absence of the `Z` suffix indicates whether the value is UTC or local time.\n\nSome messages carry an end-of-day value rather than the moment they happened:\n- **Mastercard clearings** (`FINL_ADVC`): the settlement date at `23:59:59` (no `Z`).\n- **Visa clearings** (`FINL_ADVC`): the settlement date at `23:59:59Z`.\n- **Visa refunds** (`FINL_ADVC` with a negative `transactionAmount`): `23:59:59Z` on the UTC day Astrada received them.\n- **Amex clearings**: the business date at `23:59:59Z`.\n\nVisa reversals (`AUTH_ADVC` with a negative `transactionAmount`) and Visa `FINL_REQU` messages carry the time they happened.\n\nFor the date of the purchase itself, use the transaction's `transactionOccurrenceDate`.\n"
+          },
+          "discountAmount": {
+            "type": "number",
+            "nullable": true,
+            "example": 0.64,
+            "description": "The issuer-reported discount that the merchant netted from the settled amount. Today this is populated for Corpay fleet fuel coupons on Mastercard SmartData clearings. It is a positive decimal amount in the message's `cardholderBillingCurrency`, in its main unit, not cents. The parent transaction's `cardholderBillingSettledAmount` is grossed up to the pre-discount statement figure, so `discountAmount` is informational. Use it to reconcile the settled amount against the receipt or fuel-card statement, which shows the discounted figure. Null on every other message, including authorizations and clearings with no coupon. Treat null as normal, not as an error."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The unique identifier of this transaction message entity."
+          },
+          "messageType": {
+            "type": "string",
+            "description": "The type of operation this transaction message represents. [Learn More](https://docs.astrada.co/docs/transaction-message)",
+            "x-sdk-enum-type": "MessageType",
+            "enum": [
+              "AUTH_ADVC",
+              "AUTH_REQU",
+              "FINL_ADVC",
+              "FINL_REQU",
+              "CBCK_ADVC"
+            ],
+            "x-sdk-enum-bridge": "MessageType"
+          },
+          "network": {
+            "type": "string",
+            "description": "The rail that processed this payment. `OPEN_BANKING` marks a message built from a bank posting whose card network isn't known (the concrete provider is in `bankData.provider`). Not every bank-built message carries it; see [Bank-only transactions](https://docs.astrada.co/docs/bank-linking-webhooks-and-events#bank-only-transactions).",
+            "x-sdk-enum-type": "TransactionNetwork",
+            "enum": [
+              "VISA",
+              "MASTERCARD",
+              "AMEX",
+              "OPEN_BANKING"
+            ],
+            "x-sdk-enum-bridge": "TransactionNetwork"
+          },
+          "result": {
+            "type": "string",
+            "description": "The issuer's decision on whether the transaction message is authorized.",
+            "x-sdk-enum-type": "TransactionMessageResult",
+            "enum": [
+              "APPROVED",
+              "DECLINED"
+            ],
+            "x-sdk-enum-bridge": "TransactionMessageResult"
+          },
+          "subaccountId": {
+            "type": "string",
+            "description": "The unique identifier of the subaccount related to this entity.",
+            "format": "uuid"
+          },
+          "traceId": {
+            "type": "string",
+            "nullable": true,
+            "example": "000123456789",
+            "description": "The American Express trace identifier for this transaction message. Populated only when `network` is `AMEX`, where it is the reconciliation handle used to match against Amex settlement data. Amex real-time authorizations are not observed to carry an `approvalCode`, so `traceId` is the identifier to reconcile on. The value is a numeric string and leading zeros are significant, so treat it as an opaque string and never parse it as a number; its width can vary by Amex feed, so do not assume a fixed length. Null on every other network; Visa and Mastercard authorizations correlate on `transactionReference` / `approvalCode` instead. Treat null as normal, not as an error."
+          },
+          "transactionAmount": {
+            "type": "number",
+            "description": "The amount of the transaction message in the currency it was charged in. In the case of international transactions, the transactionAmount and cardholderBillingAmount may differ due to being in different currencies. A decimal amount in the currency's main unit (for example `45.00` USD), not cents."
+          },
+          "transactionCurrency": {
+            "type": "string",
+            "description": "The currency in which the transaction took place following ISO 4217 alpha-3 format."
+          },
+          "transactionReference": {
+            "type": "string",
+            "description": "Identification of the Transaction that has to be unique for a time period."
+          },
+          "transactionType": {
+            "type": "string",
+            "nullable": true,
+            "description": "Types provide additional information about the transaction message, describing the effect that it had on the customer account and the type of accounts affected. [Learn More](https://docs.astrada.co/docs/transaction-message)",
+            "x-sdk-enum-type": "TransactionType",
+            "enum": [
+              "DEBIT_01",
+              "DEBIT_02",
+              "DEBIT_19",
+              "CREDIT_01",
+              "CREDIT_02",
+              "CREDIT_08",
+              "INQUIRY_01",
+              "TRANSFER_01",
+              "ADMIN_01",
+              "ADMIN_02",
+              null
+            ],
+            "x-sdk-enum-bridge": "TransactionType"
+          },
+          "transmissionDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "description": "The timestamp of when the transaction message was received by the data source (i.e. Mastercard or Visa), in UTC, following ISO 8601 format."
+          }
+        }
+      },
+      "network-bulk-feed-webhook-payload": {
+        "type": "object",
+        "description": "Payload delivered when a network bulk feed changes state (`networkbulkfeed.statechanged`).\n",
+        "required": [
+          "_links",
+          "id",
+          "subaccountId",
+          "network",
+          "networkReference",
+          "type",
+          "oldState",
+          "newState",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/self-links"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The unique identifier of this network bulk feed entity."
+          },
+          "subaccountId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The unique identifier of the subaccount related to this entity."
+          },
+          "network": {
+            "type": "string",
+            "x-sdk-enum-type": "NetworkCode",
+            "enum": [
+              "AMEX",
+              "MASTERCARD",
+              "VISA"
+            ],
+            "description": "The network where the feed belongs.",
+            "x-sdk-enum-bridge": "NetworkCode"
+          },
+          "networkReference": {
+            "$ref": "#/components/schemas/network-reference"
+          },
+          "type": {
+            "type": "string",
+            "nullable": true,
+            "x-sdk-enum-type": "NetworkBulkFeedType",
+            "enum": [
+              "GL",
+              "SMARTDATA",
+              "VBDS",
+              "VCF",
+              null
+            ],
+            "description": "The feed's delivery rail at the time of the transition. `null` while a `VISA` feed\ncreated without a type is still discovering its rail; the `submitted` to `active`\ntransition carries the rail that confirmed (`VBDS` or `VCF`).\n",
+            "x-sdk-enum-bridge": "NetworkBulkFeedType"
+          },
+          "oldState": {
+            "type": "string",
+            "x-sdk-enum-type": "NetworkBulkFeedState",
+            "enum": [
+              "submitted",
+              "active",
+              "deactivated",
+              "failed"
+            ],
+            "description": "The previous state of the network bulk feed.",
+            "x-sdk-enum-bridge": "NetworkBulkFeedState"
+          },
+          "newState": {
+            "type": "string",
+            "x-sdk-enum-type": "NetworkBulkFeedState",
+            "enum": [
+              "submitted",
+              "active",
+              "deactivated",
+              "failed"
+            ],
+            "description": "The new state of the network bulk feed.",
+            "x-sdk-enum-bridge": "NetworkBulkFeedState"
+          },
+          "errorReason": {
+            "type": "string",
+            "nullable": true,
+            "description": "A human-readable reason explaining why the bulk feed failed. Only present when `newState` is `failed`; absent or `null` for all other state transitions.\n\n> **Note**: Currently only applicable to VISA bulk feeds.\n"
+          },
+          "expectedCardCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "description": "The expected number of cards that will be enrolled under this bulk feed, as provided at creation time.\nOnly present when the feed was created with this field.\n"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the resource was created, in UTC, following ISO 8601 format."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the resource was last updated, in UTC, following ISO 8601 format."
+          }
+        }
+      },
+      "merchant-enrichment-webhook-payload": {
+        "type": "object",
+        "description": "Body of `enrichment.merchant.created`, sent when a transaction message is enriched with merchant data.",
+        "required": [
+          "_links",
+          "createdAt",
+          "id",
+          "location",
+          "merchant"
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/merchant-enrichment-webhook-payload-links"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The enrichment id."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "merchant": {
+            "$ref": "#/components/schemas/merchant-enrichment-webhook-payload-merchant"
+          },
+          "location": {
+            "$ref": "#/components/schemas/merchant-enrichment-webhook-payload-location"
+          }
+        }
+      },
+      "bank-link-completed-webhook-payload": {
+        "type": "object",
+        "description": "Body of `banklink.completed`, sent once per completed bank link with every bank account found under it.",
+        "required": [
+          "bankLinkId",
+          "bankAccounts"
+        ],
+        "properties": {
+          "bankLinkId": {
+            "type": "string",
+            "description": "The id of the completed bank link, as given when it was created (not always a UUID)."
+          },
+          "bankAccounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/bank-link-completed-webhook-payload-bank-account"
+            }
+          }
+        }
+      },
+      "bank-account-state-changed-webhook-payload": {
+        "type": "object",
+        "description": "Body of `bankaccount.state_changed`, sent when a bank account's connection state changes.",
+        "required": [
+          "bankAccountId",
+          "state",
+          "previousState",
+          "reason",
+          "expiresAt"
+        ],
+        "properties": {
+          "bankAccountId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The bank account whose state changed."
+          },
+          "state": {
+            "type": "string",
+            "x-sdk-enum-type": "BankAccountState",
+            "enum": [
+              "active",
+              "auth_required",
+              "disconnected"
+            ],
+            "description": "The new state.",
+            "x-sdk-enum-bridge": "BankAccountState"
+          },
+          "previousState": {
+            "type": "string",
+            "description": "The state before the change, as stored on the bank account."
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true,
+            "description": "Why the state changed, such as `consent_expiring`. New values may be added. `null` when no reason applies."
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the bank consent expires, when known; `null` otherwise."
+          }
+        }
+      },
+      "bank-transaction-created-webhook-payload": {
+        "type": "object",
+        "description": "Body of `banktransaction.created`, sent when a posted bank transaction is synced from a linked account.",
+        "required": [
+          "id",
+          "bankAccountName",
+          "date",
+          "amount",
+          "currency",
+          "description",
+          "merchantName",
+          "category",
+          "pending",
+          "transactionType"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The bank transaction id, the join key across the bank-data events and `GET /bank-transactions/{subaccountId}/{id}`."
+          },
+          "bankAccountId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The bank account the transaction belongs to."
+          },
+          "bankAccountName": {
+            "type": "string",
+            "nullable": true,
+            "description": "The bank account's name, or `null`."
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "The booking date (YYYY-MM-DD)."
+          },
+          "amount": {
+            "type": "number",
+            "description": "The amount, always positive. The direction is in `transactionType`."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 alpha-3 currency code."
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "description": "The bank's description of the transaction."
+          },
+          "merchantName": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "type": "string",
+            "nullable": true,
+            "description": "The primary category, or `null`."
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "Always `false`; pending bank transactions are not sent."
+          },
+          "transactionType": {
+            "type": "string",
+            "x-sdk-enum-type": "BankTransactionType",
+            "enum": [
+              "debit",
+              "credit"
+            ],
+            "x-sdk-enum-bridge": "BankTransactionType"
+          }
+        }
+      },
+      "bank-transaction-deleted-webhook-payload": {
+        "type": "object",
+        "description": "Body of `banktransaction.deleted`, sent when a bank transaction announced by `banktransaction.created` is removed.",
+        "required": [
+          "id",
+          "deletedAt",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The bank transaction id, as in `banktransaction.created`."
+          },
+          "bankAccountId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The bank account the transaction belonged to."
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the deletion was sent."
+          },
+          "reason": {
+            "type": "string",
+            "x-sdk-enum-type": "BankTransactionDeletedReason",
+            "enum": [
+              "provider_removed",
+              "duplicate_retired"
+            ],
+            "x-sdk-enum-bridge": "BankTransactionDeletedReason"
+          }
+        }
+      },
+      "transaction-match-created-webhook-payload": {
+        "type": "object",
+        "description": "Body of `transaction.match.created`, sent when a bank transaction is matched to a card transaction.",
+        "required": [
+          "matchId",
+          "confidence",
+          "score",
+          "cardTransaction",
+          "reasons",
+          "matches"
+        ],
+        "properties": {
+          "matchId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The match id, the `id` of `GET /transaction-matches/{subaccountId}/{matchId}`."
+          },
+          "confidence": {
+            "type": "string",
+            "x-sdk-enum-type": "TransactionMatchConfidence",
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ],
+            "x-sdk-enum-bridge": "TransactionMatchConfidence"
+          },
+          "score": {
+            "type": "number"
+          },
+          "cardTransaction": {
+            "$ref": "#/components/schemas/transaction-match-created-webhook-payload-cardTransaction"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/transaction-match-reason"
+            }
+          },
+          "matches": {
+            "type": "array",
+            "description": "The matched bank transaction. One entry today.",
+            "items": {
+              "$ref": "#/components/schemas/transaction-match-created-webhook-payload-match"
+            }
+          }
+        }
+      },
+      "transaction-match-deleted-webhook-payload": {
+        "type": "object",
+        "description": "Body of `transaction.match.deleted`, sent when a match announced by `transaction.match.created` is removed.",
+        "required": [
+          "matchId",
+          "bankTransactionId",
+          "cardTransactionId",
+          "reason"
+        ],
+        "properties": {
+          "matchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bankTransactionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cardTransactionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string",
+            "x-sdk-enum-type": "TransactionMatchDeletedReason",
+            "enum": [
+              "bank_transaction_retired",
+              "rematch_superseded"
+            ],
+            "x-sdk-enum-bridge": "TransactionMatchDeletedReason"
+          }
+        }
+      },
+      "card-subscription-webhook-payload-links": {
+        "type": "object",
+        "required": [
+          "self",
+          "card"
+        ],
+        "properties": {
+          "self": {
+            "$ref": "#/components/schemas/link"
+          },
+          "card": {
+            "$ref": "#/components/schemas/link"
+          },
+          "networkBulkFeed": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/link"
+              }
+            ],
+            "description": "Present when `networkBulkFeedId` is not null."
+          },
+          "bankAccount": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/link"
+              }
+            ],
+            "description": "Present when `bankAccountId` is not null."
+          }
+        }
+      },
+      "cardholder-webhook-payload-links": {
+        "type": "object",
+        "required": [
+          "self",
+          "card"
+        ],
+        "properties": {
+          "self": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/link"
+              }
+            ],
+            "description": "The cardholder, `/cards/{cardId}/cardholder`."
+          },
+          "card": {
+            "$ref": "#/components/schemas/link"
+          }
+        }
+      },
+      "cardholder-webhook-payload-corporate": {
+        "type": "object",
+        "required": [
+          "alternativeEmployeeId",
+          "employeeId",
+          "id"
+        ],
+        "properties": {
+          "alternativeEmployeeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "employeeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "id": {
+            "type": "string",
+            "nullable": true,
+            "description": "The company ID, as on the Cardholder resource."
+          },
+          "legalEntity": {
+            "$ref": "#/components/schemas/cardholder-corporate-legalEntity"
+          },
+          "networkToken": {
+            "type": "string",
+            "description": "The network token of a tokenized American Express card. Absent for other cards, never null."
+          }
+        }
+      },
+      "transaction-webhook-payload-embedded": {
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/transaction-webhook-payload-message"
+            }
+          }
+        }
+      },
+      "merchant-enrichment-webhook-payload-links": {
+        "type": "object",
+        "required": [
+          "merchant",
+          "merchant-logo",
+          "message"
+        ],
+        "properties": {
+          "merchant": {
+            "$ref": "#/components/schemas/merchant-enrichment-webhook-payload-links-merchant"
+          },
+          "merchant-logo": {
+            "$ref": "#/components/schemas/merchant-enrichment-webhook-payload-links-merchant-logo"
+          },
+          "message": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/link"
+              }
+            ],
+            "description": "The enriched transaction message."
+          }
+        }
+      },
+      "merchant-enrichment-webhook-payload-merchant": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The merchant name. Absent when the provider gave none."
+          },
+          "category": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "merchant-enrichment-webhook-payload-location": {
+        "type": "object",
+        "required": [
+          "address",
+          "city",
+          "phoneNumber",
+          "postalCode",
+          "state"
+        ],
+        "properties": {
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "city": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "country": {
+            "type": "string",
+            "nullable": true,
+            "description": "The provider's country, or the acceptor's when the provider gave none."
+          },
+          "postalCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "phoneNumber": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "bank-link-completed-webhook-payload-bank-account": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "mask",
+          "type",
+          "cardIds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The bank account id."
+          },
+          "name": {
+            "type": "string",
+            "description": "The account name from the bank."
+          },
+          "mask": {
+            "type": "string",
+            "nullable": true,
+            "description": "The last digits of the account number; for a `credit` account, the card's last 4."
+          },
+          "type": {
+            "type": "string",
+            "nullable": true,
+            "description": "The normalized account type, such as `credit`."
+          },
+          "cardIds": {
+            "type": "array",
+            "description": "Every card linked to the account at completion. Empty when there is none.",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "cards": {
+            "type": "array",
+            "description": "The `bank-feed` cards created from the account at completion. Absent when none was created.",
+            "items": {
+              "$ref": "#/components/schemas/bank-link-completed-webhook-payload-bank-account-card"
+            }
+          }
+        }
+      },
+      "transaction-match-created-webhook-payload-cardTransaction": {
+        "type": "object",
+        "required": [
+          "id",
+          "cardId",
+          "date",
+          "amount",
+          "currency",
+          "descriptor",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The card transaction id."
+          },
+          "cardId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "date": {
+            "type": "string",
+            "description": "The card transaction date (YYYY-MM-DD), or an empty string when unknown."
+          },
+          "amount": {
+            "type": "number",
+            "description": "The amount, `0` when unknown."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 alpha-3 currency code, or an empty string when unknown."
+          },
+          "descriptor": {
+            "type": "string",
+            "description": "The merchant name on the card transaction, or an empty string when unknown."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "Card"
+            ]
+          }
+        }
+      },
+      "transaction-match-reason": {
+        "description": "One scoring factor of a match and what it added to the score. `cardValue` and `bankValue` are the values compared, from the card transaction and from the bank transaction.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The matching factor type.",
+            "x-sdk-enum-type": "TransactionMatchReasonType",
+            "enum": [
+              "Amount",
+              "Date",
+              "Merchant",
+              "ReferenceId",
+              "PreAuth"
+            ],
+            "x-sdk-enum-bridge": "TransactionMatchReasonType"
+          },
+          "score": {
+            "type": "number",
+            "description": "The individual score for this factor."
+          },
+          "cardValue": {
+            "$ref": "#/components/schemas/transaction-match-reason-value"
+          },
+          "bankValue": {
+            "$ref": "#/components/schemas/transaction-match-reason-value"
+          },
+          "diff": {
+            "type": "number",
+            "description": "The numeric difference between the card and bank values."
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable explanation of the score for this factor."
+          }
+        }
+      },
+      "transaction-match-created-webhook-payload-match": {
+        "type": "object",
+        "required": [
+          "id",
+          "bankAccountId",
+          "bankAccountName",
+          "date",
+          "amount",
+          "currency",
+          "source",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The bank transaction id, as in `banktransaction.created`."
+          },
+          "bankAccountId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "bankAccountName": {
+            "type": "string",
+            "nullable": true
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "x-sdk-enum-type": "TransactionMatchSource",
+            "enum": [
+              "Plaid",
+              "Upload",
+              "MastercardUs",
+              "MastercardEu"
+            ],
+            "description": "The bank data provider the transaction came from.",
+            "x-sdk-enum-bridge": "TransactionMatchSource"
+          },
+          "description": {
+            "type": "string",
+            "description": "The bank's description, or an empty string."
+          }
+        }
+      },
+      "transaction-webhook-payload-message": {
+        "type": "object",
+        "description": "One message of the transaction, as `transaction.created` and `transaction.updated` carry it in\n`_embedded.messages`: a subset of the Transaction Message resource plus `superseded`.\n",
+        "required": [
+          "_links",
+          "approvalCode",
+          "bankData",
+          "cardholderBillingAmount",
+          "cardholderBillingCurrency",
+          "dateTime",
+          "id",
+          "messageType",
+          "network",
+          "result",
+          "superseded",
+          "traceId",
+          "transactionAmount",
+          "transactionCurrency",
+          "transactionReference"
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/self-links"
+          },
+          "_embedded": {
+            "$ref": "#/components/schemas/transaction-webhook-payload-message-embedded"
+          },
+          "approvalCode": {
+            "type": "string",
+            "nullable": true,
+            "description": "Unique code that authorizes a transaction message, sent by the card issuer/issuer-processor when approving a transaction. `UNKNOWN` when the network sent no usable code. Always absent on bank-only messages; no card authorization occurred (its absence, together with the `bank_`-prefixed transactionReference, is the marker of a bank-only message)."
+          },
+          "bankData": {
+            "$ref": "#/components/schemas/transaction-message-bankData"
+          },
+          "cardholderBillingAmount": {
+            "type": "number",
+            "description": "The amount in the currency of the country of issuance. The transactionAmount and cardholderBillingAmount values may differ in case of international transactions. A decimal amount in the currency's main unit (for example `45.00` USD), not cents."
+          },
+          "cardholderBillingCurrency": {
+            "type": "string",
+            "description": "The currency of the country of issuance following ISO 4217 alpha-3 format."
+          },
+          "dateTime": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?([Zz]|[+-]\\d{2}:\\d{2})?$",
+            "x-offset-optional": true,
+            "description": "The timestamp of the transaction message (e.g. authorization, movement of funds, etc) following ISO 8601 format. The timezone depends on the card network:\n- **Visa/Amex**: UTC (suffixed with `Z`)\n- **Mastercard**: Local time zone of the merchant/acquirer (no `Z` suffix, timezone offset not included)\n\nThe presence or absence of the `Z` suffix indicates whether the value is UTC or local time.\n\nSome messages carry an end-of-day value rather than the moment they happened:\n- **Mastercard clearings** (`FINL_ADVC`): the settlement date at `23:59:59` (no `Z`).\n- **Visa clearings** (`FINL_ADVC`): the settlement date at `23:59:59Z`.\n- **Visa refunds** (`FINL_ADVC` with a negative `transactionAmount`): `23:59:59Z` on the UTC day Astrada received them.\n- **Amex clearings**: the business date at `23:59:59Z`.\n\nVisa reversals (`AUTH_ADVC` with a negative `transactionAmount`) and Visa `FINL_REQU` messages carry the time they happened.\n\nFor the date of the purchase itself, use the transaction's `transactionOccurrenceDate`.\n"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The unique identifier of this transaction message entity."
+          },
+          "messageType": {
+            "type": "string",
+            "description": "The type of operation this transaction message represents. [Learn More](https://docs.astrada.co/docs/transaction-message)",
+            "x-sdk-enum-type": "MessageType",
+            "enum": [
+              "AUTH_ADVC",
+              "AUTH_REQU",
+              "FINL_ADVC",
+              "FINL_REQU",
+              "CBCK_ADVC"
+            ],
+            "x-sdk-enum-bridge": "MessageType"
+          },
+          "network": {
+            "type": "string",
+            "description": "The rail that processed this payment. `OPEN_BANKING` marks a message built from a bank posting whose card network isn't known (the concrete provider is in `bankData.provider`). Not every bank-built message carries it; see [Bank-only transactions](https://docs.astrada.co/docs/bank-linking-webhooks-and-events#bank-only-transactions).",
+            "x-sdk-enum-type": "TransactionNetwork",
+            "enum": [
+              "VISA",
+              "MASTERCARD",
+              "AMEX",
+              "OPEN_BANKING"
+            ],
+            "x-sdk-enum-bridge": "TransactionNetwork"
+          },
+          "result": {
+            "type": "string",
+            "description": "The issuer's decision on whether the transaction message is authorized.",
+            "x-sdk-enum-type": "TransactionMessageResult",
+            "enum": [
+              "APPROVED",
+              "DECLINED"
+            ],
+            "x-sdk-enum-bridge": "TransactionMessageResult"
+          },
+          "superseded": {
+            "type": "boolean",
+            "description": "True when the message's amount no longer counts toward the transaction's settled amounts; its id is then in `supersededMessageIds`."
+          },
+          "traceId": {
+            "type": "string",
+            "nullable": true,
+            "example": "000123456789",
+            "description": "The American Express trace identifier for this transaction message. Populated only when `network` is `AMEX`, where it is the reconciliation handle used to match against Amex settlement data. Amex real-time authorizations are not observed to carry an `approvalCode`, so `traceId` is the identifier to reconcile on. The value is a numeric string and leading zeros are significant, so treat it as an opaque string and never parse it as a number; its width can vary by Amex feed, so do not assume a fixed length. Null on every other network; Visa and Mastercard authorizations correlate on `transactionReference` / `approvalCode` instead. Treat null as normal, not as an error."
+          },
+          "transactionAmount": {
+            "type": "number",
+            "description": "The amount of the transaction message in the currency it was charged in. In the case of international transactions, the transactionAmount and cardholderBillingAmount may differ due to being in different currencies. A decimal amount in the currency's main unit (for example `45.00` USD), not cents."
+          },
+          "transactionCurrency": {
+            "type": "string",
+            "description": "The currency in which the transaction took place following ISO 4217 alpha-3 format."
+          },
+          "transactionReference": {
+            "type": "string",
+            "description": "Identification of the Transaction that has to be unique for a time period."
+          }
+        }
+      },
+      "merchant-enrichment-webhook-payload-links-merchant": {
+        "type": "object",
+        "required": [
+          "href",
+          "title"
+        ],
+        "properties": {
+          "href": {
+            "type": "string",
+            "nullable": true,
+            "description": "The merchant's website, or `null`."
+          },
+          "title": {
+            "type": "string",
+            "nullable": true,
+            "description": "The merchant name, or `null`."
+          }
+        }
+      },
+      "merchant-enrichment-webhook-payload-links-merchant-logo": {
+        "type": "object",
+        "required": [
+          "href",
+          "title",
+          "type"
+        ],
+        "properties": {
+          "href": {
+            "type": "string",
+            "nullable": true,
+            "description": "The logo URL, or `null`."
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true,
+            "description": "The logo's media type, such as `image/png`, or `null`."
+          }
+        }
+      },
+      "bank-link-completed-webhook-payload-bank-account-card": {
+        "type": "object",
+        "required": [
+          "id",
+          "subscriptionId",
+          "last4digits",
+          "network",
+          "enrollmentType"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The new card's id."
+          },
+          "subscriptionId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The new card's subscription."
+          },
+          "last4digits": {
+            "type": "string"
+          },
+          "network": {
+            "type": "string",
+            "nullable": true,
+            "description": "The card network, such as `amex`."
+          },
+          "enrollmentType": {
+            "type": "string",
+            "enum": [
+              "bank-feed"
+            ]
+          }
+        }
+      },
+      "transaction-match-reason-value": {
+        "description": "A number for `Amount` and `PreAuth` (the absolute amount), a string for `Date`, `Merchant` and `ReferenceId`; null when that side had no value."
+      },
+      "transaction-webhook-payload-message-embedded": {
+        "type": "object",
+        "description": "Present only when the message has provider attributes.",
+        "properties": {
+          "providerAttributes": {
+            "type": "object",
+            "description": "The message's provider attributes, as `GET /provider-attributes/{id}` serves them."
+          }
+        }
+      },
       "bank-link-links": {
         "type": "object",
         "description": "HAL-style links to related resources.",
@@ -13976,6 +15616,7 @@
             "type": "string",
             "description": "Current state of the bank account.\n- `active`: The account is connected and functioning normally.\n- `auth_required`: The account requires re-authentication.\n- `disconnected`: The account has been disconnected from the provider.\n",
             "x-sdk-enum-type": "BankAccountState",
+            "x-sdk-enum-description": true,
             "enum": [
               "active",
               "auth_required",
@@ -15041,46 +16682,6 @@
           }
         }
       },
-      "transaction-match-reason-value": {
-        "description": "A number for `Amount` and `PreAuth` (the absolute amount), a string for `Date`, `Merchant` and `ReferenceId`; null when that side had no value."
-      },
-      "transaction-match-reason": {
-        "description": "One scoring factor of a match and what it added to the score. `cardValue` and `bankValue` are the values compared, from the card transaction and from the bank transaction.",
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "description": "The matching factor type.",
-            "x-sdk-enum-type": "TransactionMatchReasonType",
-            "enum": [
-              "Amount",
-              "Date",
-              "Merchant",
-              "ReferenceId",
-              "PreAuth"
-            ],
-            "x-sdk-enum-bridge": "TransactionMatchReasonType"
-          },
-          "score": {
-            "type": "number",
-            "description": "The individual score for this factor."
-          },
-          "cardValue": {
-            "$ref": "#/components/schemas/transaction-match-reason-value"
-          },
-          "bankValue": {
-            "$ref": "#/components/schemas/transaction-match-reason-value"
-          },
-          "diff": {
-            "type": "number",
-            "description": "The numeric difference between the card and bank values."
-          },
-          "message": {
-            "type": "string",
-            "description": "Human-readable explanation of the score for this factor."
-          }
-        }
-      },
       "transaction-match": {
         "type": "object",
         "required": [
@@ -15668,6 +17269,19 @@
           "PENDING",
           "CONFIRMED",
           "NONE",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "BankTransactionDeletedReason": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+          "provider_removed",
+          "duplicate_retired"
+        ],
+        "x-enum-varnames": [
+          "PROVIDER_REMOVED",
+          "DUPLICATE_RETIRED",
           "UNKNOWN_DEFAULT_OPEN_API"
         ]
       },
@@ -16663,6 +18277,19 @@
           "UNKNOWN_DEFAULT_OPEN_API"
         ]
       },
+      "TransactionMatchDeletedReason": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+          "bank_transaction_retired",
+          "rematch_superseded"
+        ],
+        "x-enum-varnames": [
+          "BANK_TRANSACTION_RETIRED",
+          "REMATCH_SUPERSEDED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
       "TransactionMatchReasonType": {
         "type": "string",
         "description": "The matching factor type.",
@@ -16680,6 +18307,24 @@
           "MERCHANT",
           "REFERENCE_ID",
           "PRE_AUTH",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "TransactionMatchSource": {
+        "type": "string",
+        "description": "The bank data provider the transaction came from.",
+        "nullable": true,
+        "enum": [
+          "Plaid",
+          "Upload",
+          "MastercardUs",
+          "MastercardEu"
+        ],
+        "x-enum-varnames": [
+          "PLAID",
+          "UPLOAD",
+          "MASTERCARD_US",
+          "MASTERCARD_EU",
           "UNKNOWN_DEFAULT_OPEN_API"
         ]
       },

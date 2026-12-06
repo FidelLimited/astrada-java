@@ -124,6 +124,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankAccountMaintenanceResultJunctionLast4.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankAccountMaintenanceResultMintedValue.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankAccountRefreshResult.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankAccountStateChangedWebhookPayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankAccountTransactionsRefreshResult.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankAccountUpdateParams.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankAccountUpdateResult.CustomTypeAdapterFactory());
@@ -132,6 +133,9 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankInstitutionIncident.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankLink.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankLinkBankAccount.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankLinkCompletedWebhookPayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankLinkCompletedWebhookPayloadBankAccount.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankLinkCompletedWebhookPayloadBankAccountCard.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankLinkConsent.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankLinkCreateParams.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankLinkCreateParamsFilters.CustomTypeAdapterFactory());
@@ -149,6 +153,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankSubscriptionList.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankSubscriptionWebhook.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankTransaction.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankTransactionCreatedWebhookPayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankTransactionDeletedWebhookPayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankTransactionLinks.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankTransactionList.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.BankTransactionSettlement.CustomTypeAdapterFactory());
@@ -171,6 +177,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CardSubscriptionList.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CardSubscriptionListEmbedded.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CardSubscriptionUpdateParams.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CardSubscriptionWebhookPayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CardSubscriptionWebhookPayloadLinks.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CardVerification.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CardVerificationLinks.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CardVerificationList.CustomTypeAdapterFactory());
@@ -182,6 +190,9 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CardholderCorporateLegalEntity.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CardholderUpdateParams.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CardholderUpdateParamsCorporate.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CardholderWebhookPayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CardholderWebhookPayloadCorporate.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CardholderWebhookPayloadLinks.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.Conflict.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.ConsentPolicy.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.CreateConflictProblem.CustomTypeAdapterFactory());
@@ -225,6 +236,12 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.IdempotencyProblem.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.IdempotentCreateValidationProblem.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.Link.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.MerchantEnrichmentWebhookPayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.MerchantEnrichmentWebhookPayloadLinks.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.MerchantEnrichmentWebhookPayloadLinksMerchant.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.MerchantEnrichmentWebhookPayloadLinksMerchantLogo.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.MerchantEnrichmentWebhookPayloadLocation.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.MerchantEnrichmentWebhookPayloadMerchant.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.NetworkBlockedCardRule.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.NetworkBulkBankContact.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.NetworkBulkBankContactParams.CustomTypeAdapterFactory());
@@ -260,6 +277,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.NetworkBulkFeedList.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.NetworkBulkFeedListEmbedded.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.NetworkBulkFeedUpdateParams.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.NetworkBulkFeedWebhookPayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.NetworkBulkFeeds.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.OffsetPageLinks.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.PageLinks.CustomTypeAdapterFactory());
@@ -308,6 +326,10 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionMatch.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionMatchBankTransaction.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionMatchCardTransaction.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionMatchCreatedWebhookPayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionMatchCreatedWebhookPayloadCardTransaction.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionMatchCreatedWebhookPayloadMatch.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionMatchDeletedWebhookPayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionMatchLinks.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionMatchList.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionMatchReason.CustomTypeAdapterFactory());
@@ -316,6 +338,11 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionMessageBankData.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionMessageBankDataPersonalFinanceCategory.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionMessageLinks.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionMessageWebhookPayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionWebhookPayload.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionWebhookPayloadEmbedded.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionWebhookPayloadMessage.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.TransactionWebhookPayloadMessageEmbedded.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.UnprocessableEntity.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.ValidationProblem.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.astrada.client.model.ValidationProblemItem.CustomTypeAdapterFactory());

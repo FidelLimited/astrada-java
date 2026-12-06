@@ -68,6 +68,7 @@
       "description": "Current state of the bank account.\n- `active`: The account is connected and functioning normally.\n- `auth_required`: The account requires re-authentication.\n- `disconnected`: The account has been disconnected from the provider.",
       "nullable": false,
       "bundles": [
+        "public",
         "banking"
       ],
       "values": [
@@ -103,6 +104,12 @@
           ],
           "values": [
             "disconnected"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/bank-account-state-changed-webhook-payload/properties/state",
+          "bundles": [
+            "public"
           ]
         },
         {
@@ -499,6 +506,35 @@
       ]
     },
     {
+      "name": "BankTransactionDeletedReason",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "provider_removed",
+        "duplicate_retired"
+      ],
+      "members": [
+        {
+          "name": "PROVIDER_REMOVED",
+          "value": "provider_removed"
+        },
+        {
+          "name": "DUPLICATE_RETIRED",
+          "value": "duplicate_retired"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/bank-transaction-deleted-webhook-payload/properties/reason",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
       "name": "BankTransactionEmissionType",
       "nullable": false,
       "bundles": [
@@ -657,6 +693,7 @@
       "description": "The type of transaction.\n- `debit`: Money sent (outflow).\n- `credit`: Money received (inflow).",
       "nullable": false,
       "bundles": [
+        "public",
         "banking"
       ],
       "values": [
@@ -678,6 +715,12 @@
           "pointer": "#/components/parameters/transaction-type/schema",
           "bundles": [
             "banking"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/bank-transaction-created-webhook-payload/properties/transactionType",
+          "bundles": [
+            "public"
           ]
         },
         {
@@ -2192,6 +2235,12 @@
           ]
         },
         {
+          "pointer": "#/components/schemas/card-subscription-webhook-payload/properties/enrollmentType",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
           "pointer": "#/components/schemas/card-subscription/properties/enrollmentType",
           "bundles": [
             "public"
@@ -2706,7 +2755,19 @@
       ],
       "sites": [
         {
+          "pointer": "#/components/schemas/transaction-message-webhook-payload/properties/messageType",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
           "pointer": "#/components/schemas/transaction-message/properties/messageType",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/transaction-webhook-payload-message/properties/messageType",
           "bundles": [
             "public"
           ]
@@ -2873,6 +2934,18 @@
       ],
       "sites": [
         {
+          "pointer": "#/components/schemas/network-bulk-feed-webhook-payload/properties/newState",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-feed-webhook-payload/properties/oldState",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
           "pointer": "#/components/schemas/network-bulk-feeds/properties/state",
           "bundles": [
             "public"
@@ -2939,6 +3012,13 @@
             "VBDS",
             "VCF"
           ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-feed-webhook-payload/properties/type",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
         },
         {
           "pointer": "#/components/schemas/network-bulk-feeds/properties/type",
@@ -3038,6 +3118,12 @@
           ],
           "values": [
             "VISA"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/network-bulk-feed-webhook-payload/properties/network",
+          "bundles": [
+            "public"
           ]
         },
         {
@@ -3460,6 +3546,7 @@
       "description": "The confidence level of the match.\n- `HIGH`: Score >= 0.70\n- `MEDIUM`: Score >= 0.50\n- `LOW`: Score >= 0.20. Matches below `MEDIUM` have not been kept since June 2026.",
       "nullable": false,
       "bundles": [
+        "public",
         "banking"
       ],
       "values": [
@@ -3489,9 +3576,44 @@
           ]
         },
         {
+          "pointer": "#/components/schemas/transaction-match-created-webhook-payload/properties/confidence",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
           "pointer": "#/components/schemas/transaction-match/properties/confidence",
           "bundles": [
             "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TransactionMatchDeletedReason",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "bank_transaction_retired",
+        "rematch_superseded"
+      ],
+      "members": [
+        {
+          "name": "BANK_TRANSACTION_RETIRED",
+          "value": "bank_transaction_retired"
+        },
+        {
+          "name": "REMATCH_SUPERSEDED",
+          "value": "rematch_superseded"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/transaction-match-deleted-webhook-payload/properties/reason",
+          "bundles": [
+            "public"
           ]
         }
       ]
@@ -3501,6 +3623,7 @@
       "description": "The matching factor type.",
       "nullable": false,
       "bundles": [
+        "public",
         "banking"
       ],
       "values": [
@@ -3536,7 +3659,48 @@
         {
           "pointer": "#/components/schemas/transaction-match-reason/properties/type",
           "bundles": [
+            "public",
             "banking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TransactionMatchSource",
+      "description": "The bank data provider the transaction came from.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "Plaid",
+        "Upload",
+        "MastercardUs",
+        "MastercardEu"
+      ],
+      "members": [
+        {
+          "name": "PLAID",
+          "value": "Plaid"
+        },
+        {
+          "name": "UPLOAD",
+          "value": "Upload"
+        },
+        {
+          "name": "MASTERCARD_US",
+          "value": "MastercardUs"
+        },
+        {
+          "name": "MASTERCARD_EU",
+          "value": "MastercardEu"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/transaction-match-created-webhook-payload-match/properties/source",
+          "bundles": [
+            "public"
           ]
         }
       ]
@@ -3594,7 +3758,19 @@
       ],
       "sites": [
         {
+          "pointer": "#/components/schemas/transaction-message-webhook-payload/properties/result",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
           "pointer": "#/components/schemas/transaction-message/properties/result",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/transaction-webhook-payload-message/properties/result",
           "bundles": [
             "public"
           ]
@@ -3634,7 +3810,19 @@
       ],
       "sites": [
         {
+          "pointer": "#/components/schemas/transaction-message-webhook-payload/properties/network",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
           "pointer": "#/components/schemas/transaction-message/properties/network",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/transaction-webhook-payload-message/properties/network",
           "bundles": [
             "public"
           ]
@@ -3743,6 +3931,13 @@
         }
       ],
       "sites": [
+        {
+          "pointer": "#/components/schemas/transaction-message-webhook-payload/properties/transactionType",
+          "bundles": [
+            "public"
+          ],
+          "nullable": true
+        },
         {
           "pointer": "#/components/schemas/transaction-message/properties/transactionType",
           "bundles": [
