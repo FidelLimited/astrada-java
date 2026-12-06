@@ -54,14 +54,16 @@ public final class Recipe06TransactionsAndMessages {
     /** The message id at the end of a link. (A link sent as a bare path is read as its href.) */
     public static UUID messageIdOf(Link link) {
         String href = link.getHref() == null ? "" : link.getHref();
-        String path = href.split("\\?", 2)[0];
-        String[] parts = path.split("/");
-        for (int i = parts.length - 1; i >= 0; i--) {
-            if (!parts[i].isEmpty()) {
-                return UUID.fromString(parts[i]);
-            }
+        int question = href.indexOf('?');
+        int end = question < 0 ? href.length() : question;
+        while (end > 0 && href.charAt(end - 1) == '/') {
+            end--;
         }
-        throw new IllegalArgumentException("No message id in link " + href);
+        String last = href.substring(href.lastIndexOf('/', end - 1) + 1, end);
+        if (last.isEmpty()) {
+            throw new IllegalArgumentException("No message id in link " + href);
+        }
+        return UUID.fromString(last);
     }
 
     // cookbook:end message-ids

@@ -37,7 +37,13 @@ public interface LinkedPage extends Page {
         if (question < 0) {
             return null;
         }
-        for (String pair : href.substring(question + 1).split("&")) {
+        String query = href.substring(question + 1);
+        int start = 0;
+        while (start <= query.length()) {
+            int amp = query.indexOf('&', start);
+            int end = amp < 0 ? query.length() : amp;
+            String pair = query.substring(start, end);
+            start = end + 1;
             int equals = pair.indexOf('=');
             String key = equals < 0 ? pair : pair.substring(0, equals);
             if (key.equals(name)) {

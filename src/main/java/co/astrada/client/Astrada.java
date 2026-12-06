@@ -249,8 +249,8 @@ public final class Astrada {
                                         + "cannot be checked (the token is not returned).");
                     }
                     java.util.Set<String> extra = new java.util.TreeSet<>();
-                    for (String scope : granted.trim().split("\\s+")) {
-                        if (!scope.isEmpty() && !allowedScopes.contains(scope)) {
+                    for (String scope : scopesOf(granted.trim())) {
+                        if (!allowedScopes.contains(scope)) {
                             extra.add(scope);
                         }
                     }
@@ -276,5 +276,24 @@ public final class Astrada {
             token.networkInterceptors().removeIf(i -> i instanceof HttpLoggingInterceptor);
             return token.build();
         }
+    }
+
+    /**
+     * The scopes in a login's scope field: the words between runs of spaces, tabs, line breaks,
+     * vertical tabs and form feeds, with no empty ones.
+     */
+    static java.util.List<String> scopesOf(String field) {
+        java.util.List<String> scopes = new java.util.ArrayList<>();
+        int start = -1;
+        for (int i = 0; i <= field.length(); i++) {
+            boolean separator = i == field.length() || " \t\n\u000B\f\r".indexOf(field.charAt(i)) >= 0;
+            if (separator && start >= 0) {
+                scopes.add(field.substring(start, i));
+                start = -1;
+            } else if (!separator && start < 0) {
+                start = i;
+            }
+        }
+        return scopes;
     }
 }
