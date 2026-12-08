@@ -205,6 +205,38 @@ as text (`getNextOffset()` gives it as a number), and their request builders tak
 
 `listAll` does this for you. `page.getBody()` is the list body as the API sent it.
 
+## Expanded resources
+
+`expand` asks a get or list call to return related resources with each item, so you need no call per item:
+
+| Resource | What `expand` can add |
+|---|---|
+| transaction | `card`, `cardSubscription`, `cardholder` |
+| card subscription | `card`, `cardholder` |
+| card | `cardholder` |
+
+`Expanded.of(resource)` gives them as `Optional` getters, so you never read `_embedded`.
+
+```java
+import co.astrada.client.model.Card;
+import co.astrada.client.model.CardSubscription;
+import co.astrada.client.resources.Expanded;
+import co.astrada.client.resources.ListCardSubscriptionsRequest;
+
+for (CardSubscription subscription : client.cardSubscriptions().listAll(
+    ListCardSubscriptionsRequest.builder().subaccountId(subaccountId).expand("card").limit(100).build())) {
+  String last4 = Expanded.of(subscription).getCard().map(Card::getLast4digits).orElse("(no card)");
+  System.out.println(subscription.getId() + " " + subscription.state() + " " + last4);
+}
+```
+
+- A getter is empty when its key was not in `expand`, or when the related resource no longer exists (for
+  example a card whose subscriptions were all deleted).
+- Each expanded resource needs its own read scope: `cards:read` for a card, `card-subscriptions:read` for a
+  card subscription, `cardholder:read` for a cardholder. A call that expands a resource your credentials
+  cannot read is refused with 403.
+- The resource's `getEmbedded()` still gives the raw `_embedded`.
+
 ## Enroll a card
 
 Card numbers never pass through this SDK or your servers. Your backend creates an enrollment link
@@ -425,6 +457,35 @@ Production has no delete calls, and these throw `SandboxOnlyException` outside t
 client.sandbox().deleteSubaccount(subaccountId);
 ```
 
+## A transaction's messages
+
+A transaction's messages are what the card network sent: the authorization, then the clearing, a reversal or a
+refund. The transaction lists them as links in `_links.messages`.
+
+- `client.transactions().messages(transaction)` reads each one, one call at a time (which stays clear of rate
+  limits), and returns them oldest first by `getCreatedDateTime()`, when Astrada recorded each. A message
+  with no `createdDateTime` goes last, and messages with the same time keep their link order. A link with no
+  readable id is skipped, so the list can hold fewer messages than `_links.messages` has links. An error from a
+  read is thrown as it is. It needs the `transaction-messages:read` scope.
+- `Transactions.messageIds(transaction)` gives the ids alone, in link order, for when you read the messages
+  yourself. Each id is the last segment of the link's path, from a full URL or a bare path; a link with no
+  id is skipped.
+
+```java
+import co.astrada.client.model.Transaction;
+import co.astrada.client.model.TransactionMessage;
+import co.astrada.client.resources.ListTransactionsRequest;
+import co.astrada.client.resources.Transactions;
+
+for (Transaction tx : client.transactions().list(
+    ListTransactionsRequest.builder().subaccountId(subaccountId).limit(5).build()).getItems()) {
+  System.out.println(tx.getId() + ": " + Transactions.messageIds(tx).size() + " messages");
+  for (TransactionMessage message : client.transactions().messages(tx)) {
+    System.out.println("  " + message.getMessageType() + " recorded " + message.getCreatedDateTime());
+  }
+}
+```
+
 ## Reading transaction times
 
 A transaction message's `getDateTime()` is a `TransactionDateTime`, because what it holds depends on the card
@@ -451,8 +512,9 @@ network:
 
 To order messages across networks, use `getCreatedDateTime()` (when Astrada recorded the message, UTC). A
 `transaction.created` or `transaction.updated` webhook carries a short form of each message in
-`_embedded.messages`; the webhook event's `getTransactionMessages()` gives them, with `getDateTime()` read the
-same way.
+`_embedded.messages`. The webhook event's `getMessages()` reads every field of them as
+`TransactionWebhookPayloadMessage` (its `getDateTime()` is the text as sent), and `getTransactionMessages()`
+gives a shorter form whose `getDateTime()` is read the same way as here.
 
 `getRaw()` and the JSON give back exactly what the API sent.
 
@@ -516,7 +578,8 @@ public class AstradaWebhooks {
       .on(EventType.TRANSACTION_CREATED, (transaction, event) ->
           System.out.println(transaction.getId() + " " + transaction.status() + " sent " + event.getTimestamp()))
       .on(EventType.TRANSACTION_UPDATED, (transaction, event) ->
-          System.out.println(transaction.getId() + " " + transaction.getTransactionSettledAmount()))
+          System.out.println(transaction.getId() + " " + transaction.getTransactionSettledAmount()
+              + " " + event.getMessages().size() + " messages"))
       .on(EventType.CARD_SUBSCRIPTION_CREATED, (subscription, event) ->
           System.out.println(subscription.getCardId() + " " + subscription.state()))
       .on(EventType.CARDHOLDER_UPDATED, (cardholder, event) ->
@@ -627,7 +690,7 @@ The listener's first argument is typed by its `EventType`:
 
 | Event type | First argument |
 |---|---|
-| `transaction.created`, `transaction.updated` | `Transaction` (`event.getTransactionMessages()` gives the short messages in its `_embedded.messages`) |
+| `transaction.created`, `transaction.updated` | `Transaction` (`event.getMessages()` gives the messages in its `_embedded.messages` as `TransactionWebhookPayloadMessage`, an empty list when there are none; `event.getTransactionMessages()` gives a shorter form with a typed `getDateTime()`) |
 | `transactionmessage.created` | `TransactionMessage` |
 | `cardsubscription.created`, `cardsubscription.updated` | `CardSubscription` |
 | `cardholder.updated` | `Cardholder` (also `event.getCardholder()`) |
@@ -1083,6 +1146,7 @@ Client method | HTTP request | Description
 `client.networkBulkFeeds().update(UUID networkBulkFeedId, NetworkBulkFeedUpdateParams)` | **PATCH** /network-bulk-feeds/{networkBulkFeedId} | Update a network bulk feed
 `client.transactions().list()`<br>`list(ListTransactionsRequest)`<br>`listAll(ListTransactionsRequest)`<br>`listAll()` | **GET** /transactions | List transactions
 `client.transactions().get(UUID transactionId)`<br>`get(GetTransactionRequest)` | **GET** /transactions/{transactionId} | Retrieve transaction
+`client.transactions().messages(Transaction transaction)` | **GET** /transaction-messages/{transactionMessageId}, once per message | Read a transaction's messages
 `client.transactionMessages().get(UUID transactionMessageId)` | **GET** /transaction-messages/{transactionMessageId} | Retrieve transaction message
 `client.transactionMessages().getRaw(UUID transactionMessageId)` | **GET** /transaction-messages/{transactionMessageId}/raw | Retrieve the raw transaction message
 `client.transactionMatches().list(UUID subaccountId)`<br>`list(ListTransactionMatchesRequest)`<br>`listAll(ListTransactionMatchesRequest)` | **GET** /transaction-matches/{subaccountId} | List transaction matches
@@ -1282,14 +1346,12 @@ Class | Method | HTTP request | Description
  - [CardFundingType](docs/CardFundingType.md)
  - [CardLinks](docs/CardLinks.md)
  - [CardList](docs/CardList.md)
- - [CardListEmbedded](docs/CardListEmbedded.md)
  - [CardSubscription](docs/CardSubscription.md)
  - [CardSubscriptionDeactivationReason](docs/CardSubscriptionDeactivationReason.md)
  - [CardSubscriptionEmbedded](docs/CardSubscriptionEmbedded.md)
  - [CardSubscriptionExpand](docs/CardSubscriptionExpand.md)
  - [CardSubscriptionLinks](docs/CardSubscriptionLinks.md)
  - [CardSubscriptionList](docs/CardSubscriptionList.md)
- - [CardSubscriptionListEmbedded](docs/CardSubscriptionListEmbedded.md)
  - [CardSubscriptionState](docs/CardSubscriptionState.md)
  - [CardSubscriptionUpdateParams](docs/CardSubscriptionUpdateParams.md)
  - [CardSubscriptionWebhookPayload](docs/CardSubscriptionWebhookPayload.md)
@@ -1299,7 +1361,6 @@ Class | Method | HTTP request | Description
  - [CardVerificationAuthenticationFlow](docs/CardVerificationAuthenticationFlow.md)
  - [CardVerificationLinks](docs/CardVerificationLinks.md)
  - [CardVerificationList](docs/CardVerificationList.md)
- - [CardVerificationListEmbedded](docs/CardVerificationListEmbedded.md)
  - [CardVerificationState](docs/CardVerificationState.md)
  - [CardVerificationStepId](docs/CardVerificationStepId.md)
  - [CardVerificationType](docs/CardVerificationType.md)
@@ -1344,7 +1405,6 @@ Class | Method | HTTP request | Description
  - [EnrollmentLinkForbiddenProblem](docs/EnrollmentLinkForbiddenProblem.md)
  - [EnrollmentLinkKind](docs/EnrollmentLinkKind.md)
  - [EnrollmentLinkList](docs/EnrollmentLinkList.md)
- - [EnrollmentLinkListEmbedded](docs/EnrollmentLinkListEmbedded.md)
  - [EnrollmentLinkListValidationProblem](docs/EnrollmentLinkListValidationProblem.md)
  - [EnrollmentLinkNotFoundProblem](docs/EnrollmentLinkNotFoundProblem.md)
  - [EnrollmentLinkRateLimitedProblem](docs/EnrollmentLinkRateLimitedProblem.md)
@@ -1417,7 +1477,6 @@ Class | Method | HTTP request | Description
  - [NetworkBulkFeedCreateParams](docs/NetworkBulkFeedCreateParams.md)
  - [NetworkBulkFeedCreateVisa](docs/NetworkBulkFeedCreateVisa.md)
  - [NetworkBulkFeedList](docs/NetworkBulkFeedList.md)
- - [NetworkBulkFeedListEmbedded](docs/NetworkBulkFeedListEmbedded.md)
  - [NetworkBulkFeedState](docs/NetworkBulkFeedState.md)
  - [NetworkBulkFeedType](docs/NetworkBulkFeedType.md)
  - [NetworkBulkFeedUpdateParams](docs/NetworkBulkFeedUpdateParams.md)
@@ -1464,7 +1523,6 @@ Class | Method | HTTP request | Description
  - [SubaccountEnrollmentPolicy](docs/SubaccountEnrollmentPolicy.md)
  - [SubaccountLinks](docs/SubaccountLinks.md)
  - [SubaccountList](docs/SubaccountList.md)
- - [SubaccountListEmbedded](docs/SubaccountListEmbedded.md)
  - [SubaccountNetworkBlockedCardsValue](docs/SubaccountNetworkBlockedCardsValue.md)
  - [SubaccountUpdateParams](docs/SubaccountUpdateParams.md)
  - [SubaccountUpdateResult](docs/SubaccountUpdateResult.md)
@@ -1475,7 +1533,6 @@ Class | Method | HTTP request | Description
  - [TransactionExpand](docs/TransactionExpand.md)
  - [TransactionLinks](docs/TransactionLinks.md)
  - [TransactionList](docs/TransactionList.md)
- - [TransactionListEmbedded](docs/TransactionListEmbedded.md)
  - [TransactionMatch](docs/TransactionMatch.md)
  - [TransactionMatchBankTransaction](docs/TransactionMatchBankTransaction.md)
  - [TransactionMatchCardTransaction](docs/TransactionMatchCardTransaction.md)
@@ -1514,7 +1571,6 @@ Class | Method | HTTP request | Description
  - [WebhookCreateParams](docs/WebhookCreateParams.md)
  - [WebhookCreateResult](docs/WebhookCreateResult.md)
  - [WebhookList](docs/WebhookList.md)
- - [WebhookListEmbedded](docs/WebhookListEmbedded.md)
  - [WebhookListLinks](docs/WebhookListLinks.md)
  - [WebhookUpdateParams](docs/WebhookUpdateParams.md)
 

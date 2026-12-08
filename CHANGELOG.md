@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.5.0 (2026-12-08)
+
+- feat: read messages and expanded resources without _embedded
+
 ## 3.4.0 (2026-12-06)
 
 - feat: type every webhook event's payload

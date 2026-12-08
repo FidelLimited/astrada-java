@@ -6,11 +6,12 @@ import co.astrada.client.ApiResponse;
 import co.astrada.client.api.TransactionsApi;
 import co.astrada.client.model.Transaction;
 import co.astrada.client.model.TransactionList;
+import co.astrada.client.model.TransactionMessage;
 import java.util.List;
 import java.util.UUID;
 
 /**
- * {@code client.transactions()}: list, get. Calls are synchronous and the class is
+ * {@code client.transactions()}: list, get, messages. Calls are synchronous and the class is
  * safe to share between threads.
  */
 @SuppressWarnings("deprecation")
@@ -81,6 +82,18 @@ public final class TransactionsResource {
     public Transaction get(GetTransactionRequest request) {
         java.util.Objects.requireNonNull(request, "transactions().get: request is required");
         return co.astrada.client.http.CorrelationId.with(request.getCorrelationId(), () -> api.getTransaction(request.getTransactionId(), request.getExpand()));
+    }
+
+    /**
+     * Read a transaction's messages
+     * <p>Reads each message in the transaction's {@code _links.messages} ({@link Transactions#messageIds(Transaction)}), one call at a time, and returns them sorted by {@code createdDateTime}, oldest first. A message with no {@code createdDateTime} goes last, and messages with the same time keep their link order. A link with no readable id is skipped, so the list can hold fewer messages than {@code _links.messages} has links. An error from a read is thrown as it is. Needs the transaction-messages:read scope.
+     *
+     * @param transaction a transaction from the API or a webhook
+     * @return the messages, oldest first; fewer than the transaction's links when a link has no readable id
+     * @throws co.astrada.client.AstradaException if a call fails (a subclass names the case)
+     */
+    public List<TransactionMessage> messages(Transaction transaction) {
+        return Transactions.messages(api.getApiClient(), transaction);
     }
 
     private static Page<Transaction> toPage(TransactionList body) {

@@ -4,8 +4,9 @@
  * A transaction is the summary (status, amounts, merchant). Its messages are what the card
  * network sent: the authorization, then the clearing, a reversal or a refund. This reads every
  * transaction of a subaccount, page by page (newest first: `order("desc")`, by `createdAt`), and
- * for each one fetches the messages its `_links.messages` lists, in the order Astrada recorded
- * them (`createdDateTime`).
+ * for each one reads its messages with `client.transactions().messages(transaction)`, which reads
+ * each message its `_links.messages` lists and returns them in the order Astrada recorded them
+ * (`createdDateTime`). `Transactions.messageIds(transaction)` gives the ids alone.
  *
  * A message's `dateTime` is the network's own value: Mastercard sends the merchant's local time
  * with no time zone, and clearings often carry 23:59:59 on their date. It is a TransactionDateTime
@@ -25,13 +26,10 @@ package co.astrada.examples;
 import co.astrada.client.ApiClient;
 import co.astrada.client.Astrada;
 import co.astrada.client.Environment;
-import co.astrada.client.model.Link;
 import co.astrada.client.model.Transaction;
 import co.astrada.client.model.TransactionDateTime;
 import co.astrada.client.model.TransactionMessage;
 import co.astrada.client.resources.ListTransactionsRequest;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -40,6 +38,10 @@ public final class Recipe06TransactionsAndMessages {
     private Recipe06TransactionsAndMessages() {}
 
     // cookbook:start message-ids
+    // The message ids are the last path segment of each _links.messages link.
+    // Transactions.messageIds(transaction) gives them in link order, so this code parses no
+    // URLs; client.transactions().messages(transaction) uses it.
+
     /** One transaction and its messages. */
     public static final class TransactionWithMessages {
         public final Transaction transaction;
@@ -49,21 +51,6 @@ public final class Recipe06TransactionsAndMessages {
             this.transaction = transaction;
             this.messages = messages;
         }
-    }
-
-    /** The message id at the end of a link. (A link sent as a bare path is read as its href.) */
-    public static UUID messageIdOf(Link link) {
-        String href = link.getHref() == null ? "" : link.getHref();
-        int question = href.indexOf('?');
-        int end = question < 0 ? href.length() : question;
-        while (end > 0 && href.charAt(end - 1) == '/') {
-            end--;
-        }
-        String last = href.substring(href.lastIndexOf('/', end - 1) + 1, end);
-        if (last.isEmpty()) {
-            throw new IllegalArgumentException("No message id in link " + href);
-        }
-        return UUID.fromString(last);
     }
 
     // cookbook:end message-ids
@@ -77,15 +64,9 @@ public final class Recipe06TransactionsAndMessages {
         int seen = 0;
         for (Transaction transaction : client.transactions().listAll(ListTransactionsRequest.builder()
                 .subaccountId(subaccountId).order("desc").limit(50).build())) {
-            List<TransactionMessage> messages = new ArrayList<>();
-            // One call per message, one at a time, which stays well clear of rate limits.
-            List<Link> links = transaction.getLinks() == null ? null : transaction.getLinks().getMessages();
-            for (Link link : links == null ? List.<Link>of() : links) {
-                messages.add(client.transactionMessages().get(messageIdOf(link)));
-            }
-            // A message without createdDateTime goes last rather than failing the sort.
-            messages.sort(Comparator.comparing(TransactionMessage::getCreatedDateTime,
-                    Comparator.nullsLast(Comparator.naturalOrder())));
+            // One call per message, one at a time, which stays well clear of rate limits. Sorted by
+            // createdDateTime; a message without one goes last.
+            List<TransactionMessage> messages = client.transactions().messages(transaction);
             each.accept(new TransactionWithMessages(transaction, messages));
             seen++;
             if (maxTransactions != null && seen >= maxTransactions) {

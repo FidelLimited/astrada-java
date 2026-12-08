@@ -1,10 +1,8 @@
 package co.astrada.examples;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import co.astrada.client.ApiClient;
-import co.astrada.client.model.Link;
 import co.astrada.examples.Recipe04BrowserTokenForEnrollment.SdkClient;
 import com.sun.net.httpserver.HttpServer;
 import java.net.InetSocketAddress;
@@ -26,17 +24,6 @@ class ReadingLinksTest {
         assertEquals(want, Recipe02RegisterWebhookPerSubaccount.webhookUrlFor("https://hooks.example", subaccount));
         assertEquals(want, Recipe02RegisterWebhookPerSubaccount.webhookUrlFor("https://hooks.example///", subaccount));
         assertEquals("/astrada/webhooks/" + ID, Recipe02RegisterWebhookPerSubaccount.webhookUrlFor("//", subaccount));
-    }
-
-    @Test
-    void theMessageIdIsTheLastNonEmptySegmentBeforeTheQuery() {
-        UUID want = UUID.fromString(ID);
-        assertEquals(want, Recipe06TransactionsAndMessages.messageIdOf(new Link().href("/transaction-messages/" + ID + "/")));
-        assertEquals(want, Recipe06TransactionsAndMessages.messageIdOf(new Link().href("/transaction-messages/" + ID + "//?a=/b")));
-        assertEquals(want, Recipe06TransactionsAndMessages.messageIdOf(new Link().href(ID)));
-        assertThrows(IllegalArgumentException.class, () -> Recipe06TransactionsAndMessages.messageIdOf(new Link().href("///")));
-        assertThrows(IllegalArgumentException.class, () -> Recipe06TransactionsAndMessages.messageIdOf(new Link().href("?x=" + ID)));
-        assertThrows(IllegalArgumentException.class, () -> Recipe06TransactionsAndMessages.messageIdOf(new Link()));
     }
 
     @Test

@@ -20,6 +20,7 @@ import co.astrada.client.Astrada;
 import co.astrada.client.Environment;
 import co.astrada.client.model.Card;
 import co.astrada.client.model.CardSubscription;
+import co.astrada.client.resources.Expanded;
 import co.astrada.client.resources.ListCardSubscriptionsRequest;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -34,7 +35,7 @@ public final class Recipe05ListCardsWithState {
     /** One card, as your page shows it. */
     public static final class CardRow {
         public final UUID cardId;
-        /** Null when the subscription's card is missing or was deleted (its key is then missing from {@code _embedded}). */
+        /** Null when the subscription's card is missing or was deleted ({@code Expanded.of(subscription).getCard()} is then empty). */
         public final String last4;
         public final String network;
         public final String expiry;
@@ -91,7 +92,7 @@ public final class Recipe05ListCardsWithState {
         }
         List<CardRow> rows = new ArrayList<>();
         for (CardSubscription subscription : byCard.values()) {
-            Card card = subscription.getEmbedded() == null ? null : subscription.getEmbedded().getCard();
+            Card card = Expanded.of(subscription).getCard().orElse(null);
             rows.add(new CardRow(
                     subscription.getCardId(),
                     card == null ? null : card.getLast4digits(),
