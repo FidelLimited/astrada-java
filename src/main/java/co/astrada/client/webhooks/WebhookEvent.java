@@ -5,9 +5,11 @@ import co.astrada.client.model.CardSubscription;
 import co.astrada.client.model.Cardholder;
 import co.astrada.client.model.Transaction;
 import co.astrada.client.model.TransactionMessage;
+import co.astrada.client.model.TransactionWebhookPayloadMessage;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -22,7 +24,8 @@ import java.util.List;
  * events whose body the API definition describes:
  * <ul>
  *   <li>{@code transaction.created}, {@code transaction.updated}: {@link #getTransaction()}, and
- *       {@link #getTransactionMessages()} for the messages in its {@code _embedded.messages}</li>
+ *       {@link #getMessages()} (or the short form, {@link #getTransactionMessages()}) for the
+ *       messages in its {@code _embedded.messages}</li>
  *   <li>{@code transactionmessage.created}: {@link #getTransactionMessage()}</li>
  *   <li>{@code cardsubscription.created}, {@code cardsubscription.updated}:
  *       {@link #getCardSubscription()}</li>
@@ -294,7 +297,7 @@ public final class WebhookEvent {
     /**
      * The short-form messages in a {@code transaction.created} or {@code transaction.updated} body's
      * {@code _embedded.messages}, with {@code dateTime} typed; an empty list for other events or
-     * when the body has none.
+     * when the body has none. {@link #getMessages()} reads every field of them as a model.
      */
     public List<TransactionWebhookMessage> getTransactionMessages() {
         if (!isType(TRANSACTION_CREATED, TRANSACTION_UPDATED)) {
@@ -310,6 +313,56 @@ public final class WebhookEvent {
         for (JsonElement m : (JsonArray) messages) {
             if (m.isJsonObject()) {
                 out.add(new TransactionWebhookMessage(m.getAsJsonObject()));
+            }
+        }
+        return Collections.unmodifiableList(out);
+    }
+
+    /**
+     * The messages a {@code transaction.created} or {@code transaction.updated} body carries in
+     * {@code _embedded.messages}, read as the SDK's model of them, with every field the webhook
+     * sends (amounts, {@code superseded}, {@code bankData} and the rest). Empty, never null, for
+     * other event types (one class serves every event type, so the accessor is on all of them) and
+     * when the body has no messages.
+     *
+     * <p>A body or message of the wrong shape never makes it throw. A field the model requires
+     * but a message lacks reads as null, even in strict mode. A message that does not fit the
+     * model (not a JSON object, or a field of the wrong type) is left out, as is everything when
+     * the body is not a JSON object;
+     * {@link #getData()} or {@link #getPayload()} still has it. {@code dateTime} is the text as sent:
+     * {@link #getTransactionMessages()} gives it as a {@code TransactionDateTime}.
+     */
+    public List<TransactionWebhookPayloadMessage> getMessages() {
+        if (!isType(TRANSACTION_CREATED, TRANSACTION_UPDATED)) {
+            return Collections.emptyList();
+        }
+        JsonObject body;
+        try {
+            body = getData();
+        } catch (WebhookPayloadException e) {
+            return Collections.emptyList();
+        }
+        JsonElement embedded = body.get("_embedded");
+        JsonElement messages = embedded != null && embedded.isJsonObject()
+                ? embedded.getAsJsonObject().get("messages") : null;
+        if (messages == null || !messages.isJsonArray()) {
+            return Collections.emptyList();
+        }
+        List<TransactionWebhookPayloadMessage> out = new ArrayList<>();
+        for (JsonElement m : (JsonArray) messages) {
+            if (!m.isJsonObject()) {
+                continue;
+            }
+            try {
+                TransactionWebhookPayloadMessage message = co.astrada.client.Strictness.read(false,
+                        () -> JSON.getGson().fromJson(m, TransactionWebhookPayloadMessage.class));
+                if (message != null) {
+                    out.add(message);
+                }
+            } catch (JsonParseException | IllegalArgumentException | IllegalStateException e) {
+                // Does not fit the model: left out, as documented above. These are what Gson and
+                // the model's own checks throw for a wrong shape (FieldPathException is an
+                // IllegalArgumentException); anything else is a bug and is not hidden.
             }
         }
         return Collections.unmodifiableList(out);

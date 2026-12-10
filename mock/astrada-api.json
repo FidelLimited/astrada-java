@@ -8146,7 +8146,8 @@
               "$ref": "#/components/schemas/card-subscription"
             }
           }
-        }
+        },
+        "x-sdk-list-embedded": true
       },
       "card-subscription-list": {
         "type": "object",
@@ -8551,7 +8552,8 @@
               "$ref": "#/components/schemas/card-verification"
             }
           }
-        }
+        },
+        "x-sdk-list-embedded": true
       },
       "card-verification-list": {
         "type": "object",
@@ -8617,7 +8619,8 @@
               "$ref": "#/components/schemas/card"
             }
           }
-        }
+        },
+        "x-sdk-list-embedded": true
       },
       "card-list": {
         "type": "object",
@@ -9033,7 +9036,8 @@
               "$ref": "#/components/schemas/enrollment-link"
             }
           }
-        }
+        },
+        "x-sdk-list-embedded": true
       },
       "page-links": {
         "type": "object",
@@ -9608,7 +9612,8 @@
               "$ref": "#/components/schemas/network-bulk-feeds"
             }
           }
-        }
+        },
+        "x-sdk-list-embedded": true
       },
       "network-bulk-feed-list": {
         "type": "object",
@@ -12524,7 +12529,8 @@
               "$ref": "#/components/schemas/subaccount"
             }
           }
-        }
+        },
+        "x-sdk-list-embedded": true
       },
       "subaccount-list": {
         "type": "object",
@@ -12791,7 +12797,8 @@
               "$ref": "#/components/schemas/transaction"
             }
           }
-        }
+        },
+        "x-sdk-list-embedded": true
       },
       "transaction-list": {
         "type": "object",
@@ -13233,7 +13240,8 @@
               "$ref": "#/components/schemas/webhook"
             }
           }
-        }
+        },
+        "x-sdk-list-embedded": true
       },
       "webhook-list": {
         "type": "object",

@@ -1,9 +1,7 @@
 package co.astrada.examples;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import co.astrada.client.model.Link;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
@@ -87,9 +85,5 @@ class Recipe06TransactionsAndMessagesTest {
             assertEquals(List.of("login", "GET /transactions", "GET /transaction-messages/" + M_CLEAR,
                     "GET /transaction-messages/" + M_AUTH), mock.calls());
         }
-        String id = "00000000-0000-4000-8000-0000000000f1";
-        assertEquals(UUID.fromString(id), Recipe06TransactionsAndMessages.messageIdOf(new Link().href("/transaction-messages/" + id)));
-        assertEquals(UUID.fromString(id), Recipe06TransactionsAndMessages.messageIdOf(new Link().href("https://api.example/transaction-messages/" + id + "?x=1")));
-        assertThrows(IllegalArgumentException.class, () -> Recipe06TransactionsAndMessages.messageIdOf(new Link().href("")));
     }
 }

@@ -50,6 +50,9 @@ import co.astrada.client.JSON;
 
 /**
  * EnrollmentLinkListEmbedded
+ *
+ * <p>The raw response shape of a list call's {@code _embedded}. The list calls unwrap it: use
+ * {@code page.getItems()} (or {@code listAll}) instead. Kept so code that imports it still compiles.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
 public class EnrollmentLinkListEmbedded {

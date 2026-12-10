@@ -117,7 +117,7 @@ public abstract class AstradaResources {
         return r;
     }
 
-    /** {@code list}, {@code get}. */
+    /** {@code list}, {@code get}, {@code messages}. */
     public co.astrada.client.resources.TransactionsResource transactions() {
         co.astrada.client.resources.TransactionsResource r = transactions;
         if (r == null) {
