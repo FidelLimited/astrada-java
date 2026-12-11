@@ -12,7 +12,7 @@
     <artifactId>astrada-java-examples</artifactId>
     <packaging>jar</packaging>
     <name>astrada-java-examples</name>
-    <version>3.5.2</version>
+    <version>3.5.3</version>
     <description>Cookbook recipes and API reference samples for astrada-java</description>
 
     <properties>
