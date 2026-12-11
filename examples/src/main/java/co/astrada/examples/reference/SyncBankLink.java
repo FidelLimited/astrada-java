@@ -23,7 +23,7 @@ public class SyncBankLink {
                 System.getenv("ASTRADA_CLIENT_SECRET"))
             .build();
 
-        BankLinkSyncResult result = client.bankLinks().sync("enrollment_sample01", new BankLinkSyncParams()
+        BankLinkSyncResult result = client.bankLinks().sync("lumen-freight-bank-link-0001", new BankLinkSyncParams()
             .addWebhooksItem(BankLinkSyncParams.WebhooksEnum.BANKTRANSACTION_CREATED)
             .force(false));
         System.out.println(result.getMessage());

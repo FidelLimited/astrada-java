@@ -32,7 +32,7 @@ public class CreateNetworkBulkEnrollment {
             .requestId(requestId)
             .subaccountId(subaccountId)
             .network(NetworkBulkEnrollmentCreateParams.NetworkEnum.MASTERCARD)
-            .bin("51075500")
+            .bin("55555555")
             .company(new NetworkBulkCompanyParams().legalName("Lumen Freight, Inc."))
             .cardAdmin(new NetworkBulkEnrollmentCreateParamsCardAdmin()
                 .name("Avery Quinn")

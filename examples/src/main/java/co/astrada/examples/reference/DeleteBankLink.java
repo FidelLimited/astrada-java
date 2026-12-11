@@ -21,7 +21,7 @@ public class DeleteBankLink {
                 System.getenv("ASTRADA_CLIENT_SECRET"))
             .build();
 
-        String bankLinkId = "enrollment_sample01";
+        String bankLinkId = "lumen-freight-bank-link-0001";
         client.bankLinks().delete(bankLinkId);
         System.out.println("Deleted bank link " + bankLinkId);
         // endregion sample

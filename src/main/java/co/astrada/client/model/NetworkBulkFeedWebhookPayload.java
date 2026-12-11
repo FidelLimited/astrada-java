@@ -150,7 +150,7 @@ public class NetworkBulkFeedWebhookPayload {
   private String networkReference;
 
   /**
-   * The feed&#39;s delivery rail at the time of the transition. &#x60;null&#x60; while a &#x60;VISA&#x60; feed created without a type is still discovering its rail; the &#x60;submitted&#x60; to &#x60;active&#x60; transition carries the rail that confirmed (&#x60;VBDS&#x60; or &#x60;VCF&#x60;). Sent on every delivery since late September 2026; a delivery from before then may not include it, for example when it is resent. 
+   * The feed&#39;s delivery rail at the time of the transition. &#x60;null&#x60; while a &#x60;VISA&#x60; feed created without a type is still discovering its rail; the &#x60;submitted&#x60; to &#x60;active&#x60; transition carries the rail that confirmed (&#x60;VBDS&#x60; or &#x60;VCF&#x60;). Sent on every delivery since 2026-09-24; a delivery from before then may not include it, for example when it is resent. 
    */
   @JsonAdapter(TypeEnum.Adapter.class)
   public enum TypeEnum {
@@ -534,7 +534,7 @@ public class NetworkBulkFeedWebhookPayload {
   }
 
   /**
-   * The feed&#39;s delivery rail at the time of the transition. &#x60;null&#x60; while a &#x60;VISA&#x60; feed created without a type is still discovering its rail; the &#x60;submitted&#x60; to &#x60;active&#x60; transition carries the rail that confirmed (&#x60;VBDS&#x60; or &#x60;VCF&#x60;). Sent on every delivery since late September 2026; a delivery from before then may not include it, for example when it is resent. 
+   * The feed&#39;s delivery rail at the time of the transition. &#x60;null&#x60; while a &#x60;VISA&#x60; feed created without a type is still discovering its rail; the &#x60;submitted&#x60; to &#x60;active&#x60; transition carries the rail that confirmed (&#x60;VBDS&#x60; or &#x60;VCF&#x60;). Sent on every delivery since 2026-09-24; a delivery from before then may not include it, for example when it is resent. 
    * @return type
    */
   @javax.annotation.Nullable

@@ -22,7 +22,7 @@ public class DeleteNetworkBulkFeed {
                 System.getenv("ASTRADA_CLIENT_SECRET"))
             .build();
 
-        UUID networkBulkFeedId = UUID.fromString("77777777-7777-4777-8777-777777777777");
+        UUID networkBulkFeedId = UUID.fromString("66666666-6666-4666-8666-666666666666");
         client.sandbox().deleteNetworkBulkFeed(networkBulkFeedId);
         System.out.println("Deleted network bulk feed " + networkBulkFeedId);
         // endregion sample
