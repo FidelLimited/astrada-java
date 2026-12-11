@@ -928,8 +928,15 @@ Catch `AstradaException` to handle it with every other error.
 | a POST or PATCH | no (apart from the resend after a 401), except the creates that take the `Idempotency-Key` header: `client.subaccounts().create`, `client.enrollmentLinks().create`, `client.enrollmentLinks().createTeamLink`, `client.networkBulkEnrollments().create`, `client.networkBulkEnrollments().createConfirmation`, `client.networkBulkFeeds().create` and `client.webhooks().create`. Those are retried like a GET (see "After a failed create") |
 | the sandbox deletes | no (see "Clear test data in the sandbox") |
 
-**Waits.** A `Retry-After` header sets the wait instead of the backoff (up to 60 seconds; a longer one is returned
-to you as the error).
+**Waits.** A `Retry-After` header sets the wait instead of the backoff:
+
+- The wait is that long plus up to 25% more at random, so parallel calls told to wait the same time spread out
+  (`Retry-After: 1` waits between 1 and 1.25 seconds).
+- A `Retry-After` up to 60 seconds is waited, checked against the value the API sent; a longer one is returned to
+  you as the error. So a 60 second `Retry-After` can wait up to 75 seconds.
+- With the default of 2 retries (`RetryInterceptor.DEFAULT_MAX_RETRIES`), the waits for one call add up to at most
+  150 seconds (two 60 second `Retry-After` values, each plus 25%), on top of the time the three requests take.
+  Allow for that in a timeout budget.
 
 **After a failed create.** These operations take the `Idempotency-Key` header:
 
