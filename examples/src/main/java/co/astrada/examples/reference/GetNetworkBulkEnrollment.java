@@ -22,7 +22,7 @@ public class GetNetworkBulkEnrollment {
                 System.getenv("ASTRADA_CLIENT_SECRET"))
             .build();
 
-        UUID networkBulkEnrollmentId = UUID.fromString("66666666-6666-4666-8666-666666666666");
+        UUID networkBulkEnrollmentId = UUID.fromString("77777777-7777-4777-8777-777777777777");
         NetworkBulkEnrollment enrollment = client.networkBulkEnrollments().get(networkBulkEnrollmentId);
         System.out.println("State: " + enrollment.getState());
         // endregion sample

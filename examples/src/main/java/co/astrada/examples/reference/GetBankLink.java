@@ -21,7 +21,7 @@ public class GetBankLink {
                 System.getenv("ASTRADA_CLIENT_SECRET"))
             .build();
 
-        BankLink link = client.bankLinks().get("enrollment_sample01");
+        BankLink link = client.bankLinks().get("lumen-freight-bank-link-0001");
         System.out.println("State: " + link.getState());
         // endregion sample
     }

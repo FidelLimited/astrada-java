@@ -22,7 +22,7 @@ public class UpdateBankLink {
                 System.getenv("ASTRADA_CLIENT_SECRET"))
             .build();
 
-        BankLink link = client.bankLinks().update("enrollment_sample01", new BankLinkUpdateParams()
+        BankLink link = client.bankLinks().update("lumen-freight-bank-link-0001", new BankLinkUpdateParams()
             .state(BankLinkUpdateParams.StateEnum.COMPLETED));
         System.out.println("State: " + link.getState());
         // endregion sample

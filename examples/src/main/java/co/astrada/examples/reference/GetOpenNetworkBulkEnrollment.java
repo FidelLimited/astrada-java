@@ -27,7 +27,7 @@ public class GetOpenNetworkBulkEnrollment {
         GetOpenNetworkBulkEnrollmentRequest request = GetOpenNetworkBulkEnrollmentRequest.builder()
             .subaccountId(subaccountId)
             .network("MASTERCARD")
-            .bin("51075500")
+            .bin("55555555")
             .build();
         NetworkBulkEnrollmentOpen open = client.networkBulkEnrollments().getOpen(request);
         System.out.println("Open: " + open.getOpen());

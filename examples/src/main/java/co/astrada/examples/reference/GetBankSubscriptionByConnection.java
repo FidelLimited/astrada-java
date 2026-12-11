@@ -22,7 +22,7 @@ public class GetBankSubscriptionByConnection {
                 System.getenv("ASTRADA_CLIENT_SECRET"))
             .build();
 
-        BankSubscription subscription = client.bankSubscriptions().getByConnection("conn_sample01");
+        BankSubscription subscription = client.bankSubscriptions().getByConnection("conn_sample_0001");
         System.out.println(subscription.getId() + " " + subscription.getState());
         // endregion sample
     }

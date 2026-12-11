@@ -23,7 +23,7 @@ public class SimulateBulkFeedFileVcf {
                 System.getenv("ASTRADA_CLIENT_SECRET"))
             .build();
 
-        String networkReference = "1123456789"; // the networkReference of one of your VCF feeds
+        String networkReference = "1_123_45_6789"; // the networkReference of one of your VCF feeds
         client.sandbox().simulateBulkFeedFile(BulkFeedType.VCF, new SimulateBulkFeedFileParams()
             .networkReference(networkReference)
             .cardCount(5)); // cards from the start of the sandbox test card pool

@@ -404,7 +404,6 @@ The example below is **abridged** to the `_embedded` object, for an account with
         "employeeId": "bb1afe4eb840",
         "alternativeEmployeeId": "ALT-EMP-12345",
         "legalEntity": {
-          "id": "FR01",
           "name": "Example Company France SAS"
         }
       },

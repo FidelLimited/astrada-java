@@ -24,11 +24,13 @@ public class CreateEnrollmentLink {
             .build();
 
         UUID subaccountId = UUID.fromString("11111111-1111-4111-8111-111111111111");
+        UUID customerReferenceId = UUID.fromString("12121212-1212-4212-8212-121212121212");
         EnrollmentLinkCreateResult link = client.enrollmentLinks().create(new EnrollmentLinkCreateParams()
             .subaccountId(subaccountId)
             .kind(EnrollmentLinkCreateParams.KindEnum.CARDHOLDER)
-            .platformName("Lumen Freight")
-            .organizationName("Northwind Travel"));
+            .customerReferenceId(customerReferenceId)
+            .organizationName("Lumen Freight")
+            .platformName("Northwind Travel"));
         System.out.println("Send the cardholder to " + link.getUrl());
         // endregion sample
     }

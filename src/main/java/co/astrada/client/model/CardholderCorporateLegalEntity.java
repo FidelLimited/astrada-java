@@ -46,7 +46,7 @@ import java.util.Set;
 import co.astrada.client.JSON;
 
 /**
- * The legal entity the card belongs to in the card network&#39;s company hierarchy. Visa VCF: the hierarchy node directly under the root. Mastercard SmartData: the corporation the card is filed under. American Express: the legal company the card is issued under (the Basic Control Account is a division within a company, not a legal entity, and is not used here). Present only when the card network supplies one; absent otherwise, never null. &#x60;id&#x60; and &#x60;name&#x60; are each present only when the network supplies them, and at least one of them is always present. Once set it is kept until the network sends a new one. The same entity sent again with a field left out keeps that field: entities match on &#x60;id&#x60; when both have one, otherwise on &#x60;name&#x60;; a different entity replaces the stored one entirely. When the cardholder is embedded on a transaction, this is the value as of the transaction&#39;s date (see &#x60;corporate&#x60;).
+ * The legal entity the card belongs to in the card network&#39;s company hierarchy. What it is, and which fields it has, depends on the network. Visa VCF: the hierarchy node directly under the root, with an &#x60;id&#x60; and a &#x60;name&#x60;. Mastercard SmartData: the corporation (&#x60;CorporateEntity&#x60;) the card is filed under, by its registered name, with a &#x60;name&#x60; only. It never has an &#x60;id&#x60;: the corporation number is the company ID and is returned as &#x60;corporate.id&#x60;. American Express: the legal company the card is issued under, with a &#x60;name&#x60; only (the Basic Control Account is a division within a company, not a legal entity, and is not used here). Visa VBDS: not sent. Do not require &#x60;id&#x60;: to group or key cards by company, use &#x60;corporate.id&#x60;, which every network sends when the feed has a company ID (it is &#x60;null&#x60; otherwise), and use &#x60;name&#x60; as a label. Present only when the card network supplies one; absent otherwise, never null. &#x60;id&#x60; and &#x60;name&#x60; are each present only when the network supplies them, and at least one of them is always present. Once set it is kept until the network sends a new one. The same entity sent again with a field left out keeps that field: entities match on &#x60;id&#x60; when both have one, otherwise on &#x60;name&#x60;; a different entity replaces the stored one entirely. When the cardholder is embedded on a transaction, this is the value as of the transaction&#39;s date (see &#x60;corporate&#x60;).
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
 public class CardholderCorporateLegalEntity {
@@ -69,7 +69,7 @@ public class CardholderCorporateLegalEntity {
   }
 
   /**
-   * The network&#39;s identifier for the legal entity, an opaque string. Present only when the network supplies one (Visa VCF currently always does; Mastercard SmartData files usually carry none and American Express files never do); absent otherwise, never null. Filter by &#x60;legalEntityName&#x60; when it is absent.
+   * The network&#39;s identifier for the legal entity, an opaque string. Present only when the network supplies one: Visa VCF always does; Mastercard SmartData and American Express never do. Absent otherwise, never null. Filter by &#x60;legalEntityName&#x60; when it is absent.
    * @return id
    */
   @javax.annotation.Nullable
@@ -88,7 +88,7 @@ public class CardholderCorporateLegalEntity {
   }
 
   /**
-   * The legal entity&#39;s name as provided by the card network. Present only when the network supplies a name (Visa VCF and Mastercard SmartData currently always do; American Express sends the legal company name; when the file leaves it blank, &#x60;legalEntity&#x60; is omitted entirely); absent otherwise, never null. Filter by &#x60;legalEntityId&#x60; when it is absent.
+   * The legal entity&#39;s name as provided by the card network: the hierarchy node&#39;s description for Visa VCF, the corporation&#39;s registered name for Mastercard SmartData, and the legal company name for American Express. Present only when the network supplies a name; absent otherwise, never null. Visa VCF, Mastercard SmartData and American Express currently always send it: when they have no name for the card, &#x60;legalEntity&#x60; is omitted entirely. Filter by &#x60;legalEntityId&#x60; when it is absent.
    * @return name
    */
   @javax.annotation.Nullable

@@ -21,7 +21,8 @@ public class LookupBin {
                 System.getenv("ASTRADA_CLIENT_SECRET"))
             .build();
 
-        BinLookup bin = client.binLookup().lookup("42424242");
+        // A BIN is the first 6 to 11 digits of a card number; send more for a closer match.
+        BinLookup bin = client.binLookup().lookup("424242");
         System.out.println(bin.getNetwork() + " " + bin.getType() + " card from " + bin.getIssuerCountry());
         // endregion sample
     }

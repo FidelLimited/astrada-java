@@ -23,7 +23,7 @@ public class SimulateBulkFeedFileVbds {
                 System.getenv("ASTRADA_CLIENT_SECRET"))
             .build();
 
-        String networkReference = "1123456789054321"; // the networkReference of one of your VBDS feeds
+        String networkReference = "1_12345_67890_54321"; // the networkReference of one of your VBDS feeds
         client.sandbox().simulateBulkFeedFile(BulkFeedType.VBDS, new SimulateBulkFeedFileParams()
             .networkReference(networkReference)
             .cardCount(5)); // cards from the start of the sandbox test card pool

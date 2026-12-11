@@ -25,7 +25,7 @@ public class CreateBankLink {
 
         UUID subaccountId = UUID.fromString("11111111-1111-4111-8111-111111111111");
         BankLink link = client.bankLinks().create(new BankLinkCreateParams()
-            .id("enrollment_sample01")
+            .id("lumen-freight-bank-link-0001")
             .subaccountId(subaccountId));
         System.out.println("Open the bank sign-in at " + link.getHostedLink());
         // endregion sample
