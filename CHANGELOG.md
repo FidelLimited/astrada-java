@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.5.1 (2026-12-11)
+
+- Maintenance release.
+
 ## 3.5.0 (2026-12-08)
 
 - feat: read messages and expanded resources without _embedded
