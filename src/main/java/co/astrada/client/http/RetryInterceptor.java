@@ -46,9 +46,13 @@ import okhttp3.Response;
  * {@code Idempotent-Replayed: true} header.
  * An interrupt during the wait before a retry stops the retries: it throws
  * {@link InterruptedIOException} with the thread's interrupt flag set again. The wait before a
- * retry is the response's {@code Retry-After} (seconds or an HTTP date) when it has one, otherwise
- * an exponential backoff with jitter (about 0.5, 1, 2 seconds and so on, at most 8). A {@code Retry-After} longer than
- * {@link #MAX_RETRY_AFTER} is not waited out: the response is returned as it is.
+ * retry is the response's {@code Retry-After} (seconds or an HTTP date) plus up to 25% more at
+ * random, so parallel calls told to wait the same time spread out, when it has one; otherwise
+ * an exponential backoff with jitter (about 0.5, 1, 2 seconds and so on, at most 8). A
+ * {@code Retry-After} longer than {@link #MAX_RETRY_AFTER} (the value the API sent, before the
+ * extra) is not waited out: the response is returned as it is. A {@code Retry-After} of 60
+ * seconds can therefore wait up to 75; allow for that in a timeout budget. A {@code Retry-After}
+ * of 0, or a date already past, gets no extra on purpose (25% of nothing); the gateway sends 1.
  */
 public class RetryInterceptor implements Interceptor {
     public static final int DEFAULT_MAX_RETRIES = 2;
@@ -60,6 +64,9 @@ public class RetryInterceptor implements Interceptor {
     public static final String KEY_IN_FLIGHT = "IDEMPOTENCY_KEY_IN_FLIGHT";
     /** The longest {@code Retry-After} the interceptor waits for. */
     public static final Duration MAX_RETRY_AFTER = Duration.ofSeconds(60);
+
+    /** The most a {@code Retry-After} wait is lengthened at random, as a fraction of it (25%). */
+    static final double RETRY_AFTER_JITTER = 0.25;
 
     private static final long BASE_DELAY_MILLIS = 500;
     private static final long MAX_BACKOFF_MILLIS = 8_000;
@@ -105,7 +112,7 @@ public class RetryInterceptor implements Interceptor {
                 return response;
             }
             response.close();
-            sleep(retryAfter != null ? retryAfter : backoffMillis(attempt));
+            sleep(retryAfter != null ? retryAfterWait(retryAfter) : backoffMillis(attempt));
         }
     }
 
@@ -163,6 +170,27 @@ public class RetryInterceptor implements Interceptor {
                 return null;
             }
         }
+    }
+
+    /**
+     * The wait for a {@code Retry-After} of this many milliseconds: that long plus
+     * {@link #jitterFraction()} of it, so never less than the API asked for and less than 25% more.
+     * The fraction is clamped to [0, 0.25), so an override cannot go outside those bounds.
+     */
+    long retryAfterWait(long retryAfterMillis) {
+        // A NaN from an override gives no extra wait: Math.min and Math.max pass NaN through, and
+        // (long) NaN is 0, so the wait is exactly Retry-After.
+        double fraction = Math.max(0.0, Math.min(jitterFraction(), Math.nextDown(RETRY_AFTER_JITTER)));
+        return retryAfterMillis + (long) (retryAfterMillis * fraction);
+    }
+
+    /**
+     * A uniform random fraction in [0, 0.25) that lengthens a {@code Retry-After} wait. A test hook,
+     * like {@link #sleep(long)}: protected so tests can fix it, not a supported extension point.
+     * {@code retryAfterWait} clamps whatever it returns to [0, 0.25).
+     */
+    protected double jitterFraction() {
+        return ThreadLocalRandom.current().nextDouble(RETRY_AFTER_JITTER);
     }
 
     static long backoffMillis(int attempt) {
