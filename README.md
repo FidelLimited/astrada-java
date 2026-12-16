@@ -108,9 +108,12 @@ calls the sandbox API.
 token on request. List in `allowedScopes` only the scopes the browser calls need, from the [SDK credentials
 table](https://docs.astrada.co/docs/authentication#sdk-credentials):
 
-- the eight in the sample;
+- the ones in the sample. `card-subscriptions:create` enrolls cards and cannot deactivate one; a new SDK
+  client holds it. `card-subscriptions:write` can also deactivate cards: take it off the list once Astrada
+  has switched your SDK client and cards enroll with the new token;
 - `cards:read` if you want the card lookup;
-- `network-bulk-enrollments:write` or `network-bulk-feeds:write` for bulk enrollment requests on admin pages.
+- `network-bulk-feeds:write` if your SDK client holds it in place of `network-bulk-enrollments:write`, for
+  bulk enrollment requests on admin pages.
 
 Never list `banking:admin` or `webhooks:write`, and if your SDK client holds any scope the browser does not need,
 ask Astrada to remove it. If you do not offer bank sign-in, leave out the two banking scopes and have them
@@ -142,9 +145,10 @@ try {
   String token = client.mintSdkAccessToken(
       System.getenv("ASTRADA_SDK_CLIENT_ID"),
       System.getenv("ASTRADA_SDK_CLIENT_SECRET"),
-      java.util.Arrays.asList("subaccounts:read", "card-subscriptions:read", "card-subscriptions:write",
+      java.util.Arrays.asList("subaccounts:read", "card-subscriptions:read", "card-subscriptions:create",
+          "card-subscriptions:write", // only until Astrada has switched your SDK client to :create
           "card-verifications:read", "card-verifications:write", "enrollment-methods:write",
-          "banking:read", "banking:write")); // Example: replace with the scopes the browser calls need
+          "network-bulk-enrollments:write", "banking:read", "banking:write")); // Example: replace with the scopes the browser calls need
   // return token from your backend's token route
 } catch (java.io.IOException e) {
   // the login failed or carried a scope outside the list: answer your page with an error
