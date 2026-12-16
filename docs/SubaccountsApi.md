@@ -94,7 +94,7 @@ OAuth2 client credentials; `Astrada.builder().credentials(...)` logs in (see the
 
 Retrieve subaccount
 
-Returns detailed information about a specific subaccount by its identifier, including configuration details and associated data.  &#x60;_links.team-link&#x60; appears when enrollment links are enabled for the account, the token holds &#x60;card-subscriptions:write&#x60; or &#x60;subaccounts:write&#x60;, and the subaccount&#39;s card enrollment is on (its &#x60;enrollmentPolicy.cardEnrollment&#x60; is not &#x60;false&#x60;). It points to &#x60;POST /subaccounts/{subaccountId}/team-link&#x60;, which creates a team link for the subaccount. An enrollment link session&#39;s token never gets it. 
+Returns detailed information about a specific subaccount by its identifier, including configuration details and associated data.  &#x60;_links.team-link&#x60; appears when enrollment links are enabled for the account, the token holds &#x60;card-subscriptions:create&#x60;, &#x60;card-subscriptions:write&#x60; or &#x60;subaccounts:write&#x60;, and the subaccount&#39;s card enrollment is on (its &#x60;enrollmentPolicy.cardEnrollment&#x60; is not &#x60;false&#x60;). It points to &#x60;POST /subaccounts/{subaccountId}/team-link&#x60;, which creates a team link for the subaccount. An enrollment link session&#39;s token never gets it. 
 
 ### Example
 ```java

@@ -20,6 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.net.URI;
 import java.util.Arrays;
 import java.util.UUID;
 
@@ -57,7 +58,7 @@ public class EnrollmentLinkCreateParams {
   private UUID subaccountId;
 
   /**
-   * &#x60;cardholder&#x60; for a personal link, &#x60;team&#x60; for a team link.
+   * &#x60;cardholder&#x60; for a personal link, &#x60;team&#x60; for a team link. A &#x60;bank-setup&#x60; or &#x60;card-and-bank&#x60; link is always &#x60;cardholder&#x60;; with &#x60;team&#x60; it answers &#x60;400&#x60;.
    */
   @JsonAdapter(KindEnum.Adapter.class)
   public enum KindEnum {
@@ -145,12 +146,21 @@ public class EnrollmentLinkCreateParams {
   @javax.annotation.Nullable
   private String organizationName;
 
+  public static final String SERIALIZED_NAME_RETURN_URL = "returnUrl";
+  @SerializedName(SERIALIZED_NAME_RETURN_URL)
+  @javax.annotation.Nullable
+  private URI returnUrl;
+
   /**
-   * Where the hosted page starts. Only &#x60;card&#x60; is available now; any other value answers &#x60;400&#x60;. 
+   * What the link connects, and where the hosted page starts:  - &#x60;card&#x60;: a person enrolls their own card. - &#x60;bank-setup&#x60;: an admin connects the company&#39;s bank. The page opens on the bank step   and takes no card. The subaccount&#39;s &#x60;enrollmentPolicy.bankEnrollment&#x60; must be &#x60;on&#x60;. - &#x60;card-and-bank&#x60;: an admin connects a company card and its bank. The page asks for the   card&#39;s first digits, connects the bank that issued it, then offers to enroll the card,   which the admin can skip. Card enrollment must not be off, and &#x60;bankEnrollment&#x60; must   be &#x60;on&#x60;.  Any other value answers &#x60;400&#x60;. 
    */
   @JsonAdapter(StartingPointEnum.Adapter.class)
   public enum StartingPointEnum {
     CARD("card"),
+    
+    BANK_SETUP("bank-setup"),
+    
+    CARD_AND_BANK("card-and-bank"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
@@ -184,6 +194,15 @@ public class EnrollmentLinkCreateParams {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link EnrollmentLinkStartingPoint}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code EnrollmentLinkStartingPoint.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.EnrollmentLinkStartingPoint toEnrollmentLinkStartingPoint() {
+      return co.astrada.client.model.EnrollmentLinkStartingPoint.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<StartingPointEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final StartingPointEnum enumeration) throws IOException {
@@ -208,6 +227,11 @@ public class EnrollmentLinkCreateParams {
   @javax.annotation.Nullable
   private StartingPointEnum startingPoint = StartingPointEnum.CARD;
 
+  public static final String SERIALIZED_NAME_BANK_COUNTRY_CODE = "bankCountryCode";
+  @SerializedName(SERIALIZED_NAME_BANK_COUNTRY_CODE)
+  @javax.annotation.Nullable
+  private String bankCountryCode;
+
   public static final String SERIALIZED_NAME_EXPIRES_IN_HOURS = "expiresInHours";
   @SerializedName(SERIALIZED_NAME_EXPIRES_IN_HOURS)
   @javax.annotation.Nullable
@@ -227,7 +251,7 @@ public class EnrollmentLinkCreateParams {
   }
 
   /**
-   * The subaccount that cards enrolled through the link join. It must be one of your subaccounts.
+   * The subaccount that cards and banks connected through the link join. It must be one of your subaccounts.
    * @return subaccountId
    */
   @javax.annotation.Nonnull
@@ -246,7 +270,7 @@ public class EnrollmentLinkCreateParams {
   }
 
   /**
-   * &#x60;cardholder&#x60; for a personal link, &#x60;team&#x60; for a team link.
+   * &#x60;cardholder&#x60; for a personal link, &#x60;team&#x60; for a team link. A &#x60;bank-setup&#x60; or &#x60;card-and-bank&#x60; link is always &#x60;cardholder&#x60;; with &#x60;team&#x60; it answers &#x60;400&#x60;.
    * @return kind
    */
   @javax.annotation.Nonnull
@@ -289,7 +313,7 @@ public class EnrollmentLinkCreateParams {
   }
 
   /**
-   * Your reference for the link, such as the employee a personal link is for. It must be a UUID, as &#x60;customerReferenceId&#x60; on &#x60;POST /card-subscriptions&#x60; is; any other value answers &#x60;400&#x60;. A session from the link can create card subscriptions only with this reference. 
+   * Your reference for the link, such as the employee a personal link is for. It must be a UUID, as &#x60;customerReferenceId&#x60; on &#x60;POST /card-subscriptions&#x60; is; any other value answers &#x60;400&#x60;. A session from the link can create card subscriptions only with this reference. On a &#x60;bank-setup&#x60; link, which enrolls no card, it answers &#x60;400&#x60;. 
    * @return customerReferenceId
    */
   @javax.annotation.Nullable
@@ -340,13 +364,32 @@ public class EnrollmentLinkCreateParams {
   }
 
 
+  public EnrollmentLinkCreateParams returnUrl(@javax.annotation.Nullable URI returnUrl) {
+    this.returnUrl = returnUrl;
+    return this;
+  }
+
+  /**
+   * Where the button on the hosted page&#39;s last screen takes the person: an &#x60;https&#x60; address on a domain name. One with a port, a user name, a password or an IP address is refused. Without a &#x60;returnUrl&#x60; the last screen has no button. 
+   * @return returnUrl
+   */
+  @javax.annotation.Nullable
+  public URI getReturnUrl() {
+    return returnUrl;
+  }
+
+  public void setReturnUrl(@javax.annotation.Nullable URI returnUrl) {
+    this.returnUrl = returnUrl;
+  }
+
+
   public EnrollmentLinkCreateParams startingPoint(@javax.annotation.Nullable StartingPointEnum startingPoint) {
     this.startingPoint = startingPoint;
     return this;
   }
 
   /**
-   * Where the hosted page starts. Only &#x60;card&#x60; is available now; any other value answers &#x60;400&#x60;. 
+   * What the link connects, and where the hosted page starts:  - &#x60;card&#x60;: a person enrolls their own card. - &#x60;bank-setup&#x60;: an admin connects the company&#39;s bank. The page opens on the bank step   and takes no card. The subaccount&#39;s &#x60;enrollmentPolicy.bankEnrollment&#x60; must be &#x60;on&#x60;. - &#x60;card-and-bank&#x60;: an admin connects a company card and its bank. The page asks for the   card&#39;s first digits, connects the bank that issued it, then offers to enroll the card,   which the admin can skip. Card enrollment must not be off, and &#x60;bankEnrollment&#x60; must   be &#x60;on&#x60;.  Any other value answers &#x60;400&#x60;. 
    * @return startingPoint
    */
   @javax.annotation.Nullable
@@ -374,13 +417,41 @@ public class EnrollmentLinkCreateParams {
     return String.valueOf(this.startingPoint.getValue());
   }
 
+  /**
+   * {@code startingPoint} as {@link EnrollmentLinkStartingPoint}, the type every field with these values shares: the same constant names and values as {@link #getStartingPoint()}, and
+   * {@code EnrollmentLinkStartingPoint.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStartingPointRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.EnrollmentLinkStartingPoint startingPoint() {
+    return this.startingPoint == null ? null : this.startingPoint.toEnrollmentLinkStartingPoint();
+  }
+
+  public EnrollmentLinkCreateParams bankCountryCode(@javax.annotation.Nullable String bankCountryCode) {
+    this.bankCountryCode = bankCountryCode;
+    return this;
+  }
+
+  /**
+   * &#x60;bank-setup&#x60; links only: the country of the company&#39;s bank, as an ISO 3166-1 alpha-3 code. &#x60;USA&#x60; and &#x60;CAN&#x60; work on every account that uses the default bank provider, Plaid. A country Astrada cannot connect for the subaccount answers &#x60;400&#x60; &#x60;BANK_COUNTRY_NOT_AVAILABLE&#x60;. Default: the &#x60;defaultCountryCode&#x60; of the subaccount&#39;s &#x60;bankLinkingPolicy&#x60;, or &#x60;USA&#x60; when it has none. On any other link it answers &#x60;400&#x60;; on a &#x60;card-and-bank&#x60; link the card&#39;s country is the bank&#39;s. 
+   * @return bankCountryCode
+   */
+  @javax.annotation.Nullable
+  public String getBankCountryCode() {
+    return bankCountryCode;
+  }
+
+  public void setBankCountryCode(@javax.annotation.Nullable String bankCountryCode) {
+    this.bankCountryCode = bankCountryCode;
+  }
+
+
   public EnrollmentLinkCreateParams expiresInHours(@javax.annotation.Nullable Integer expiresInHours) {
     this.expiresInHours = expiresInHours;
     return this;
   }
 
   /**
-   * How long the link can start sessions. Default: 168 (7 days) for a personal link, 336 (14 days) for a team link. 
+   * How long the link can start sessions. Default: 168 (7 days) for a personal link, 336 (14 days) for a team link, 72 (3 days) for a &#x60;bank-setup&#x60; or &#x60;card-and-bank&#x60; link. 
    * minimum: 1
    * maximum: 720
    * @return expiresInHours
@@ -477,7 +548,9 @@ public class EnrollmentLinkCreateParams {
         Objects.equals(this.customerReferenceId, enrollmentLinkCreateParams.customerReferenceId) &&
         Objects.equals(this.platformName, enrollmentLinkCreateParams.platformName) &&
         Objects.equals(this.organizationName, enrollmentLinkCreateParams.organizationName) &&
+        Objects.equals(this.returnUrl, enrollmentLinkCreateParams.returnUrl) &&
         Objects.equals(this.startingPoint, enrollmentLinkCreateParams.startingPoint) &&
+        Objects.equals(this.bankCountryCode, enrollmentLinkCreateParams.bankCountryCode) &&
         Objects.equals(this.expiresInHours, enrollmentLinkCreateParams.expiresInHours) &&
         Objects.equals(this.maxUses, enrollmentLinkCreateParams.maxUses)&&
         Objects.equals(this.additionalProperties, enrollmentLinkCreateParams.additionalProperties);
@@ -485,7 +558,7 @@ public class EnrollmentLinkCreateParams {
 
   @Override
   public int hashCode() {
-    return Objects.hash(subaccountId, kind, customerReferenceId, platformName, organizationName, startingPoint, expiresInHours, maxUses, additionalProperties);
+    return Objects.hash(subaccountId, kind, customerReferenceId, platformName, organizationName, returnUrl, startingPoint, bankCountryCode, expiresInHours, maxUses, additionalProperties);
   }
 
   @Override
@@ -497,7 +570,9 @@ public class EnrollmentLinkCreateParams {
     sb.append("    customerReferenceId: ").append(toIndentedString(customerReferenceId)).append("\n");
     sb.append("    platformName: ").append(toIndentedString(platformName)).append("\n");
     sb.append("    organizationName: ").append(toIndentedString(organizationName)).append("\n");
+    sb.append("    returnUrl: ").append(toIndentedString(returnUrl)).append("\n");
     sb.append("    startingPoint: ").append(toIndentedString(startingPoint)).append("\n");
+    sb.append("    bankCountryCode: ").append(toIndentedString(bankCountryCode)).append("\n");
     sb.append("    expiresInHours: ").append(toIndentedString(expiresInHours)).append("\n");
     sb.append("    maxUses: ").append(toIndentedString(maxUses)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -522,7 +597,7 @@ public class EnrollmentLinkCreateParams {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("subaccountId", "kind", "customerReferenceId", "platformName", "organizationName", "startingPoint", "expiresInHours", "maxUses"));
+    openapiFields = new HashSet<String>(Arrays.asList("subaccountId", "kind", "customerReferenceId", "platformName", "organizationName", "returnUrl", "startingPoint", "bankCountryCode", "expiresInHours", "maxUses"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("subaccountId", "kind"));
@@ -588,6 +663,11 @@ public class EnrollmentLinkCreateParams {
         throw new co.astrada.client.FieldPathException("organizationName", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("organizationName").toString()));
       }
       }
+      if (jsonObj.has("returnUrl")) {
+      if ((jsonObj.get("returnUrl") != null && !jsonObj.get("returnUrl").isJsonNull()) && !jsonObj.get("returnUrl").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("returnUrl", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("returnUrl").toString()));
+      }
+      }
       if (jsonObj.has("startingPoint")) {
       if ((jsonObj.get("startingPoint") != null && !jsonObj.get("startingPoint").isJsonNull()) && !jsonObj.get("startingPoint").isJsonPrimitive()) {
         throw new co.astrada.client.FieldPathException("startingPoint", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("startingPoint").toString()));
@@ -595,6 +675,11 @@ public class EnrollmentLinkCreateParams {
       // validate the optional field `startingPoint`
       if (jsonObj.get("startingPoint") != null && !jsonObj.get("startingPoint").isJsonNull()) {
         co.astrada.client.FieldPathException.at("startingPoint", () -> StartingPointEnum.validateJsonElement(jsonObj.get("startingPoint")));
+      }
+      }
+      if (jsonObj.has("bankCountryCode")) {
+      if ((jsonObj.get("bankCountryCode") != null && !jsonObj.get("bankCountryCode").isJsonNull()) && !jsonObj.get("bankCountryCode").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("bankCountryCode", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("bankCountryCode").toString()));
       }
       }
       if (jsonObj.has("expiresInHours")) {

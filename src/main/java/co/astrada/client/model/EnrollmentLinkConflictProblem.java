@@ -127,6 +127,8 @@ public class EnrollmentLinkConflictProblem {
     
     CARD_ENROLLMENT_OFF("CARD_ENROLLMENT_OFF"),
     
+    BANK_ENROLLMENT_OFF("BANK_ENROLLMENT_OFF"),
+    
     IDEMPOTENCY_KEY_IN_FLIGHT("IDEMPOTENCY_KEY_IN_FLIGHT"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");

@@ -24,7 +24,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * &#x60;cardholder&#x60; for a personal link, &#x60;team&#x60; for a team link.
+ * &#x60;cardholder&#x60; for a personal link, &#x60;team&#x60; for a team link. A &#x60;bank-setup&#x60; or &#x60;card-and-bank&#x60; link is always &#x60;cardholder&#x60;; with &#x60;team&#x60; it answers &#x60;400&#x60;.
  */
 @JsonAdapter(EnrollmentLinkKind.Adapter.class)
 public enum EnrollmentLinkKind {

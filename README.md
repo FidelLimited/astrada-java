@@ -1422,6 +1422,7 @@ Class | Method | HTTP request | Description
  - [EnrollmentLinkSession](docs/EnrollmentLinkSession.md)
  - [EnrollmentLinkSessionOutcome](docs/EnrollmentLinkSessionOutcome.md)
  - [EnrollmentLinkSessionState](docs/EnrollmentLinkSessionState.md)
+ - [EnrollmentLinkStartingPoint](docs/EnrollmentLinkStartingPoint.md)
  - [EnrollmentLinkState](docs/EnrollmentLinkState.md)
  - [EnrollmentLinkSubaccountNotFoundProblem](docs/EnrollmentLinkSubaccountNotFoundProblem.md)
  - [EnrollmentMethodsParams](docs/EnrollmentMethodsParams.md)

@@ -23,6 +23,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.net.URI;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -147,11 +148,15 @@ public class EnrollmentLinkDetail {
   private UUID subaccountId;
 
   /**
-   * Where the hosted page starts. Only &#x60;card&#x60; is available now; links made before the field existed read as &#x60;card&#x60;.
+   * - &#x60;card&#x60;: a person enrolls their own card. Links made before the field existed read as   &#x60;card&#x60;. - &#x60;bank-setup&#x60;: an admin connects the company&#39;s bank. - &#x60;card-and-bank&#x60;: an admin connects a company card and its bank. 
    */
   @JsonAdapter(StartingPointEnum.Adapter.class)
   public enum StartingPointEnum {
     CARD("card"),
+    
+    BANK_SETUP("bank-setup"),
+    
+    CARD_AND_BANK("card-and-bank"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
@@ -185,6 +190,15 @@ public class EnrollmentLinkDetail {
       return UNKNOWN_DEFAULT_OPEN_API;
     }
 
+    /**
+     * This value as {@link EnrollmentLinkStartingPoint}, the type every field with these values shares (the same
+     * constant names and values; {@code UNKNOWN_DEFAULT_OPEN_API} gives
+     * {@code EnrollmentLinkStartingPoint.UNKNOWN_DEFAULT_OPEN_API}).
+     */
+    public co.astrada.client.model.EnrollmentLinkStartingPoint toEnrollmentLinkStartingPoint() {
+      return co.astrada.client.model.EnrollmentLinkStartingPoint.fromValue(value);
+    }
+
     public static class Adapter extends TypeAdapter<StartingPointEnum> {
       @Override
       public void write(final JsonWriter jsonWriter, final StartingPointEnum enumeration) throws IOException {
@@ -208,6 +222,11 @@ public class EnrollmentLinkDetail {
   @SerializedName(SERIALIZED_NAME_STARTING_POINT)
   @javax.annotation.Nonnull
   private StartingPointEnum startingPoint;
+
+  public static final String SERIALIZED_NAME_BANK_COUNTRY_CODE = "bankCountryCode";
+  @SerializedName(SERIALIZED_NAME_BANK_COUNTRY_CODE)
+  @javax.annotation.Nullable
+  private String bankCountryCode;
 
   /**
    * - &#x60;active&#x60;: sessions can start. - &#x60;used&#x60;: a personal link whose session completed something. - &#x60;revoked&#x60;: revoked with &#x60;POST /enrollment-links/{linkId}/revoke&#x60; or by deleting its   subaccount. Team links revoked by the former five-active-link limit on   &#x60;POST /subaccounts/{subaccountId}/team-link&#x60; stay revoked. - &#x60;expired&#x60;: an active link past &#x60;expiresAt&#x60;. 
@@ -321,6 +340,11 @@ public class EnrollmentLinkDetail {
   @SerializedName(SERIALIZED_NAME_ORGANIZATION_NAME)
   @javax.annotation.Nullable
   private String organizationName;
+
+  public static final String SERIALIZED_NAME_RETURN_URL = "returnUrl";
+  @SerializedName(SERIALIZED_NAME_RETURN_URL)
+  @javax.annotation.Nullable
+  private URI returnUrl;
 
   public static final String SERIALIZED_NAME_CREATED_BY = "createdBy";
   @SerializedName(SERIALIZED_NAME_CREATED_BY)
@@ -442,7 +466,7 @@ public class EnrollmentLinkDetail {
   }
 
   /**
-   * The subaccount that cards enrolled through the link join.
+   * The subaccount that cards and banks connected through the link join.
    * @return subaccountId
    */
   @javax.annotation.Nonnull
@@ -461,7 +485,7 @@ public class EnrollmentLinkDetail {
   }
 
   /**
-   * Where the hosted page starts. Only &#x60;card&#x60; is available now; links made before the field existed read as &#x60;card&#x60;.
+   * - &#x60;card&#x60;: a person enrolls their own card. Links made before the field existed read as   &#x60;card&#x60;. - &#x60;bank-setup&#x60;: an admin connects the company&#39;s bank. - &#x60;card-and-bank&#x60;: an admin connects a company card and its bank. 
    * @return startingPoint
    */
   @javax.annotation.Nonnull
@@ -488,6 +512,34 @@ public class EnrollmentLinkDetail {
     }
     return String.valueOf(this.startingPoint.getValue());
   }
+
+  /**
+   * {@code startingPoint} as {@link EnrollmentLinkStartingPoint}, the type every field with these values shares: the same constant names and values as {@link #getStartingPoint()}, and
+   * {@code EnrollmentLinkStartingPoint.UNKNOWN_DEFAULT_OPEN_API} for a value this SDK does not know (its text is in
+   * {@link #getStartingPointRawValue()}). Null when absent or null.
+   */
+  public co.astrada.client.model.EnrollmentLinkStartingPoint startingPoint() {
+    return this.startingPoint == null ? null : this.startingPoint.toEnrollmentLinkStartingPoint();
+  }
+
+  public EnrollmentLinkDetail bankCountryCode(@javax.annotation.Nullable String bankCountryCode) {
+    this.bankCountryCode = bankCountryCode;
+    return this;
+  }
+
+  /**
+   * The bank country given when a &#x60;bank-setup&#x60; link was created. Absent when none was given.
+   * @return bankCountryCode
+   */
+  @javax.annotation.Nullable
+  public String getBankCountryCode() {
+    return bankCountryCode;
+  }
+
+  public void setBankCountryCode(@javax.annotation.Nullable String bankCountryCode) {
+    this.bankCountryCode = bankCountryCode;
+  }
+
 
   public EnrollmentLinkDetail state(@javax.annotation.Nonnull StateEnum state) {
     this.state = state;
@@ -662,6 +714,25 @@ public class EnrollmentLinkDetail {
 
   public void setOrganizationName(@javax.annotation.Nullable String organizationName) {
     this.organizationName = organizationName;
+  }
+
+
+  public EnrollmentLinkDetail returnUrl(@javax.annotation.Nullable URI returnUrl) {
+    this.returnUrl = returnUrl;
+    return this;
+  }
+
+  /**
+   * The return address given when the link was created. Absent when none was given. 
+   * @return returnUrl
+   */
+  @javax.annotation.Nullable
+  public URI getReturnUrl() {
+    return returnUrl;
+  }
+
+  public void setReturnUrl(@javax.annotation.Nullable URI returnUrl) {
+    this.returnUrl = returnUrl;
   }
 
 
@@ -848,6 +919,7 @@ public class EnrollmentLinkDetail {
         Objects.equals(this.kind, enrollmentLinkDetail.kind) &&
         Objects.equals(this.subaccountId, enrollmentLinkDetail.subaccountId) &&
         Objects.equals(this.startingPoint, enrollmentLinkDetail.startingPoint) &&
+        Objects.equals(this.bankCountryCode, enrollmentLinkDetail.bankCountryCode) &&
         Objects.equals(this.state, enrollmentLinkDetail.state) &&
         Objects.equals(this.expiresAt, enrollmentLinkDetail.expiresAt) &&
         Objects.equals(this.maxUses, enrollmentLinkDetail.maxUses) &&
@@ -856,6 +928,7 @@ public class EnrollmentLinkDetail {
         Objects.equals(this.customerReferenceId, enrollmentLinkDetail.customerReferenceId) &&
         Objects.equals(this.platformName, enrollmentLinkDetail.platformName) &&
         Objects.equals(this.organizationName, enrollmentLinkDetail.organizationName) &&
+        Objects.equals(this.returnUrl, enrollmentLinkDetail.returnUrl) &&
         Objects.equals(this.createdBy, enrollmentLinkDetail.createdBy) &&
         Objects.equals(this.createdAt, enrollmentLinkDetail.createdAt) &&
         Objects.equals(this.updatedAt, enrollmentLinkDetail.updatedAt) &&
@@ -867,7 +940,7 @@ public class EnrollmentLinkDetail {
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, kind, subaccountId, startingPoint, state, expiresAt, maxUses, uses, starts, customerReferenceId, platformName, organizationName, createdBy, createdAt, updatedAt, usedAt, revokedAt, sessions, additionalProperties);
+    return Objects.hash(links, id, kind, subaccountId, startingPoint, bankCountryCode, state, expiresAt, maxUses, uses, starts, customerReferenceId, platformName, organizationName, returnUrl, createdBy, createdAt, updatedAt, usedAt, revokedAt, sessions, additionalProperties);
   }
 
   @Override
@@ -879,6 +952,7 @@ public class EnrollmentLinkDetail {
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    subaccountId: ").append(toIndentedString(subaccountId)).append("\n");
     sb.append("    startingPoint: ").append(toIndentedString(startingPoint)).append("\n");
+    sb.append("    bankCountryCode: ").append(toIndentedString(bankCountryCode)).append("\n");
     sb.append("    state: ").append(toIndentedString(state)).append("\n");
     sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
     sb.append("    maxUses: ").append(toIndentedString(maxUses)).append("\n");
@@ -887,6 +961,7 @@ public class EnrollmentLinkDetail {
     sb.append("    customerReferenceId: ").append(toIndentedString(customerReferenceId)).append("\n");
     sb.append("    platformName: ").append(toIndentedString(platformName)).append("\n");
     sb.append("    organizationName: ").append(toIndentedString(organizationName)).append("\n");
+    sb.append("    returnUrl: ").append(toIndentedString(returnUrl)).append("\n");
     sb.append("    createdBy: ").append(toIndentedString(createdBy)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
@@ -915,7 +990,7 @@ public class EnrollmentLinkDetail {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("_links", "id", "kind", "subaccountId", "startingPoint", "state", "expiresAt", "maxUses", "uses", "starts", "customerReferenceId", "platformName", "organizationName", "createdBy", "createdAt", "updatedAt", "usedAt", "revokedAt", "sessions"));
+    openapiFields = new HashSet<String>(Arrays.asList("_links", "id", "kind", "subaccountId", "startingPoint", "bankCountryCode", "state", "expiresAt", "maxUses", "uses", "starts", "customerReferenceId", "platformName", "organizationName", "returnUrl", "createdBy", "createdAt", "updatedAt", "usedAt", "revokedAt", "sessions"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("_links", "id", "kind", "subaccountId", "startingPoint", "state", "expiresAt", "maxUses", "uses", "starts", "createdBy", "createdAt", "updatedAt", "sessions"));
@@ -985,6 +1060,11 @@ public class EnrollmentLinkDetail {
       // validate the required field `startingPoint`
       co.astrada.client.FieldPathException.at("startingPoint", () -> StartingPointEnum.validateJsonElement(jsonObj.get("startingPoint")));
       }
+      if (jsonObj.has("bankCountryCode")) {
+      if ((jsonObj.get("bankCountryCode") != null && !jsonObj.get("bankCountryCode").isJsonNull()) && !jsonObj.get("bankCountryCode").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("bankCountryCode", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("bankCountryCode").toString()));
+      }
+      }
       if (jsonObj.has("state")) {
       if (!jsonObj.get("state").isJsonPrimitive()) {
         throw new co.astrada.client.FieldPathException("state", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("state").toString()));
@@ -1013,6 +1093,11 @@ public class EnrollmentLinkDetail {
       if (jsonObj.has("organizationName")) {
       if ((jsonObj.get("organizationName") != null && !jsonObj.get("organizationName").isJsonNull()) && !jsonObj.get("organizationName").isJsonPrimitive()) {
         throw new co.astrada.client.FieldPathException("organizationName", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("organizationName").toString()));
+      }
+      }
+      if (jsonObj.has("returnUrl")) {
+      if ((jsonObj.get("returnUrl") != null && !jsonObj.get("returnUrl").isJsonNull()) && !jsonObj.get("returnUrl").isJsonPrimitive()) {
+        throw new co.astrada.client.FieldPathException("returnUrl", String.format(java.util.Locale.ROOT, "expected a primitive type, got `%s`", jsonObj.get("returnUrl").toString()));
       }
       }
       if (jsonObj.has("createdBy")) {
