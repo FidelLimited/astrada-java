@@ -277,16 +277,16 @@ class NoResendTest {
     }
 
     @Test
-    void theReadmeAllowedScopesTakeTheSandboxSdkClientAndRefuseABackendScope() throws Exception {
+    void theReadmeAllowedScopesTakeAnSdkClientAndRefuseABackendScope() throws Exception {
         java.util.List<String> readme = java.util.Arrays.asList("subaccounts:read", "card-subscriptions:read",
-                "card-subscriptions:write", "card-verifications:read", "card-verifications:write",
+                "card-subscriptions:create", "card-verifications:read", "card-verifications:write",
                 "enrollment-methods:write", "banking:read", "banking:write");
-        // The scopes the sandbox SDK client's token carried on 2026-11-25.
-        String sandboxSdk = "enrollment-methods:write card-verifications:read card-verifications:write banking:read "
-                + "banking:write subaccounts:read card-subscriptions:read card-subscriptions:write";
-        for (String extra : new String[] {"", " banking:admin", " webhooks:write"}) {
+        // An SDK client's token.
+        String sdkClient = "enrollment-methods:write card-verifications:read card-verifications:write banking:read "
+                + "banking:write subaccounts:read card-subscriptions:read card-subscriptions:create";
+        for (String extra : new String[] {"", " card-subscriptions:write", " banking:admin", " webhooks:write"}) {
             server.enqueue(new MockResponse().setHeader("Content-Type", "application/json")
-                    .setBody("{\"access_token\":\"sdk-token\",\"expires_in\":300,\"scope\":\"" + sandboxSdk + extra + "\"}"));
+                    .setBody("{\"access_token\":\"sdk-token\",\"expires_in\":300,\"scope\":\"" + sdkClient + extra + "\"}"));
             ApiClient client = plainClient();
             if (extra.isEmpty()) {
                 assertEquals("sdk-token", client.mintSdkAccessToken("sdk-id", "sdk-secret", readme));
