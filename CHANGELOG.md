@@ -2,8 +2,11 @@
 
 ## 3.6.0 (2026-12-16)
 
-- feat(gateway): send Retry-After: 1 on a throttled 429
-- feat(docs): show our SDKs' samples on the reference pages
+- feat(links): `returnUrl` on an enrollment link gives the hosted page's last screen a button back to your app
+- feat(links): `startingPoint` on an enrollment link: `bank-setup` connects a company's bank, `card-and-bank` connects a card and then its bank
+- fix(links): `getBankLinkIds()` on a link's outcome returns `List<String>`, because a bank link id looks like `sdk_<uuid>` and reading one failed. If your code reads them as `UUID`, change it to `String`
+- docs(auth): an SDK client enrolls cards with `card-subscriptions:create`, which can't deactivate a card or change a bank account
+- docs(banking): `PATCH /bank-accounts/{bankAccountId}` needs `card-subscriptions:write` as well as `banking:write`
 
 ## 3.5.5 (2026-12-16)
 
