@@ -70,10 +70,12 @@ public final class Recipe04BrowserTokenForEnrollment {
     public static final List<String> ALLOWED_SCOPES = Collections.unmodifiableList(Arrays.asList(
             "subaccounts:read",
             "card-subscriptions:read",
-            "card-subscriptions:write",
+            "card-subscriptions:create",
+            "card-subscriptions:write", // only until Astrada has switched your SDK client to :create
             "card-verifications:read",
             "card-verifications:write",
             "enrollment-methods:write",
+            "network-bulk-enrollments:write",
             "banking:read",
             "banking:write"));
 
