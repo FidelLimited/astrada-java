@@ -130,6 +130,7 @@
     "co.astrada.client.model.EnrollmentLinkCreateValidationProblemCode",
     "co.astrada.client.model.EnrollmentLinkKind",
     "co.astrada.client.model.EnrollmentLinkSessionState",
+    "co.astrada.client.model.EnrollmentLinkStartingPoint",
     "co.astrada.client.model.EnrollmentLinkState",
     "co.astrada.client.model.EnrollmentMethodsResultSingleDecisionReason",
     "co.astrada.client.model.EnrollmentPolicyBankEnrollment",

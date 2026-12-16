@@ -51,7 +51,7 @@ import java.util.Set;
 import co.astrada.client.JSON;
 
 /**
- * What the hosted page reported when the session completed. A session completes something when it reports at least one id.  The ids are as the page sent them: nothing checks them against the card or bank APIs. The &#x60;cardsubscription&#x60; webhooks are the source of truth for what was enrolled. When the link has a &#x60;customerReferenceId&#x60;, the card subscriptions created through it carry that reference. 
+ * What the hosted page reported when the session completed. A session completes something when it reports at least one id.  The ids are as the page sent them: nothing checks them against the card or bank APIs. The &#x60;cardsubscription&#x60; webhooks are the source of truth for the cards, and the bank linking webhooks for the bank. When the link has a &#x60;customerReferenceId&#x60;, a card enrolled by its number carries that reference. A card that came in through a bank connection does not. 
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
 public class EnrollmentLinkSessionOutcome {
@@ -68,7 +68,7 @@ public class EnrollmentLinkSessionOutcome {
   public static final String SERIALIZED_NAME_BANK_LINK_IDS = "bankLinkIds";
   @SerializedName(SERIALIZED_NAME_BANK_LINK_IDS)
   @javax.annotation.Nullable
-  private List<UUID> bankLinkIds;
+  private List<String> bankLinkIds;
 
   public static final String SERIALIZED_NAME_SUMMARY = "summary";
   @SerializedName(SERIALIZED_NAME_SUMMARY)
@@ -132,12 +132,12 @@ public class EnrollmentLinkSessionOutcome {
   }
 
 
-  public EnrollmentLinkSessionOutcome bankLinkIds(@javax.annotation.Nullable List<UUID> bankLinkIds) {
+  public EnrollmentLinkSessionOutcome bankLinkIds(@javax.annotation.Nullable List<String> bankLinkIds) {
     this.bankLinkIds = bankLinkIds;
     return this;
   }
 
-  public EnrollmentLinkSessionOutcome addBankLinkIdsItem(UUID bankLinkIdsItem) {
+  public EnrollmentLinkSessionOutcome addBankLinkIdsItem(String bankLinkIdsItem) {
     if (this.bankLinkIds == null) {
       this.bankLinkIds = new ArrayList<>();
     }
@@ -150,11 +150,11 @@ public class EnrollmentLinkSessionOutcome {
    * @return bankLinkIds
    */
   @javax.annotation.Nullable
-  public List<UUID> getBankLinkIds() {
+  public List<String> getBankLinkIds() {
     return bankLinkIds;
   }
 
-  public void setBankLinkIds(@javax.annotation.Nullable List<UUID> bankLinkIds) {
+  public void setBankLinkIds(@javax.annotation.Nullable List<String> bankLinkIds) {
     this.bankLinkIds = bankLinkIds;
   }
 

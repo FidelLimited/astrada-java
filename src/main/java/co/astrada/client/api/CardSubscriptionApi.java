@@ -553,7 +553,7 @@ public class CardSubscriptionApi {
 
     /**
      * Update card subscription
-     * Updates an existing card subscription, allowing changes to its data-sharing state. Subscriptions that were enrolled in bulk, and where &#x60;enrollmentType &#x3D; &#39;network-bulk&#39;&#x60; cannot be updated.  **Note:** setting a card subscription to a &#x60;deactivated&#x60; state is a final action that cannot be undone.  If the card also has a linked bank account, deactivating it stops that bank account&#39;s feed for the card too; to stop only the card network data, ask your Astrada contact.  When deactivating, you can send an optional &#x60;deactivationReason&#x60; to record why the card was deactivated. 
+     * Updates an existing card subscription, allowing changes to its data-sharing state. Subscriptions that were enrolled in bulk, and where &#x60;enrollmentType &#x3D; &#39;network-bulk&#39;&#x60; cannot be updated.  **Note:** setting a card subscription to a &#x60;deactivated&#x60; state is a final action that cannot be undone.  If the card also has a linked bank account, deactivating it stops that bank account&#39;s feed for the card too; to stop only the card network data, ask your Astrada contact.  Call it from your backend with your API client: it needs &#x60;card-subscriptions:write&#x60;. An SDK client that holds &#x60;card-subscriptions:create&#x60; instead gets a &#x60;403&#x60;.  When deactivating, you can send an optional &#x60;deactivationReason&#x60; to record why the card was deactivated. 
      * @param subscriptionId  (required)
      * @param cardSubscriptionUpdateParams  (required)
      * @return CardSubscription
@@ -579,7 +579,7 @@ public class CardSubscriptionApi {
 
     /**
      * Update card subscription
-     * Updates an existing card subscription, allowing changes to its data-sharing state. Subscriptions that were enrolled in bulk, and where &#x60;enrollmentType &#x3D; &#39;network-bulk&#39;&#x60; cannot be updated.  **Note:** setting a card subscription to a &#x60;deactivated&#x60; state is a final action that cannot be undone.  If the card also has a linked bank account, deactivating it stops that bank account&#39;s feed for the card too; to stop only the card network data, ask your Astrada contact.  When deactivating, you can send an optional &#x60;deactivationReason&#x60; to record why the card was deactivated. 
+     * Updates an existing card subscription, allowing changes to its data-sharing state. Subscriptions that were enrolled in bulk, and where &#x60;enrollmentType &#x3D; &#39;network-bulk&#39;&#x60; cannot be updated.  **Note:** setting a card subscription to a &#x60;deactivated&#x60; state is a final action that cannot be undone.  If the card also has a linked bank account, deactivating it stops that bank account&#39;s feed for the card too; to stop only the card network data, ask your Astrada contact.  Call it from your backend with your API client: it needs &#x60;card-subscriptions:write&#x60;. An SDK client that holds &#x60;card-subscriptions:create&#x60; instead gets a &#x60;403&#x60;.  When deactivating, you can send an optional &#x60;deactivationReason&#x60; to record why the card was deactivated. 
      * @param subscriptionId  (required)
      * @param cardSubscriptionUpdateParams  (required)
      * @return ApiResponse&lt;CardSubscription&gt;
@@ -606,7 +606,7 @@ public class CardSubscriptionApi {
 
     /**
      * Update card subscription (asynchronously)
-     * Updates an existing card subscription, allowing changes to its data-sharing state. Subscriptions that were enrolled in bulk, and where &#x60;enrollmentType &#x3D; &#39;network-bulk&#39;&#x60; cannot be updated.  **Note:** setting a card subscription to a &#x60;deactivated&#x60; state is a final action that cannot be undone.  If the card also has a linked bank account, deactivating it stops that bank account&#39;s feed for the card too; to stop only the card network data, ask your Astrada contact.  When deactivating, you can send an optional &#x60;deactivationReason&#x60; to record why the card was deactivated. 
+     * Updates an existing card subscription, allowing changes to its data-sharing state. Subscriptions that were enrolled in bulk, and where &#x60;enrollmentType &#x3D; &#39;network-bulk&#39;&#x60; cannot be updated.  **Note:** setting a card subscription to a &#x60;deactivated&#x60; state is a final action that cannot be undone.  If the card also has a linked bank account, deactivating it stops that bank account&#39;s feed for the card too; to stop only the card network data, ask your Astrada contact.  Call it from your backend with your API client: it needs &#x60;card-subscriptions:write&#x60;. An SDK client that holds &#x60;card-subscriptions:create&#x60; instead gets a &#x60;403&#x60;.  When deactivating, you can send an optional &#x60;deactivationReason&#x60; to record why the card was deactivated. 
      * @param subscriptionId  (required)
      * @param cardSubscriptionUpdateParams  (required)
      * @param _callback The callback to be executed when the API call finishes

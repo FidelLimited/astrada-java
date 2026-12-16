@@ -520,7 +520,7 @@
           "card-subscription"
         ],
         "summary": "Update card subscription",
-        "description": "Updates an existing card subscription, allowing changes to its data-sharing state. Subscriptions that were enrolled in bulk, and where `enrollmentType = 'network-bulk'` cannot be updated.\n\n**Note:** setting a card subscription to a `deactivated` state is a final action that cannot be undone.\n\nIf the card also has a linked bank account, deactivating it stops that bank account's feed for the card too; to stop only the card network data, ask your Astrada contact.\n\nWhen deactivating, you can send an optional `deactivationReason` to record why the card was deactivated.\n",
+        "description": "Updates an existing card subscription, allowing changes to its data-sharing state. Subscriptions that were enrolled in bulk, and where `enrollmentType = 'network-bulk'` cannot be updated.\n\n**Note:** setting a card subscription to a `deactivated` state is a final action that cannot be undone.\n\nIf the card also has a linked bank account, deactivating it stops that bank account's feed for the card too; to stop only the card network data, ask your Astrada contact.\n\nCall it from your backend with your API client: it needs `card-subscriptions:write`. An SDK client that holds `card-subscriptions:create` instead gets a `403`.\n\nWhen deactivating, you can send an optional `deactivationReason` to record why the card was deactivated.\n",
         "operationId": "UpdateCardSubscription",
         "requestBody": {
           "required": true,
@@ -1479,7 +1479,7 @@
           "enrollment-links"
         ],
         "summary": "Create enrollment link",
-        "description": "Creates an enrollment link for one of your subaccounts. The link opens a page on\nAstrada's SDK host where the person who has it enrolls their own cards into that\nsubaccount.\n\n- A personal link (`kind: cardholder`) is for one employee. It allows up to 5 session\n  starts and is used up by the first session that completes something.\n- A team link (`kind: team`) is for sharing. Each session start counts as a use, up to\n  `maxUses`.\n\nThe response's `url` carries the link's secret after `#`. This response is the only\none that returns it, and it is sent with `Cache-Control: no-store`. Astrada stores only\na hash of the secret. In sandbox the `url` starts with\n`https://sdk.sandbox.astrada.co/unified/v2/enroll.html#`.\n\nRequires `subaccounts:write`.\n\nRefusals carry a `code`:\n\n- `404` `SUBACCOUNT_NOT_FOUND`: `subaccountId` is not one of your subaccounts.\n- `409` `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for your\n  account.\n- `409` `CARD_ENROLLMENT_OFF`: card enrollment is off for the subaccount (its\n  `enrollmentPolicy.cardEnrollment` is `false`). The hosted page offers card enrollment\n  only, so a link would have nothing to enroll. This check runs before the daily limit\n  is counted, so a refused request does not use it up.\n- `400` `LINK_NAME_NOT_ALLOWED`: `organizationName` or `platformName` is a\n  well-known brand name, such as a card network or a large bank, matched ignoring case,\n  accents and punctuation. Astrada and Plaid are also refused inside a longer name.\n- `429` `RATE_LIMITED`: your account has created 2,000 links today (UTC), team links\n  made with `POST /subaccounts/{subaccountId}/team-link` included.\n\nA link made before card enrollment was turned off starts no session while card\nenrollment stays off: `POST /enrollment-link-sessions/preview` and\n`POST /enrollment-link-sessions` answer `409` `CARD_ENROLLMENT_OFF`, and no start is\ncounted.\n",
+        "description": "Creates an enrollment link for one of your subaccounts. The link opens a page on\nAstrada's SDK host where the person who has it enrolls their own cards into that\nsubaccount or, on a `bank-setup` or `card-and-bank` link, connects the company's bank to it.\n\n- A personal link (`kind: cardholder`) is for one employee. It allows up to 5 session\n  starts and is used up by the first session that completes something.\n- A team link (`kind: team`) is for sharing. Each session start counts as a use, up to\n  `maxUses`.\n- A bank setup link (`startingPoint: bank-setup`) is a personal link for an admin of the\n  company. It lasts 3 days unless you set `expiresInHours`.\n- A card and bank link (`startingPoint: card-and-bank`) is the same for a company card and\n  the bank that issued it.\n\nThe response's `url` carries the link's secret after `#`. This response is the only\none that returns it, and it is sent with `Cache-Control: no-store`. Astrada stores only\na hash of the secret. In sandbox the `url` starts with\n`https://sdk.sandbox.astrada.co/unified/v2/enroll.html#`.\n\nRequires `subaccounts:write`.\n\nRefusals carry a `code`:\n\n- `404` `SUBACCOUNT_NOT_FOUND`: `subaccountId` is not one of your subaccounts.\n- `409` `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for your\n  account.\n- `409` `CARD_ENROLLMENT_OFF`: a `card` or `card-and-bank` link, and card enrollment is off\n  for the subaccount (its `enrollmentPolicy.cardEnrollment` is `false`), so the link could\n  not enroll a card.\n- `409` `BANK_ENROLLMENT_OFF`: a `bank-setup` or `card-and-bank` link, and the subaccount's\n  `enrollmentPolicy.bankEnrollment` is not `on`, so the link could not connect a bank. Both checks run before the daily limit is counted, so a refused request does\n  not use it up.\n- `400` `LINK_NAME_NOT_ALLOWED`: `organizationName` or `platformName` is a\n  well-known brand name, such as a card network or a large bank, matched ignoring case,\n  accents and punctuation. Astrada and Plaid are also refused inside a longer name.\n- `400` `BANK_COUNTRY_NOT_AVAILABLE`: a `bank-setup` link, and Astrada cannot connect\n  banks in its country for this subaccount. Or a `card-and-bank` link, and the subaccount's\n  bank provider connects no banks in any country for this subaccount.\n  A refused request does not count toward the\n  daily limit.\n- `429` `RATE_LIMITED`: your account has created 2,000 links today (UTC), team links\n  made with `POST /subaccounts/{subaccountId}/team-link` included.\n\nA link made before that enrollment was turned off starts no session while it stays off:\n`POST /enrollment-link-sessions/preview` and `POST /enrollment-link-sessions` answer the\nsame `409`, and no start is counted.\n",
         "operationId": "CreateEnrollmentLink",
         "requestBody": {
           "required": true,
@@ -1495,7 +1495,29 @@
                     "kind": "cardholder",
                     "customerReferenceId": "2b7e9d14-5c3a-4f8e-9b21-0d6c4a8e7f35",
                     "platformName": "Ledgerly",
-                    "organizationName": "Vertex Industries"
+                    "organizationName": "Vertex Industries",
+                    "returnUrl": "https://app.ledgerly.example/cards"
+                  }
+                },
+                "Bank setup link": {
+                  "value": {
+                    "subaccountId": "6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b",
+                    "kind": "cardholder",
+                    "startingPoint": "bank-setup",
+                    "bankCountryCode": "USA",
+                    "platformName": "Ledgerly",
+                    "organizationName": "Vertex Industries",
+                    "returnUrl": "https://app.ledgerly.example/cards"
+                  }
+                },
+                "Card and bank link": {
+                  "value": {
+                    "subaccountId": "6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b",
+                    "kind": "cardholder",
+                    "startingPoint": "card-and-bank",
+                    "platformName": "Ledgerly",
+                    "organizationName": "Vertex Industries",
+                    "returnUrl": "https://app.ledgerly.example/cards"
                   }
                 },
                 "Team link": {
@@ -1537,7 +1559,7 @@
             }
           },
           "400": {
-            "description": "The body failed validation, and `errors` names the field. Or `organizationName` or\n`platformName` is a well-known brand name, with `code` `LINK_NAME_NOT_ALLOWED`. Or the\n`Idempotency-Key` header is not a valid key, with `code` `IDEMPOTENCY_KEY_INVALID`.\n",
+            "description": "The body failed validation, and `errors` names the field. Or `organizationName` or\n`platformName` is a well-known brand name, with `code` `LINK_NAME_NOT_ALLOWED`. Or the\nsubaccount's bank provider cannot serve the link, with `code` `BANK_COUNTRY_NOT_AVAILABLE`. Or the\n`Idempotency-Key` header is not a valid key, with `code` `IDEMPOTENCY_KEY_INVALID`.\n",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -1555,6 +1577,13 @@
                       "title": "Bad Request",
                       "detail": "That platform name is not allowed.",
                       "code": "LINK_NAME_NOT_ALLOWED"
+                    }
+                  },
+                  "Bank country not available": {
+                    "value": {
+                      "title": "Bad Request",
+                      "detail": "The subaccount's bank provider cannot serve this link. A link that connects a bank needs a country it serves.",
+                      "code": "BANK_COUNTRY_NOT_AVAILABLE"
                     }
                   },
                   "Idempotency key invalid": {
@@ -1710,7 +1739,7 @@
           "enrollment-links"
         ],
         "summary": "Retrieve enrollment link",
-        "description": "Returns one of your enrollment links with its sessions, oldest first, without its\n`url`. With the `cardsubscription` webhooks, this is how you see what happened on the\nhosted page.\n\nEach session's `outcome` holds the ids the hosted page reported. Nothing checks them\nagainst the card or bank APIs: the `cardsubscription` webhooks are the source of truth\nfor what was enrolled.\n\nRequires `subaccounts:write`. A link that is not one of yours answers `404` with\n`code` `ENROLLMENT_LINK_NOT_FOUND`. A link and its sessions are kept for 90 days after\n`expiresAt`, then answer `404`.\n",
+        "description": "Returns one of your enrollment links with its sessions, oldest first, without its\n`url`. With the `cardsubscription` and bank linking webhooks, this is how you see what\nhappened on the hosted page.\n\nEach session's `outcome` holds the ids the hosted page reported. Nothing checks them\nagainst the card or bank APIs: the `cardsubscription` webhooks are the source of truth\nfor the cards, and the bank linking webhooks for the bank.\n\nRequires `subaccounts:write`. A link that is not one of yours answers `404` with\n`code` `ENROLLMENT_LINK_NOT_FOUND`. A link and its sessions are kept for 90 days after\n`expiresAt`, then answer `404`.\n",
         "operationId": "GetEnrollmentLink",
         "responses": {
           "200": {
@@ -2670,7 +2699,7 @@
           "subaccounts"
         ],
         "summary": "Retrieve subaccount",
-        "description": "Returns detailed information about a specific subaccount by its identifier, including configuration details and associated data.\n\n`_links.team-link` appears when enrollment links are enabled for the account, the token holds `card-subscriptions:write` or `subaccounts:write`, and the subaccount's card enrollment is on (its `enrollmentPolicy.cardEnrollment` is not `false`). It points to `POST /subaccounts/{subaccountId}/team-link`, which creates a team link for the subaccount. An enrollment link session's token never gets it.\n",
+        "description": "Returns detailed information about a specific subaccount by its identifier, including configuration details and associated data.\n\n`_links.team-link` appears when enrollment links are enabled for the account, the token holds `card-subscriptions:create`, `card-subscriptions:write` or `subaccounts:write`, and the subaccount's card enrollment is on (its `enrollmentPolicy.cardEnrollment` is not `false`). It points to `POST /subaccounts/{subaccountId}/team-link`, which creates a team link for the subaccount. An enrollment link session's token never gets it.\n",
         "operationId": "GetSubaccount",
         "responses": {
           "200": {
@@ -2857,7 +2886,7 @@
           "enrollment-links"
         ],
         "summary": "Create team link",
-        "description": "Creates a team link for the subaccount: the route for the SDK's \"Invite your team\"\nending, which calls it with the SDK token's `card-subscriptions:write`. An API client\nmay call it with `subaccounts:write`. No body.\n\n`_links.team-link` on `GET /subaccounts/{subaccountId}` points here when the route is\navailable to the caller.\n\nThe link has the team defaults: it expires after 14 days and allows 50 session starts.\nThe response holds only what the SDK screen shows, and is sent with\n`Cache-Control: no-store`. Every call makes a new link. A new link does not revoke an\nolder one: each link ends at its own expiry, when its session starts are used up, or\nwhen it is revoked. Revoke a link you no longer want shared with\n`POST /enrollment-links/{linkId}/revoke`.\n\nRefusals carry a `code`:\n\n- `403` `LINK_SESSION_FORBIDDEN`: the token is an enrollment link session's. It holds\n  `card-subscriptions:write` too, but cannot make links.\n- `404` `SUBACCOUNT_NOT_FOUND`: the subaccount is not one of your account's.\n- `409` `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for your\n  account.\n- `409` `CARD_ENROLLMENT_OFF`: card enrollment is off for the subaccount (its\n  `enrollmentPolicy.cardEnrollment` is `false`). The hosted page offers card enrollment\n  only, so a link would have nothing to enroll. This check runs before the daily limits\n  are counted, so a refused request does not use them up.\n- `429` `RATE_LIMITED`: 20 links were made here for the subaccount today (UTC), or your\n  account has created 2,000 links today.\n\nA link made before card enrollment was turned off starts no session while card\nenrollment stays off: `POST /enrollment-link-sessions/preview` and\n`POST /enrollment-link-sessions` answer `409` `CARD_ENROLLMENT_OFF`, and no start is\ncounted.\n",
+        "description": "Creates a team link for the subaccount: the route for the SDK's \"Invite your team\"\nending, which calls it with the SDK token's `card-subscriptions:create`. A token with\n`card-subscriptions:write` or `subaccounts:write` may call it too. No body.\n\n`_links.team-link` on `GET /subaccounts/{subaccountId}` points here when the route is\navailable to the caller.\n\nThe link has the team defaults: it expires after 14 days and allows 50 session starts.\nThe response holds only what the SDK screen shows, and is sent with\n`Cache-Control: no-store`. Every call makes a new link. A new link does not revoke an\nolder one: each link ends at its own expiry, when its session starts are used up, or\nwhen it is revoked. Revoke a link you no longer want shared with\n`POST /enrollment-links/{linkId}/revoke`.\n\nRefusals carry a `code`:\n\n- `403` `LINK_SESSION_FORBIDDEN`: the token is an enrollment link session's. It holds\n  `card-subscriptions:write` too, but cannot make links.\n- `404` `SUBACCOUNT_NOT_FOUND`: the subaccount is not one of your account's.\n- `409` `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for your\n  account.\n- `409` `CARD_ENROLLMENT_OFF`: card enrollment is off for the subaccount (its\n  `enrollmentPolicy.cardEnrollment` is `false`). The hosted page offers card enrollment\n  only, so a link would have nothing to enroll. This check runs before the daily limits\n  are counted, so a refused request does not use them up.\n- `429` `RATE_LIMITED`: 20 links were made here for the subaccount today (UTC), or your\n  account has created 2,000 links today.\n\nA link made before card enrollment was turned off starts no session while card\nenrollment stays off: `POST /enrollment-link-sessions/preview` and\n`POST /enrollment-link-sessions` answer `409` `CARD_ENROLLMENT_OFF`, and no start is\ncounted.\n",
         "operationId": "CreateTeamLink",
         "parameters": [
           {
@@ -4688,7 +4717,7 @@
           "bank-accounts"
         ],
         "summary": "Update bank account",
-        "description": "Updates a bank account. Card links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account's mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.\n\nEvery card must be enrolled in the bank account's subaccount: a card being added from another subaccount answers `422` (`SUBACCOUNT_MISMATCH`) and nothing is saved. Cards already linked are not checked again. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a `409 Conflict` error.\n\nA card that cannot take a bank-account link is also rejected with `409 Conflict` before any change is applied: one whose only enrollment is a bulk feed, or whose subscriptions are all in a dead, non-attachable state. The `message` names the card and says whether it is bulk-enrolled or has no live subscription. This body, like the \"already linked\" `409`, has no `code`. If the cards directory cannot be reached, a request that adds cards answers `503` (`CARDS_DIRECTORY_UNAVAILABLE`) and nothing is saved; a request that only removes cards goes through.\n\n`cardIds` is a full replacement. Send `cardIds: []` to clear explicit links (the scheduled mask sweep can re-link a matching card on its next run).\n\nCards Astrada created for the individual cardholders of a pooled American Express billing account are managed by the platform: a `cardIds` list without them does not remove them (they leave when the card is deactivated or the account is disconnected or deleted). An enrolled card that was linked for one such cardholder can be removed here, and stays removed: it is not linked again automatically.\n\nOptionally include a `backfill` object with `startDate` and/or `endDate` to trigger a backfill of historical bank transactions for the specified date range. An automatically detected link re-matches the account's already-synced unmatched transactions around the new card's activity on its own; IMPORTING bank history from before the link (pulling older transactions from the provider) still happens only through this endpoint's `backfill`.\n\nThe current card set is always readable at `GET /bank-accounts/{bankAccountId}` (`cardIds`), and `GET /bank-accounts?cardId=` finds the account a card is linked to.\n",
+        "description": "Updates a bank account. Requires both `banking:write` and `card-subscriptions:write`: changing the cards on a bank account can stop a card's bank data. Call it from your backend with your API client.\n\nCard links are detected automatically: a scheduled sweep re-checks each cardless credit account every few hours and links an enrolled card whose last 4 digits match the account's mask, without any API call. This endpoint is the manual override: use it to pre-link a card immediately, correct an assignment, or import history.\n\nEvery card must be enrolled in the bank account's subaccount: a card being added from another subaccount answers `422` (`SUBACCOUNT_MISMATCH`) and nothing is saved. Cards already linked are not checked again. A card can only be linked to one bank account at a time; attempting to link a card that is already associated with another bank account will return a `409 Conflict` error.\n\nA card that cannot take a bank-account link is also rejected with `409 Conflict` before any change is applied: one whose only enrollment is a bulk feed, or whose subscriptions are all in a dead, non-attachable state. The `message` names the card and says whether it is bulk-enrolled or has no live subscription. This body, like the \"already linked\" `409`, has no `code`. If the cards directory cannot be reached, a request that adds cards answers `503` (`CARDS_DIRECTORY_UNAVAILABLE`) and nothing is saved; a request that only removes cards goes through.\n\n`cardIds` is a full replacement. Send `cardIds: []` to clear explicit links (the scheduled mask sweep can re-link a matching card on its next run).\n\nCards Astrada created for the individual cardholders of a pooled American Express billing account are managed by the platform: a `cardIds` list without them does not remove them (they leave when the card is deactivated or the account is disconnected or deleted). An enrolled card that was linked for one such cardholder can be removed here, and stays removed: it is not linked again automatically.\n\nOptionally include a `backfill` object with `startDate` and/or `endDate` to trigger a backfill of historical bank transactions for the specified date range. An automatically detected link re-matches the account's already-synced unmatched transactions around the new card's activity on its own; IMPORTING bank history from before the link (pulling older transactions from the provider) still happens only through this endpoint's `backfill`.\n\nThe current card set is always readable at `GET /bank-accounts/{bankAccountId}` (`cardIds`), and `GET /bank-accounts?cardId=` finds the account a card is linked to.\n",
         "operationId": "UpdateBankAccount",
         "requestBody": {
           "description": "Bank account update request",
@@ -8911,7 +8940,7 @@
       },
       "enrollment-link": {
         "type": "object",
-        "description": "An enrollment link to the Astrada-hosted page where people enroll their own cards into\none subaccount. The link's `url` is returned only by the request that creates it.\n",
+        "description": "An enrollment link to the Astrada-hosted page where people enroll their own cards into\none subaccount, or an admin connects the company's bank to it. The link's `url` is returned only by the request that creates it.\n",
         "required": [
           "_links",
           "id",
@@ -8949,14 +8978,23 @@
           "subaccountId": {
             "type": "string",
             "format": "uuid",
-            "description": "The subaccount that cards enrolled through the link join."
+            "description": "The subaccount that cards and banks connected through the link join."
           },
           "startingPoint": {
             "type": "string",
+            "x-sdk-enum-type": "EnrollmentLinkStartingPoint",
             "enum": [
-              "card"
+              "card",
+              "bank-setup",
+              "card-and-bank"
             ],
-            "description": "Where the hosted page starts. Only `card` is available now; links made before the field existed read as `card`."
+            "description": "- `card`: a person enrolls their own card. Links made before the field existed read as\n  `card`.\n- `bank-setup`: an admin connects the company's bank.\n- `card-and-bank`: an admin connects a company card and its bank.\n",
+            "x-sdk-enum-bridge": "EnrollmentLinkStartingPoint"
+          },
+          "bankCountryCode": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "The bank country given when a `bank-setup` link was created. Absent when none was given."
           },
           "state": {
             "type": "string",
@@ -8999,6 +9037,11 @@
           "organizationName": {
             "type": "string",
             "description": "The organization name given when the link was created. Absent when none was given."
+          },
+          "returnUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "The return address given when the link was created. Absent when none was given.\n"
           },
           "createdBy": {
             "$ref": "#/components/schemas/enrollment-link-createdBy"
@@ -9137,7 +9180,7 @@
           "subaccountId": {
             "type": "string",
             "format": "uuid",
-            "description": "The subaccount that cards enrolled through the link join. It must be one of your subaccounts."
+            "description": "The subaccount that cards and banks connected through the link join. It must be one of your subaccounts."
           },
           "kind": {
             "type": "string",
@@ -9146,13 +9189,13 @@
               "cardholder",
               "team"
             ],
-            "description": "`cardholder` for a personal link, `team` for a team link.",
+            "description": "`cardholder` for a personal link, `team` for a team link. A `bank-setup` or `card-and-bank` link is always `cardholder`; with `team` it answers `400`.",
             "x-sdk-enum-bridge": "EnrollmentLinkKind"
           },
           "customerReferenceId": {
             "type": "string",
             "format": "uuid",
-            "description": "Your reference for the link, such as the employee a personal link is for. It\nmust be a UUID, as `customerReferenceId` on `POST /card-subscriptions` is;\nany other value answers `400`. A session from the link can create card\nsubscriptions only with this reference.\n"
+            "description": "Your reference for the link, such as the employee a personal link is for. It\nmust be a UUID, as `customerReferenceId` on `POST /card-subscriptions` is;\nany other value answers `400`. A session from the link can create card\nsubscriptions only with this reference. On a `bank-setup` link, which enrolls no card,\nit answers `400`.\n"
           },
           "platformName": {
             "type": "string",
@@ -9166,19 +9209,35 @@
             "maxLength": 80,
             "description": "The employer's name, shown on the hosted page. The same characters as\n`platformName`, and the same `LINK_NAME_NOT_ALLOWED` refusal. Default: none;\nthe hosted page then names only the platform.\n"
           },
+          "returnUrl": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 500,
+            "description": "Where the button on the hosted page's last screen takes the person: an `https` address\non a domain name. One with a port, a user name, a password or an IP address is refused. Without a\n`returnUrl` the last screen has no button.\n"
+          },
           "startingPoint": {
             "type": "string",
+            "x-sdk-enum-type": "EnrollmentLinkStartingPoint",
             "enum": [
-              "card"
+              "card",
+              "bank-setup",
+              "card-and-bank"
             ],
             "default": "card",
-            "description": "Where the hosted page starts. Only `card` is available now; any other value\nanswers `400`.\n"
+            "description": "What the link connects, and where the hosted page starts:\n\n- `card`: a person enrolls their own card.\n- `bank-setup`: an admin connects the company's bank. The page opens on the bank step\n  and takes no card. The subaccount's `enrollmentPolicy.bankEnrollment` must be `on`.\n- `card-and-bank`: an admin connects a company card and its bank. The page asks for the\n  card's first digits, connects the bank that issued it, then offers to enroll the card,\n  which the admin can skip. Card enrollment must not be off, and `bankEnrollment` must\n  be `on`.\n\nAny other value answers `400`.\n",
+            "x-sdk-enum-bridge": "EnrollmentLinkStartingPoint"
+          },
+          "bankCountryCode": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "example": "USA",
+            "description": "`bank-setup` links only: the country of the company's bank, as an ISO 3166-1 alpha-3\ncode. `USA` and `CAN` work on every account that uses the default bank provider, Plaid. A\ncountry Astrada cannot connect for the subaccount answers `400`\n`BANK_COUNTRY_NOT_AVAILABLE`. Default: the `defaultCountryCode` of the subaccount's\n`bankLinkingPolicy`, or `USA` when it has none. On any other link it answers `400`; on a\n`card-and-bank` link the card's country is the bank's.\n"
           },
           "expiresInHours": {
             "type": "integer",
             "minimum": 1,
             "maximum": 720,
-            "description": "How long the link can start sessions. Default: 168 (7 days) for a personal\nlink, 336 (14 days) for a team link.\n"
+            "description": "How long the link can start sessions. Default: 168 (7 days) for a personal\nlink, 336 (14 days) for a team link, 72 (3 days) for a\n`bank-setup` or `card-and-bank` link.\n"
           },
           "maxUses": {
             "type": "integer",
@@ -9224,6 +9283,7 @@
             "type": "string",
             "enum": [
               "LINK_NAME_NOT_ALLOWED",
+              "BANK_COUNTRY_NOT_AVAILABLE",
               "IDEMPOTENCY_KEY_INVALID"
             ],
             "x-sdk-enum-type": "EnrollmentLinkCreateValidationProblemCode",
@@ -9284,6 +9344,7 @@
             "enum": [
               "ENROLLMENT_LINKS_NOT_ENABLED",
               "CARD_ENROLLMENT_OFF",
+              "BANK_ENROLLMENT_OFF",
               "IDEMPOTENCY_KEY_IN_FLIGHT"
             ],
             "x-sdk-enum-bridge": "EnrollmentLinkConflictCode"
@@ -9353,7 +9414,7 @@
       },
       "enrollment-link-session-outcome": {
         "type": "object",
-        "description": "What the hosted page reported when the session completed. A session completes something\nwhen it reports at least one id.\n\nThe ids are as the page sent them: nothing checks them against the card or bank APIs.\nThe `cardsubscription` webhooks are the source of truth for what was enrolled. When the\nlink has a `customerReferenceId`, the card subscriptions created through it carry that\nreference.\n",
+        "description": "What the hosted page reported when the session completed. A session completes something\nwhen it reports at least one id.\n\nThe ids are as the page sent them: nothing checks them against the card or bank APIs.\nThe `cardsubscription` webhooks are the source of truth for the cards, and the bank\nlinking webhooks for the bank. When the link has a `customerReferenceId`, a card enrolled\nby its number carries that reference. A card that came in through a bank connection does\nnot.\n",
         "properties": {
           "subscriptionIds": {
             "type": "array",
@@ -9378,7 +9439,9 @@
             "maxItems": 20,
             "items": {
               "type": "string",
-              "format": "uuid"
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[a-zA-Z0-9_-]+$"
             },
             "description": "Bank links the page reports it completed."
           },
@@ -10833,7 +10896,7 @@
                 "$ref": "#/components/schemas/link"
               }
             ],
-            "description": "Only on `GET /subaccounts/{subaccountId}`: `POST /subaccounts/{subaccountId}/team-link`,\nwhich creates a team link for the subaccount, the \"Invite your team\" action. Present\nwhen enrollment links are enabled for the account, the token holds\n`card-subscriptions:write` or `subaccounts:write`, and the subaccount's card\nenrollment is on (its `enrollmentPolicy.cardEnrollment` is not `false`). Never\noffered to an enrollment link session's token. If the check cannot be made, the link\nis left out and the read still succeeds.\n"
+            "description": "Only on `GET /subaccounts/{subaccountId}`: `POST /subaccounts/{subaccountId}/team-link`,\nwhich creates a team link for the subaccount, the \"Invite your team\" action. Present\nwhen enrollment links are enabled for the account, the token holds\n`card-subscriptions:create`, `card-subscriptions:write` or `subaccounts:write`, and\nthe subaccount's card enrollment is on (its `enrollmentPolicy.cardEnrollment` is not\n`false`). Never offered to an enrollment link session's token. If the check cannot be\nmade, the link is left out and the read still succeeds.\n"
           }
         }
       },
@@ -17724,11 +17787,13 @@
         "enum": [
           "ENROLLMENT_LINKS_NOT_ENABLED",
           "CARD_ENROLLMENT_OFF",
+          "BANK_ENROLLMENT_OFF",
           "IDEMPOTENCY_KEY_IN_FLIGHT"
         ],
         "x-enum-varnames": [
           "ENROLLMENT_LINKS_NOT_ENABLED",
           "CARD_ENROLLMENT_OFF",
+          "BANK_ENROLLMENT_OFF",
           "IDEMPOTENCY_KEY_IN_FLIGHT",
           "UNKNOWN_DEFAULT_OPEN_API"
         ]
@@ -17754,17 +17819,19 @@
         "nullable": true,
         "enum": [
           "LINK_NAME_NOT_ALLOWED",
+          "BANK_COUNTRY_NOT_AVAILABLE",
           "IDEMPOTENCY_KEY_INVALID"
         ],
         "x-enum-varnames": [
           "LINK_NAME_NOT_ALLOWED",
+          "BANK_COUNTRY_NOT_AVAILABLE",
           "IDEMPOTENCY_KEY_INVALID",
           "UNKNOWN_DEFAULT_OPEN_API"
         ]
       },
       "EnrollmentLinkKind": {
         "type": "string",
-        "description": "`cardholder` for a personal link, `team` for a team link.",
+        "description": "`cardholder` for a personal link, `team` for a team link. A `bank-setup` or `card-and-bank` link is always `cardholder`; with `team` it answers `400`.",
         "nullable": true,
         "enum": [
           "cardholder",
@@ -17789,6 +17856,22 @@
           "OPEN",
           "COMPLETED",
           "EXPIRED",
+          "UNKNOWN_DEFAULT_OPEN_API"
+        ]
+      },
+      "EnrollmentLinkStartingPoint": {
+        "type": "string",
+        "description": "What the link connects, and where the hosted page starts:\n\n- `card`: a person enrolls their own card.\n- `bank-setup`: an admin connects the company's bank. The page opens on the bank step\n  and takes no card. The subaccount's `enrollmentPolicy.bankEnrollment` must be `on`.\n- `card-and-bank`: an admin connects a company card and its bank. The page asks for the\n  card's first digits, connects the bank that issued it, then offers to enroll the card,\n  which the admin can skip. Card enrollment must not be off, and `bankEnrollment` must\n  be `on`.\n\nAny other value answers `400`.",
+        "nullable": true,
+        "enum": [
+          "card",
+          "bank-setup",
+          "card-and-bank"
+        ],
+        "x-enum-varnames": [
+          "CARD",
+          "BANK_SETUP",
+          "CARD_AND_BANK",
           "UNKNOWN_DEFAULT_OPEN_API"
         ]
       },
@@ -18573,7 +18656,7 @@
         }
       },
       "enrollment_link_conflict": {
-        "description": "The link was not created, and nothing is stored. `code` says why:\n\n- `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for the account.\n  Astrada enables them per account.\n- `CARD_ENROLLMENT_OFF`: card enrollment is off for the subaccount (its\n  `enrollmentPolicy.cardEnrollment` is `false`). The hosted page offers card enrollment\n  only, so a link would have nothing to enroll.\n- `IDEMPOTENCY_KEY_IN_FLIGHT`: a request with the same `Idempotency-Key` is still running.\n  Send it again after a second or two.\n",
+        "description": "The link was not created, and nothing is stored. `code` says why:\n\n- `ENROLLMENT_LINKS_NOT_ENABLED`: enrollment links are not enabled for the account.\n  Astrada enables them per account.\n- `CARD_ENROLLMENT_OFF`: card enrollment is off for the subaccount (its\n  `enrollmentPolicy.cardEnrollment` is `false`), so a `card` or `card-and-bank` link\n  could not enroll a card.\n- `BANK_ENROLLMENT_OFF`: the subaccount's `enrollmentPolicy.bankEnrollment` is not `on`,\n  so a `bank-setup` or `card-and-bank` link could not connect a bank.\n- `IDEMPOTENCY_KEY_IN_FLIGHT`: a request with the same `Idempotency-Key` is still running.\n  Send it again after a second or two.\n",
         "content": {
           "application/problem+json": {
             "schema": {
@@ -18592,6 +18675,13 @@
                   "title": "Conflict",
                   "detail": "Card enrollment is off for this subaccount, so an enrollment link would have nothing to enroll.",
                   "code": "CARD_ENROLLMENT_OFF"
+                }
+              },
+              "Bank enrollment not on": {
+                "value": {
+                  "title": "Conflict",
+                  "detail": "Bank enrollment is not on for this subaccount, so the link could not connect a bank.",
+                  "code": "BANK_ENROLLMENT_OFF"
                 }
               },
               "Idempotency key in flight": {
@@ -19454,6 +19544,7 @@
           "customerReferenceId": "2b7e9d14-5c3a-4f8e-9b21-0d6c4a8e7f35",
           "platformName": "Ledgerly",
           "organizationName": "Vertex Industries",
+          "returnUrl": "https://app.ledgerly.example/cards",
           "createdBy": {
             "via": "api",
             "clientId": "3f9c1e7a-2b4d-4c6e-8f0a-1b3d5e7f9a2c"
@@ -19903,7 +19994,7 @@
         }
       },
       "subaccount-team-link": {
-        "description": "A subaccount read with an SDK token (card-subscriptions:write) while enrollment links are\nenabled for the account and the subaccount's card enrollment is on, so _links.team-link\nis present\n",
+        "description": "A subaccount read with an SDK token (card-subscriptions:create) while enrollment links are\nenabled for the account and the subaccount's card enrollment is on, so _links.team-link\nis present\n",
         "value": {
           "_links": {
             "self": {

@@ -1850,6 +1850,7 @@
       "values": [
         "ENROLLMENT_LINKS_NOT_ENABLED",
         "CARD_ENROLLMENT_OFF",
+        "BANK_ENROLLMENT_OFF",
         "IDEMPOTENCY_KEY_IN_FLIGHT"
       ],
       "members": [
@@ -1860,6 +1861,10 @@
         {
           "name": "CARD_ENROLLMENT_OFF",
           "value": "CARD_ENROLLMENT_OFF"
+        },
+        {
+          "name": "BANK_ENROLLMENT_OFF",
+          "value": "BANK_ENROLLMENT_OFF"
         },
         {
           "name": "IDEMPOTENCY_KEY_IN_FLIGHT",
@@ -1918,12 +1923,17 @@
       ],
       "values": [
         "LINK_NAME_NOT_ALLOWED",
+        "BANK_COUNTRY_NOT_AVAILABLE",
         "IDEMPOTENCY_KEY_INVALID"
       ],
       "members": [
         {
           "name": "LINK_NAME_NOT_ALLOWED",
           "value": "LINK_NAME_NOT_ALLOWED"
+        },
+        {
+          "name": "BANK_COUNTRY_NOT_AVAILABLE",
+          "value": "BANK_COUNTRY_NOT_AVAILABLE"
         },
         {
           "name": "IDEMPOTENCY_KEY_INVALID",
@@ -1941,7 +1951,7 @@
     },
     {
       "name": "EnrollmentLinkKind",
-      "description": "`cardholder` for a personal link, `team` for a team link.",
+      "description": "`cardholder` for a personal link, `team` for a team link. A `bank-setup` or `card-and-bank` link is always `cardholder`; with `team` it answers `400`.",
       "nullable": false,
       "bundles": [
         "public"
@@ -2004,6 +2014,47 @@
       "sites": [
         {
           "pointer": "#/components/schemas/enrollment-link-session/properties/state",
+          "bundles": [
+            "public"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EnrollmentLinkStartingPoint",
+      "description": "What the link connects, and where the hosted page starts:\n\n- `card`: a person enrolls their own card.\n- `bank-setup`: an admin connects the company's bank. The page opens on the bank step\n  and takes no card. The subaccount's `enrollmentPolicy.bankEnrollment` must be `on`.\n- `card-and-bank`: an admin connects a company card and its bank. The page asks for the\n  card's first digits, connects the bank that issued it, then offers to enroll the card,\n  which the admin can skip. Card enrollment must not be off, and `bankEnrollment` must\n  be `on`.\n\nAny other value answers `400`.",
+      "nullable": false,
+      "bundles": [
+        "public"
+      ],
+      "values": [
+        "card",
+        "bank-setup",
+        "card-and-bank"
+      ],
+      "members": [
+        {
+          "name": "CARD",
+          "value": "card"
+        },
+        {
+          "name": "BANK_SETUP",
+          "value": "bank-setup"
+        },
+        {
+          "name": "CARD_AND_BANK",
+          "value": "card-and-bank"
+        }
+      ],
+      "sites": [
+        {
+          "pointer": "#/components/schemas/enrollment-link-create-params/properties/startingPoint",
+          "bundles": [
+            "public"
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/enrollment-link/properties/startingPoint",
           "bundles": [
             "public"
           ]

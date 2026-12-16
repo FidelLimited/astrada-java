@@ -138,7 +138,7 @@ public final class EnrollmentLinksResource {
 
     /**
      * Create team link
-     * <p>Creates a team link for the subaccount: the route for the SDK's "Invite your team" ending, which calls it with the SDK token's {@code card-subscriptions:write}.
+     * <p>Creates a team link for the subaccount: the route for the SDK's "Invite your team" ending, which calls it with the SDK token's {@code card-subscriptions:create}.
      *
      * @param subaccountId subaccountId
      * @throws co.astrada.client.AstradaException if the call fails (a subclass names the case)
@@ -163,7 +163,7 @@ public final class EnrollmentLinksResource {
 
     /**
      * Create team link
-     * <p>Creates a team link for the subaccount: the route for the SDK's "Invite your team" ending, which calls it with the SDK token's {@code card-subscriptions:write}.
+     * <p>Creates a team link for the subaccount: the route for the SDK's "Invite your team" ending, which calls it with the SDK token's {@code card-subscriptions:create}.
      *
      * @param request the call's parameters; build with CreateTeamLinkRequest.builder()
      * @throws co.astrada.client.AstradaException if the call fails (a subclass names the case)
